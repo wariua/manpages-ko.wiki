@@ -4,9 +4,11 @@ offsetof - 구조체 멤버의 내부 위치
 
 ## SYNOPSIS
 
-    #include <stddef.h>
-    
-    size_t offsetof(type, member);
+```c
+#include <stddef.h>
+
+size_t offsetof(type, member);
+```
 
 ## DESCRIPTION
 
@@ -28,35 +30,39 @@ POSIX.1-2001, POSIX.1-2008, C89, C99.
 
 리눅스/i386 시스템에서 `gcc(1)` 기본 옵션으로 컴파일 할 때 아래 프로그램이 다음 출력을 내놓는다.
 
-    $ ./a.out
-    offsets: i=0; c=4; d=8 a=16
-    sizeof(struct s)=16
+```
+$ ./a.out
+offsets: i=0; c=4; d=8 a=16
+sizeof(struct s)=16
+```
 
 #### 프로그램 소스
 
-    #include <stddef.h>
-    #include <stdio.h>
-    #include <stdlib.h>
-    
-    int
-    main(void)
-    {
-        struct s {
-            int i;
-            char c;
-            double d;
-            char a[];
-        };
+```c
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-        /* 컴파일러에 따라 출력이 다름 */
+int
+main(void)
+{
+    struct s {
+        int i;
+        char c;
+        double d;
+        char a[];
+    };
 
-        printf("offsets: i=%zd; c=%zd; d=%zd a=%zd\n",
-                offsetof(struct s, i), offsetof(struct s, c),
-                offsetof(struct s, d), offsetof(struct s, a));
-        printf("sizeof(struct s)=%zd\n", sizeof(struct s));
-    
-        exit(EXIT_SUCCESS);
-    }
+    /* 컴파일러에 따라 출력이 다름 */
+
+    printf("offsets: i=%zd; c=%zd; d=%zd a=%zd\n",
+            offsetof(struct s, i), offsetof(struct s, c),
+            offsetof(struct s, d), offsetof(struct s, a));
+    printf("sizeof(struct s)=%zd\n", sizeof(struct s));
+
+    exit(EXIT_SUCCESS);
+}
+```
 
 ----
 
