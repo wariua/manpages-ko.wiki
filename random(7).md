@@ -8,7 +8,7 @@ random - 난수 획득 인터페이스 개요
 
 다음 인터페이스들을 통해 커널 CSPRNG로부터의 출력에 접근할 수 있다.
 
-* `/dev/urandom` 및 `/dev/random` 장치. <tt>[[random(4)]]</tt>에서 둘 모두를 기술한다. 이 장치들은 리눅스에 초기부터 있었으며 여러 다른 시스템들에도 사용 가능하다.
+* `/dev/urandom` 및 `/dev/random` 장치. <tt>[[random(4)]]</tt>에서 그 둘을 기술한다. 이 장치들은 리눅스에 초기부터 있었으며 여러 다른 시스템들에도 사용 가능하다.
 
 * 리눅스 전용 <tt>[[getrandom(2)]]</tt> 시스템 호출. 리눅스 3.17부터 사용 가능하다. 이 시스템 호출을 통해 `/dev/urandom`과 동일한 원천(이 페이지에서 `urandom` 원천)이나 `/dev/random`과 동일한 원천(이 페이지에서 `random` 원천)에 접근할 수 있다. 기본은 `urandom` 원천이다. `random` 원천은 시스템 호출에 `GRND_RANDOM` 플래그를 지정하여 선택한다. (<tt>[[getentropy(3)]]</tt> 함수는 <tt>[[getrandom(2)]]</tt> 위에서 좀 더 이식성 있는 인터페이스를 제공한다.)
 
