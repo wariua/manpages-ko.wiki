@@ -1,3 +1,5 @@
+주로 [리눅스 맨페이지 프로젝트](https://www.kernel.org/doc/man-pages/) 페이지들.
+
 ## 기본 개념, 또는 잡다구리
 
 * [[boot(7)]], [[bootparam(7)]], [[initrd(4)]], [[bootup(7)]]
