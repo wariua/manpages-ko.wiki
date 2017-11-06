@@ -23,11 +23,11 @@ ssize getrandom(void *buf, size_t buflen, unsigned int flags);
 `flags` 인자는 비트 마스크이며 다음 값들을 0개 또는 그 이상 OR 한 값을 담을 수 있다.
 
 <dl>
-<dt>**`GRND_RANDOM`**</dt>
-<dd>이 비트가 설정되어 있으면 `urandom` 원천 대신 `random` 원천으로부터 (즉 `/dev/random` 장치와 같은 원천으로부터) 난수 바이트를 뽑아낸다. `random` 원천은 환경 잡음에서 얻은 엔트로피를 기반으로 하도록 제한되어 있다. `random` 원천 내에 사용 가능한 바이트 수가 `buflen`에 요청한 값보다 작으면 사용 가능한 난수 바이트들만 반환한다. 사용 가능한 난수 바이트가 없는 경우의 동작 방식은 `flags` 인자에 `GRND_NONBLOCK`이 있는지 여부에 따라 다르다.</dd>
+<dt><code>GRND_RANDOM</code></dt>
+<dd>이 비트가 설정되어 있으면 <code>urandom</code> 원천 대신 <code>random</code> 원천으로부터 (즉 <code>/dev/random</code> 장치와 같은 원천으로부터) 난수 바이트를 뽑아낸다. <code>random</code> 원천은 환경 잡음에서 얻은 엔트로피를 기반으로 하도록 제한되어 있다. <code>random</code> 원천 내에 사용 가능한 바이트 수가 <code>buflen</code>에 요청한 값보다 작으면 사용 가능한 난수 바이트들만 반환한다. 사용 가능한 난수 바이트가 없는 경우의 동작 방식은 <code>flags</code> 인자에 <code>GRND_NONBLOCK</code>이 있는지 여부에 따라 다르다.</dd>
 
-<dt>**`GRND_NONBLOCK`**</dt>
-<dd>기본적으로 `getrandom()`이 `random` 원천으로부터 읽어들일 때 사용 가능한 난수 바이트가 없으면 블록 하며, `urandom` 원천으로부터 읽어들일 때 엔트로피 풀이 아직 초기화 되지 않았으면 블록 한다. `GRND_NONBLOCK` 플래그를 설정하면 이런 경우에 `getrandom()`이 블록 하지 않고 즉시 -1을 반환하며 `errno`를 `EAGAIN`으로 설정한다.</dd>
+<dt><code>GRND_NONBLOCK</code></dt>
+<dd>기본적으로 <code>getrandom()</code>이 <code>random</code> 원천으로부터 읽어들일 때 사용 가능한 난수 바이트가 없으면 블록 하며, <code>urandom</code> 원천으로부터 읽어들일 때 엔트로피 풀이 아직 초기화 되지 않았으면 블록 한다. <code>GRND_NONBLOCK</code> 플래그를 설정하면 이런 경우에 <code>getrandom()</code>이 블록 하지 않고 즉시 -1을 반환하며 <code>errno</code>를 <code>EAGAIN</code>으로 설정한다.</dd>
 </dl>
 
 ## RETURN VALUE
@@ -39,14 +39,14 @@ ssize getrandom(void *buf, size_t buflen, unsigned int flags);
 ## ERRORS
 
 <dl>
-<dt>**`EAGAIN`**</dt>
-<dd>요청한 만큼의 엔트로피가 사용 가능하지 않았으며 `GRND_NONBLOCK`을 설정하지 않았다면 `getrandom()`이 블록 했을 것이다.</dd>
-<dt>**`EFAULT`**</dt>
-<dd>`buf`가 가리키는 주소가 접근 가능한 주소 공간 밖에 있다.</dd>
-<dt>**`EINTR`**</dt>
-<dd>호출이 시그널 핸들러에 의해 중단되었다. <tt>[[signal(7)]]</tt> 맨페이지에서 `SA_RESTART` 플래그가 있거나 없을 때 "느린" 장치에 대한 `read(2)` 호출 중단을 어떻게 처리하는지에 대한 설명을 보라.</dd>
-<dt>**`EINVAL`**</dt>
-<dd>`flags`에 유효하지 않은 플래그를 지정했다.</dd>
+<dt><code>EAGAIN</code></dt>
+<dd>요청한 만큼의 엔트로피가 사용 가능하지 않았으며 <code>GRND_NONBLOCK</code>을 설정하지 않았다면 <code>getrandom()</code>이 블록 했을 것이다.</dd>
+<dt><code>EFAULT</code></dt>
+<dd><code>buf</code>가 가리키는 주소가 접근 가능한 주소 공간 밖에 있다.</dd>
+<dt><code>EINTR</code></dt>
+<dd>호출이 시그널 핸들러에 의해 중단되었다. <tt>[[signal(7)]]</tt> 맨페이지에서 <code>SA_RESTART</code> 플래그가 있거나 없을 때 "느린" 장치에 대한 <code>read(2)</code> 호출 중단을 어떻게 처리하는지에 대한 설명을 보라.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 유효하지 않은 플래그를 지정했다.</dd>
 </dl>
 
 ## VERSIONS
@@ -83,7 +83,7 @@ ssize getrandom(void *buf, size_t buflen, unsigned int flags);
 
 작은 `buflen` 값에 대한 특별한 처리는 요즘 glibc에서도 지원하는 OpenBSD의 <tt>[[getentropy(3)]]</tt>와의 호환성을 위해 설계된 것이다.
 
-`getrandom()` 사용자는 언제나 반환 값을 확인하여 오류가 발생했거나 요청보다 적은 바이트가 반환되었는지 판단_해야 한다_. `GRND_RANDOM`을 지정하지 않았고 `buflen`가 256 이하인 경우에는 요청보다 적은 바이트가 반환되는 경우가 절대 없을 테지만 세심한 프로그래머라면 그래도 확인할 것이다!
+`getrandom()` 사용자는 언제나 반환 값을 확인하여 오류가 발생했거나 요청보다 적은 바이트가 반환되었는지 판단*해야 한다*. `GRND_RANDOM`을 지정하지 않았고 `buflen`가 256 이하인 경우에는 요청보다 적은 바이트가 반환되는 경우가 절대 없을 테지만 세심한 프로그래머라면 그래도 확인할 것이다!
 
 ## BUGS
 
