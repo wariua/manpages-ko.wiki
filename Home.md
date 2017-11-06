@@ -1,4 +1,4 @@
-== 기본 개념, 또는 잡다구리 ==
+## 기본 개념, 또는 잡다구리
 
 * [[boot(7)]], [[bootparam(7)]], [[initrd(4)]], [[bootup(7)]]
 * [[kexec_load(2)]], [[reboot(2)]]
@@ -32,7 +32,7 @@
 * [[gettext(3)]], [[ngettext(3)]], [[textdomain(3)]], [[bind_text_domain_codeset(3)]], [[bindtextdomain(3)]]
 * [[feature_test_macros(7)]], [[posixoptions(7)]], [[standards(7)]]
 
-== 프로세서, 프로세스 ==
+## 프로세서, 프로세스
 
 * [[_exit(2)]], [[atexit(3)]], [[exit(3)]], [[exit_group(2)]], [[on_exit(3)]], [[wait(2)]], [[wait4(2)]]
 * [[acct(2)]], [[acct(5)]]
@@ -46,7 +46,7 @@
 * [[proc(5)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
 
-== 스레드 ==
+## 스레드
 
 * [[attributes(7)]]
 * [[pthreads(7)]], [[nptl(7)]]
@@ -67,7 +67,7 @@
 * [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_yield(3)]], [[pthread_setaffinity_np(3)]]
 * [[gettid(2)]], [[tkill(2)]]
 
-== 프로세스 간 통신 ==
+## 프로세스 간 통신
 
 * [[signal(7)]], [[signal(2)]], [[bsd_signal(3)]], [[sysv_signal(3)]], [[sigaction(2)]], [[signal-safety(7)]], [[signalfd(2)]], [[sigwaitinfo(2)]], [[sigaltstack(2)]]
 * [[eventfd(2)]]
@@ -79,7 +79,7 @@
 * [[shm_overview(7)]]
 * [[svipc(7)]]
 
-== 더 먼 프로세스 간 통신 ==
+## 더 먼 프로세스 간 통신
 
 * [[arp(7)]], [[ip(7)]], [[ipv6(7)]]
 * [[icmp(7)]], [[tcp(7)]], [[udp(7)]], [[udplite(7)]]
@@ -95,7 +95,7 @@
 * [[uri(7)]]
 * [[ntop(1)]]
 
-== 파일 시스템 ==
+## 파일 시스템
 
 * [[basename(3)]], [[canonicalize_file_name(3)]], [[realpath(3)]]
 * [[hier(7)]], [[path_resolution(7)]], [[symlink(7)]], [[inode(7)]]
@@ -117,7 +117,7 @@
 * [[ioprio_set(2)]]
 * [[mkdtemp(3)]], [[mkstemp(3)]], [[mktemp(3)]], [[tempnam(3)]], [[tmpfile(3)]], [[tmpnam(3)]]
 
-== 메모리 ==
+## 메모리
 
 * [[malloc(3)]], [[brk(2)]], [[malloc_hook(3)]], [[mallopt(3)]], [[mtrace(3)]], [[posix_memalign(3)]]
 * [[alloca(3)]]
@@ -129,7 +129,7 @@
 * [[memchr(3)]], [[ffs(3)]], [[memccpy(3)]], [[memfrob(3)]], [[memmem(3)]], [[strfry(3)]], [[stpcpy(3)]], [[stpncpy(3)]], [[strnlen(3)]], [[strsep(3)]], [[strtok(3)]], [[strverscmp(3)]]
 * [[argz_add(3)]], [[envz_add(3)]]
 
-== 문제 해결 ==
+## 문제 해결
 
 * [[backtrace(3)]], [[addr2line(1)]], [[c++filt(1)]]
 * [[errno(3)]], [[err(3)]], [[error(3)]], [[fmtmsg(3)]], [[addseverity(3)]], [[perror(3)]], [[psignal(3)]], [[strerror(3)]], [[strsignal(3)]]
