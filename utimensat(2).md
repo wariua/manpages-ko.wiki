@@ -18,6 +18,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 <dl>
 <dt><code>utimensat()</code>:</dt>
+<dd>
  <dl>
  <dt>glibc 2.10부터:</dt>
  <dd><code>_POSIX_C_SOURCE >= 200809L</code></dd>
