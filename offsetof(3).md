@@ -18,7 +18,7 @@ size_t offsetof(type, member);
 
 `member`가 바이트 경계에 정렬되어 있지 않으면 (즉 비트 필드이면) 컴파일러 오류가 발생하게 된다.
 
-## RETURN VALUE`
+## RETURN VALUE
 
 `offsetof()`는 주어진 `type` 내에서 주어진 `member`의 바이트 단위 오프셋을 반환한다.
 
