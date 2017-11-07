@@ -119,16 +119,27 @@ dd if=/dev/urandom of=$random_seed count=1 bs=$bytes
 
 <dl>
 <dt><code>RNDGETENTCNT</code></dt>
-<dd>입력 풀의 엔트로피 양을 가져온다. 그 내용물은 proc 아래의 <code>entropy_avail</code>과 같게 된다. 인자가 가리키는 int에 결과가 저장된다.</dd>
+<dd>
+
+입력 풀의 엔트로피 양을 가져온다. 그 내용물은 proc 아래의 <code>entropy_avail</code>과 같게 된다. 인자가 가리키는 int에 결과가 저장된다.
+</dd>
 
 <dt><code>RNDADDTOENDCNT</code></dt>
-<dd>인자가 가리키는 값만큼 입력 풀의 엔트로피 양을 올리거나 내린다.</dd>
+<dd>
+
+인자가 가리키는 값만큼 입력 풀의 엔트로피 양을 올리거나 내린다.
+</dd>
 
 <dt><code>RNDGETPOOL</code></dt>
-<dd>리눅스 2.6.9에서 제거됨.</dd>
+<dd>
+
+리눅스 2.6.9에서 제거됨.
+</dd>
 
 <dt><code>RNDADDENTROPY</code></dt>
-<dd>입력 풀에 어떤 추가 엔트로피를 더하여 엔트로피 양을 늘인다. <code>/dev/random</code>이나 <code>/dev/urandom</code>에 쓰기를 하는 것과는 다른데, 거기선 어떤 데이터를 추가하지만 엔트로피 양을 늘이지는 않는다. 다음 구조체를 사용한다.
+<dd>
+
+입력 풀에 어떤 추가 엔트로피를 더하여 엔트로피 양을 늘인다. <code>/dev/random</code>이나 <code>/dev/urandom</code>에 쓰기를 하는 것과는 다른데, 거기선 어떤 데이터를 추가하지만 엔트로피 양을 늘이지는 않는다. 다음 구조체를 사용한다.
 
 ```c
 struct rand_pool_info {
@@ -138,10 +149,14 @@ struct rand_pool_info {
 };
 ```
 
-여기서 <code>entropy_count</code>는 엔트로피 양에 더하는 (또는 빼는) 값이고, <code>buf</code>는 엔트로피 풀에 추가되는 <code>buf_size</code> 크기 버퍼이다.</dd>
+여기서 <code>entropy_count</code>는 엔트로피 양에 더하는 (또는 빼는) 값이고, <code>buf</code>는 엔트로피 풀에 추가되는 <code>buf_size</code> 크기 버퍼이다.
+</dd>
 
 <dt><code>RNDZAPENTCNT</code>, <code>RNDCLEARPOOL</code></dt>
-<dd>모든 풀의 엔트로피 양을 0으로 만들고 그 풀들에 어떤 (시계 시간 같은) 시스템 데이터를 추가한다.</dd>
+<dd>
+
+모든 풀의 엔트로피 양을 0으로 만들고 그 풀들에 어떤 (시계 시간 같은) 시스템 데이터를 추가한다.
+</dd>
 </dl>
 
 ## FILES
