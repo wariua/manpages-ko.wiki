@@ -25,10 +25,10 @@ numa - 불균일 기억 장치 접근 개요
 행의 나머지 부분에는 메모리 범위 내에서 할당된 페이지들에 대한 다음과 같은 정보가 들어있다.
 
 <dl>
-<dt><code>N<node>=<nr_pages></code></dt>
-<dd><code><node></code>에 할당된 페이지 개수. <code><nr_pages></code>는 현재 프로세스가 매핑 한 페이지들만 포함한다. 페이지 이전과 메모리 회수 때문에 이 메모리 범위에 연계된 페이지들이 일시적으로 매핑이 해제되었을 수도 있다. 그런 페이지들은 프로세스에서 그 페이지들에 접근하려 시도한 후에만 나타날 수도 있다. 메모리 범위가 공유 메모리 영역이나 파일 매핑을 나타내는 경우에는 다른 프로세스들이 동시에 해당 메모리 범위 내에 추가 페이지들을 매핑 하고 있을 수도 있다.</dd>
+<dt><code>N&lt;node&gt;=&lt;nr_pages&gt;</code></dt>
+<dd><code>&lt;node&gt;</code>에 할당된 페이지 개수. <code>&lt;nr_pages&gt;</code>는 현재 프로세스가 매핑 한 페이지들만 포함한다. 페이지 이전과 메모리 회수 때문에 이 메모리 범위에 연계된 페이지들이 일시적으로 매핑이 해제되었을 수도 있다. 그런 페이지들은 프로세스에서 그 페이지들에 접근하려 시도한 후에만 나타날 수도 있다. 메모리 범위가 공유 메모리 영역이나 파일 매핑을 나타내는 경우에는 다른 프로세스들이 동시에 해당 메모리 범위 내에 추가 페이지들을 매핑 하고 있을 수도 있다.</dd>
 
-<dt><code>file=<filename></code></dt>
+<dt><code>file=&lt;filename&gt;</code></dt>
 <dd>메모리 범위의 기반이 되는 파일. 파일이 private으로 매핑 되어 있다면 쓰기 접근이 이 메모리 범위에서 COW (Copy-On-Write) 페이지들이 생성했을 수도 있다. 그런 페이지들은 익명 페이지로 표시된다.</dd>
 
 <dt><code>heap</code></dt>
@@ -40,25 +40,25 @@ numa - 불균일 기억 장치 접근 개요
 <dt><code>huge</code></dt>
 <dd>거대 메모리 범위. 표시된 페이지 개수는 거대 페이지들과 비정규 크기 페이지들이다.</dd>
 
-<dt><code>anon=<pages></code></dt>
+<dt><code>anon=&lt;pages&gt;</code></dt>
 <dd>범위 내의 익명 페이지 개수.</dd>
 
-<dt><code>dirty=<pages></code></dt>
+<dt><code>dirty=&lt;pages&gt;</code></dt>
 <dd>더러워진 페이지 개수.</dd>
 
-<dt><code>mapped=<pages></code></dt>
+<dt><code>mapped=&lt;pages&gt;</code></dt>
 <dd>매핑 된 페이지 총 개수. <code>dirty</code> 및 <code>anon</code> 페이지들과 다른 경우.</dd>
 
-<dt><code>mapmax=<count></code></dt>
+<dt><code>mapmax=&lt;count&gt;</code></dt>
 <dd>훑는 동안 만난 최대 mapcount (한 페이지를 매핑 하고 있는 프로세스들의 수). 해당 메모리 범위 내에서 이뤄지고 있는 공유의 정도를 나타내는 지표로 사용할 수 있다.</dd>
 
-<dt><code>swapcache=<count></code></dt>
+<dt><code>swapcache=&lt;count&gt;</code></dt>
 <dd>스왑 장치에 연계 항목이 있는 페이지들의 개수.</dd>
 
-<dt><code>active=<pages></code></dt>
+<dt><code>active=&lt;pages&gt;</code></dt>
 <dd>활동 목록의 페이지 개수. 이 범위의 페이지 개수와 다른 경우에만 이 필드가 보인다. 조만간 스와퍼에 의해 메모리에서 제거될 수도 있는 비활동 페이지들이 메모리 범위 내에 좀 존재한다는 뜻이다.</dd>
 
-<dt><code>writeback=<pages></code></dt>
+<dt><code>writeback=&lt;pages&gt;</code></dt>
 <dd>현재 디스크로 기록 중인 페이지들의 개수.</dd>
 </dl>
 
