@@ -32,8 +32,8 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dt>위 함수들 모두:</dt>
 <dd>
 <code>_XOPEN_SOURCE</code><br>
-<code>|| /* glibc 2.19부터: */ _DEFAULT_SOURCE</code><br>
-<code>|| /* glibc 버전 <= 2.19: */ _SVID_SOURCE</code>
+<code>    || /* glibc 2.19부터: */ _DEFAULT_SOURCE</code><br>
+<code>    || /* glibc 버전 <= 2.19: */ _SVID_SOURCE</code>
 </dd>
 </dl>
 
