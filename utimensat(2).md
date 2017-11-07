@@ -164,7 +164,9 @@ glibc 2.6에서 `futimens()` 지원이 처음 등장했다.
 
 리눅스에서 `futimens()`는 `utimensat()` 시스템 호출 위에서 구현한 라이브러리 함수이다. 이를 지원하기 위해 리눅스의 `utimensat()` 시스템 호출에서는 비표준 기능을 한 가지 구현하고 있다. `pathname`이 NULL이면 호출에서 (어떤 종류의 파일도 가리킬 수 있는) 파일 디스크립터 `dirfd`가 가리키는 파일의 타임스탬프를 수정한다. 이 기능을 이용하여 `futimens(fd, times)` 호출을 다음과 같이 구현한다.
 
- utimensat(fd, NULL, times, 0);
+```c
+utimensat(fd, NULL, times, 0);
+```
 
 참고로 glibc의 `utimensat()`에서는 `file` 값으로 NULL을 주는 것을 허용하지 않는다. 이런 경우에 래퍼 함수가 오류 `EINVAL`을 반환한다.
 
