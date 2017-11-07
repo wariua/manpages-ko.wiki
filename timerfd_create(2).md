@@ -108,6 +108,7 @@ struct itimerspec {
 <dl>
 <dt><code>read(2)</code></dt>
 <dd>
+
 <code>timerfd_settime()</code>을 이용해 마지막으로 설정을 변경한 이후로, 또는 마지막 <code>read(2)</code> 성공 이후로 타이머가 한 번 이상 만료되었으면 발생한 만료 횟수를 담은 부호 없는 8바이트 정수(<code>uint64_t</code>)를 <code>read(2)</code>에 준 버퍼로 반환한다. (반환되는 값은 호스트 바이트 순서, 즉 호스트 머신 자체의 정수 바이트 순서로 되어 있다.)
 
 <code>read(2)</code> 시점까지 타이머 만료가 발생하지 않았으면 다음 타이머 만료까지 호출이 블록 한다. 또는 (<tt>[[fcntl(2)]]</tt> <code>F_SETFL</code> 연산으로 <code>O_NONBLOCK</code> 플래그를 설정해서) 파일 디스크립터를 비블로킹으로 만들었다면 <code>EAGAIN</code> 오류와 함께 실패한다.
@@ -119,6 +120,7 @@ struct itimerspec {
 
 <dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
 <dd>
+
 타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다 (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그).
 
 파일 디스크립터가 <code>pselect(2)</code>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
@@ -126,6 +128,7 @@ struct itimerspec {
 
 <dt><code>ioctl(2)</code></dt>
 <dd>
+
 다음의 timerfd 한정 명령을 지원한다.
 
 <dl>
@@ -136,6 +139,7 @@ struct itimerspec {
 
 <dt><tt>[[close(2)]]</tt></dt>
 <dd>
+
 파일 디스크립터가 더 이상 필요하지 않으면 이를 닫아야 한다. 동일 타이머 객체에 연계된 파일 디스크립터들이 모두 닫혔을 때 커널이 타이머를 해제하고 그 자원들을 해제한다.
 </dd>
 </dl>
