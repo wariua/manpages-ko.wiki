@@ -20,13 +20,20 @@ int setitimer(int which, const struct itimerval *new_value,
 
 <dl>
 <dt><code>ITIMER_REAL</code></dt>
-<dd>실제 시간(즉 벽시계 시간)으로 타이머를 카운트다운 한다. 만료 때마다 <code>SIGALRM</code> 시그널이 생성된다.</dd>
+<dd>
+
+실제 시간(즉 벽시계 시간)으로 타이머를 카운트다운 한다. 만료 때마다 <code>SIGALRM</code> 시그널이 생성된다.
+</dd>
 
 <dt><code>ITIMER_VIRTUAL</code></dt>
-<dd>프로세스가 소모한 사용자 모드 CPU 시간에 대해 타이머를 카운트다운 한다. (프로세스 내의 모든 스레드들이 소모한 CPU 시간이 측정에 포함된다.) 만료 때마다 <code>SIGVTALRM</code> 시그널이 생성된다.</dd>
+<dd>
+
+프로세스가 소모한 사용자 모드 CPU 시간에 대해 타이머를 카운트다운 한다. (프로세스 내의 모든 스레드들이 소모한 CPU 시간이 측정에 포함된다.) 만료 때마다 <code>SIGVTALRM</code> 시그널이 생성된다.
+</dd>
 
 <dt><code>ITIMER_PROF</code></dt>
 <dd>
+
 프로세스가 소모한 CPU 시간(즉 사용자 시간과 시스템 시간 모두)에 대해 타이머를 카운트다운 한다. (프로세스 내의 모든 스레드들이 소모한 CPU 시간이 측정에 포함된다.) 만료 때마다 <code>SIGPROF</code> 시그널이 생성된다.
 
 이 타이머를 <code>ITIMER_VIRTUAL</code>과 함께 사용하여 프로세스가 소모한 사용자 및 시스템 CPU 시간을 프로파일 할 수 있다.
