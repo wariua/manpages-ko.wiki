@@ -1,49 +1,58 @@
 ## NAME
 
-rand, rand_r, srand - 유사 난수 생성기
+random, srandom, initstate, setstate - 난수 생성기
 
 ## SYNOPSIS
 
 ```c
 #include <stdlib.h>
 
-int rand(void);
+long int random(void);
 
-int rand_r(unsigned int *seedp);
+void srandom(unsigned int seed);
 
-void srand(unsigned int seed);
+char *initstate(unsigned int seed, char *state, size_t n);
+
+char *setstate(char *state);
 ```
 
 glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
-<dt><code>rand_r()</code>:</dt>
+<dt><code>random()</code>, <code>srandom()</code>, <code>initstate()</code>, <code>setstate()</code>:</dt>
 <dd>
-<dl>
-<dt>glibc 2.24부터:</dt>
-<dd><code>_POSIX_C_SOURCE >= 199506L</code></dd>
-<dt>glibc 2.23 및 이전:</dt>
-<dd><code>_POSIX_C_SOURCE</code></dd>
-</dl>
+<code>_XOPEN_SOURCE >= 500</code><br>
+<code>    || /* glibc 2.19부터: */ _DEFAULT_SOURCE</code><br>
+<code>    || /* glibc 버전 <= 2.19: */ _SVID_SOURCE || _BSD_SOURCE</code>
+</dd>
 </dl>
 
 ## DESCRIPTION
 
-`rand()` 함수는 0에서 `RAND_MAX`까지 범위의 (경계 포함) 유사 난수 정수를 반환한다. (즉, 수학적 범위가 [0, `RAND_MAX`]이다.)
+`random()` 함수는 비선형 가산 피드백 난수 생성기를 사용하여 0에서 `RAND_MAX`까지 범위에서 연속으로 유사 난수를 반환한다. 생성기에서는 기본적으로 31개 정수 크기의 테이블을 사용한다. 이 난수 생성기의 주기는 아주 길다. 대략 `16 * ((2^31) - 1)`이다.
 
-`srand()` 함수는 그 인자를 `rand()`가 새로 반환할 유사 난수 정수 열의 시드로 설정한다. 같은 시드 값으로 `srand()`를 호출하여 그 정수 열을 반복할 수 있다.
+`srandom()` 함수는 그 인자를 `random()`이 새로 반환할 유사 난수 정수 열의 시드로 설정한다. 같은 시드 값으로 `srandom()`을 호출하여 그 정수 열을 반복할 수 있다. 시드 값을 제공하지 않으면 `random()` 함수에서 자동으로 1 값을 시드로 삼는다.
 
-시드 값을 제공하지 않으면 `rand()` 함수에서 자동으로 1 값을 시드로 삼는다.
+`initstate()` 함수를 이용하면 `random()`에서 사용하도록 상태 배열 `state`를 초기화 할 수 있다. `initstate()`에서는 상태 배열의 크기 `n`을 사용해 얼마나 복잡한 난수 생성기를 사용해야 할지 결정한다. 상태 배열이 클수록 난수가 더 좋아지게 된다. 상태 배열 크기 `n`에 대한 현재의 "최적" 값은 8, 32, 64, 128, 256바이트이다. 다른 양은 가장 가까운 정해진 양으로 내림 하게 된다. 8바이트보다 작게 사용하려 하면 오류가 발생한다. `seed`는 초기화를 위한 시드이다. 난수 열의 시작점을 지정하며 그 동일 지점에서 다시 시작할 수 있게 해 준다.
 
-`rand()` 함수는 재진입 가능하지 않다. 각 호출마다 바뀌는 숨겨진 상태를 사용하기 때문이다. 그 상태라는 것은 그저 다음 호출에서 사용할 시드 값일 수도 있고 더 정교한 무언가일 수도 있을 것이다. 스레드 사용 응용에서 재연 가능한 동작 방식을 얻기 위해선 이 상태를 명시적으로 만들어야 하는데, 재진입 가능 함수인 `rand_r()`을 사용하면 된다.
-
-`rand()`와 마찬가지로 `rand_r()`은 [0, `RAND_MAX`] 범위 내의 유사 난수 정수를 반환한다. `seedp` 인자는 호출들 간에 상태 저장에 쓰이는 `unsigned int`에 대한 포인터이다. `seedp`가 가리키는 정수의 최초 값을 같게 해서 `rand_r()`을 호출하고 호출들 사이에서 그 값을 변경하지 않으면 동일한 유사 난수 열이 나오게 된다.
-
-`rand_r()`의 `seedp` 인자가 가리키는 값은 아주 작은 양의 상태만 제공하므로 이 함수는 약한 유사 난수 생성기일 것이다. 대신 <tt>[[drand48_r(3)]]</tt>을 시도해 보라.
+`setstate()` 함수는 `random()` 함수가 쓰는 상태 배열을 바꾼다. 다음번 `initstate()` 내지 `setstate()` 호출 때까지 난수 생성에 상태 배열 `state`를 사용한다. `state`는 `initstate()`를 이용해 먼저 초기화 한 것이거나 이전 `setstate()` 호출의 결과여야 한다.
 
 ## RETURN VALUE
 
-`rand()` 및 `rand_r()` 함수는 0에서 `RAND_MAX` 사이의 (경계 포함) 값을 반환한다. `srand()` 함수는 아무 값도 반환하지 않는다.
+`random()` 함수는 0에서 `RAND_MAX` 사이의 값을 반환한다. `srandom()` 함수는 아무 값도 반환하지 않는다.
+
+`initstate()` 함수는 이전 상태 배열에 대한 포인터를 반환한다. 오류 시 원인을 나타내도록 `errno`를 설정한다.
+
+성공 시 `setstate()`는 이전 상태 배열에 대한 포인터를 반환한다. 오류 시 NULL을 반환하며 오류 원인을 나타내도록 `errno`를 설정한다.
+
+## ERRORS
+
+<dl>
+<dt><code>EINVAL</code></dt>
+<dd><code>setstate()</code>에 준 <code>state</code> 인자가 NULL이었다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>initstate()</code>에 8바이트보다 작은 상태 배열을 지정하였다.</dd>
+</dl>
 
 ## ATTRIBUTES
 
@@ -51,68 +60,28 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `rand()`, `rand_r()`, `srand()` | 스레드 안전성 | MT-Safe |
+| `random()`, `srandom()`, `initstate()`, `setstate()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
-`rand()` 및 `srand()` 함수는 SVr4, 4.3BSD, C89, C99, POSIX.1-2001을 준수한다. `rand_r()` 함수는 POSIX.1-2001에서 온 것이다. POSIX.1-2008에서 `rand_r()`을 구식으로 표시하고 있다.
+POSIX.1-2001, POSIX.1-2008, 4.3BSD.
 
 ## NOTES
 
-리눅스 C 라이브러리에 있는 `rand()` 및 `srand()` 버전은 <tt>[[random(3)]]</tt> 및 <tt>[[srandom(3)]]</tt>과 같은 난수 생성기를 사용하므로 하위 비트들이 상위 비트들만큼 임의적일 것이다. 하지만 오래된 `rand()` 구현들에서는, 그리고 다른 시스템들의 현행 구현에서는 하위 비트들이 상위 비트들보다 훨씬 덜 임의적이다. 이식성을 의도한 응용에서 좋은 난수성이 필요할 때는 이 함수를 사용하지 않아야 한다. (대신 <tt>[[random(3)]]</tt>을 사용하라.)
+동작이 재연 가능해야 하는 다중 스레드 프로그램에서는 `random()` 함수를 사용하지 않아야 한다. 그런 용도에는 <tt>[[random_r(3)]]</tt>을 사용하라.
 
-## EXAMPLE
+난수 생성은 복잡한 주제이다. *Numerical Recipes in C: The Art of Scientific Computing* (William H. Press, Brian P. Flannery, Saul A. Teukolsky, William T. Vetterling; New York: Cambridge University Press, 2007, 3rd ed.) 7장 "Random Numbers"에서 난수 생성의 현실적 문제들을 탁월하게 논한다.
 
-POSIX.1-2001에서 `rand()` 및 `srand()`의 구현 예시로 다음을 제시하고 있다. 서로 다른 머신에서 동일한 수열이 필요할 때 유용할 수도 있을 것이다.
+더 이론적인 논의와 함께 여러 현실적 사안들도 깊이 다루고 있는 곳이 Donald E. Knuth의 *The Art of Computer Programming* 2권(Seminumerical Algorithms) 2판(Reading, Massachusetts: Addison-Wesley Publishing Company, 1981)의 3장 "Random Numbers"이다.
 
-```c
-static unsigned long next = 1;
+## BUGS
 
-/* RAND_MAX가 32767이라고 가정 */
-int myrand(void) {
-    next = next * 1103515245 + 12345;
-    return((unsigned)(next/65536) % 32768);
-}
-
-void mysrand(unsigned int seed) {
-    next = seed;
-}
-```
-
-다음 프로그램을 이용해 특정 시드가 주어졌을 때 `rand()`가 만들어 내는 유사 난수 열을 표시할 수 있다.
-
-```c
-#include <stdlib.h>
-#include <stdio.h>
-
-int
-main(int argc, char *argv[])
-{
-    int j, r, nloops;
-    unsigned int seed;
-
-    if (argc != 3) {
-        fprintf(stderr, "Usage: %s <seed> <nloops>\n", argv[0]);
-        exit(EXIT_FAILURE);
-    }
-
-    seed = atoi(argv[1]);
-    nloops = atoi(argv[2]);
-
-    srand(seed);
-    for (j = 0; j < nloops; j++) {
-        r =  rand();
-        printf("%d\n", r);
-    }
-
-    exit(EXIT_SUCCESS);
-}
-```
+POSIX에 따르면 `initstate()`가 오류 시 NULL을 반환해야 한다. glibc 구현에서는 (명세된 대로) 오류 시 `errno`를 설정하기는 하지만 함수가 NULL을 반환하지는 않는다.
 
 ## SEE ALSO
 
-<tt>[[drand48(3)]]</tt>, <tt>[[random(3)]]</tt>
+<tt>[[getrandom(2)]]</tt>, <tt>[[drand48(3)]]</tt>, <tt>[[rand(3)]]</tt>, <tt>[[random_r(3)]]</tt>, <tt>[[srand(3)]]</tt>
 
 ----
 
-2017-07-13
+2017-09-15
