@@ -151,7 +151,7 @@ Caught signal 34
 
 #### 프로그램 소스
 
-```
+```c
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
