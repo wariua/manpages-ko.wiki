@@ -17,7 +17,7 @@ int utimes(const char *filename, const struct timeval times[2]);
 
 ## DESCRIPTION
 
-**참고**: 최신 응용이라면 <dd>[[utimensat(2)]]</dd>에서 기술하는 인터페이스 사용을 선호할 것이다.
+**참고**: 최신 응용이라면 <tt>[[utimensat(2)]]</tt>에서 기술하는 인터페이스 사용을 선호할 것이다.
 
 `utime()` 시스템 호출은 `filename`이 지정하는 inode의 접근 시간(access time)과 수정 시간(modification time)을 각각 `times`의 `actime` 필드와 `modtime` 필드로 바꾼다.
 
@@ -55,7 +55,7 @@ struct timeval {
 
 <dl>
 <dt><code>EACCES</code></dt>
-<dd><code>path</code>의 경로 프리픽스의 디렉터리들 중 하나에 대해 탐색 권한이 거부되었다. (<dd>[[path_resolution(7)]]</dd> 참고.)</dd>
+<dd><code>path</code>의 경로 프리픽스의 디렉터리들 중 하나에 대해 탐색 권한이 거부되었다. (<tt>[[path_resolution(7)]]</tt> 참고.)</dd>
 <dt><code>EACCES</code></dt>
 <dd><code>times</code>가 NULL이고, 호출자의 실효 사용자 ID가 파일의 소유자와 일치하지 않고, 호출자가 파일에 쓰기 접근권을 가지고 있지 않고, 호출자에게 특권이 없다 (리눅스: <code>CAP_DAC_OVERRIDE</code> 역능과 <code>CAP_FOWNER</code> 역능 어느 쪽도 없다).</dd>
 <dt><code>ENOENT</code></dt>
@@ -78,7 +78,7 @@ struct timeval {
 
 ## SEE ALSO
 
-<dd>[[chattr(1)]]</dd>, `touch(1)`, <dd>[[futimesat(2)]]</dd>, `stat(2)`, <dd>[[utimesat(2)]]</dd>, <dd>[[futimens(3)]]</dd>, <dd>[[futimes(3)]]</dd>, `inode(7)`
+<tt>[[chattr(1)]]</tt>, `touch(1)`, <tt>[[futimesat(2)]]</tt>, `stat(2)`, <tt>[[utimesat(2)]]</tt>, <tt>[[futimens(3)]]</tt>, <tt>[[futimes(3)]]</tt>, `inode(7)`
 
 ----
 
