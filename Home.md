@@ -43,7 +43,7 @@
 * [[clone(2)]], [[execve(2)]], [[fork(2)]], [[setns(2)]], [[unshare(2)]], [[vfork(2)]]
 * [[credentials(7)]], [[getgid(2)]], [[getsid(2)]], [[getuid(2)]], [[seteuid(2)]], [[setpgid(2)]], [[setresuid(2)]], [[setreuid(2)]], [[setsid(2)]], [[setuid(2)]], [[tcgetpgrp(3)]]
 * [[getloadavg(3)]]
-* [[sched(7)]], [[getpriority(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[sched_setaffinity(2)]], [[sched_setparam(2)]], [[sched_setscheduler(2)]], [[sched_yield(2)]]
+* [[sched(7)]], [[sched_setattr(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[sched_setaffinity(2)]], [[sched_setparam(2)]], [[sched_setscheduler(2)]], [[sched_yield(2)]], [[getpriority(2)]]
 * [[getrlimit(2)]], [[getrusage(2)]], [[prctl(2)]]
 * [[proc(5)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
