@@ -19,12 +19,13 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dl>
 <dt><code>rand_r()</code>:</dt>
 <dd>
-<dl>
-<dt>glibc 2.24부터:</dt>
-<dd><code>_POSIX_C_SOURCE >= 199506L</code></dd>
-<dt>glibc 2.23 및 이전:</dt>
-<dd><code>_POSIX_C_SOURCE</code></dd>
-</dl>
+ <dl>
+ <dt>glibc 2.24부터:</dt>
+ <dd><code>_POSIX_C_SOURCE >= 199506L</code></dd>
+ <dt>glibc 2.23 및 이전:</dt>
+ <dd><code>_POSIX_C_SOURCE</code></dd>
+ </dl>
+</dd>
 </dl>
 
 ## DESCRIPTION
