@@ -36,11 +36,13 @@ SYNOPSIS에서 보여준 정의는 대략적인 것이다. `sigevent` 구조체�
 <dl>
 <dt><code>SIGEV_NONE</code></dt>
 <dd>
+
 "null" 알림. 사건이 발생했을 때 아무것도 하지 않는다.
 </dd>
 
 <dt><code>SIGEV_SIGNAL</code></dt>
 <dd>
+
 <code>sigev_signo</code>에 지정된 시그널을 보내서 프로세스에게 알린다.
 
 <tt>[[sigaction(2)]]</tt> <code>SA_SIGINFO</code> 플래그를 써서 등록한 시그널 핸들러로 시그널을 잡는 경우에는 핸들러 두 번째 인자로 전달되는 <code>siginfo_t</code> 구조체에 다음 필드들을 설정한다.
@@ -60,7 +62,8 @@ API에 따라서 <code>siginfo_t</code> 구조체 내의 다른 필드들까지 
 </dd>
 
 <dt><code>SIGEV_THREAD</code></dt>
-</dd>
+<dd>
+
 <code>sigev_notify_function</code>을 새 스레드의 시작 함수"인 것처럼" 호출하여 프로세스에게 알린다. (이를 구현할 수 있는 방안들 중에는 각 타이머 알림마다 새 스레드를 생성하는 것도 있고, 한 스레드를 만들어서 모든 알림을 받는 것도 있다.) <code>sigev_value</code>를 유일한 인자로 해서 함수를 호출한다. <code>sigev_notify_attributes</code>는 NULL이 아니라면 새 스레드의 속성을 정의하는 <code>pthread_attr_t</code> 구조체(<tt>[[pthread_attr_init(3)]]</tt> 참고)를 가리켜야 한다.
 </dd>
 
