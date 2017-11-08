@@ -48,12 +48,12 @@ mknod -m 666 /dev/urandom c 1 9
 chown root:root /dev/random /dev/urandom
 ```
 
-운용자와의 상호작용이 크게 없이 리눅스 시스템이 시작할 때는 엔트로피 풀이 꽤 예측 가능한 상태일 수도 있다. 이렇게 되면 엔트로피 풀 내의 실제 잡음 양이 추산치보다 내려간다. 이 효과에 대응하려면 시스템 정지와 개시에 걸쳐서 엔트로피 풀 정보가 이어지게 하는 것이 도움이 된다. 리눅스 시스템 개시 과정에 실행되는 적절한 스크립트에 다음 행들을 추가하면 된다.
+운용자와의 상호작용이 크게 없이 리눅스 시스템이 시작할 때는 엔트로피 풀이 꽤 예측 가능한 상태일 수도 있다. 이렇게 되면 엔트로피 풀 내의 실제 잡음 양이 추산치보다 내려간다. 이 효과에 대응하려면 시스템 정지와 시작에 걸쳐서 엔트로피 풀 정보가 이어지게 하는 것이 도움이 된다. 리눅스 시스템 시작 과정에 실행되는 적절한 스크립트에 다음 행들을 추가하면 된다.
 
 ```sh
 echo "Initializing random number generator..."
 random_seed=/var/run/random-seed
-# 정지에서 개시로 난수 시드 이월하기
+# 시작에서 시작으로 난수 시드 이월하기
 # 엔트로피 풀 전체를 적재한 다음 저장
 if [ -f $random_seed ]; then
     cat $random_seed >/dev/urandom
@@ -67,10 +67,10 @@ bytes=$(expr $bits / 8)
 dd if=/dev/urandom of=$random_seed count=1 bs=$bytes
 ```
 
-그리고 리눅스 시스템 정지 동안 실행되는 절적한 스크립트에 다음 행들을 추가하면 된다.
+그리고 리눅스 시스템 정지 과정에 실행되는 절적한 스크립트에 다음 행들을 추가하면 된다.
 
 ```sh
-# 정지에서 개시로 난수 시드 이월하기
+# 정지에서 시작으로 난수 시드 이월하기
 # 엔트로피 풀 전체를 저장
 echo "Saving random seed..."
 random_seed=/var/run/random-seed
