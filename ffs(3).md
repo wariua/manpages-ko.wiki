@@ -27,8 +27,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
  <code>    _XOPEN_SOURCE >= 700</code><br>
  <code>    || ! (_POSIX_C_SOURCE >= 200809L)</code><br>
  <code>    || /* Glibc 2.19부터: */ _DEFAULT_SOURCE</code><br>
- <code>    || /* Glibc 버전 <= 2.19: */ _BSD_SOURCE ||</code><br>
- <code>_SVID_SOURCE</code>
+ <code>    || /* Glibc 버전 <= 2.19: */ _BSD_SOURCE || _SVID_SOURCE</code>
  </dd>
  <dt>glibc 1.12 전:</dt>
  <dd>없음</dd>
