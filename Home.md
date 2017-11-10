@@ -54,7 +54,7 @@
 * [[pthreads(7)]], [[nptl(7)]]
 * [[pthread_create(3)]], [[pthread_once(p)]], [[pthread_atfork(p)]], [[pthread_atfork(3)]], [[pthread_getcpuclockid(3)]]
 * [[pthread_equal(3)]], [[pthread_self(3)]]
-* [[pthread_attr_init(3)]], [[pthread_attr_setaffinity_np(3)]], [[pthread_attr_setdetachstate(3)]], [[pthread_attr_setguardsize(3)]], [[pthread_attr_setinheritsched(3)]], [[pthread_attr_setschedparam(3)]], [[pthread_attr_setschedpolicy(3)]], [[pthread_attr_setscope(3)]], [[pthread_attr_setstack(3)]], [[pthread_attr_setstackaddr(3)]], [[pthread_attr_setstacksize(3)]], [[pthread_getattr_np(3)]], [[pthread_getattr_default_np(3)]]
+* [[pthread_attr_init(3)]], [[pthread_attr_setdetachstate(3)]], [[pthread_attr_setguardsize(3)]], [[pthread_attr_setschedpolicy(3)]], [[pthread_attr_setschedparam(3)]], [[pthread_attr_setinheritsched(3)]], [[pthread_attr_setaffinity_np(3)]], [[pthread_attr_setscope(3)]], [[pthread_attr_setstack(3)]], [[pthread_attr_setstackaddr(3)]], [[pthread_attr_setstacksize(3)]], [[pthread_getattr_np(3)]], [[pthread_getattr_default_np(3)]]
 * [[pthread_setname_np(3)]]
 * [[pthread_detach(3)]], [[pthread_exit(3)]], [[pthread_join(3)]], [[pthread_tryjoin_np(3)]]
 * [[pthread_cancel(3)]], [[pthread_setcancelstate(3)]], [[pthread_setcanceltype(3)]], [[pthread_testcancel(3)]], [[pthread_kill_other_threads_np(3)]]
@@ -66,7 +66,7 @@
 * [[pthread_spin_lock(p)]][[pthread_spin_destroy(p)]]
 * [[pthread_mutex_lock(p)]], [[pthread_mutex_timedlock(p)]], [[pthread_mutex_getprioceiling(p)]], [[pthread_mutex_consistent(3)]], [[pthread_mutex_destroy(p)]], [[pthread_mutexattr_init(p)]], [[pthread_mutexattr_init(3)]], [[pthread_mutexattr_getprotocol(p)]], [[pthread_mutexattr_getpshared(p)]], [[pthread_mutexattr_gettype(p)]], [[pthread_mutexattr_setprioceiling(p)]], [[pthread_mutexattr_setrobust(3)]], [[pthread_mutexattr_destroy(p)]]
 * [[pthread_rwlock_rdlock(p)]], [[pthread_rwlock_timedrdlock(p)]], [[pthread_rwlock_timedwrlock(p)]], [[pthread_rwlock_trywrlock(p)]], [[pthread_rwlock_destroy(p)]], [[pthread_rwlockattr_getpshared(p)]], [[pthread_rwlockattr_setkind_np(3)]], [[pthread_rwlockattr_destroy(p)]]
-* [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_yield(3)]], [[pthread_setaffinity_np(3)]]
+* [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_setaffinity_np(3)]], [[pthread_yield(3)]]
 * [[gettid(2)]], [[tkill(2)]]
 
 ## 프로세스 간 통신
