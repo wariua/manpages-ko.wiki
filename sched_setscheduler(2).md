@@ -15,7 +15,7 @@ int sched_getscheduler(pid_t pid);
 
 ## DESCRIPTION
 
-`sched_setscheduler()` 시스템 호출은 `pid`로 지정한 ID의 스레드에 대해 스케줄링 정책과 매개변수 모두를 설정한다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 매개변수를 설정하게 된다.
+`sched_setscheduler()` 시스템 호출은 `pid`로 지정한 ID의 스레드를 위한 스케줄링 정책과 매개변수 모두를 설정한다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 매개변수를 설정하게 된다.
 
 스케줄링 매개변수를 `param` 인자로 지정하는데, 이는 다음 형태의 구조체에 대한 포인터이다.
 
@@ -27,7 +27,7 @@ struct sched_param {
 };
 ```
 
-현재 구현에서 이 구조체는 `sched_priority`라는 필드 하나만 담고 있다. `param`의 해석 방식은 선택한 정책에 따라 달라진다.
+현재 구현에서 이 구조체는 `sched_priority` 필드 하나만 담고 있다. `param`의 해석 방식은 선택한 정책에 따라 달라진다.
 
 `policy`에 지정할 수 있는 값으로 현재 리눅스에서는 다음의 "일반" (즉 비실시간) 스케줄링 정책들을 지원한다.
 
@@ -67,7 +67,7 @@ struct sched_param {
 <dt><code>EINVAL</code></dt>
 <dd>유효하지 않은 인자: <code>pid</code>가 음수이거나 <code>param</code>이 NULL이다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd>(<code>sched_setscheduler()</code>) <code>policy</code>가 인식하는 정책이 아니다.</dd>
+<dd>(<code>sched_setscheduler()</code>) <code>policy</code>가 알려진 정책이 아니다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>(<code>sched_setscheduler()</code>) 지정한 <code>policy</code>에 대해 <code>param</code>이 말이 되지 않는다.</dd>
 <dt><code>EPERM</code></dt>
@@ -82,7 +82,7 @@ POSIX.1-2001, POSIX.1-2008 (하지만 아래 BUGS 참고). `SCHED_BATCH` 및 `SC
 
 ## NOTES
 
-위의 "일반" 및 "실시간" 스케줄링 정책들 모두의 더 자세한 의미론을 <tt>[[sched(7)]]</tt> 매뉴얼 페이지에서 찾을 수 있다. 그 페이지에서는 <tt>[[sched_setattr(2)]]</tt>을 통해서만 설정 가능한 `SCHED_DEADLINE`이라는 추가 정책도 기술한다.
+위의 "일반" 및 "실시간" 스케줄링 정책들 모두의 더 자세한 의미론을 <tt>[[sched(7)]]</tt> 매뉴얼 페이지에서 찾을 수 있다. 그 페이지에서는 <tt>[[sched_setattr(2)]]</tt>을 통해서만 설정 가능한 `SCHED_DEADLINE`이라는 정책도 추가로 기술한다.
 
 `sched_setscheduler()`와 `sched_getscheduler()`를 사용할 수 있는 POSIX 시스템에는 `<unistd.h>`에 `_POSIX_PRIORITY_SCHEDULING`이 정의되어 있다.
 
@@ -92,7 +92,7 @@ POSIX.1에서는 비특권 스레드가 `sched_setscheduler()`를 호출하기 �
 
 ## BUGS
 
-POSIX.1에서는 성공 시 `sched_setscheduler()`가 이전 스케줄링 정책을 반환해야 한다고 말한다. 리눅스의 `sched_setscheduler()`는 이 요구 사항을 따르지 않는데, 성공 시 항상 0을 반환하기 때문이다.
+POSIX.1에서는 성공 시 `sched_setscheduler()`가 이전 스케줄링 정책을 반환해야 한다고 말한다. 리눅스의 `sched_setscheduler()`는 이 요구 사항을 준수하지 않는데, 성공 시 항상 0을 반환한다.
 
 ## SEE ALSO
 
