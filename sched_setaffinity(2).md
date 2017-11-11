@@ -62,7 +62,7 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 <tt>[[sched(7)]]</tt>에서 리눅스 스케줄링 체계를 기술한다.
 
-친화성 마스크는 스레드별 속성이므로 스레드 그룹 내의 스레드마다 독립적으로 조정할 수 있다. <tt>[[gettid(2)]]</tt> 호출이 반환한 값을 `pid` 인자로 전달할 수 있다. `pid`를 0으로 지정하면 호출 스레드의 속성을 설정하게 되며 `getpid(2)` 호출이 반환한 값을 전달하면 스레드 그룹의 주 스레드의 속성을 설정하게 된다. (POSIX 스레드 API를 쓰고 있다면 `sched_setaffinity()` 대신 <tt>[[pthread_setaffinity_np(3)]]</tt>를 사용하라.)
+친화성 마스크는 스레드별 속성이므로 스레드 그룹 내의 스레드마다 독립적으로 조정할 수 있다. <tt>[[gettid(2)]]</tt> 호출이 반환한 값을 `pid` 인자로 전달할 수 있다. `pid`를 0으로 지정하면 호출 스레드의 속성을 설정하게 되고 `getpid(2)` 호출이 반환한 값을 전달하면 스레드 그룹의 주 스레드의 속성을 설정하게 된다. (POSIX 스레드 API를 쓰고 있다면 `sched_setaffinity()` 대신 <tt>[[pthread_setaffinity_np(3)]]</tt>를 사용하라.)
 
 `isolcpus`라는 부팅 옵션을 이용해 부팅 시점에 한 개 이상의 CPU를 격리할 수 있다. 그러면 그 CPU들로 어떤 프로세스도 스케줄 되지 않는다. 이 부팅 옵션을 사용한 다음에는 `sched_setaffinity()`나 <tt>[[cpuset(7)]]</tt> 메커니즘을 통해서만 그 격리된 CPU로 프로세스를 스케줄 할 수 있다. 추가 정보는 커널 소스 파일 `Documentation/admin-guide/kernel-parameters.txt`를 보라. 그 파일에서 언급하듯 `isolcpus`가 CPU를 격리하는 선호 메커니즘이다. (이에 대비되는 것은 시스템 상의 모든 프로세스들의 CPU 친화성을 수동으로 설정하는 것이다.)
 
