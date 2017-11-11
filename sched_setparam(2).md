@@ -1,6 +1,6 @@
 ## NAME
 
-sched_etparam, sched_getparam - 스케줄링 매개변수를 설정하고 얻기
+sched_setparam, sched_getparam - 스케줄링 매개변수를 설정하고 얻기
 
 ## SYNOPSIS
 
@@ -20,13 +20,13 @@ struct sched_param {
 
 ## DESCRIPTION
 
-`sched_setparam()`은 `pid`가 나타내는 프로세스의 스케줄링 정책과 연계된 스케줄링 매개변수를 설정한다. `pid`가 0이면 호출 프로세스의 매개변수를 설정한다. `param` 인자의 해석 방식은 `pid`가 나타내는 프로세스의 스케줄링 정책에 따라 달라진다. 리눅스에서 지원하는 스케줄링 정책들의 설명은 <tt>[[sched(7)]]</tt>를 보라.
+`sched_setparam()`은 `pid`가 나타내는 프로세스의 스케줄링 정책에 연계된 스케줄링 매개변수를 설정한다. `pid`가 0이면 호출 프로세스의 매개변수를 설정한다. `param` 인자의 해석 방식은 `pid`가 나타내는 프로세스의 스케줄링 정책에 따라 달라진다. 리눅스에서 지원하는 스케줄링 정책들에 대한 설명은 <tt>[[sched(7)]]</tt>를 보라.
 
 `sched_getparam()`은 `pid`가 나타내는 프로세스의 스케줄링 매개변수를 가져온다. `pid`가 0이면 호출 프로세스의 매개변수를 가져온다.
 
 `sched_setparam()`은 스레드의 스케줄링 정책에 대해 `param`의 유효성을 확인한다. `param->sched_priority` 값이 <tt>[[sched_get_priority_min(2)]]</tt>과 <tt>[[sched_get_priority_max(2)]]</tt>에 의한 범위 내에 있어야 한다.
 
-스케줄링 우선순위와 정책에 관련된 특권과 자원 제한 논의는 <tt>[[sched(7)]]</tt>를 보라.
+스케줄링 우선순위와 정책에 관련된 특권과 자원 제한에 대한 논의는 <tt>[[sched(7)]]</tt>를 보라.
 
 `sched_setparam()`과 `sched_getparam()`을 사용할 수 있는 POSIX 시스템에는 `<unistd.h>`에 `_POSIX_PRIORITY_SCHEDULING`이 정의되어 있다.
 
