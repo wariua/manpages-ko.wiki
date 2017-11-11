@@ -1,6 +1,6 @@
 ## NAME
 
-sched_setattr, sched_getattr - 스케줄링 정책과 속성 설정하고 얻어오기
+sched_setattr, sched_getattr - 스케줄링 정책과 속성 설정하고 얻기
 
 ## SYNOPSIS
 
@@ -18,7 +18,7 @@ int sched_getattr(pid_t pid, struct sched_attr *attr,
 
 #### `sched_setattr()`
 
-`sched_setattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드에 대해 스케줄링 정책과 연관 속성들을 설정한다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 설정하게 된다.
+`sched_setattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드를 위한 스케줄링 정책과 연관 속성들을 설정한다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 설정하게 된다.
 
 `policy`에 지정할 수 있는 값으로 현재 리눅스에서는 다음의 "일반" (즉 비실시간) 스케줄링 정책들을 지원한다.
 
@@ -73,7 +73,7 @@ struct sched_attr {
 
 이 필드는 `sizeof(struct sched_attr)`처럼 해서 구조체의 바이트 단위 크기로 설정해야 한다. 제공한 구조체가 커널 구조체보다 작으면 추가 필드들이 '0'인 것으로 상정한다. 제공한 구조체가 커널 구조체보다 크면 커널에서는 모든 추가 필드들이 0인지 검사한다. 0이 아니면 `sched_setattr()`이 `E2BIG` 오류로 실패하며 커널 구조체의 크기를 담도록 `size`를 갱신한다.
 
-사용자 공간 `sched_attr` 구조체의 크기가 커널 구조체 크기와 일치하지 않을 때의 위 동작 방식을 통해 향후 인터페이스 확장이 가능하다. 초과 크기 구조체를 전달하는 이상 동작 응용이 있을 때 향후에 커널 `sched_attr` 구조체의 크기가 커지더라도 문제가 생기지 않게 된다. 또한 향후 더 큰 사용자 공간 `sched_attr` 구조체를 알고 있는 응용에서 자기가 지금 큰 구조체를 지원하지 않는 오래된 커널에서 동작 중인지 여부를 판단할 수 있다.
+사용자 공간 `sched_attr` 구조체의 크기가 커널 구조체 크기와 일치하지 않을 때의 위 동작 방식을 통해 향후 인터페이스 확장이 가능하다. 너무 큰 구조체를 전달하는 이상한 응용이 있을 때 향후에 커널 `sched_attr` 구조체의 크기가 커지더라도 문제가 생기지 않게 된다. 또한 향후에 더 큰 사용자 공간 `sched_attr` 구조체를 알고 있는 응용에서 자기가 지금 그 큰 구조체를 지원하지 않는 오래된 커널 상에서 동작 중인지 여부를 판단할 수 있다.
 </dd>
 
 <dt><code>sched_policy</code></dt>
@@ -97,13 +97,13 @@ struct sched_attr {
 <dt><code>sched_priority</code></dt>
 <dd>
 
-이 필드는 `sched_policy`를 `SCHED_FIFO`나 `SCHED_RR`로 지정할 때 설정할 고정 우선순위를 지정한다. 이 정책들에서 허용되는 우선순위 범위를 <tt>[[sched_get_priority_min(2)]]</tt>과 <tt>[[sched_get_priority_max(2)]]</tt>를 이용해 알아낼 수 있다. 다른 정책들에는 이 필드를 0으로 지정해야 한다.
+이 필드는 `sched_policy`를 `SCHED_FIFO`나 `SCHED_RR`로 지정할 때 설정할 고정 우선순위를 지정한다. 이 정책들에서 허용하는 우선순위 범위를 <tt>[[sched_get_priority_min(2)]]</tt>과 <tt>[[sched_get_priority_max(2)]]</tt>를 이용해 알아낼 수 있다. 다른 정책에서는 이 필드를 0으로 지정해야 한다.
 </dd>
 
 <dt><code>sched_runtime</code></dt>
 <dd>
 
-이 필드는 마감 스케줄링의 "런타임" 매개변수를 지정한다. 이 필드와 다음의 두 필드는 `SCHED_DEADLINE` 스케줄링에서만 쓴다. 더 자세한 내용은 <tt>[[sched(7)]]</tt>를 보라.
+이 필드는 마감 스케줄링의 "런타임" 매개변수를 지정한다. 나노초 단위로 나타낸 값이다. 이 필드와 다음의 두 필드는 `SCHED_DEADLINE` 스케줄링에서만 쓴다. 더 자세한 내용은 <tt>[[sched(7)]]</tt>를 보라.
 </dd>
 
 <dt><code>sched_deadline</code></dt>
@@ -123,11 +123,11 @@ struct sched_attr {
 
 #### `sched_getattr()`
 
-`sched_getattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드에 대한 스케줄링 정책과 관련 속성들을 가져온다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 가져오게 된다.
+`sched_getattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드를 위한 스케줄링 정책과 관련 속성들을 가져온다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 가져오게 된다.
 
-`size` 인자는 사용자 공간에게 알려져 있는 `sched_attr` 구조체의 크기로 설정해야 한다. 그 값이 적어도 최초 공개된 `sched_attr` 구조체의 크기만큼은 되어야 하며, 그렇지 않으면 `EINVAL` 오류로 호출이 실패한다.
+`size` 인자는 사용자 공간에 알려져 있는 `sched_attr` 구조체의 크기로 설정해야 한다. 그 값이 적어도 최초 공개된 `sched_attr` 구조체의 크기만큼은 되어야 하며, 그렇지 않으면 `EINVAL` 오류로 호출이 실패한다.
 
-얻은 스케줄링 속성들을 `attr`이 가리키는 `sched_attr` 구조체의 필드들에 넣는다. 그리고 커널이 `attr.size`를 자기 `sched_attr` 구조체의 크기로 설정한다.
+얻어 낸 스케줄링 속성들이 `attr`이 가리키는 `sched_attr` 구조체의 필드들로 간다. 그리고 커널에서 `attr.size`를 자기 `sched_attr` 구조체의 크기로 설정한다.
 
 호출자가 제공한 `attr` 버퍼가 커널의 `sched_attr` 구조체보다 크면 사용자 공간 구조체의 추가 바이트들을 건드리지 않는다. 호출자가 제공한 구조체가 커널의 `sched_attr` 구조체보다 작고 제공된 범위 밖에서 커널이 값을 반환해야 하면 `sched_getattr()`이 `E2BIG` 오류로 실패한다. `sched_setattr()`에서처럼 이런 동작 방식을 통해 향후 인터페이스 확장이 가능하다.
 
@@ -152,24 +152,24 @@ struct sched_attr {
 
 <dl>
 <dt><code>E2BIG</code></dt>
-<dd><code>size</code> 및 <code>attr</code>로 지정한 버퍼가 너무 작다.</dd>
+<dd><code>size</code>와 <code>attr</code>로 지정한 버퍼가 너무 작다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>size</code>가 유효하지 않다. 즉, `sched_attr` 구조체의 최초 버전(48바이트)보다 작거나 시스템 페이지 크기보다 크다.</dd>
+<dd><code>size</code>가 유효하지 않다. 즉, <code>sched_attr</code> 구조체의 최초 버전(48바이트)보다 작거나 시스템 페이지 크기보다 크다.</dd>
 </dl>
 
 더불어 `sched_setattr()`이 다음 이유로 실패할 수 있다.
 
 <dl>
 <dt><code>E2BIG</code></dt>
-<dd><code>size</code> 및 <code>attr</code>로 지정한 버퍼가 커널 구조체보다 크며 추가 바이트들 중 일부가 0이 아니다.</dd>
+<dd><code>size</code>와 <code>attr</code>로 지정한 버퍼가 커널 구조체보다 크며 추가 바이트들 중 일부가 0이 아니다.</dd>
 <dt><code>EBUSY</code></dt>
 <dd><code>SCHED_DEADLINE</code> 승인 통제 실패. <tt>[[sched(7)]]</tt> 참고.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>attr.sched_policy</code>가 인식하는 정책이 아니거나, <code>attr_sched_flags</code>가 <code>SCHED_FLAG_RESET_ON_FORK</code> 외의 플래그를 담고 있거나, <code>attr.sched_priority</code>가 유효하지 않거나, <code>attr.sched_policy</code>가 <code>SCHED_DEADLINE</code>인데 <code>attr</code> 내의 마감 스케줄링 매개변수가 유효하지 않다.</dd>
+<dd><code>attr.sched_policy</code>가 알려진 정책이 아니거나, <code>attr.sched_flags</code>가 <code>SCHED_FLAG_RESET_ON_FORK</code> 외의 플래그를 담고 있거나, <code>attr.sched_priority</code>가 유효하지 않거나, <code>attr.sched_policy</code>가 <code>SCHED_DEADLINE</code>인데 <code>attr</code> 내의 마감 스케줄링 매개변수가 유효하지 않다.</dd>
 <dt><code>EPERM</code></dt>
 <dd>호출자가 적절한 특권을 가지고 있지 않다.</dd>
 <dt><code>EPERM</code></dt>
-<dd><code>pid</code>로 지정한 스레드의 CPU 친화성 마스크에 시스템의 CPU 전체가 포함돼 있지 않다. (<tt>[[sched_setaffinity(2)]]</tt> 참고.)</dd>
+<dd><code>pid</code>로 지정한 스레드의 CPU 친화성 마스크에 시스템의 모든 CPU들이 포함돼 있지 않다. (<tt>[[sched_setaffinity(2)]]</tt> 참고.)</dd>
 </dl>
 
 ## VERSIONS
@@ -186,7 +186,7 @@ struct sched_attr {
 
 ## BUGS
 
-리눅스 버전 3.15까지에서 ERRORS 절에서 기술한 경우에 `sched_setattr()`이 `E2BIG` 대신 `EFAULT` 오류로 실패했다.
+리눅스 버전 3.15까지에서 ERRORS 절에서 기술하는 경우에 `sched_setattr()`이 `E2BIG` 대신 `EFAULT` 오류로 실패했다.
 
 ## SEE ALSO
 
