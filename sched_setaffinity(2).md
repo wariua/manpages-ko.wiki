@@ -37,7 +37,7 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 <dt><code>EFAULT</code></dt>
 <dd>제공한 메모리 주소가 유효하지 않다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd>친화성 비트 마스크 <code>mask</code>가 현재 물리적으로 시스템 상에 있으며 <code>cpuset</code> cgroup이나 <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘으로 부과할 수 있는 제약에 따라 스레드에게 허용된 프로세서를 하나도 포함하고 있지 않다.</dd>
+<dd>친화성 비트 마스크 <code>mask</code>가 현재 물리적으로 시스템 상에 있으면서 <code>cpuset</code> cgroup이나 <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘으로 부과할 수 있는 제약에 따라 스레드에게 허용된 프로세서를 하나도 포함하고 있지 않다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>(<code>sched_getaffinity()</code>, 그리고 2.6.9 전의 커널에서는 <code>sched_setaffinity()</code>도) <code>cpusetsize</code>가 커널에서 쓰는 친화성 마스크의 크기보다 작다.</dd>
 <dt><code>EPERM</code></dt>
@@ -56,7 +56,7 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 ## NOTES
 
-`sched_setaffinity()` 호출 후에 스레드가 실제로 돌게 될 CPU들의 집합은 `mask` 인자에서 지정한 집합과 시스템에 실제 존재하는 CPU들의 집합의 교집합이다. <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘을 사용하고 있으면 시스템이 스레드가 도는 CPU 집합을 추가로 제약할 수도 있다. 스레드가 돌게 될 실제 CPU들의 집합에 대한 이 제약들을 커널에서 조용히 적용한다.
+`sched_setaffinity()` 호출 후에 스레드가 실제로 돌게 될 CPU들의 집합은 `mask` 인자에서 지정한 집합과 시스템에 실제 존재하는 CPU들의 집합의 교집합이다. <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘을 사용하고 있으면 시스템이 스레드가 도는 CPU 집합을 추가로 제약할 수도 있다. 스레드가 돌게 될 실제 CPU들의 집합에 대한 이 제약들을 커널이 조용히 적용한다.
 
 시스템에서 사용 가능한 CPU들의 수를 알아내는 다양한 방법이 있다. `/proc/cpuinfo`의 내용을 확인하거나, <tt>[[sysconf(3)]]</tt>를 이용해 `_SC_NPROCESSORS_CONF` 및 `_SC_NPROCESSORS_ONLN` 매개변수의 값을 얻거나, `/sys/devices/system/cpu/` 하의 CPU 디렉터리 목록을 들여다 볼 수 있다.
 
