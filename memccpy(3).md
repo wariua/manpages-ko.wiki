@@ -14,7 +14,7 @@ void *memccpy(void *dest, const void *src, int c, size_t n);
 
 `memccpy()` 함수는 메모리 영역 `src`에서 메모리 영역 `dest`로 최대 `n`개 바이트를 복사하되, 문자 `c`를 발견하면 중단한다.
 
-두 메모리 영역이 겹치는 경우 결과는 정의되어 있지 않다.
+두 메모리 영역이 겹치는 경우 결과는 규정되어 있지 않다.
 
 ## RETURN VALUE
 
