@@ -26,12 +26,12 @@ int pthread_attr_getinheritsched(const pthread_attr_t *attr,
 <dl>
 <dt><code>PTHREAD_INHERIT_SCHED</code></dt>
 <dd>
-`attr`을 이용해 생성한 스레드가 호출 스레드로부터 스케줄링 속성들을 물려받는다. `attr` 내의 스케줄링 정책들은 무시한다.
+<code>attr</code>을 이용해 생성한 스레드가 호출 스레드로부터 스케줄링 속성들을 물려받는다. <code>attr</code> 내의 스케줄링 정책들은 무시한다.
 </dd>
 
 <dt><code>PTHREAD_EXPLICIT_SCHED</code></dt>
 <dd>
-`attr`을 이용해 생성한 스레드가 속성 객체에 지정된 값들로부터 스케줄링 속성들을 가져온다.
+<code>attr</code>을 이용해 생성한 스레드가 속성 객체에 지정된 값들로부터 스케줄링 속성들을 가져온다.
 </dd>
 </dl>
 
@@ -60,7 +60,7 @@ POSIX.1에서는 `pthread_attr_setinheritsched()`에서 선택적인 `ENOTSUP` �
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setinheritsched()`, `pthread_attr_getinheritsched()` | 스레드 안전성 | MT-Save |
+| `pthread_attr_setinheritsched()`, `pthread_attr_getinheritsched()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
@@ -68,7 +68,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 ## BUGS
 
-glibc 2.8 현재 <tt>[[pthread_attr_init(3)]]</tt>으로 스케줄링 속성 객체를 초기화 하면 속성 객체의 스케줄링 정책이 `SCHED_OTHER`로 설정되고 스케줄링 우선순위가 0으로 설정된다. 그런데 그 상태에서 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정하면 그 속성 객체를 이용해 생성한 스레드가 생성을 하는 스레드로부터 스케줄링 속성들을 물려받는다. 이 버그는 <tt>[[pthread_create(3)]]</tt> 호출 전에 명시적으로 스레드 속성의 스케줄링 정책이나 스케줄링 우선순위를 설정하면 발생하지 않는다.
+glibc 2.8 현재 <tt>[[pthread_attr_init(3)]]</tt>으로 스케줄링 속성 객체를 초기화 하면 속성 객체의 스케줄링 정책이 `SCHED_OTHER`로 설정되고 스케줄링 우선순위가 0으로 설정된다. 그런데 그 상태에서 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정하면 그 속성 객체로 생성된 스레드가 생성을 하는 스레드로부터 스케줄링 속성들을 물려받는다. <tt>[[pthread_create(3)]]</tt> 호출 전에 명시적으로 스레드 속성의 스케줄링 정책이나 스케줄링 우선순위를 설정하면 이 버그가 발생하지 않는다.
 
 ## EXAMPLE
 

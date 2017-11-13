@@ -24,10 +24,10 @@ int pthread_setschedprio(pthread_t thread, int prio);
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>prio</code>가 지정한 스레드의 스케줄링 정책에서 유효하지 않다.</dd>
-<dl><code>EPERM</code></dt>
+<dd>지정한 스레드의 스케줄링 정책에서 <code>prio</code>가 유효하지 않다.</dd>
+<dt><code>EPERM</code></dt>
 <dd>호출자가 지정한 우선순위를 설정하기 위한 적절한 특권을 가지고 있지 않다.</dd>
-<dl><code>ESRCH</code></dt>
+<dt><code>ESRCH</code></dt>
 <dd>ID가 <code>thread</code>인 스레드를 찾을 수 없다.</dd>
 </dl>
 
@@ -43,7 +43,7 @@ glibc 버전 2.3.4부터 이 함수가 사용 가능하다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setschedprio()` | 스레드 안전성 | MT-Save |
+| `pthread_setschedprio()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

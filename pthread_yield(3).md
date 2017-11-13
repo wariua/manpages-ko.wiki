@@ -1,6 +1,6 @@
 ## NAME
 
-pthread_yield - 프로세스 양보하기
+pthread_yield - 프로세서 양보하기
 
 ## SYNOPSIS
 
@@ -31,7 +31,7 @@ int pthread_yield(void);
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_yield()` | 스레드 안전성 | MT-Save |
+| `pthread_yield()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

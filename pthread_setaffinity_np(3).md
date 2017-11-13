@@ -55,7 +55,7 @@ glibc 버전 2.3.4부터 이 함수들을 제공한다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setaffinity_np()`, `pthread_getaffinity_np()` | 스레드 안전성 | MT-Save |
+| `pthread_setaffinity_np()`, `pthread_getaffinity_np()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
@@ -63,11 +63,11 @@ glibc 버전 2.3.4부터 이 함수들을 제공한다.
 
 ## NOTES
 
-`pthread_setaffinity_np()` 호출 후에 스레드가 실제로 돌게 될 CPU들의 집합은 `cpuset` 인자에서 지정한 집합과 시스템에 실제 존재하는 CPU들의 집합의 교집합이다. <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘을 사용하고 있으면 시스템이 스레드가 도는 CPU 집합을 추가로 제약할 수도 있다. 스레드가 돌게 될 실제 CPU들의 집합에 대한 이 제약들을 커널이 조용히 적용한다.
+`pthread_setaffinity_np()` 호출 후에 스레드가 실제로 돌게 될 CPU들의 집합은 `cpuset` 인자에 지정한 집합과 시스템에 실제 존재하는 CPU들의 집합의 교집합이다. <tt>[[cpuset(7)]]</tt>에서 기술하는 "cpuset" 메커니즘을 사용하고 있으면 스레드가 도는 CPU 집합을 시스템에서 추가로 제약할 수도 있다. 스레드가 돌게 될 실제 CPU들의 집합에 대한 이 제약들은 커널이 조용히 적용한다.
 
-이 함수들은 <tt>[[sched_setaffinity(2)]]</tt> 및 <tt>[[sched_getaffinity(2)]]</tt> 시스템 호출 위에서 구현되어 있다.
+이 함수들은 <tt>[[sched_setaffinity(2)]]</tt> 및 <tt>[[sched_getaffinity(2)]]</tt> 시스템 호출 위에 구현되어 있다.
 
-glibc 2.3.3에 한해 제공됐던 버전의 이 함수들에 `cpusetsize` 인자가 없었다. 대신 기반 시스템 호출에게 주는 CPU 세트 크기가 항상 `sizeof(cpu_set_t)`였다.
+glibc 2.3.3에 한해 제공됐던 버전에 `cpusetsize` 인자가 없었다. 기반 시스템 호출에게 주는 CPU 세트 크기가 항상 `sizeof(cpu_set_t)`였다.
 
 <tt>[[pthread_create(3)]]</tt>로 생성한 신규 스레드는 자기를 생성한 스레드의 CPU 친화성 마스크 사본을 물려받는다.
 

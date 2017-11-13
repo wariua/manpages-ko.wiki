@@ -25,13 +25,13 @@ int pthread_attr_getscope(const pthread_attr_t *attr, int *scope);
 
 <dt><code>PTHREAD_SCOPE_PROCESS</code></dt>
 <dd>
-스레드가 마찬가지로 경합 범위 <code>PTHREAD_SCOPE_PROCESS</code>로 생성한 동일 프로세스의 다른 모든 스레드들과 자원을 두고 경쟁한다. <code>PTHREAD_SCOPE_PROCESS</code> 스레드들은 각자의 스케줄링 정책과 우선순위에 따라 프로세스의 다른 스레드들에 대해서 스케줄 된다. POSIX.1에서는 이 스레드들이 시스템의 다른 프로세스의 스레드들이나 같은 프로세스에 있지만 경합 범위 <code>PTHREAD_SCOPE_SYSTEM</code>으로 생성한 스레드들과 어떻게 경쟁하는지를 명세하지 않은 채로 두었다.
+스레드가 마찬가지로 경합 범위 <code>PTHREAD_SCOPE_PROCESS</code>로 생성한 동일 프로세스의 다른 모든 스레드들과 자원을 두고 경쟁한다. <code>PTHREAD_SCOPE_PROCESS</code> 스레드들은 각자의 스케줄링 정책과 우선순위에 따라 프로세스의 다른 스레드들에 대해서 스케줄 된다. POSIX.1에서는 이 스레드들이 시스템의 다른 프로세스의 스레드들이나 같은 프로세스에 있지만 경합 범위 <code>PTHREAD_SCOPE_SYSTEM</code>으로 생성한 스레드들과 어떻게 경쟁하는지를 명세 안 된 것으로 남겨 둔다.
 </dd>
 </dl>
 
 POSIX.1에서는 구현체가 이 경합 범위들 중 최소 한 가지를 지원하기를 요구한다. 리눅스는 `PTHREAD_SCOPE_SYSTEM`을 지원하며 `PTHREAD_SCOPE_PROCESS`는 지원하지 않는다.
 
-여러 경합 범위를 지원하는 시스템에서 `pthread_attr_setscope()`로 한 매개변수 설정이 <tt>[[pthread_create(3)]]</tt> 호출 때 효과가 있으려면 호출자가 <tt>[[pthread_attr_setinheritsched(3)]]</tt>을 이용해 속성 객체 `attr`의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정해야 한다.
+여러 경합 범위를 지원하는 시스템에서 `pthread_attr_setscope()`로 설정한 매개변수가 <tt>[[pthread_create(3)]]</tt> 호출 때 효과가 있으려면 호출자가 <tt>[[pthread_attr_setinheritsched(3)]]</tt>을 이용해 속성 객체 `attr`의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정해야 한다.
 
 `pthread_attr_getscope()` 함수는 `attr`이 가리키는 스레드 속성 객체의 경합 범위 속성을 `scope`가 가리키는 버퍼로 반환한다.
 
@@ -56,7 +56,7 @@ POSIX.1에서는 구현체가 이 경합 범위들 중 최소 한 가지를 지�
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setscope()`, `pthread_attr_getscope()` | 스레드 안전성 | MT-Save |
+| `pthread_attr_setscope()`, `pthread_attr_getscope()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
@@ -64,7 +64,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 ## NOTES
 
-경합 범위 `PTHREAD_SCOPE_SYSTEM`은 보통 사용자 공간 스레드가 한 개의 커널 스케줄링 개체에 바로 결합되어 있음을 나타낸다. 리눅스가 그런 경우인데, 구식이 된 LinuxThreads 구현과 최신 NPTL 구현 모두가 1:1 스레딩 구현이다.
+경합 범위 `PTHREAD_SCOPE_SYSTEM`은 보통 사용자 공간 스레드가 한 개의 커널 스케줄링 개체에 직접 결합되어 있음을 나타낸다. 리눅스가 그런 경우인데, 구식이 된 LinuxThreads 구현과 최신 NPTL 구현 모두가 1:1 스레딩 구현이다.
 
 POSIX.1에서는 기본 경합 범위를 구현에서 정의하는 것으로 명세한다.
 

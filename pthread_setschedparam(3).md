@@ -19,7 +19,7 @@ int pthread_getschedparam(pthread_t thread, int *policy,
 
 `pthread_setschedparam()` 함수는 스레드 `thread`의 스케줄링 정책과 매개변수를 설정한다.
 
-`policy`가 `thread`를 위한 새 스케줄링 정책을 지정한다. `policy`의 지원 값들과 그 의미를 <tt>[[sched(7)]]</tt>에서 기술한다.
+`policy`가 `thread`를 위한 새 스케줄링 정책을 지정한다. `policy`의 지원 값들과 그 의미는 <tt>[[sched(7)]]</tt>에서 기술한다.
 
 `param`이 가리키는 구조체가 `thread`를 위한 새 스케줄링 매개변수를 지정한다. 다음 구조체에 스케줄링 매개변수를 담는다.
 
@@ -29,7 +29,7 @@ struct sched_param {
 };
 ```
 
-보다시피 한 가지 스케줄링 매개변수만 지원한다. 각 스케줄링 정책에서 허용하는 스케줄링 우선순위 범위에 대한 세부 내용은 <code>[[sched(7)]]</tt>를 보라.
+보다시피 한 가지 스케줄링 매개변수만 지원한다. 각 스케줄링 정책에서 허용하는 스케줄링 우선순위 범위에 대한 세부 내용은 <tt>[[sched(7)]]</tt>를 보라.
 
 `pthread_getschedparam()` 함수는 스레드 `thread`의 스케줄링 정책과 매개변수를 각각 `policy` 및 `param`이 가리키는 버퍼로 반환한다. 반환되는 우선순위 값은 `thread`에 영향을 준 가장 최근의 `pthread_setschedparam()`이나 <tt>[[pthread_setschedprio(3)]]</tt>, <tt>[[pthread_create(3)]]</tt> 호출에서 설정한 값이다. 반환되는 우선순위는 우선순위 상속 내지 우선순위 상한 지정 함수 호출로 인한 일시적 우선순위 조정을 반영하지 않는다. (예로 <tt>[[pthread_mutexattr_setprioceiling(3)]]</tt> 및 <tt>[[pthread_mutexattr_setprotocol(3)]]</tt> 참고.)
 
@@ -63,7 +63,7 @@ POSIX.1에서는 `pthread_setschedparam()`에서 `ENOTSUP` 오류("스케줄링 
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setschedparam()`, `pthread_getschedparam()` | 스레드 안전성 | MT-Save |
+| `pthread_setschedparam()`, `pthread_getschedparam()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
@@ -77,7 +77,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 아래 프로그램은 `pthread_setschedparam()`과 `pthread_getschedparam()`의 사용 방식뿐 아니라 여러 다른 스케줄링 관련 pthread 함수들의 사용 방식도 보여 준다.
 
-아래 실행에서 주 스레드는 자기 스케줄링 정책을 우선순위 10인 `SCHED_FIFO`로 설정하고, 스레드 속성 객체를 스케줄링 정책 속성 `SCHED_RR`과 스케줄링 우선순위 속성 20으로 초기화 한다. 그리고서 프로그램은 (<tt>[[pthread_attr_setinheritsched(3)]]</tt>을 이용해) 스레드 속성 객체의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정하는데, 이는 이 속성 객체를 사용해 생성한 스레드들이 스레드 속성 객체로부터 자기 스케줄링 속성들을 가져와야 한다는 의미이다. 그리고 프로그램이 그 스레드 속성 객체를 이용해 스레드를 만들고, 그 스레드가 자기 스케줄링 정책과 우선순위를 표시한다.
+아래 실행에서 주 스레드는 자기 스케줄링 정책을 우선순위 10인 `SCHED_FIFO`로 설정하고, 스레드 속성 객체를 스케줄링 정책 속성 `SCHED_RR`과 스케줄링 우선순위 속성 20으로 초기화 한다. 그리고서 프로그램은 (<tt>[[pthread_attr_setinheritsched(3)]]</tt>을 이용해) 스레드 속성 객체의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정하는데, 이는 이 속성 객체를 사용해 생성한 스레드들이 스레드 속성 객체로부터 자기 스케줄링 속성들을 가져와야 한다는 의미이다. 그리고서 프로그램이 그 스레드 속성 객체를 이용해 스레드를 만들고, 그 스레드가 자기 스케줄링 정책과 우선순위를 표시한다.
 
 ```
 $ su      # 실시간 스케줄링 정책 설정을 위해 특권 필요
@@ -111,9 +111,9 @@ Scheduler attributes of new thread
     policy=SCHED_FIFO, priority=10
 ```
 
-위 출력을 보면 스레드 속성 객체가 아니라 생성을 하는 스레드에서 스케줄링 정책과 우선순위를 가져왔음을 알 수 있다.
+위 출력을 보면 스레드 속성 객체가 아니라 생성을 하는 스레드에게서 스케줄링 정책과 우선순위를 가져왔음을 알 수 있다.
 
-참고로 `-i i` 옵션을 생략했어도 출력이 동일했을 것이다. 스케줄러 상속 속성에는 `PTHREAD_INHERIT_SCHED`가 기본값이기 때문이다.
+참고로 `-i i` 옵션을 생략했어도 출력이 동일했을 것이다. 스케줄러 상속 속성에 `PTHREAD_INHERIT_SCHED`가 기본값이기 때문이다.
 
 #### 프로그램 소스
 

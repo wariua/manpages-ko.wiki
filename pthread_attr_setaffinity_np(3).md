@@ -36,7 +36,7 @@ CPU 친화성 마스크에 대한 더 자세한 내용은 <tt>[[sched_setaffinit
 <dt><code>EINVAL</code></dt>
 <dd>(<code>pthread_attr_setaffinity_np()</code>) <code>cpuset</code>으로 커널에서 지원하는 집합을 벗어나는 CPU를 지정했다. (커널 구성 옵션 <code>CONFIG_NR_CPUS</code>가 CPU 집합 표현에 쓰는 커널 데이터 타입이 지원하는 집합의 범위를 규정한다.)</dd>
 <dt><code>EINVAL</code></dt>
-<dd>(<code>pthread_attr_getaffinity_np()</code>) <code>attr</code>이 가리키는 스레드 속성 객체의 친화성 마스크에서 어느 CPU가 <code>cpusetsize</code>가 지정하는 범위 밖에 있다. (즉, <code>cpuset</code>이/<code>cpusetsize</code>가 너무 작다.)</dd>
+<dd>(<code>pthread_attr_getaffinity_np()</code>) <code>attr</code>이 가리키는 스레드 속성 객체의 친화성 마스크에서 어느 CPU가 <code>cpusetsize</code>로 지정한 범위 밖에 있다. (즉, <code>cpuset</code>이/<code>cpusetsize</code>가 너무 작다.)</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>(<code>pthread_attr_setaffinity_np()</code>) 메모리를 할당하지 못했다.</dd>
 </dl>
@@ -51,7 +51,7 @@ glibc 버전 2.3.4부터 이 함수들을 제공한다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setaffinity_np()`, `pthread_attr_getaffinity_np()` | 스레드 안전성 | MT-Save |
+| `pthread_attr_setaffinity_np()`, `pthread_attr_getaffinity_np()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
@@ -59,7 +59,7 @@ glibc 버전 2.3.4부터 이 함수들을 제공한다.
 
 ## NOTES
 
-glibc 2.3.3에 한해 제공됐던 버전의 이 함수들에 `cpusetsize` 인자가 없었다. 대신 기반 시스템 호출에게 주는 CPU 세트 크기가 항상 `sizeof(cpu_set_t)`였다.
+glibc 2.3.3에 한해 제공됐던 버전에 `cpusetsize` 인자가 없었다. 기반 시스템 호출에게 주는 CPU 세트 크기가 항상 `sizeof(cpu_set_t)`였다.
 
 ## SEE ALSO
 

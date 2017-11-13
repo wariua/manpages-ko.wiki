@@ -21,7 +21,7 @@ int pthread_attr_getschedpolicy(const pthread_attr_t *attr, int *policy);
 
 `pthread_attr_getschedpolicy()`는 스레드 속성 객체 `attr`의 스케줄링 정책 속성을 `policy`가 가리키는 버퍼로 반환한다.
 
-`pthread_attr_setschedpolicy()`로 만든 정책 설정이 <tt>[[pthread_create(3)]]</tt> 호출 때 효과가 있으려면 호출자가 <tt>[[pthread_attr_setinheritsched(3)]]</tt>를 사용해 속성 객체 `attr`의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정해야 한다.
+`pthread_attr_setschedpolicy()`로 설정한 정책이 <tt>[[pthread_create(3)]]</tt> 호출 때 효과가 있으려면 호출자가 <tt>[[pthread_attr_setinheritsched(3)]]</tt>를 사용해 속성 객체 `attr`의 스케줄러 상속 속성을 `PTHREAD_EXPLICIT_SCHED`로 설정해야 한다.
 
 ## RETURN VALUE
 
@@ -44,7 +44,7 @@ POSIX.1에서는 `pthread_attr_setschedpolicy()`에서 선택적인 `ENOTSUP` �
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setschedpolicy()`, `pthread_attr_getschedpolicy()` | 스레드 안전성 | MT-Save |
+| `pthread_attr_setschedpolicy()`, `pthread_attr_getschedpolicy()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
