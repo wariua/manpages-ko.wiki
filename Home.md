@@ -36,16 +36,16 @@
 
 ## 프로세서, 프로세스
 
-* [[_exit(2)]], [[atexit(3)]], [[exit(3)]], [[exit_group(2)]], [[on_exit(3)]], [[wait(2)]], [[wait4(2)]]
-* [[acct(2)]], [[acct(5)]]
-* [[capabilities(7)]], [[capget(2)]]
-* [[clearenv(3)]], [[environ(7)]], [[program_invocation_name(3)]]
-* [[clone(2)]], [[execve(2)]], [[fork(2)]], [[setns(2)]], [[unshare(2)]], [[vfork(2)]]
+* [[clone(2)]], [[fork(2)]], [[vfork(2)]], [[execve(2)]], [[exec(3)]]
+* [[exit(3)]], [[_exit(2)]], [[exit_group(2)]], [[atexit(3)]], [[on_exit(3)]], [[wait(2)]], [[wait4(2)]]
 * [[credentials(7)]], [[getgid(2)]], [[getsid(2)]], [[getuid(2)]], [[seteuid(2)]], [[setpgid(2)]], [[setresuid(2)]], [[setreuid(2)]], [[setsid(2)]], [[setuid(2)]], [[tcgetpgrp(3)]]
+* [[capabilities(7)]], [[capget(2)]]
+* [[environ(7)]], [[clearenv(3)]], [[program_invocation_name(3)]]
 * [[getloadavg(3)]]
+* [[acct(2)]], [[acct(5)]]
+* [[proc(5)]]
 * [[sched(7)]], [[sched_setattr(2)]], [[sched_setscheduler(2)]], [[sched_setparam(2)]], [[nice(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[getpriority(2)]], [[sched_yield(2)]]
 * [[getrlimit(2)]], [[getrusage(2)]], [[prctl(2)]]
-* [[proc(5)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[CPU_SET(3)]], [[get_nprocs(3)]], [[sched_setaffinity(2)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
 
 ## 스레드
