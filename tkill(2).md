@@ -14,7 +14,7 @@ int tgkill(int tgid, int tid, int sig);
 
 ## DESCRIPTION
 
-`tgkill()`은 스레드 그룹 `tgid` 안에 있는 스레드 ID가 `tid`인 스레드에게 시그널 `sig`를 보낸다. (반면 프로세스(즉 스레드 그룹) 전체에게 시그널을 보내려면 `kill(2)`을 쓸 수 있으며, 그러면 그 프로세스 내의 임의 스레드에게 시그널이 전달된다.)
+`tgkill()`은 스레드 그룹 `tgid` 안에 있는 스레드 ID가 `tid`인 스레드에게 시그널 `sig`를 보낸다. (반면 프로세스(즉 스레드 그룹) 전체에게 시그널을 보내려면 <tt>[[kill(2)]]</tt>을 쓸 수 있으며, 그러면 그 프로세스 내의 임의 스레드에게 시그널이 전달된다.)
 
 `tkill()`은 `tgkill()`의 구식 선조이다. 대상 스레드 ID만 지정할 수 있으며, 그래서 스레드가 종료되어 그 스레드 ID가 재활용되는 경우 잘못된 스레드에게 시그널을 보낼 수도 있다. 이 시스템 호출 사용을 피해야 한다.
 
@@ -30,7 +30,7 @@ int tgkill(int tgid, int tid, int sig);
 <dt><code>EINVAL</code></dt>
 <dd>지정한 스레드 ID나 스레드 그룹 ID, 시그널이 유효하지 않다.</dd>
 <dt><code>EPERM</code></dt>
-<dd>권한 거부. 필요한 권한에 대해선 <code>kill(2)</code>을 보라.</dd>
+<dd>권한 거부. 필요한 권한에 대해선 <tt>[[kill(2)]]</tt>을 보라.</dd>
 <dt><code>ESRCH</code></dt>
 <dd>지정한 스레드 ID를 (스레드 그룹 ID를) 가진 프로세스가 존재하지 않는다.</dd>
 <dt><code>EAGAIN</code></dt>
@@ -55,7 +55,7 @@ glibc에서 이 시스템 호출들의 래퍼를 제공하지 않는다. <tt>[[s
 
 ## SEE ALSO
 
-<tt>[[clone(2)]]</tt>, <tt>[[gettid(2)]]</tt>, `kill(2)`, `rt_sigqueueinfo(2)`
+<tt>[[clone(2)]]</tt>, <tt>[[gettid(2)]]</tt>, <tt>[[kill(2)]]</tt>, <tt>[[rt_sigqueueinfo(2)]]</tt>
 
 ----
 

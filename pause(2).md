@@ -31,7 +31,7 @@ POSIX.1-2001, POSIX.1-2008, SVr4, 4.3BSD.
 
 ## SEE ALSO
 
-`kill(2)`, `select(2)`, <tt>[[signal(2)]]</tt>, <tt>[[sigsuspend(2)]]</tt>
+<tt>[[kill(2)]]</tt>, `select(2)`, <tt>[[signal(2)]]</tt>, <tt>[[sigsuspend(2)]]</tt>
 
 ----
 

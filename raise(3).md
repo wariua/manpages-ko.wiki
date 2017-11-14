@@ -44,11 +44,11 @@ POSIX.1-2001, POSIX.1-2008, C89, C99.
 
 ## NOTES
 
-버전 2.3.3부터 glibc에서는 커널이 <tt>[[tgkill(2)]]</tt> 시스템 호출을 지원하는 경우 이를 호출하는 것으로 `raise()`를 구현한다. 그 전의 glibc 버전들에서는 `kill(2)`을 이용해 `raise()`를 구현했다.
+버전 2.3.3부터 glibc에서는 커널이 <tt>[[tgkill(2)]]</tt> 시스템 호출을 지원하는 경우 이를 호출하는 것으로 `raise()`를 구현한다. 그 전의 glibc 버전들에서는 <tt>[[kill(2)]]</tt>을 이용해 `raise()`를 구현했다.
 
 ## SEE ALSO
 
-`getpid(2)`, `kill(2)`, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[pthread_kill(3)]]</tt>, <tt>[[signal(7)]]</tt>
+`getpid(2)`, <tt>[[kill(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[pthread_kill(3)]]</tt>, <tt>[[signal(7)]]</tt>
 
 ----
 

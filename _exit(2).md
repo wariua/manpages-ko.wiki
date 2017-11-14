@@ -49,7 +49,7 @@ glibc 버전 2.3 전까지는 `_exit()` 래퍼 함수가 같은 이름의 커널
 
 ## SEE ALSO
 
-<tt>[[execve(2)]]</tt>, <tt>[[exit_group(2)]]</tt>, <tt>[[fork(2)]]</tt>, `kill(2)`, <tt>[[wait(2)]]</tt>, <tt>[[wait4(2)]]</tt>, <tt>[[waitpid(2)]]</tt>, <tt>[[atexit(3)]]</tt>, <tt>[[exit(3)]]</tt>, <tt>[[on_exit(3)]]</tt>, <tt>[[termios(3)]]</tt>
+<tt>[[execve(2)]]</tt>, <tt>[[exit_group(2)]]</tt>, <tt>[[fork(2)]]</tt>, <tt>[[kill(2)]]</tt>, <tt>[[wait(2)]]</tt>, <tt>[[wait4(2)]]</tt>, <tt>[[waitpid(2)]]</tt>, <tt>[[atexit(3)]]</tt>, <tt>[[exit(3)]]</tt>, <tt>[[on_exit(3)]]</tt>, <tt>[[termios(3)]]</tt>
 
 ----
 
