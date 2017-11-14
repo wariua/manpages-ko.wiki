@@ -37,7 +37,8 @@
 ## 프로세서, 프로세스
 
 * [[clone(2)]], [[fork(2)]], [[vfork(2)]], [[execve(2)]], [[exec(3)]]
-* [[exit(3)]], [[_exit(2)]], [[exit_group(2)]], [[atexit(3)]], [[on_exit(3)]], [[wait(2)]], [[wait4(2)]]
+* [[exit(3)]], [[_exit(2)]], [[exit_group(2)]], [[atexit(3)]], [[on_exit(3)]], [[abort(3)]]
+* [[wait(2)]], [[wait4(2)]]
 * [[credentials(7)]], [[getgid(2)]], [[getsid(2)]], [[getuid(2)]], [[seteuid(2)]], [[setpgid(2)]], [[setresuid(2)]], [[setreuid(2)]], [[setsid(2)]], [[setuid(2)]], [[tcgetpgrp(3)]]
 * [[capabilities(7)]], [[capget(2)]]
 * [[environ(7)]], [[clearenv(3)]], [[program_invocation_name(3)]]
