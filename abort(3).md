@@ -1,0 +1,43 @@
+## NAME
+
+abort - 비정상적 프로세스 종료 일으키기
+
+## SYNOSIS
+
+```c
+#include <stdlib.h>
+
+void abort(void);
+```
+
+## DESCRIPTION
+
+`abort()`는 먼저 `SIGABRT` 시그널을 차단 해제하고서 호출 프로세스에게 (<tt>[[raise(3)]]</tt>를 호출한 것처럼) 그 시그널을 발생시킨다. `SIGABRT` 시그널을 잡아서 시그널 핸들러가 반환하지 않는 (<tt>[[longjmp(3)]]</tt> 참고) 경우가 아니면 이로 인해 프로세스의 비정상적 종료가 일어난다.
+
+`abort()` 함수가 프로세스 종료를 유발하는 경우에 열린 스트림들을 모두 닫고 플러시 한다.
+
+`SIGABRT` 시그널을 무시하거나 시그널을 잡은 핸들러가 반환하는 경우에도 `abort()` 함수가 프로세스를 종료시키게 된다. `SIGABRT`의 기본 처리 방식을 되살리고서 다시 그 시그널을 발생시키기 때문이다.
+
+## RETURN VALUE
+
+`abort()` 함수는 절대 반환하지 않는다.
+
+## ATTRIBUTES
+
+이 절에서 사용하는 용어들에 대한 설명은 <tt>[[attributes(7)]]</tt>를 보라.
+
+| 인터페이스 | 속성 | 값 |
+| --- | --- | --- |
+| `abort()` | 스레드 안전성 | MT-Safe |
+
+## CONFORMING TO
+
+SVr4, POSIX.1-2001, POSIX.1-2008, 4.3BSD, C89, C99.
+
+## SEE ALSO
+
+<tt>[[gdb(1)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[exit(3)]]</tt>, <tt>[[longjmp(3)]]</tt>, <tt>[[raise(3)]]</tt>
+
+----
+
+2015-03-02
