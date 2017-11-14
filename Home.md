@@ -72,7 +72,7 @@
 
 ## 프로세스 간 통신
 
-* [[signal(7)]], [[signal(2)]], [[bsd_signal(3)]], [[sysv_signal(3)]], [[sigaction(2)]], [[signal-safety(7)]], [[signalfd(2)]], [[sigwaitinfo(2)]], [[sigaltstack(2)]], [[raise(3)]], [[pause(2)]]
+* [[signal(7)]], [[signal(2)]], [[bsd_signal(3)]], [[sysv_signal(3)]], [[sigaction(2)]], [[sigset(3)]], [[sigvec(3)]], [[siginterrupt(3)]], [[sigprocmask(2)]], [[sigpending(2)]], [[sigsetops(3)]], [[sigwaitinfo(2)]], [[sigwait(3)]], [[sigsuspend(2)]], [[sigpause(3)]], [[sigqueue(3)]], [[kill(2)]], [[killpg(3)]], [[raise(3)]], [[pause(2)]], [[sigaltstack(2)]], [[signalfd(2)]], [[signal-safety(7)]]
 * [[eventfd(2)]]
 * [[fifo(7)]], [[pipe(7)]], [[unix(7)]]
 * [[futex(7)]], [[futex(2)]], [[get_robust_list(2)]], [[set_tid_address(2)]]
