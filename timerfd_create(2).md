@@ -218,7 +218,7 @@ $ a.out 3 1 100
 0.000: timer started
 3.000: read: 1; total=1
 4.000: read: 1; total=2
-^Z                  # control+Z 입력해서 프로그램 중단
+^Z                  # control+Z 입력해서 프로그램 정지
 [1]+  Stopped                 ./timerfd3_demo 3 1 100
 $ fg                # 몇 초 후에 실행 재개
 a.out 3 1 100
