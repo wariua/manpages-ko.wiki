@@ -10,7 +10,7 @@
 * [[clock_getcpuclockid(3)]], [[clock_getres(2)]], [[getitimer(2)]], [[timer_create(2)]], [[timer_delete(2)]], [[timer_getoverrun(2)]], [[timer_settime(2)]], [[timerfd_create(2)]], [[sigevent(7)]]
 * [[sysconf(3)]], [[confstr(3)]], [[gnu_get_libc_version(3)]], [[fpathconf(3)]]
 * [[syscall(2)]], [[_syscall(2)]], [[syscalls(2)]], [[vdso(7)]]
-* [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
+* [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
 * [[elf(5)]]
 * [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[flockfile(3)]], [[fpurge(3)]], [[setbuf(3)]]
 * [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
@@ -19,17 +19,18 @@
 * [[stdarg(3)]]
 * [[chroot(2)]], [[pivot_root(2)]]
 * [[namespace(7)]], [[cgroups(7)]], [[cgroup_namespaces(7)]], [[mount_namespaces(7)]], [[pid_namespaces(7)]], [[user_namespaces(7)]], [[ioctl_ns(2)]], [[setns(2)]], [[unshare(2)]]
-* [[proc(5)]], [[sysfs(5)]], [[sysinfo(2)]]
+* [[proc(5)]], [[sysfs(5)]], [[sysinfo(2)]], [[get_phys_pages(3)]]
 * [[offsetof(3)]]
 * [[random(7)]], [[getrandom(2)]], [[random(4)]], [[getentropy(3)]], [[rand(3)]], [[random(3)]], [[random_r(3)]], [[drand48(3)]], [[drand48_r(3)]]
 * [[complex(7)]], [[fenv(3)]], [[math_error(7)]]
-* [[readline(3)]]
+* [[getline(3)]], [[readline(3)]]
 * [[regex(3)]], [[regex(7)]]
 * [[udev(7)]]
-* [[utmp(5)]]
+* [[utmp(5)]], [[getutent(3)]], [[getutmp(3)]]
 * [[PAM(7)]]
 * [[bsearch(3)]], [[hsearch(3)]], [[lsearch(3)]], [[tsearch(3)]]
 * [[gdbm(3)]]
+* [[endian(3)]], [[byteorder(3)]], [[bswap(3)]]
 * [[charsets(7)]], [[iso_8859-1(7)]], [[unicode(7)]], [[utf-8(8)]]
 * [[locale(7)]], [[nl_langinfo(3)]], [[setlocale(3)]]
 * [[gettext(3)]], [[ngettext(3)]], [[textdomain(3)]], [[bind_text_domain_codeset(3)]], [[bindtextdomain(3)]]
@@ -37,7 +38,7 @@
 
 ## 프로세서, 프로세스
 
-* [[clone(2)]], [[fork(2)]], [[vfork(2)]], [[execve(2)]], [[exec(3)]]
+* [[clone(2)]], [[fork(2)]], [[vfork(2)]], [[execve(2)]], [[exec(3)]], [[posix_spawn(3)]]
 * [[exit(3)]], [[_exit(2)]], [[exit_group(2)]], [[atexit(3)]], [[on_exit(3)]], [[abort(3)]]
 * [[wait(2)]], [[wait4(2)]]
 * [[credentials(7)]], [[getgid(2)]], [[getsid(2)]], [[getuid(2)]], [[seteuid(2)]], [[setpgid(2)]], [[setresuid(2)]], [[setreuid(2)]], [[setsid(2)]], [[setuid(2)]], [[tcgetpgrp(3)]]
@@ -102,7 +103,7 @@
 
 * [[basename(3)]], [[canonicalize_file_name(3)]], [[realpath(3)]]
 * [[hier(7)]], [[path_resolution(7)]], [[symlink(7)]], [[inode(7)]]
-* [[open(2)]], [[open_by_handle_at(2)]], [[close(2)]], [[fcloseall(3)]], [[umask(2)]]
+* [[open(2)]], [[open_by_handle_at(2)]], [[close(2)]], [[fcloseall(3)]], [[umask(2)]], [[getumask(3)]]
 * [[pread(2)]], [[readv(2)]]
 * [[sync(2)]], [[bdflush(2)]], [[fsync(2)]], [[sync_file_range(2)]]
 * [[euidaccess(3)]]
@@ -122,7 +123,7 @@
 
 ## 메모리
 
-* [[malloc(3)]], [[brk(2)]], [[malloc_hook(3)]], [[mallopt(3)]], [[mtrace(3)]], [[posix_memalign(3)]]
+* [[malloc(3)]], [[brk(2)]], [[malloc_trim(3)]], [[malloc_hook(3)]], [[mallopt(3)]], [[mtrace(3)]], [[malloc_info(3)]], [[malloc_stats(3)]], [[posix_memalign(3)]], [[malloc_usable_size(3)]]
 * [[alloca(3)]]
 * [[end(3)]], [[getpagesize(2)]]
 * [[mmap(2)]], [[mmap2(2)]], [[mremap(2)]], [[msync(2)]], [[remap_file_pages(2)]]
@@ -134,8 +135,9 @@
 
 ## 문제 해결
 
-* [[backtrace(3)]], [[addr2line(1)]], [[c++filt(1)]]
+* [[mcheck(3)]], [[backtrace(3)]], [[addr2line(1)]], [[c++filt(1)]]
 * [[errno(3)]], [[err(3)]], [[error(3)]], [[fmtmsg(3)]], [[addseverity(3)]], [[perror(3)]], [[psignal(3)]], [[strerror(3)]], [[strsignal(3)]]
+* [[assert(3)]], [[assert_perror(3)]]
 * [[core(5)]]
 * [[gdb(1)]]
 * [[gprof(1)]]
