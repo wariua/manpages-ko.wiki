@@ -102,11 +102,11 @@
 
 * [[basename(3)]], [[canonicalize_file_name(3)]], [[realpath(3)]]
 * [[hier(7)]], [[path_resolution(7)]], [[symlink(7)]], [[inode(7)]]
-* [[open(2)]], [[close(2)]], [[fcloseall(3)]]
+* [[open(2)]], [[open_by_handle_at(2)]], [[close(2)]], [[fcloseall(3)]], [[umask(2)]]
 * [[pread(2)]], [[readv(2)]]
 * [[sync(2)]], [[bdflush(2)]], [[fsync(2)]], [[sync_file_range(2)]]
 * [[euidaccess(3)]]
-* [[fallocate(2)]], [[posix_fallocate(3)]], [[trucate(2)]]
+* [[fallocate(2)]], [[posix_fallocate(3)]], [[truncate(2)]]
 * [[fcntl(2)]]
 * [[glob(7)]], [[glob(3)]], [[fnmatch(3)]], [[wordexp(3)]]
 * [[scandir(3)]], [[fts(3)]], [[ftw(3)]]
