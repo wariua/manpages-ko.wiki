@@ -37,7 +37,7 @@ int pthread_getname_np(pthread_t thread,
 
 <dl>
 <dt><code>ERANGE</code></dt>
-<dd><code>name</code>과 <code>len</code>으로 지정한 버퍼가 스레드 이름을 담기에는 너무 작다.</dd>
+<dd><code>name</code>과 <code>len</code>으로 지정한 버퍼가 스레드 이름을 담기에 너무 작다.</dd>
 </dl>
 
 이 함수들이 `/proc/self/task/[tid]/comm`을 여는 데 실패하면 <tt>[[open(2)]]</tt>에서 기술하는 오류들 중 하나로 실패할 수도 있다.
