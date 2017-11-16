@@ -14,7 +14,7 @@ int fmtmsg(long classification, const char *label,
 
 ## DESCRIPTION
 
-이 함수는 그 인자들이 기술하는 메시지를 `classification` 인자에서 지정하는 장치(들)에 표시한다. `stderr`로 찍는 메시지는 `MSGVERB` 환경 변수에 따라 형식이 달라진다.
+이 함수는 그 인자들이 기술하는 메시지를 `classification` 인자로 나타낸 장치(들)에 표시한다. `stderr`로 찍는 메시지는 `MSGVERB` 환경 변수에 따라 형식이 달라진다.
 
 `label` 인자는 메시지의 원천을 식별해 준다. 문자열은 콜론으로 구분된 두 부분으로 되어 있어야 한다. 첫 번째 부분은 10글자를 넘을 수 없고 두 번째 부분은 14글자를 넘을 수 없다.
 

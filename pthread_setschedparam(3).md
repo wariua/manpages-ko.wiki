@@ -19,9 +19,9 @@ int pthread_getschedparam(pthread_t thread, int *policy,
 
 `pthread_setschedparam()` 함수는 스레드 `thread`의 스케줄링 정책과 매개변수를 설정한다.
 
-`policy`가 `thread`를 위한 새 스케줄링 정책을 지정한다. `policy`의 지원 값들과 그 의미는 <tt>[[sched(7)]]</tt>에서 기술한다.
+`policy`가 `thread`를 위한 새 스케줄링 정책을 나타낸다. `policy`의 지원 값들과 그 의미는 <tt>[[sched(7)]]</tt>에서 기술한다.
 
-`param`이 가리키는 구조체가 `thread`를 위한 새 스케줄링 매개변수를 지정한다. 다음 구조체에 스케줄링 매개변수를 담는다.
+`param`이 가리키는 구조체가 `thread`를 위한 새 스케줄링 매개변수를 나타낸다. 다음 구조체에 스케줄링 매개변수를 담는다.
 
 ```c
 struct sched_param {

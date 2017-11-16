@@ -29,7 +29,7 @@ struct sigevent {
 
 다양한 API에서 `sigevent` 구조체를 사용하여 프로세스가 이벤트 (가령 비동기 요청 완료, 타이머 만료, 메시지 도착) 알림을 받을 방식을 기술한다.
 
-SYNOPSIS에서 보여준 정의는 대략적인 것이다. `sigevent` 구조체의 일부 필드들이 공용체의 일부로 정의되어 있을 수도 있다. 프로그램에서는 `sigev_notify`에 지정된 값에 관련된 필드만을 사용해야 한다.
+SYNOPSIS에서 보여준 정의는 대략적인 것이다. `sigevent` 구조체의 일부 필드들이 공용체의 일부로 정의되어 있을 수도 있다. 프로그램에서는 `sigev_notify`에 지정한 값에 관련된 필드만을 사용해야 한다.
 
 `sigev_notify` 필드는 알림을 어떻게 수행할지 지정한다. 다음 값들 중 하나일 수 있다.
 
@@ -49,11 +49,11 @@ SYNOPSIS에서 보여준 정의는 대략적인 것이다. `sigevent` 구조체�
 
 <dl>
 <dt><code>si_code</code></dt>
-<dd>이 필드는 알림을 보내는 API에 따라 달라지는 어떤 값으로 설정한다.</dd>
+<dd>알림을 보내는 API에 따라 달라지는 어떤 값으로 이 필드를 설정한다.</dd>
 <dt><code>si_signo</code></dt>
-<dd>이 필드는 시그널 번호로 (즉, <code>sigev_signo</code>와 값은 값으로) 설정한다.</dd>
+<dd>시그널 번호로 (즉, <code>sigev_signo</code>와 값은 값으로) 이 필드를 설정한다.</dd>
 <dt><code>si_value</code></dt>
-<dd>이 필드는 <code>sigev_value</code>에서 지정한 값으로 설정한다.</dd>
+<dd><code>sigev_value</code>에서 지정한 값으로 이 필드를 설정한다.</dd>
 </dl>
 
 API에 따라서 <code>siginfo_t</code> 구조체 내의 다른 필드들까지 설정할 수도 있다.

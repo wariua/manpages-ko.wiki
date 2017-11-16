@@ -19,7 +19,7 @@ int utimes(const char *filename, const struct timeval times[2]);
 
 **참고**: 최신 응용이라면 <tt>[[utimensat(2)]]</tt>에서 기술하는 인터페이스 사용을 선호할 것이다.
 
-`utime()` 시스템 호출은 `filename`이 지정하는 inode의 접근 시간(access time)과 수정 시간(modification time)을 각각 `times`의 `actime` 필드와 `modtime` 필드로 바꾼다.
+`utime()` 시스템 호출은 `filename`이 나타내는 inode의 접근 시간(access time)과 수정 시간(modification time)을 각각 `times`의 `actime` 필드와 `modtime` 필드로 바꾼다.
 
 `times`가 NULL이면 파일의 접근 시간과 수정 시간을 현재 시간으로 설정한다.
 

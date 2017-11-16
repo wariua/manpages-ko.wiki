@@ -78,7 +78,7 @@ POSIX에서는 `sigtimedwait()`의 `timeout` 인자에서 NULL 값의 의미를 
 
 glibc의 `sigwaitinfo()` 및 `sigtimedwait()` 래퍼 함수에서는 NPTL 스레딩 구현 내부에서 쓰는 두 가지 실시간 시그널을 기다리려는 시도를 조용히 무시한다.
 
-원래 리눅스 시스템 호출의 이름은 `sigtimedwait()`이었다. 하지만 리눅스 2.2에 실시간 시그널이 추가되면서 그 시스템 호출이 지원하던 고정 크기 32비트 `sigset_t` 타입이 더는 용도에 맞지 않게 되었다. 그에 따라 확장된 `sigset_t` 타입을 지원하기 위해 새로운 시스템 호출 `rt_sigtimedwait()`이 추가되었다. 새 시스템 호출에서 네 번째 인자로 `size_t sigsetsize`를 받으며, 이는 `set`의 시그널 세트의 크기를 바이트 단위로 지정한다. 현재는 이 인자가 `sizeof(sigset_t)` 값을 가져야 한다. (안 그러면 `EINVAL` 오류가 난다.) glibc `sigtimedwait()` 래퍼 함수에서 이런 세부 사항을 감추고 커널이 제공할 때 투명하게 `rt_sigtimedwait()`을 호출해 준다.
+원래 리눅스 시스템 호출의 이름은 `sigtimedwait()`이었다. 하지만 리눅스 2.2에 실시간 시그널이 추가되면서 그 시스템 호출이 지원하던 고정 크기 32비트 `sigset_t` 타입이 더는 용도에 맞지 않게 되었다. 그에 따라 확장된 `sigset_t` 타입을 지원하기 위해 새로운 시스템 호출 `rt_sigtimedwait()`이 추가되었다. 새 시스템 호출에서 네 번째 인자로 `size_t sigsetsize`를 받는데, 이는 `set`의 시그널 세트의 바이트 단위 크기를 나타낸다. 현재는 이 인자가 `sizeof(sigset_t)` 값을 가져야 한다. (안 그러면 `EINVAL` 오류가 난다.) glibc `sigtimedwait()` 래퍼 함수에서 이런 세부 사항을 감추고 커널이 제공할 때 투명하게 `rt_sigtimedwait()`을 호출해 준다.
 
 ## SEE ALSO
 

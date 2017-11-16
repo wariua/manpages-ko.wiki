@@ -25,7 +25,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 `timer_create()`는 새로운 프로세스별 간격 타이머를 만든다. 새 타이머의 ID가 `timerid`가 가리키는 버퍼로 반환된다. `timerid`는 널 아닌 포인터여야 한다. 이 ID는 그 타이머가 삭제될 때까지 프로세스 내에서 유일하다. 새로운 타이머는 처음에 해제 상태이다.
 
-`clockid` 인자는 새 타이머가 시간 측정에 사용할 클럭을 지정한다. 다음 값들 중 하나를 지정할 수 있다.
+`clockid` 인자는 새 타이머가 시간 측정에 사용할 클럭을 나타낸다. 다음 값들 중 하나를 지정할 수 있다.
 
 <dl>
 <dt><code>CLOCK_REALTIME</code></dt>
@@ -52,7 +52,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 위 값들뿐만 아니라 <tt>[[clock_getcpuclockid(3)]]</tt> 내지 <tt>[[pthread_getcpuclockid(3)]]</tt> 호출이 반환한 `clockid`로도 `clockid`를 지정할 수 있다.
 
-`sevp` 인자는 타이머가 만료될 때 호출자가 알림 받는 방법을 지정하는 `sigevent` 구조체를 가리킨다. 이 구조체의 정의와 일반적 세부 내용은 <tt>[[sigevent(7)]]</tt>를 보라.
+`sevp` 인자는 타이머가 만료될 때 호출자가 알림 받는 방법을 나타내는 `sigevent` 구조체를 가리킨다. 이 구조체의 정의와 일반적 세부 내용은 <tt>[[sigevent(7)]]</tt>를 보라.
 
 `sevp.sigev_notify` 필드가 다음 값을 가질 수 있다.
 

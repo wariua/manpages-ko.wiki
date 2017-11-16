@@ -24,7 +24,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-`timer_settime()`은 `timerid`가 나타내는 타이머를 장전하거나 해제한다. `new_value` 인자는 타이머의 새 최초 값과 새 간격을 지정하는 `itimerspec` 구조체에 대한 포인터이다. `itimerspec` 구조체는 다음과 같이 정의되어 있다.
+`timer_settime()`은 `timerid`가 나타내는 타이머를 장전하거나 해제한다. `new_value` 인자는 타이머의 새 최초 값과 새 간격을 나타내는 `itimerspec` 구조체에 대한 포인터이다. `itimerspec` 구조체는 다음과 같이 정의되어 있다.
 
 ```c
 struct timespec {
@@ -38,11 +38,11 @@ struct itimerspec {
 };
 ```
 
-`itimerspec` 구조체의 하위 구조 각각은 `timespec` 구조체여서 시간 값을 초와 나노초로 지정할 수 있다. <tt>[[timer_create(2)]]</tt>로 타이머를 만들 때 지정했던 클럭에 따라 이 시간 값들을 측정한다.
+`itimerspec` 구조체의 하위 구조 각각은 `timespec` 구조체여서 시간 값을 초와 나노초로 지정할 수 있다. <tt>[[timer_create(2)]]</tt>로 타이머를 만들 때 지정한 클럭에 따라 이 시간 값들을 측정한다.
 
 `new_value->it_value`가 0 아닌 값이면 (즉 하위 필드 중 하나라도 0이 아니면) `timer_settime()`은 그 시간에 최초 만료되도록 설정하여 타이머를 장전(시작)한다. (타이머가 이미 장전되어 있으면 이전 설정을 덮어 쓴다.) `new_value->it_value`가 0 값이면 (즉 두 하위 필드 모두 0이면) 타이머를 해제한다.
 
-`new_value->it_interval` 필드는 초와 나노초로 타이머의 주기를 지정한다. 이 필드가 0이 아니면 장전된 타이머가 만료될 때마다 `new_value->it_interval`에 지정한 값으로 타이머를 재장전한다. `new_value->it_interval`이 0 값이면 `it_value`로 지정한 시간에 한 번만 타이머가 만료된다.
+`new_value->it_interval` 필드는 초와 나노초로 타이머의 주기를 나타낸다. 이 필드가 0이 아니면 장전된 타이머가 만료될 때마다 `new_value->it_interval`에 지정한 값으로 타이머를 재장전한다. `new_value->it_interval`이 0 값이면 `it_value`로 지정한 시간에 한 번만 타이머가 만료된다.
 
 기본적으로 `new_value->it_value`로 지정하는 최초 만료 시간은 호출 시점에 타이머 클럭의 현재 시간을 기준으로 상대적으로 해석한다. `flags`에 `TIMER_ABSTIME`을 지정해서 바꿀 수 있는데, 그렇게 하면 `new_value->it_value`를 타이머 클럭에서 측정한 절대값으로 해석한다. 즉 클럭 값이 `new_value->it_value`로 지정한 값에 도달할 때 타이머가 만료된다. 지정한 절대 시간이 이미 지났으면 타이머가 즉시 발화되며 초과 횟수(<tt>[[timer_getoverrun(2)]]</tt> 참고)가 그에 맞게 설정된다.
 
