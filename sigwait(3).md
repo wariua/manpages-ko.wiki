@@ -32,7 +32,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 * `sigwait()`은 시그널을 기술하는 `siginfo_t` 구조체가 아니라 시그널 번호만 반환한다.
 
-* 두 함수의 반환 값이 서로 다르다.
+* 두 함수의 반환 값이 다르다.
 
 ## RETURN VALUE
 

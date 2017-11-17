@@ -66,7 +66,7 @@ struct timeval {
 
 #### `setitimer()`
 
-`setitimer()` 함수는 `new_value`로 지정한 값으로 타이머를 설정하여 `which`로 지정한 타이머를 장전하거나 해제한다. `old_value`가 NULL이 아니면 가리키는 버퍼를 이용해 타이머의 이전 값을 (즉, `getitimer()`가 반환하는 것과 같은 정보를) 반환한다.
+`setitimer()` 함수는 `new_value`로 지정한 값으로 타이머를 설정하여 `which`로 지정한 타이머를 장전하거나 해제한다. `old_value`가 NULL이 아니면 그 버퍼를 이용해 타이머의 이전 값을 (즉, `getitimer()`가 반환하는 것과 같은 정보를) 반환한다.
 
 `new_value.it_value`의 어느 한 필드라도 0이 아니면 그 지정 시간에 최초 만료되도록 타이머를 장전한다. `new_value.it_value`의 두 필드가 모두 0이면 타이머를 해제한다.
 

@@ -48,7 +48,7 @@ struct itimerspec {
 
 `CLOCK_REALTIME` 클럭 기반의 절대값 타이머가 장전되어 있는 동안 그 클럭의 값을 조정하는 경우에는 타이머 만료가 적절히 조정된다. `CLOCK_REALTIME` 클럭 기반의 상대값 타이머에는 클럭 조정이 영향을 주지 않는다.
 
-`old_value`가 NULL이 아니면 가리키는 버퍼를 이용해 타이머의 이전 간격(`old_value->it_interval`)과 타이머가 다음으로 만료될 때까지 남았던 시간(`old_value->it_value`)을 반환한다.
+`old_value`가 NULL이 아니면 그 버퍼를 이용해 타이머의 이전 간격(`old_value->it_interval`)과 타이머가 다음으로 만료될 때까지 남았던 시간(`old_value->it_value`)을 반환한다.
 
 `timer_gettime()`은 `timerid`로 지정한 타이머에 대해 다음 만료까지의 시간과 간격을 `curr_value`가 가리키는 버퍼로 반환한다. 다음 타이머 만료까지 남은 시간을 `curr_value->it_value`로 반환하는데, 타이머를 장전할 때 `TIMER_ABSTIME` 플래그를 썼는지와 상관없이 항상 상대적인 값이다. `curr_value->it_value`로 반환된 값이 0이면 타이머가 현재 해제되어 있는 것이다. 타이머 간격은 `curr_value->it_interval`로 반환한다. `curr_value->it_interval`로 반환한 값이 0이면 "단발성" 타이머인 것이다.
 
