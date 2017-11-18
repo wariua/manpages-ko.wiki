@@ -131,6 +131,7 @@
 * [[madvise(2)]]
 * [[pkeys(7)]], [[pkey_alloc(2)]], [[mprotect(2)]]
 * [[mincore(2)]], [[mlock(2)]]
+* [[userfaultfd(2)]], [[ioctl_userfaultfd(2)]]
 * [[memchr(3)]], [[ffs(3)]], [[memccpy(3)]], [[memfrob(3)]], [[memmem(3)]], [[strfry(3)]], [[stpcpy(3)]], [[stpncpy(3)]], [[strnlen(3)]], [[strsep(3)]], [[strtok(3)]], [[strverscmp(3)]]
 * [[argz_add(3)]], [[envz_add(3)]]
 
