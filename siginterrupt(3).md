@@ -16,7 +16,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dt><code>siginterrupt()</code>:</dt>
 <dd>
 <code>_XOPEN_SOURCE >= 500</code><br>
-<code>    || /* glibc 2.12부터: */ _POSIX_C_SOURCE >= 200809L</code>
+<code>    || /* glibc 2.12부터: */ _POSIX_C_SOURCE >= 200809L</code><br>
 <code>    || /* glibc 버전 <= 2.19: */ _BSD_SOURCE</code>
 </dd>
 </dl>
