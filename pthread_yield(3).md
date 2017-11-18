@@ -19,7 +19,7 @@ int pthread_yield(void);
 
 ## RETURN VALUE
 
-성공 시 이 함수들은 0을 반환한다. 오류 시 0 아닌 오류 번호를 반환한다.
+성공 시 `pthread_yield()`는 0을 반환한다. 오류 시 오류 번호를 반환한다.
 
 ## ERRORS
 
