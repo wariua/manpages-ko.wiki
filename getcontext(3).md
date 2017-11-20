@@ -43,7 +43,7 @@ typedef struct ucontext_t {
 
 성공 시 `getcontext()`는 0을 반환하며 `setcontext()`는 반환하지 않는다. 오류 시 둘 모두 -1을 반환하며 `errno`를 적절히 설정한다.
 
-## ERROR
+## ERRORS
 
 정의되어 있지 않음.
 

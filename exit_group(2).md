@@ -18,7 +18,7 @@ void exit_group(int status);
 
 이 시스템 호출은 반환하지 않는다.
 
-## VERSION
+## VERSIONS
 
 리눅스 2.5.35부터 이 호출이 존재한다.
 

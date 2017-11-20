@@ -49,7 +49,7 @@ union sigval {
 <dd><code>pid</code>에 일치하는 PID의 프로세스가 없다.</dd>
 </dl>
 
-## VERSION
+## VERSIONS
 
 리눅스 2.2에서 `sigqueue()`와 기반 되는 <tt>[[rt_sigqueueinfo(2)]]</tt> 시스템 호출이 처음 등장했다.
 

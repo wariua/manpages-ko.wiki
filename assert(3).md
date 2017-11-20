@@ -26,7 +26,7 @@ prog: some_file.c:16: some_func: Assertion `val == 0' failed.
 
 아무 값도 반환하지 않는다.
 
-## ATTRIBUTE
+## ATTRIBUTES
 
 이 절에서 사용하는 용어들에 대한 설명은 <tt>[[attributes(7)]]</tt>를 보라.
 
