@@ -18,7 +18,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 <dl>
 <dt><code>_Exit()</code>:</dt>
-<dd><code>ISOC99_SOURCE || __POSIX_C_SOURCE >= 200112L</code></dd>
+<dd><code>_ISOC99_SOURCE || _POSIX_C_SOURCE >= 200112L</code></dd>
 </dl>
 
 ## DESCRIPTION
