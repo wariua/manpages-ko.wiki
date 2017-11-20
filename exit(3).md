@@ -66,7 +66,7 @@ BSD에서 종료 코드를 표준화 하려고 시도하고 있다. `<sysexits.h
 
 ## SEE ALSO
 
-<tt>[[_exit(2)]]</tt>, <tt>[[get_robust_list(2)]]</tt>, `getpgid(2)`, <tt>[[wait(2)]]</tt>, <tt>[[atexit(3)]]</tt>, <tt>[[on_exit(3)]]</tt>, <tt>[[tmpfile(3)]]</tt>
+<tt>[[_exit(2)]]</tt>, <tt>[[get_robust_list(2)]]</tt>, <tt>[[getpgid(2)]]</tt>, <tt>[[wait(2)]]</tt>, <tt>[[atexit(3)]]</tt>, <tt>[[on_exit(3)]]</tt>, <tt>[[tmpfile(3)]]</tt>
 
 ----
 
