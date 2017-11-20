@@ -72,7 +72,7 @@ waitpid(pid, wstatus, options);
 
 달리 말해 `wait3()`는 아무 자식이나 기다리는 반면 `wait4()`를 쓰면 기다릴 특정 자식 내지 자식들을 선택할 수 있다. 더 자세한 내용은 <tt>[[wait(2)]]</tt>을 보라.
 
-`rusage`가 NULL이 아니면 그 인자가 가리키는 `struct rusage`가 자식에 대한 사용량 정보로 채워지게 된다. 자세한 내용은 <tt>[[getrusage(2)]]</tt>를 보라.
+`rusage`가 NULL이 아니면 그 인자가 가리키는 `struct rusage`를 자식에 대한 사용량 정보로 채우게 된다. 자세한 내용은 <tt>[[getrusage(2)]]</tt>를 보라.
 
 ## RETURN VALUE
 
