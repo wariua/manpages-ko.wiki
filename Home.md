@@ -10,7 +10,7 @@
 * [[clock_getcpuclockid(3)]], [[clock_getres(2)]], [[getitimer(2)]], [[timer_create(2)]], [[timer_delete(2)]], [[timer_getoverrun(2)]], [[timer_settime(2)]], [[timerfd_create(2)]], [[sigevent(7)]]
 * [[sysconf(3)]], [[fpathconf(3)]], [[confstr(3)]], [[uname(2)]], [[gnu_get_libc_version(3)]]
 * [[syscall(2)]], [[_syscall(2)]], [[syscalls(2)]], [[vdso(7)]]
-* [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
+* [[ld.so(8)]], [[libc(7)]], [[uselib(2)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
 * [[elf(5)]]
 * [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[flockfile(3)]], [[fpurge(3)]], [[setbuf(3)]]
 * [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
@@ -49,6 +49,7 @@
 * [[sched(7)]], [[sched_setattr(2)]], [[sched_setscheduler(2)]], [[sched_setparam(2)]], [[nice(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[getpriority(2)]], [[sched_yield(2)]]
 * [[getrlimit(2)]], [[getrusage(2)]], [[times(2)]], [[clock(3)]], [[prctl(2)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[CPU_SET(3)]], [[get_nprocs(3)]], [[sched_setaffinity(2)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
+* [[idle(2)]], [[personality(2)]]
 
 ## 스레드
 
@@ -64,7 +65,7 @@
 * [[pthread_getspecific(p)]], [[pthread_key_create(p)]], [[pthread_key_delete(p)]]
 * [[pthread_setname_np(3)]]
 * [[pthread_getcpuclockid(3)]]
-* [[pthread_barrier_wait(p)]], [[pthread_barrier_destroy(p)]], [[pthread_barrierattr_getpshared(p)]], [[pthread_barrierattr_destroy(p)]]
+* [[pthread_barrier_wait(p)]], [[pthread_barrier_destroy(p)]], [[pthread_barrierattr_getpshared(p)]], [[pthread_barrierattr_destroy(p)]], [[membarrier(2)]]
 * [[pthread_cond_timedwait(p)]], [[pthread_cond_signal(p)]], [[pthread_cond_broadcast(p)]], [[pthread_cond_destroy(p)]], [[pthread_condattr_getclock(p)]], [[pthread_condattr_getpshared(p)]], [[pthread_condattr_destroy(p)]]
 * [[pthread_spin_lock(p)]], [[pthread_spin_destroy(p)]]
 * [[pthread_mutex_lock(p)]], [[pthread_mutex_timedlock(p)]], [[pthread_mutex_getprioceiling(p)]], [[pthread_mutex_consistent(3)]], [[pthread_mutex_destroy(p)]], [[pthread_mutexattr_init(p)]], [[pthread_mutexattr_init(3)]], [[pthread_mutexattr_getprotocol(p)]], [[pthread_mutexattr_getpshared(p)]], [[pthread_mutexattr_gettype(p)]], [[pthread_mutexattr_setprioceiling(p)]], [[pthread_mutexattr_setrobust(3)]], [[pthread_mutexattr_destroy(p)]]
@@ -80,7 +81,7 @@
 * [[futex(7)]], [[futex(2)]], [[get_robust_list(2)]], [[set_tid_address(2)]]
 * [[mq_overview(7)]]
 * [[sem_overview(7)]]
-* [[sendfile(2)]], [[splice(2)]], [[tee(2)]], [[vmsplice(2)]]
+* [[sendfile(2)]], [[splice(2)]], [[tee(2)]], [[vmsplice(2)]], [[copy_file_range(2)]]
 * [[shm_overview(7)]]
 * [[svipc(7)]]
 
@@ -88,7 +89,7 @@
 
 * [[arp(7)]], [[ip(7)]], [[ipv6(7)]]
 * [[icmp(7)]], [[tcp(7)]], [[udp(7)]], [[udplite(7)]]
-* [[socket(7)]], [[recv(2)]], [[send(2)]], [[cmsg(3)]], [[sockatmark(3)]], [[shutdown(2)]]
+* [[socket(7)]], [[recv(2)]], [[send(2)]], [[recvmmsg(2)]], [[sendmmsg(2)]], [[cmsg(3)]], [[sockatmark(3)]], [[shutdown(2)]]
 * [[getpeername(2)]], [[getsockname(2)]]
 * [[poll(2)]], [[select_tut(2)]], [[epoll(7)]]
 * [[inet(3)]], [[inet_ntop(3)]], [[inet_pton(3)]], [[ether_aton(3)]]
@@ -131,6 +132,7 @@
 * [[madvise(2)]]
 * [[pkeys(7)]], [[pkey_alloc(2)]], [[mprotect(2)]]
 * [[mincore(2)]], [[mlock(2)]]
+* [[cacheflush(2)]]
 * [[userfaultfd(2)]], [[ioctl_userfaultfd(2)]]
 * [[memchr(3)]], [[ffs(3)]], [[memccpy(3)]], [[memfrob(3)]], [[memmem(3)]], [[strfry(3)]], [[stpcpy(3)]], [[stpncpy(3)]], [[strnlen(3)]], [[strsep(3)]], [[strtok(3)]], [[strverscmp(3)]]
 * [[argz_add(3)]], [[envz_add(3)]]
