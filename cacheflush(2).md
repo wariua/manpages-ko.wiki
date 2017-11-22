@@ -1,6 +1,6 @@
 ## NAME
 
-cacheflush - 인스트럭션 캐시 및/또는 데이터 캐시의 내용을 비우기
+cacheflush - 인스트럭션 캐시 및/또는 데이터 캐시의 내용물 비우기
 
 ## SYNOPSIS
 
@@ -19,7 +19,7 @@ int cacheflush(char *addr, int nbytes, int cache);
 <dd>인스트럭션 캐시를 비운다.</dd>
 
 <dt><code>DCACHE</code></dt>
-<dd>메모리로 기록하고 영향 받는 유효한 캐시 라인들을 무효화한다.</dd>
+<dd>변경을 메모리로 기록하고 영향 받는 유효한 캐시 라인들을 무효화한다.</dd>
 
 <dt><code>BCACHE</code></dt>
 <dd><code>(ICACHE|DCACHE)</code>와 같다.</dd>
