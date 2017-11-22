@@ -1,0 +1,242 @@
+## NAME
+
+signal-safety - 비동기 시그널 안전 함수들
+
+## DESCRIPTION
+
+<em>비동기 시그널 안전(async-signal-safe)</em> 함수는 시그널 핸들러 안에서 안전하게 호출할 수 있는 함수이다. 많은 함수들이 비동기 시그널 안전이 *아니다*. 특히 재진입 불가능 함수들은 일반적으로 시그널 핸들러 안에서 호출하기에 안전하지 않다.
+
+모든 함수들이 비동기 시그널 안전하지 않은 `stdio` 라이브러리 구현을 생각해 보면 함수를 안전하지 않게 만드는 문제의 종류들을 쉽게 이해할 수 있다.
+
+파일에 대해 버퍼링 I/O를 수행할 때 `stdio` 함수들은 정적 할당 데이터 버퍼와 함께 버퍼 내의 데이터 양과 현재 위치를 기록하는 연관 카운터와 인덱스를 (또는 포인터들을) 유지해야 한다. 주 프로그램이 `printf(3)` 같은 `stdio` 함수 호출 중에 있고 그 안에서 버퍼와 연관 변수들을 부분적으로 갱신했다고 하자. 만약 그 순간에 시그널 핸들러가 프로그램을 중단시키고 거기서 다시 `printf(3)`를 호출하면 그 두 번째 `printf(3)` 호출은 일관적이지 않은 데이터로 동작하게 되고 결과는 예측 불가능하다.
+
+안전하지 않은 함수의 문제를 피하기 위해선 두 가지 선택지가 있다.
+
+1. (a) 시그널 핸들러에서 비동기 시그널 안전 함수들만 호출하고 (b) 시그널 핸들러 자체가 주 프로그램의 전역 변수들에 대해 재진입 가능이게 한다.
+
+2. 주 프로그램에서 안전하지 않은 함수를 호출하거나 시그널 핸들러에서도 접근하는 전역 데이터를 다룰 때 시그널 전달을 막는다.
+
+일반적으로 두 번째 선택지는 어떤 복잡도의 프로그램에서도 어렵기 때문에 첫 번째 선택지를 취한다.
+
+POSIX.1에서는 구현에서 비동기 시그널 안전으로 만들어야 하는 함수들을 명세한다. (어떤 구현에서 더 많은 함수들에 안전한 구현을 제공할 수도 있다. 하지만 표준에서 요구하는 것이 아니므로 다른 구현에서는 같은 보장을 하지 않을 수도 있다.) 일반적으로 함수가 비동기 시그널 안전이 되는 건 재진입 가능하거나 시그널에 대해 원자적(즉 그 실행을 시그널 핸들러로 중단시킬 수 없음)이어서이다.
+
+POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아래 표에 있다. 따로 언급하지 않은 함수들은 POSIX.1-2001에서 비동기 시그널 안전을 요구한 것이며, 후속 표준들에서의 변경을 표에서 상술한다.
+
+| 함수                             | 참고                             |
+| -------------------------------- | -------------------------------- |
+| <tt>[[abort(3)]]</tt>            | POSIX.1-2003에서 추가            |
+| `accept(2)`                      |                                  |
+| `access(2)`                      |                                  |
+| <tt>[[aio_error(3)]]</tt>        |                                  |
+| <tt>[[aio_return(3)]]</tt>       |                                  |
+| <tt>[[aio_suspend(3)]]</tt>      | 아래 참고                        |
+| `alarm(2)`                       |                                  |
+| `bind(2)`                        |                                  |
+| <tt>[[cfgetispeed(3)]]</tt>      |                                  |
+| <tt>[[cfgetospeed(3)]]</tt>      |                                  |
+| <tt>[[cfsetispeed(3)]]</tt>      |                                  |
+| <tt>[[cfsetospeed(3)]]</tt>      |                                  |
+| `chdir(2)`                       |                                  |
+| `chmod(2)`                       |                                  |
+| `chown(2)`                       |                                  |
+| <tt>[[clock_gettime(2)]]</tt>    |                                  |
+| <tt>[[close(2)]]</tt>            |                                  |
+| `connect(2)`                     |                                  |
+| <tt>[[creat(2)]]</tt>            |                                  |
+| `dup(2)`                         |                                  |
+| `dup2(2)`                        |                                  |
+| <tt>[[execl(3)]]</tt>            | POSIX.1-2008에서 추가. 아래 참고 |
+| <tt>[[execle(3)]]</tt>           | 아래 참고                        |
+| <tt>[[execv(3)]]</tt>            | POSIX.1-2008에서 추가            |
+| <tt>[[execve(2)]]</tt>           |                                  |
+| <tt>[[_exit(2)]]</tt>            |                                  |
+| <tt>[[_Exit(2)]]</tt>            |                                  |
+| `faccessat(2)`                   | POSIX.1-2008에서 추가            |
+| `fchdir(2)`                      | POSIX.1-2013에서 추가            |
+| `fchmod(2)`                      |                                  |
+| `fchmodat(2)`                    | POSIX.1-2008에서 추가            |
+| `fchown(2)`                      |                                  |
+| `fchownat(2)`                    | POSIX.1-2008에서 추가            |
+| <tt>[[fcntl(2)]]</tt>            |                                  |
+| <tt>[[fdatasync(2)]]</tt>        |                                  |
+| <tt>[[fexecve(3)]]</tt>          | POSIX.1-2008에서 추가            |
+| <tt>[[ffs(3)]]</tt>              | POSIX.1-2016에서 추가            |
+| <tt>[[fork(2)]]</tt>             | 아래 참고                        |
+| `fstat(2)`                       |                                  |
+| `fstatat(2)`                     | POSIX.1-2008에서 추가            |
+| <tt>[[fsync(2)]]</tt>            |                                  |
+| <tt>[[ftruncate(2)]]</tt>        |                                  |
+| <tt>[[futimens(3)]]</tt>         | POSIX.1-2008에서 추가            |
+| <tt>[[getegid(2)]]</tt>          |                                  |
+| <tt>[[geteuid(2)]]</tt>          |                                  |
+| <tt>[[getgid(2)]]</tt>           |                                  |
+| <tt>[[getgroups(2)]]</tt>        |                                  |
+| <tt>[[getpeername(2)]]</tt>      |                                  |
+| <tt>[[getpgrp(2)]]</tt>          |                                  |
+| <tt>[[getpid(2)]]</tt>           |                                  |
+| <tt>[[getppid(2)]]</tt>          |                                  |
+| <tt>[[getsockname(2)]]</tt>      |                                  |
+| `getsockopt(2)`                  |                                  |
+| <tt>[[getuid(2)]]</tt>           |                                  |
+| <tt>[[htonl(3)]]</tt>            | POSIX.1-2016에서 추가            |
+| <tt>[[htons(3)]]</tt>            | POSIX.1-2016에서 추가            |
+| <tt>[[kill(2)]]</tt>             |                                  |
+| `link(2)`                        |                                  |
+| `linkat(2)`                      | POSIX.1-2008에서 추가            |
+| `listen(2)`                      |                                  |
+| <tt>[[longjmp(3)]]</tt>          | POSIX.1-2016에서 추가, 아래 참고 |
+| `lseek(2)`                       |                                  |
+| `lstat(2)`                       |                                  |
+| <tt>[[memccpy(3)]]</tt>          | POSIX.1-2016에서 추가            |
+| <tt>[[memchr(3)]]</tt>           | POSIX.1-2016에서 추가            |
+| `memcmp(3)`                      | POSIX.1-2016에서 추가            |
+| `memcpy(3)`                      | POSIX.1-2016에서 추가            |
+| `memmove(3)`                     | POSIX.1-2016에서 추가            |
+| `memset(3)`                      | POSIX.1-2016에서 추가            |
+| `mkdir(2)`                       |                                  |
+| `mkdirat(2)`                     | POSIX.1-2008에서 추가            |
+| `mkfifo(3)`                      |                                  |
+| `mkfifoat(3)`                    | POSIX.1-2008에서 추가            |
+| `mknod(2)`                       | POSIX.1-2008에서 추가            |
+| `mknodat(2)`                     | POSIX.1-2008에서 추가            |
+| <tt>[[ntohl(3)]]</tt>            | POSIX.1-2016에서 추가            |
+| <tt>[[ntohs(3)]]</tt>            | POSIX.1-2016에서 추가            |
+| <tt>[[open(2)]]</tt>             |                                  |
+| <tt>[[openat(2)]]</tt>           | POSIX.1-2008에서 추가            |
+| <tt>[[pause(2)]]</tt>            |                                  |
+| `pipe(2)`                        |                                  |
+| <tt>[[poll(2)]]</tt>             |                                  |
+| `posix_trace_event(3)`           |                                  |
+| `pselect(2)`                     |                                  |
+| <tt>[[pthread_kill(3)]]</tt>     | POSIX.1-2013에서 추가            |
+| <tt>[[pthread_self(3)]]</tt>     | POSIX.1-2013에서 추가            |
+| <tt>[[pthread_sigmask(3)]]</tt>  | POSIX.1-2013에서 추가            |
+| <tt>[[raise(3)]]</tt>            |                                  |
+| `read(2)`                        |                                  |
+| `readlink(2)`                    |                                  |
+| `readlinkat(2)`                  | POSIX.1-2008에서 추가            |
+| <tt>[[recv(2)]]</tt>             |                                  |
+| <tt>[[recvfrom(2)]]</tt>         |                                  |
+| <tt>[[recvmsg(2)]]</tt>          |                                  |
+| `rename(2)`                      |                                  |
+| `renameat(2)`                    | POSIX.1-2008에서 추가            |
+| `rmdir(2)`                       |                                  |
+| `select(2)`                      |                                  |
+| `sem_post(3)`                    |                                  |
+| <tt>[[send(2)]]</tt>             |                                  |
+| <tt>[[sendmsg(2)]]</tt>          |                                  |
+| <tt>[[sendto(2)]]</tt>           |                                  |
+| <tt>[[setgid(2)]]</tt>           |                                  |
+| <tt>[[setpgid(2)]]</tt>          |                                  |
+| <tt>[[setsid(2)]]</tt>           |                                  |
+| `setsockopt(2)`                  |                                  |
+| <tt>[[setuid(2)]]</tt>           |                                  |
+| <tt>[[shutdown(2)]]</tt>         |                                  |
+| <tt>[[sigaction(2)]]</tt>        |                                  |
+| <tt>[[sigaddset(3)]]</tt>        |                                  |
+| <tt>[[sigdelset(3)]]</tt>        |                                  |
+| <tt>[[sigemptyset(3)]]</tt>      |                                  |
+| <tt>[[sigfillset(3)]]</tt>       |                                  |
+| <tt>[[sigismember(3)]]</tt>      |                                  |
+| <tt>[[siglongjmp(3)]]</tt>       | POSIX.1-2016에서 추가, 아래 참고 |
+| <tt>[[signal(2)]]</tt>           |                                  |
+| <tt>[[sigpause(3)]]</tt>         |                                  |
+| <tt>[[sigpending(2)]]</tt>       |                                  |
+| <tt>[[sigprocmask(2)]]</tt>      |                                  |
+| <tt>[[sigqueue(2)]]</tt>         |                                  |
+| <tt>[[sigset(3)]]</tt>           |                                  |
+| <tt>[[sigsuspend(2)]]</tt>       |                                  |
+| `sleep(3)`                       |                                  |
+| <tt>[[sockatmark(3)]]</tt>       | POSIX.1-2004에서 추가            |
+| `socket(2)`                      |                                  |
+| `socketpair(2)`                  |                                  |
+| `stat(2)`                        |                                  |
+| <tt>[[stpcpy(3)]]</tt>           | POSIX.1-2016에서 추가            |
+| <tt>[[stpncpy(3)]]</tt>          | POSIX.1-2016에서 추가            |
+| `strcat(3)`                      | POSIX.1-2016에서 추가            |
+| `strchr(3)`                      | POSIX.1-2016에서 추가            |
+| `strcmp(3)`                      | POSIX.1-2016에서 추가            |
+| `strcpy(3)`                      | POSIX.1-2016에서 추가            |
+| `strcspn(3)`                     | POSIX.1-2016에서 추가            |
+| `strlen(3)`                      | POSIX.1-2016에서 추가            |
+| `strncat(3)`                     | POSIX.1-2016에서 추가            |
+| `strncmp(3)`                     | POSIX.1-2016에서 추가            |
+| `strncpy(3)`                     | POSIX.1-2016에서 추가            |
+| <tt>[[strnlen(3)]]</tt>          | POSIX.1-2016에서 추가            |
+| `strpbrk(3)`                     | POSIX.1-2016에서 추가            |
+| `strrchr(3)`                     | POSIX.1-2016에서 추가            |
+| `strspn(3)`                      | POSIX.1-2016에서 추가            |
+| `strstr(3)`                      | POSIX.1-2016에서 추가            |
+| <tt>[[strtok_r(3)]]</tt>         | POSIX.1-2016에서 추가            |
+| `symlink(2)`                     |                                  |
+| `symlinkat(2)`                   | POSIX.1-2008에서 추가            |
+| <tt>[[tcdrain(3)]]</tt>          |                                  |
+| <tt>[[tcflow(3)]]</tt>           |                                  |
+| <tt>[[tcflush(3)]]</tt>          |                                  |
+| <tt>[[tcgetattr(3)]]</tt>        |                                  |
+| <tt>[[tcgetpgrp(3)]]</tt>        |                                  |
+| <tt>[[tcsendbreak(3)]]</tt>      |                                  |
+| <tt>[[tcsetattr(3)]]</tt>        |                                  |
+| <tt>[[tcsetpgrp(3)]]</tt>        |                                  |
+| `time(2)`                        |                                  |
+| <tt>[[timer_getoverrun(2)]]</tt> |                                  |
+| <tt>[[timer_gettime(2)]]</tt>    |                                  |
+| <tt>[[timer_settime(2)]]</tt>    |                                  |
+| <tt>[[times(2)]]</tt>            |                                  |
+| <tt>[[umask(2)]]</tt>            |                                  |
+| <tt>[[uname(2)]]</tt>            |                                  |
+| `unlink(2)`                      |                                  |
+| `unlinkat(2)`                    | POSIX.1-2008에서 추가            |
+| <tt>[[utime(2)]]</tt>            |                                  |
+| <tt>[[utimensat(2)]]</tt>        | POSIX.1-2008에서 추가            |
+| <tt>[[utimes(2)]]</tt>           | POSIX.1-2008에서 추가            |
+| <tt>[[wait(2)]]</tt>             |                                  |
+| <tt>[[waitpid(2)]]</tt>          |                                  |
+| `wcpcpy(3)`                      | POSIX.1-2016에서 추가            |
+| `wcpncpy(3)`                     | POSIX.1-2016에서 추가            |
+| `wcscat(3)`                      | POSIX.1-2016에서 추가            |
+| `wcscat(3)`                      | POSIX.1-2016에서 추가            |
+| `wcschr(3)`                      | POSIX.1-2016에서 추가            |
+| `wcscmp(3)`                      | POSIX.1-2016에서 추가            |
+| `wcscpy(3)`                      | POSIX.1-2016에서 추가            |
+| `wcscspn(3)`                     | POSIX.1-2016에서 추가            |
+| `wcslen(3)`                      | POSIX.1-2016에서 추가            |
+| `wcsncat(3)`                     | POSIX.1-2016에서 추가            |
+| `wcsncmp(3)`                     | POSIX.1-2016에서 추가            |
+| `wcsncpy(3)`                     | POSIX.1-2016에서 추가            |
+| `wcsnlen(3)`                     | POSIX.1-2016에서 추가            |
+| `wcspbrk(3)`                     | POSIX.1-2016에서 추가            |
+| `wcsrchr(3)`                     | POSIX.1-2016에서 추가            |
+| `wcsspn(3)`                      | POSIX.1-2016에서 추가            |
+| `wcsstr(3)`                      | POSIX.1-2016에서 추가            |
+| `wcstok(3)`                      | POSIX.1-2016에서 추가            |
+| `wmemchr(3)`                     | POSIX.1-2016에서 추가            |
+| `wmemcmp(3)`                     | POSIX.1-2016에서 추가            |
+| `wmemcpy(3)`                     | POSIX.1-2016에서 추가            |
+| `wmemmove(3)`                    | POSIX.1-2016에서 추가            |
+| `wmemset(3)`                     | POSIX.1-2016에서 추가            |
+| `write(2)`                       |                                  |
+
+참고:
+
+* POSIX.1-2001과 POSIX.1-2004에서는 <tt>[[fpathconf(3)]]</tt>, <tt>[[pathconf(3)]]</tt>, <tt>[[sysconf(3)]]</tt>가 비동기 시그널 안전이기를 요구했지만 POSIX.1-2008에서 이 요구가 제거되었다.
+
+* 시그널 핸들러가 안전하지 않은 함수의 실행을 중단시키고, 그 핸들러가 <tt>[[longjmp(3)]]</tt>나 <tt>[[siglongjmp(3)]]</tt> 호출을 통해 끝나고, 이후 프로그램에서 안전하지 않은 함수를 호출하는 경우에 프로그램의 동작 방식이 규정되어 있지 않다.
+
+* POSIX.1-2003에서는 응용이 시그널 핸들러에서 <tt>[[fork(2)]]</tt>를 호출하고 <tt>[[pthread_atfork(3)]]</tt> 호출로 등록한 포크 핸들러에서 비동기 시그널 안전이 아닌 함수를 호출하는 경우 동작 방식이 규정되어 있지 않음을 분명히 하였다. 그 표준의 향후 리비전에서 <tt>[[fork(2)]]</tt>를 비동기 시그널 안전 함수 목록에서 제거할 가능성이 높다.
+
+#### GNU C 라이브러리의 일탈
+
+GNU C 라이브러리에 다음과 같은 표준으로부터의 일탈이 있다고 알려져 있다.
+
+* glibc 2.24 전에서 <tt>[[execl(3)]]</tt>과 <tt>[[execle(3)]]</tt>이 내부적으로 <tt>[[realloc(3)]]</tt>을 이용했고 그로 인해 비동기 시그널 안전이 아니었다. glibc 2.24에서 수정되었다.
+
+* glibc의 <tt>[[aio_suspend(3)]]</tt> 구현이 내부적으로 <tt>[[pthread_mutex_lock(3)]]</tt>을 사용하기 때문에 비동기 시그널 안전이 아니다.
+
+## SEE ALSO
+
+<tt>[[sigaction(2)]]</tt>, <tt>[[signal(7)]]</tt>, <tt>[[standards(7)]]</tt>
+
+----
+
+2017-03-13
