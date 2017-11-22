@@ -8,7 +8,7 @@
 * [[pts(4)]], [[pty(7)]], [[termios(3)]], [[tty(4)]], [[ttyS(4)]], [[ttys(4)]]
 * [[time(7)]], [[rtc(4)]], [[adjtime(3)]], [[adjtimex(2)]], [[tzfile(5)]], [[tzset(3)]]
 * [[clock_getcpuclockid(3)]], [[clock_getres(2)]], [[getitimer(2)]], [[timer_create(2)]], [[timer_delete(2)]], [[timer_getoverrun(2)]], [[timer_settime(2)]], [[timerfd_create(2)]], [[sigevent(7)]]
-* [[sysconf(3)]], [[confstr(3)]], [[gnu_get_libc_version(3)]], [[fpathconf(3)]]
+* [[sysconf(3)]], [[fpathconf(3)]], [[confstr(3)]], [[uname(2)]], [[gnu_get_libc_version(3)]]
 * [[syscall(2)]], [[_syscall(2)]], [[syscalls(2)]], [[vdso(7)]]
 * [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
 * [[elf(5)]]
