@@ -14,7 +14,7 @@ pid_t gettid(void);
 
 ## DESCRIPTION
 
-`gettid()`는 호출자의 스레드 ID(TID)를 반환한다. 단일 스레드인 프로세스에서 스레드 ID는 프로세스 ID(`getpid(2)`가 반환하는 PID)와 같다. 다중 스레드인 프로세스에서 모든 스레드는 PID가 같지만 각각 유일한 TID를 가진다. 더 자세한 내용은 <tt>[[clone(2)]]</tt>의 `CLONE_THREAD` 논의를 보라.
+`gettid()`는 호출자의 스레드 ID(TID)를 반환한다. 단일 스레드인 프로세스에서 스레드 ID는 프로세스 ID(<tt>[[getpid(2)]]</tt>가 반환하는 PID)와 같다. 다중 스레드인 프로세스에서 모든 스레드는 PID가 같지만 각각 유일한 TID를 가진다. 더 자세한 내용은 <tt>[[clone(2)]]</tt>의 `CLONE_THREAD` 논의를 보라.
 
 ## RETURN VALUE
 
@@ -38,7 +38,7 @@ glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[sysc
 
 이 호출이 반환하는 스레드 ID는 POSIX 스레드 ID와 (즉 <tt>[[pthread_self(3)]]</tt>가 반환하는 불투명한 값과) 같은 것이 아니다.
 
-`CLONE_THREAD` 플래그를 지정하지 않은 <tt>[[clone(2)]]</tt> 호출로 생성한 새 스레드 그룹에서 (또는 그와 동등하게, <tt>[[fork(2)]]</tt>로 생성한 새 프로세스에서) 새 프로세스는 스레드 그룹 리더이며 그 스레드 그룹 ID가 (즉 `getpid(2)`가 반환하는 값이) 그 스레드 ID와 (즉 `gettid()`가 반환하는 값과) 같다.
+`CLONE_THREAD` 플래그를 지정하지 않은 <tt>[[clone(2)]]</tt> 호출로 생성한 새 스레드 그룹에서 (또는 그와 동등하게, <tt>[[fork(2)]]</tt>로 생성한 새 프로세스에서) 새 프로세스는 스레드 그룹 리더이며 그 스레드 그룹 ID가 (즉 <tt>[[getpid(2)]]</tt>가 반환하는 값이) 그 스레드 ID와 (즉 `gettid()`가 반환하는 값과) 같다.
 
 ## SEE ALSO
 

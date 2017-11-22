@@ -48,7 +48,7 @@ POSIX.1-2001, POSIX.1-2008, C89, C99.
 
 ## SEE ALSO
 
-`getpid(2)`, <tt>[[kill(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[pthread_kill(3)]]</tt>, <tt>[[signal(7)]]</tt>
+<tt>[[getpid(2)]]</tt>, <tt>[[kill(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[pthread_kill(3)]]</tt>, <tt>[[signal(7)]]</tt>
 
 ----
 
