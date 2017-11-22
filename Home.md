@@ -10,7 +10,7 @@
 * [[clock_getcpuclockid(3)]], [[clock_getres(2)]], [[getitimer(2)]], [[timer_create(2)]], [[timer_delete(2)]], [[timer_getoverrun(2)]], [[timer_settime(2)]], [[timerfd_create(2)]], [[sigevent(7)]]
 * [[sysconf(3)]], [[fpathconf(3)]], [[confstr(3)]], [[uname(2)]], [[gnu_get_libc_version(3)]]
 * [[syscall(2)]], [[_syscall(2)]], [[syscalls(2)]], [[vdso(7)]]
-* [[ld.so(8)]], [[libc(7)]], [[uselib(2)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
+* [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
 * [[elf(5)]]
 * [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[flockfile(3)]], [[fpurge(3)]], [[setbuf(3)]]
 * [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
