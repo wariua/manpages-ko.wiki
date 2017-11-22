@@ -50,7 +50,7 @@ glibc에서는 <code>_BSD_SOURCE</code> 기능 검사 매크로가 정의되어 
 
 * glibc 2.25 및 이전: <code>_XOPEN_SOURCE</code>
 
-glibc 2.19부터는 `<signal.h>`에서 시스템 V 버전만 노출한다. 이전에 BSD `sigpause()`를 사용하던 응용은 <tt>[[sigsuspend(2)]]</tt>를 사용하도록 수정해야 한다.
+glibc 2.19부터는 `<signal.h>`에서 시스템 V 버전만 드러낸다. 이전에 BSD `sigpause()`를 사용하던 응용은 <tt>[[sigsuspend(2)]]</tt>를 사용하도록 수정해야 한다.
 
 ## SEE ALSO
 
