@@ -45,7 +45,7 @@ int tgkill(int tgid, int tid, int sig);
 
 ## CONFORMING TO
 
-`tkill()`과 `tgkill()`은 리눅스 전용이며 이식성이 있기를 바라는 프로그램에서는 사용하지 않아야 한다.
+`tkill()`과 `tgkill()`은 리눅스 전용이며 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
 
 ## NOTES
 

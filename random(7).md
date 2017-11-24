@@ -18,7 +18,7 @@ random - 난수 획득 인터페이스 개요
 
 #### 난수 원천 선택
 
-장기 키 생성을 하려는 게 아니라면 (그리고 아마 그런 경우라 해도) `/dev/random` 장치를 읽어들이거나 <tt>[[getrandom(2)]]</tt>을 `GRND_RANDOM` 플래그로 사용하지 않아야 할 것이다. 대신 `/dev/urandom` 장치를 읽어들이거나 <tt>[[getrandom(2)]]</tt>을 `GRND_RANDOM` 플래그 없이 사용해야 한다. `urandom` 원천에서 쓰는 암호학적 알고리즘은 꽤 보수적이므로 어떤 용도에도 충분할 것이다.
+장기 키 생성을 하려는 게 아니라면 (그리고 아마 그런 경우라 해도) `/dev/random` 장치를 읽어들이거나 <tt>[[getrandom(2)]]</tt>을 `GRND_RANDOM` 플래그로 사용하지 말아야 할 것이다. 대신 `/dev/urandom` 장치를 읽어들이거나 <tt>[[getrandom(2)]]</tt>을 `GRND_RANDOM` 플래그 없이 사용해야 한다. `urandom` 원천에서 쓰는 암호학적 알고리즘은 꽤 보수적이므로 어떤 용도에도 충분할 것이다.
 
 `GRND_RANDOM` 및 `/dev/random` 읽기의 단점은 연산이 무한정 블록 될 수 있다는 점이다. 더불어 `GRND_RANDOM`을 사용하거나 `/dev/random`에서 읽어들일 때 발생할 수 있는 요청 불완전 처리를 다루는 것 때문에 코드 복잡도가 증가한다.
 

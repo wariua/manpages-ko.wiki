@@ -68,7 +68,7 @@ POSIX.1-2001, POSIX.1-2008, 4.3BSD.
 
 ## NOTES
 
-동작이 재연 가능해야 하는 다중 스레드 프로그램에서는 `random()` 함수를 사용하지 않아야 한다. 그런 용도에는 <tt>[[random_r(3)]]</tt>을 사용하라.
+동작이 재연 가능해야 하는 다중 스레드 프로그램에서는 `random()` 함수를 사용하지 말아야 한다. 그런 용도에는 <tt>[[random_r(3)]]</tt>을 사용하라.
 
 난수 생성은 복잡한 주제이다. *Numerical Recipes in C: The Art of Scientific Computing* (William H. Press, Brian P. Flannery, Saul A. Teukolsky, William T. Vetterling; New York: Cambridge University Press, 2007, 3rd ed.) 7장 "Random Numbers"에서 난수 생성의 현실적 문제들을 탁월하게 논한다.
 
