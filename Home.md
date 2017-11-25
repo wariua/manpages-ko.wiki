@@ -125,7 +125,7 @@
 
 ## 메모리
 
-* [[malloc(3)]], [[brk(2)]], [[malloc_trim(3)]], [[mallopt(3)]], [[malloc_info(3)]], [[malloc_stats(3)]], [[mallinfo(3)]], [[mtrace(3)]], [[malloc_hook(3)]], [[posix_memalign(3)]], [[malloc_usable_size(3)]]
+* [[malloc(3)]], [[brk(2)]], [[malloc_trim(3)]], [[mallopt(3)]], [[malloc_info(3)]], [[malloc_stats(3)]], [[mallinfo(3)]], [[mcheck(3)]], [[mtrace(3)]], [[malloc_hook(3)]], [[posix_memalign(3)]], [[malloc_usable_size(3)]]
 * [[alloca(3)]]
 * [[end(3)]], [[getpagesize(2)]]
 * [[mmap(2)]], [[mmap2(2)]], [[mremap(2)]], [[msync(2)]], [[remap_file_pages(2)]]
@@ -139,7 +139,7 @@
 
 ## 문제 해결
 
-* [[mcheck(3)]], [[backtrace(3)]], [[addr2line(1)]], [[c++filt(1)]]
+* [[backtrace(3)]], [[addr2line(1)]], [[c++filt(1)]]
 * [[errno(3)]], [[err(3)]], [[error(3)]], [[fmtmsg(3)]], [[addseverity(3)]], [[perror(3)]], [[psignal(3)]], [[strerror(3)]], [[strsignal(3)]]
 * [[assert(3)]], [[assert_perror(3)]]
 * [[core(5)]]
