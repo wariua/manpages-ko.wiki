@@ -46,7 +46,7 @@ np = sysconf(_SC_NPROCESSORS_ONLN);     /* 사용 가능 프로세서들 */
 
 ## EXAMPLE
 
-다음 예는 `get_nprocs()`와 `get_nprocs_conf()`를 사용할 수 있는 방식을 보여 준다.
+다음 예는 `get_nprocs()` 및 `get_nprocs_conf()` 사용 방식을 보여 준다.
 
 ```c
 #include <stdlib.h>
