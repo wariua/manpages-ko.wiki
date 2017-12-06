@@ -12,7 +12,7 @@ int personality(unsigned long persona);
 
 ## DESCRIPTION
 
-리눅스는 각 프로세스마다 다른 실행 도메인, 즉 인격을 지원한다. 실행 도메인의 여러 역할 중에는 시그널 번호를 시그널 동작으로 어떻게 사상할지 리눅스에게 알려주는 것이 있다. 실행 도메인 시스템을 통해 리눅스가 다른 유닉스 계열 운영체제에서 컴파일 한 바이너리를 제한적으로나마 지원할 수 있다.
+리눅스는 각 프로세스마다 다른 실행 도메인, 즉 인격을 지원한다. 실행 도메인의 여러 역할 중에는 시그널 번호를 시그널 동작으로 사상할 방식을 리눅스에게 알려주는 것이 있다. 실행 도메인 시스템을 통해 리눅스가 다른 유닉스 계열 운영체제에서 컴파일 한 바이너리를 제한적으로나마 지원할 수 있다.
 
 `persona`가 0xffffffff가 아니면 `personality()`는 호출자의 실행 도메인을 `persona`로 지정한 값으로 설정한다. `persona`를 0xffffffff로 지정하여 현재 페르소나를 변경 없이 얻어올 수 있다.
 
@@ -63,7 +63,7 @@ int personality(unsigned long persona);
 <dd>32비트 HP/UX 지원. 이 지원은 한번도 완벽한 적이 없다가 결국 중단되었고, 그래서 리눅스 4.0부터 이 값은 효과가 없다.</dd>
 
 <dt><code>PER_IRIX32</code> (리눅스 2.2부터)</dt>
-<dd>IRIX 5 32비트. 한번도 완전하게 동작한 적이 없없고 리눅스 2.6.27에서 지원 중단됨. <code>STICKY_TIMEOUTS</code>를 함의함.</dd>
+<dd>IRIX 5 32비트. 한번도 완전하게 동작한 적이 없었고 리눅스 2.6.27에서 지원 중단됨. <code>STICKY_TIMEOUTS</code>를 함의함.</dd>
 
 <dt><code>PER_IRIX64</code> (리눅스 2.2부터)</dt>
 <dd>IRIX 6 64비트. <code>STICKY_TIMEOUTS</code>를 함의함. 그 외에는 아무 효과 없음.</dd>
