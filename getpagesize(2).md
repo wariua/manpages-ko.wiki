@@ -36,7 +36,7 @@ SVr4, 4.4BSD, SUSv2. SUSv2에서 `getpagesize()` 호출이 LEGACY로 표시되�
 
 ## NOTES
 
-이식 가능한 응용에서는 `getpagesize()` 대신 `sysconf(_SC_PAGESIZE)`를 이용해야 한다.
+이식 가능한 응용에서는 `getpagesize()` 대신 `sysconf(_SC_PAGESIZE)`를 사용해야 한다.
 
 ```c
 #include <unistd.h>
