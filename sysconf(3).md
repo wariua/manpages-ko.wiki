@@ -191,12 +191,12 @@ POSIX.2 소프트웨어 개발 유틸리티 옵션을 지원하는지 여부를 
 
 <dt> - <code>_SC_NPROCESSORS_CONF</code></dt>
 <dd>
-구성된 프로세서 개수.
+구성된 프로세서 개수. <tt>[[get_nprocs_conf(3)]]</tt>도 참고.
 </dd>
 
 <dt> - <code>_SC_NPROCESSORS_ONLN</code></dt>
 <dd>
-현재 온라인인 (사용 가능한) 프로세서 개수.
+현재 온라인인 (사용 가능한) 프로세서 개수. <tt>[[get_nprocs_conf(3)]]</tt>도 참고.
 </dd>
 </dl>
 
@@ -243,4 +243,4 @@ POSIX.1-2001, POSIX.1-2008.
 
 ----
 
-2017-07-13
+2017-11-26
