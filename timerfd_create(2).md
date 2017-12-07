@@ -88,7 +88,7 @@ struct itimerspec {
 <dd><code>new_value.it_value</code>를 타이머 클럭에서의 절대값으로 해석한다. 타이머의 클럭이 <code>new_value.it_value</code>로 지정한 값에 도달할 때 타이머가 만료된다.</dd>
 
 <dt><code>TFD_TIMER_CANCEL_ON_SET</code></dt>
-<dd><code>TFD_TIMER_ABSTIME</code>과 함께 이 플래그를 지정하고 이 타이머의 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이면 실제 시간 클럭이 불연속적 변경(<code>settimeofday(2)</code>나 <tt>[[clock_settime(2)]]</tt> 같은 것)을 겪을 때 이 타이머를 취소할 수 있다고 표시한다. 그런 변경이 일어날 때 파일 디스크립터에 대한 현재나 미래의 <code>read(2)</code>가 <code>ECANCELED</code> 오류와 함께 실패하게 된다.</dd>
+<dd><code>TFD_TIMER_ABSTIME</code>과 함께 이 플래그를 지정하고 이 타이머의 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이면 실제 시간 클럭이 불연속적 변경(<code>settimeofday(2)</code>나 <tt>[[clock_settime(2)]]</tt> 같은 것)을 겪을 때 이 타이머를 취소할 수 있다고 표시한다. 그런 변경이 일어날 때 파일 디스크립터에 대한 현재나 미래의 <code>read(2)</code>가 <code>ECANCELED</code> 오류로 실패하게 된다.</dd>
 </dl>
 
 `old_value` 인자가 NULL이 아니면 가리키는 `itimerspec` 구조체를 이용해 호출 시점에 적용 중이던 타이머 설정을 반환한다. 이어지는 `timerfd_gettime()` 설명을 참고하라.
@@ -111,11 +111,11 @@ struct itimerspec {
 
 <code>timerfd_settime()</code>을 이용해 마지막으로 설정을 변경한 이후로, 또는 마지막 <code>read(2)</code> 성공 이후로 타이머가 한 번 이상 만료되었으면 발생한 만료 횟수를 담은 부호 없는 8바이트 정수(<code>uint64_t</code>)를 <code>read(2)</code>에 준 버퍼로 반환한다. (반환되는 값은 호스트 바이트 순서, 즉 호스트 머신 자체의 정수 바이트 순서로 되어 있다.)
 
-<code>read(2)</code> 시점까지 타이머 만료가 발생하지 않았으면 다음 타이머 만료까지 호출이 블록 한다. 또는 (<tt>[[fcntl(2)]]</tt> <code>F_SETFL</code> 연산으로 <code>O_NONBLOCK</code> 플래그를 설정해서) 파일 디스크립터를 비블로킹으로 만들었다면 <code>EAGAIN</code> 오류와 함께 실패한다.
+<code>read(2)</code> 시점까지 타이머 만료가 발생하지 않았으면 다음 타이머 만료까지 호출이 블록 한다. 또는 (<tt>[[fcntl(2)]]</tt> <code>F_SETFL</code> 연산으로 <code>O_NONBLOCK</code> 플래그를 설정해서) 파일 디스크립터를 비블로킹으로 만들었다면 <code>EAGAIN</code> 오류로 실패한다.
 
-제공한 버퍼의 크기가 8바이트보다 작으면 <code>read(2)</code>가 <code>EINVAL</code> 오류와 함께 실패한다.
+제공한 버퍼의 크기가 8바이트보다 작으면 <code>read(2)</code>가 <code>EINVAL</code> 오류로 실패한다.
 
-연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류와 함께 실패한다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
+연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류로 실패한다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
 </dd>
 
 <dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
