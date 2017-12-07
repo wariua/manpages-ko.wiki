@@ -61,7 +61,7 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 `timerfd_settime()`은 파일 디스크립터 `fd`가 가리키는 타이머를 장전(시작)하거나 해제(정지)한다.
 
-`new_value` 인자는 타이머의 최초 만료 시간과 간격을 지정한다. 이 인자에 쓰는 `itimer` 구조체에는 두 필드가 있고 각각이 다시 `timespec` 타입 구조체이다.
+`new_value` 인자는 타이머의 최초 만료 시간과 간격을 지정한다. 이 인자에 쓰는 `itimerspec` 구조체에는 두 필드가 있고 각각이 다시 `timespec` 타입 구조체이다.
 
 ```c
 struct timespec {
@@ -115,7 +115,7 @@ struct itimerspec {
 
 제공한 버퍼의 크기가 8바이트보다 작으면 <code>read(2)</code>가 <code>EINVAL</code> 오류와 함께 실패한다.
 
-연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류와 함께 실패하게 된다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
+연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류와 함께 실패한다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
 </dd>
 
 <dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
