@@ -75,7 +75,7 @@ typedef struct {
 </dd>
 </dl>
 
-기존 스택을 비할성화 하려면 `ss.ss_flags`를 `SS_DISABLE`로 지정하면 된다. 이 경우 커널이 `ss.ss_flags`에 있는 다른 플래그와 `ss`의 나머지 필드들을 무시한다.
+기존 스택을 비할성화 하려면 `ss.ss_flags`를 `SS_DISABLE`로 지정하면 된다. 이 경우 커널이 `ss.ss_flags`의 다른 플래그와 `ss`의 나머지 필드들을 무시한다.
 
 `old_ss`가 NULL이 아니면 이를 이용해 `sigaltstack()` 호출 전에 적용되어 있던 대체 시그널 스택에 대한 정보를 반환한다. `old_ss.ss_sp` 필드와 `old_ss.ss_size` 필드가 그 스택의 시작 주소와 크기를 돌려준다. `old_ss.ss_flags` 필드가 다음 값들 중 하나를 돌려줄 수 있다.
 
