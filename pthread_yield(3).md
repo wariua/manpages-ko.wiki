@@ -41,10 +41,12 @@ int pthread_yield(void);
 
 리눅스에서 이 함수는 <tt>[[sched_yield(2)]]</tt> 호출로 구현되어 있다.
 
+`pthread_yield()`는 실시간 스케줄링 정책(즉 `SCHED_FIFO`나 `SCHED_RR`)에 사용하기 위한 것이다. `SCHED_OTHER` 같은 비결정적 스케줄링 정책에 `pthread_yield()`를 사용하는 것은 명세되어 있지 않으며 응용 설계에 문제가 있다는 뜻일 가능성이 높다.
+
 ## SEE ALSO
 
 <tt>[[sched_yield(2)]]</tt>, <tt>[[pthread(7)]]</tt>, <tt>[[sched(7)]]</tt>
 
 ----
 
-2015-03-02
+2017-11-26
