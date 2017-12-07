@@ -42,7 +42,7 @@ glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[sysc
 
 ## SEE ALSO
 
-<tt>[[capget(2)]]</tt>, <tt>[[clone(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, <tt>[[fork(2)]]</tt>, <tt>[[get_robust_list(2)]]</tt>, <tt>[[ioprio_set(2)]]</tt>, <tt>[[perm_event_open(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[tgkill(2)]]</tt>, <tt>[[timer_create(2)]]</tt>
+<tt>[[capget(2)]]</tt>, <tt>[[clone(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, <tt>[[fork(2)]]</tt>, <tt>[[getpid(2)]]</tt>, <tt>[[get_robust_list(2)]]</tt>, <tt>[[ioprio_set(2)]]</tt>, <tt>[[perm_event_open(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[tgkill(2)]]</tt>, <tt>[[timer_create(2)]]</tt>
 
 ----
 
