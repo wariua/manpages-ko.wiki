@@ -83,7 +83,7 @@ for (;;) {
     if (atmark)
         break;
 
-    s = read(sockfd, buf, BUF_LEN) <= 0);
+    s = read(sockfd, buf, BUF_LEN);
     if (s == -1)
         perror("read");
     if (s <= 0)
