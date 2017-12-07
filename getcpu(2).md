@@ -33,7 +33,7 @@ int getcpu(unsigned *cpu, unsigned *node, struct getcpu_cache *tcache);
 
 ## VERSIONS
 
-x86_64 및 i386에서는 커널 2.6.19에서 `getcpu()`가 추가되었다.
+x86-64 및 i386에서는 커널 2.6.19에서 `getcpu()`가 추가되었다.
 
 ## CONFORMING TO
 
@@ -41,7 +41,7 @@ x86_64 및 i386에서는 커널 2.6.19에서 `getcpu()`가 추가되었다.
 
 ## NOTES
 
-리눅스에서는 이 호출을 가급적 빠르게 만드는 데 최선을 다한다. `getcpu()`의 목적은 프로그램에서 CPU별 데이터 관련 최적화나 NUMA 최적화를 할 수 있게 하는 것이다.
+리눅스에서는 이 호출을 가급적 빠르게 만들려고 노력한다. (일부 아키텍처에서는 <tt>[[vdso(7)]]</tt> 내 구현을 통해 그리한다.) `getcpu()`의 목적은 프로그램에서 CPU별 데이터 관련 최적화나 NUMA 최적화를 할 수 있게 하는 것이다.
 
 glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 이용해 호출해야 한다. 또는 대신 <tt>[[sched_getcpu(3)]]</tt>를 사용하라.
 
