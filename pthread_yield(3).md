@@ -37,7 +37,6 @@ int pthread_yield(void);
 
 이 호출은 비표준이지만 여러 다른 시스템에 존재한다. 표준화 된 <tt>[[sched_yield(2)]]</tt>를 대신 사용하라.
 
-
 ## NOTES
 
 리눅스에서 이 함수는 <tt>[[sched_yield(2)]]</tt> 호출로 구현되어 있다.
