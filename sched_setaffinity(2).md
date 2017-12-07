@@ -74,7 +74,7 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 ### CPU 친화성 마스크가 큰 시스템 다루기
 
-(`unsigned long *` 타입 비트 마스크로 CPU 마스크를 표현하는) 기반 시스템 호출에서는 CPU 마스크의 크기에 어떤 제약도 두지 않는다. 하지만 glibc에서 쓰는 `cpu_set_t` 데이터 타입은 크기가 128바이트로 고정되어 있다. 즉, 표현할 수 있는 가장 큰 CPU 번호가 1023이다. 커널의 CPU 친화성 마스크가 1024보다 크면 다음 형태의 호출이 `EINVAL` 오류로 실패하게 된다.
+(`unsigned long *` 타입 비트 마스크로 CPU 마스크를 표현하는) 기반 시스템 호출에서는 CPU 마스크의 크기에 어떤 제약도 두지 않는다. 하지만 glibc에서 쓰는 `cpu_set_t` 데이터 타입은 크기가 128바이트로 고정되어 있다. 즉, 표현할 수 있는 가장 큰 CPU 번호가 1023이다. 커널의 CPU 친화성 마스크가 1024보다 크면 다음 형태의 호출이 `EINVAL` 오류로 실패한다.
 
 ```c
 sched_getaffinity(pid, sizeof(cpu_set_t), &mask);
@@ -182,7 +182,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`lscpu(1)`, `nproc(1)`, `taskset(1)`, <tt>[[clone(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[getpriority(2)]]</tt>, <tt>[[gettid(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[CPU_SET(3)]]</tt>, <tt>[[get_nprocs(3)]]</tt>, <tt>[[pthread_setaffinity_np(3)]]</tt>, <tt>[[sched_getcpu(3)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[sched(7)]]</tt>
+`lscpu(1)`, `nproc(1)`, `taskset(1)`, <tt>[[clone(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[getpriority(2)]]</tt>, <tt>[[gettid(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[CPU_SET(3)]]</tt>, <tt>[[get_nprocs(3)]]</tt>, <tt>[[pthread_setaffinity_np(3)]]</tt>, <tt>[[sched_getcpu(3)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[sched(7)]]</tt>, `numactl(8)`
 
 ----
 
