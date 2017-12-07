@@ -47,25 +47,58 @@ typedef struct {
 
 <dl>
 <dt><code>ss.ss_flags</code></dt>
-<dd>이 필드는 0으로 설정한다.</dd>
+<dd>
+
+이 필드는 0 또는 다음 플래그를 담는다.
+
+ <dl>
+ <dt><code>SS_AUTODISARM</code> (리눅스 4.7부터)</dt>
+ <dd>
+
+ 시그널 핸들러 진입 시 대체 시그널 스택 설정을 비운다. 시그널 핸들러가 반환할 때 이전 대체 시그널 스택 설정을 복원한다.
+
+ <tt>[[swapcontext(3)]]</tt>로 시그널 핸들러에서 다른 문맥으로 전환하는 것을 안전하게 만들기 위해 이 플래그가 추가되었다. 이 플래그가 없으면 이후의 시그널 처리가 전환 전 시그널 핸들러의 상태를 오염시키게 된다. 이 플래그를 지원하지 않는 커널에서 이 플래그를 주면 `sigaltstack()`이 `EINVAL` 오류로 실패한다.
+ </dd>
+ </dl>
+</dd>
 
 <dt><code>ss.ss_sp</code></dt>
-<dd>이 필드는 스택의 시작 주소를 나타낸다. 대체 스택에서 시그널 핸들러를 호출할 때 <code>ss.ss_sp</code>로 받은 주소를 커널이 자동으로 기반 하드웨어 아키텍처에 맞는 주소 경계로 정렬한다.</dd>
+<dd>
+
+이 필드는 스택의 시작 주소를 나타낸다. 대체 스택에서 시그널 핸들러를 호출할 때 <code>ss.ss_sp</code>로 받은 주소를 커널이 자동으로 기반 하드웨어 아키텍처에 맞는 주소 경계로 정렬한다.
+</dd>
 
 <dt><code>ss.ss_size</code></dt>
-<dd>이 필드는 스택의 크기를 나타낸다. 대체 시그널 스택의 크기에 대한 일반적인 요구들을 만족시키는 크기가 되도록 상수 <code>SIGSTKSZ</code>가 정의되어 있다. 그리고 상수 <code>MINSIGSTKSZ</code>는 시그널 핸들러 실행에 필요한 최소 크기를 규정한다.</dd>
+<dd>
+
+이 필드는 스택의 크기를 나타낸다. 대체 시그널 스택의 크기에 대한 일반적인 요구들을 만족시키는 크기가 되도록 상수 <code>SIGSTKSZ</code>가 정의되어 있다. 그리고 상수 <code>MINSIGSTKSZ</code>는 시그널 핸들러 실행에 필요한 최소 크기를 규정한다.
+</dd>
 </dl>
 
-기존 스택을 비할성화 하려면 `ss.ss_flags`를 `SS_DISABLE`로 지정하면 된다. 이 경우 `ss`의 나머지 필드들은 무시된다.
+기존 스택을 비할성화 하려면 `ss.ss_flags`를 `SS_DISABLE`로 지정하면 된다. 이 경우 커널이 `ss.ss_flags`에 있는 다른 플래그와 `ss`의 나머지 필드들을 무시한다.
 
 `old_ss`가 NULL이 아니면 이를 이용해 `sigaltstack()` 호출 전에 적용되어 있던 대체 시그널 스택에 대한 정보를 반환한다. `old_ss.ss_sp` 필드와 `old_ss.ss_size` 필드가 그 스택의 시작 주소와 크기를 돌려준다. `old_ss.ss_flags` 필드가 다음 값들 중 하나를 돌려줄 수 있다.
 
 <dl>
 <dt><code>SS_ONSTACK</code></dt>
-<dd>프로세스가 현재 대체 시그널 스택 상에서 실행 중이다. (참고로 프로세스가 대체 시그널 스택 위에서 실행 중이면 그 스택을 바꾸는 것이 불가능하다.)</dd>
+<dd>
+
+프로세스가 현재 대체 시그널 스택 상에서 실행 중이다. (참고로 프로세스가 대체 시그널 스택 위에서 실행 중이면 그 스택을 바꾸는 것이 불가능하다.)
+</dd>
 
 <dt><code>SS_DISABLE</code></dt>
-<dd>대체 시그널 스택이 현재 비활성화 되어 있다.</dd>
+<dd>
+
+대체 시그널 스택이 현재 비활성화 되어 있다.
+
+또는 프로세스가 현재 <code>SS_AUTODISARM</code> 플래그로 설정한 대체 시그널 스택에서 실행 중이어도 이 값을 반환한다. 이 경우 <tt>[[swapcontext(3)]]</tt>로 시그널 핸들러에서 다른 문맥으로 전환하는 것이 안전하다. 또 <code>sigaltstack()</code>을 다시 호출해서 또 다른 대체 시그널 스택을 설정하는 것도 가능하다.
+</dd>
+
+<dt><code>SS_AUTODISARM</code></dt>
+<dd>
+
+대체 시그널 스택이 위에서 기술한 것처럼 자동 해제하도록 표시되어 있다.
+</dd>
 </dl>
 
 `ss`를 NULL로 지정하고 `old_ss`를 NULL 아닌 값으로 지정하면 변경 없이 현재의 대체 시그널 스택 설정을 얻을 수 있다.
@@ -97,7 +130,9 @@ typedef struct {
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2009, SUSv2, SVr4
+POSIX.1-2001, POSIX.1-2008, SUSv2, SVr4
+
+`SS_AUTODISARM` 플래그는 리눅스 확장이다.
 
 ## NOTES
 
@@ -119,23 +154,36 @@ POSIX.1-2001, POSIX.1-2009, SUSv2, SVr4
 
 ## EXAMPLE
 
-다음 코드 조각이 `sigaltstack()` 사용법을 보여 준다.
+다음 코드 조각은 `sigaltstack()`을 (그리고 <tt>[[sigaction(2)]]</tt>을) 이용해 `SIGSEGV` 시그널 핸들러가 사용할 대체 시그널 스택을 설치하는 것을 보여 준다.
 
 ```c
 stack_t ss;
 
 ss.ss_sp = malloc(SIGSTKSZ);
-if (ss.ss_sp == NULL)
-    /* 오류 처리 */;
+if (ss.ss_sp == NULL) {
+    perror("malloc");
+    exit(EXIT_FAILURE);
+}
+
 ss.ss_size = SIGSTKSZ;
 ss.ss_flags = 0;
 if (sigaltstack(&ss, NULL) == -1)
-    /* 오류 처리 */;
+    perror("sigaltstack");
+    exit(EXIT_FAILURE);
+}
+
+sa.sa_flags = SA_ONSTACK;
+sa.sa_handler = handler();      /* 시그널 핸들러 주소 */
+sigemptyset(&sa.sa_mask);
+if (sigaction(SIGSEGV, &sa, NULL) == -1) {
+    perror("sigaction");
+    exit(EXIT_FAILURE);
+}
 ```
 
 ## BUGS
 
-리눅스 2.4 커널 개발 과정에서 누군가 내용을 혼동하여 커널이 `ss.ss_flags`에서 `SS_ONSTACK`을 받아들이도록 했다. 이렇게 했을 때의 동작 방식은 `ss_flags`가 0일 때와 같다. 다른 구현들에서, 그리고 POSIX.1에 따르면 `SS_ONSTACK`은 `old_ss.ss_flags`에서 알려주는 플래그로만 등장한다. `ss.ss_flags`에서 이 플래그를 지정할 필요가 전혀 없다. (그리고 사실 그렇게 하면 이식성이 떨어진다. 어떤 구현들에서는 `ss.ss_flags`에 `SS_ONSTACK`을 지정하면 오류를 뱉기 때문이다.)
+리눅스 2.2 이전에서 `ss.sa_flags`에 지정할 수 있는 유일한 플래그는 `SS_DISABLE`이었다. 리눅스 2.4 커널 릴리스까지 과정에서 누군가 내용을 혼동하여 커널이 `ss.ss_flags`에서 `SS_ONSTACK`을 받아들이도록 했다. 이렇게 했을 때의 동작 방식은 `ss_flags`가 0일 때와 같다. 다른 구현들에서, 그리고 POSIX.1에 따르면 `SS_ONSTACK`은 `old_ss.ss_flags`에서 알려주는 플래그로만 등장한다. `ss.ss_flags`에서 이 플래그를 지정할 필요가 전혀 없다. (그리고 사실 그렇게 하면 이식성이 떨어진다. 어떤 구현들에서는 `ss.ss_flags`에 `SS_ONSTACK`을 지정하면 오류를 뱉기 때문이다.)
 
 ## SEE ALSO
 
@@ -143,4 +191,4 @@ if (sigaltstack(&ss, NULL) == -1)
 
 ----
 
-2017-09-15
+2017-11-08
