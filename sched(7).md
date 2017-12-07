@@ -127,7 +127,7 @@ sched_runtime <= sched_deadline <= sched_period
 
 `SCHED_DEADLINE` 정책에 스레드를 승인할 때 보장하는 것들을 만족시키기 위해 `SCHED_DEADLINE` 스레드가 시스템에서 가장 높은 우선순위의 (사용자가 제어 가능한) 스레드이다. 어떤 `SCHED_DEADLINE` 스레드가 실행 가능하면 다른 정책으로 스케줄 된 어떤 스레드도 선점하게 된다.
 
-`SCHED_DEADLINE` 정책으로 스케줄 된 스레드의 <tt>[[fork(2)]]</tt> 호출은 포크 시 초기화 플래그(아래 참고)를 설정해 두지 않았으면 `EAGAIN` 오류로 실패하게 된다.
+`SCHED_DEADLINE` 정책으로 스케줄 된 스레드의 <tt>[[fork(2)]]</tt> 호출은 포크 시 초기화 플래그(아래 참고)를 설정해 두지 않았으면 `EAGAIN` 오류로 실패한다.
 
 `SCHED_DEADLINE` 스레드가 <tt>[[sched_yield(2)]]</tt>를 호출하면 현재 작업을 내놓고 새 주기가 시작되기를 기다린다.
 
