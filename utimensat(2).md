@@ -168,7 +168,7 @@ glibc 2.6에서 `futimens()` 지원이 처음 등장했다.
 utimensat(fd, NULL, times, 0);
 ```
 
-참고로 glibc의 `utimensat()`에서는 `file` 값으로 NULL을 주는 것을 허용하지 않는다. 이런 경우에 래퍼 함수가 오류 `EINVAL`을 반환한다.
+참고로 glibc의 `utimensat()`에서는 `file` 값으로 NULL을 주는 것을 허용하지 않는다. 이 경우 래퍼 함수가 오류 `EINVAL`을 반환한다.
 
 ## BUGS
 
