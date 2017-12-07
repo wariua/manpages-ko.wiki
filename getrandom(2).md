@@ -7,7 +7,7 @@ getrandom - 일련의 난수 바이트 얻기
 ```c
 #include <sys/random.h>
 
-ssize getrandom(void *buf, size_t buflen, unsigned int flags);
+ssize_t getrandom(void *buf, size_t buflen, unsigned int flags);
 ```
 
 ## DESCRIPTION
@@ -47,6 +47,8 @@ ssize getrandom(void *buf, size_t buflen, unsigned int flags);
 <dd>호출이 시그널 핸들러에 의해 중단되었다. <tt>[[signal(7)]]</tt> 맨페이지에서 <code>SA_RESTART</code> 플래그가 있거나 없을 때 "느린" 장치에 대한 <code>read(2)</code> 호출 중단을 어떻게 처리하는지에 대한 설명을 보라.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>flags</code>에 유효하지 않은 플래그를 지정했다.</dd>
+<dt><code>ENOSYS</code></dt>
+<dd><code>getrandom()</code>의 glibc 래퍼 함수에서 기반 커널이 이 시스템 호출을 구현하고 있지 않다고 판단했다.</dd>
 </dl>
 
 ## VERSIONS
@@ -75,7 +77,7 @@ ssize getrandom(void *buf, size_t buflen, unsigned int flags);
 
 `urandom` 원천으로부터 읽어들일 때 (`GRND_RANDOM`이 설정되어 있지 않을 때) `getrandom()`은 (`GRND_NONBLOCK` 플래그를 지정하지 않았다면) 엔트로피 풀이 초기화 될 때까지 블록 하게 된다. 많은 수의 (256 넘는) 바이트를 읽도록 요청하면 그 바이트들을 생성하여 커널 메모리에서 `buf`로 복사할 때까지 `getrandom()`이 블록 하게 된다. `random` 원천으로부터 읽어들일 때 (`GRND_RANDOM`이 설정되어 있을 때) `getrandom()`은 (`GRND_NONBLOCK` 플래그를 지정하지 않았다면) 사용 가능한 난수 바이트가 있게 될 때까지 블록 하게 된다.
 
-`urandom` 원천으로부터 읽고 있는 동안 블록 된 `getrandom()` 호출이 시그널 핸들러에 의해 중단되었을 때의 동작 방식은 엔트로피 버퍼의 최초 상태와 요청 크기인 `buflen`에 따라 달라진다. 아직 엔트로피가 초기화 되지 않았으면 `EINTR` 오류로 호출이 실패하게 된다. 엔트로피 풀이 초기화 되었으며 요청 크기가 크면 (`buflen` > 256) 호출이 일부만 채워진 버퍼를 반환하며 성공하거나 `EINTR` 오류로 실패한다. 엔트로피 풀이 초기화 되었으며 요청 크기가 작으면 (`buflen` <= 256) `getrandom()`이 `EINTR`로 실패하지 않게 된다. 요청 받은 만큼의 바이트를 모두 반환하게 된다.
+`urandom` 원천으로부터 읽고 있는 동안 블록 된 `getrandom()` 호출이 시그널 핸들러에 의해 중단되었을 때의 동작 방식은 엔트로피 버퍼의 최초 상태와 요청 크기인 `buflen`에 따라 달라진다. 아직 엔트로피가 초기화 되지 않았으면 `EINTR` 오류로 호출이 실패한다. 엔트로피 풀이 초기화 되었으며 요청 크기가 크면 (`buflen` > 256) 호출이 일부만 채워진 버퍼를 반환하며 성공하거나 `EINTR` 오류로 실패한다. 엔트로피 풀이 초기화 되었으며 요청 크기가 작으면 (`buflen` <= 256) `getrandom()`이 `EINTR`로 실패하지 않게 된다. 요청 받은 만큼의 바이트를 모두 반환하게 된다.
 
 `random` 원천으로부터 읽고 있는 중에 임의 크기의 블로킹 요청이 시그널 핸들러에 의해 중단될 수 있다. (호출이 `EINTR` 오류로 실패한다.)
 
