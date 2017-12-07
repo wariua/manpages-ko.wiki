@@ -34,7 +34,14 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
  </dl>
 </dd>
 <dt><code>ffsl()</code>, <code>ffsll()</code>:</dt>
-<dd><code>_GNU_SOURCE</code></dd>
+<dd>
+ <dl>
+ <dt>glibc 2.27부터:</dt>
+ <dd><code>_DEFAULT_SOURCE</code></dd>
+ <dt>glibc 2.27 전:</dt>
+ <dd><code>_GNU_SOURCE</code></dd>
+ </dl>
+</dd>
 </dl>
 
 ## DESCRIPTION
