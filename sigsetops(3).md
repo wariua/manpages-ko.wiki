@@ -29,15 +29,15 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 이 함수들을 이용해 POSIX 시그널 집합을 조작할 수 있다.
 
-`sigemptyset()`은 `set`으로 준 시그널 집합을 모든 시그널이 빠진 빈 집합으로 초기화 한다.
+`sigemptyset()`은 `set`으로 준 시그널 집합을 시그널이 모두 빠진 빈 집합으로 초기화 한다.
 
-`sigfillset()`은 `set`을 모든 시그널을 포함하는 가득 찬 집합으로 초기화 한다.
+`sigfillset()`은 `set`을 모든 시그널을 포함한 가득 찬 집합으로 초기화 한다.
 
-`sigaddset()`과 `sigdelset()`은 각각 `set`에 시그널 `signum`을 더하거나 뺀다.
+`sigaddset()`과 `sigdelset()`은 `set`에 시그널 `signum`을 더하고 뺀다.
 
 `sigismember()`는 `signum`이 `set`에 속하는지 검사한다.
 
-`sigset_t` 타입 객체를 함수 `sigaddset()`, `sigdelset()`, `sigismember()`나 아래 기술하는 추가적인 glibc 함수들(`sigisemptyset()`, `sigandset()`, `sigorset()`)로 전달하기 전에 `sigemptyset()` 내지 `sigfillset()` 호출로 초기화 해야 한다. 그렇게 하지 않은 경우 결과는 규정되어 있지 않다.
+`sigset_t` 타입 객체를 함수 `sigaddset()`, `sigdelset()`, `sigismember()`나 아래 기술하는 추가 glibc 함수들(`sigisemptyset()`, `sigandset()`, `sigorset()`)로 전달하기 전에 `sigemptyset()`이나 `sigfillset()` 호출로 초기화 해야 한다. 그러지 않은 경우 결과는 규정되어 있지 않다.
 
 ## RETURN VALUE
 
@@ -86,7 +86,7 @@ int sigandset(sigset_t *dest, const sigset_t *left,
 
 `sigorset()`은 집합 `left`와 `right`의 합집합을 `dest`에 집어넣는다. `sigandset()`은 집합 `left`와 `right`의 교집합을 `dest`에 집어넣는다. 두 함수 모두 성공 시 0을 반환하고 실패 시 -1을 반환한다.
 
-이 함수들은 비표준이며 (다른 몇몇 시스템에서 비슷한 함수들을 제공함) 이식 가능한 응용에서는 사용을 피해야 한다.
+이 함수들은 비표준이며 (몇몇 다른 시스템에서 비슷한 함수들을 제공함) 이식 가능한 응용에서는 사용을 피해야 한다.
 
 ## SEE ALSO
 
