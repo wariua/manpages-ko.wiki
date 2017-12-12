@@ -66,13 +66,13 @@
 * [[pthread_setname_np(3)]]
 * [[pthread_getcpuclockid(3)]]
 * [[pthread_barrier_wait(p)]], [[pthread_barrier_destroy(p)]], [[pthread_barrierattr_getpshared(p)]], [[pthread_barrierattr_destroy(p)]]
-* [[membarrier(2)]]
 * [[pthread_cond_timedwait(p)]], [[pthread_cond_signal(p)]], [[pthread_cond_broadcast(p)]], [[pthread_cond_destroy(p)]], [[pthread_condattr_getclock(p)]], [[pthread_condattr_getpshared(p)]], [[pthread_condattr_destroy(p)]]
 * [[pthread_spin_lock(p)]], [[pthread_spin_destroy(p)]]
 * [[pthread_mutex_lock(p)]], [[pthread_mutex_timedlock(p)]], [[pthread_mutex_getprioceiling(p)]], [[pthread_mutex_consistent(3)]], [[pthread_mutex_destroy(p)]], [[pthread_mutexattr_init(p)]], [[pthread_mutexattr_init(3)]], [[pthread_mutexattr_getprotocol(p)]], [[pthread_mutexattr_getpshared(p)]], [[pthread_mutexattr_gettype(p)]], [[pthread_mutexattr_setprioceiling(p)]], [[pthread_mutexattr_setrobust(3)]], [[pthread_mutexattr_destroy(p)]]
 * [[pthread_rwlock_rdlock(p)]], [[pthread_rwlock_timedrdlock(p)]], [[pthread_rwlock_timedwrlock(p)]], [[pthread_rwlock_trywrlock(p)]], [[pthread_rwlock_destroy(p)]], [[pthread_rwlockattr_getpshared(p)]], [[pthread_rwlockattr_setkind_np(3)]], [[pthread_rwlockattr_destroy(p)]]
 * [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_setaffinity_np(3)]], [[pthread_yield(3)]]
 * [[gettid(2)]], [[tkill(2)]]
+* [[membarrier(2)]]
 
 ## 프로세스 간 통신
 
