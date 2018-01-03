@@ -37,8 +37,8 @@ long syscall(long number, ...);
 ```c
 syscall(SYS_readahead, fd, 0,
         (unsigned int) (offset & 0xFFFFFFFF),
-	(unsigned int) (offset >> 32),
-	count);
+        (unsigned int) (offset >> 32),
+        count);
 ```
 
 `offset` 인자가 64비트이고 첫 번째 인자(`fd`)를 `r0`로 전달하므로 호출자가 64비트 값을 직접 쪼개고 정렬해서 `r2`/`r3` 레지스터 쌍으로 전달되게 해야 한다. 즉 `r1`에 더미 값을 넣는다 (두 번째 인자 0). 쪼개기가 (플랫폼에 대한 C ABI에 따른) 엔디안 규약을 따르도록 하는 데에도 주의를 기울여야 한다.
