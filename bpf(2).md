@@ -607,7 +607,7 @@ eBPF JIT 컴파일러는 현재 x86-64, arm64, s390 아키텍처에서 사용 �
 
 ## SEE ALSO
 
-`seccomp(2)`, <tt>[[socket(7)]]</tt>, `tc(8)`, `tc-bpf(8)`
+<tt>[[seccomp(2)]]</tt>, <tt>[[socket(7)]]</tt>, `tc(8)`, `tc-bpf(8)`
 
 커널 소스 파일 `Documentation/networking/filter.txt`에서 전통적 BPF와 확장 BPF 모두를 설명한다.
 
