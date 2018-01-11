@@ -50,8 +50,9 @@
 * [[getloadavg(3)]]
 * [[acct(2)]], [[acct(5)]]
 * [[sched(7)]], [[sched_setattr(2)]], [[sched_setscheduler(2)]], [[sched_setparam(2)]], [[nice(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[getpriority(2)]], [[sched_yield(2)]]
-* [[getrlimit(2)]], [[getrusage(2)]], [[times(2)]], [[clock(3)]], [[prctl(2)]]
+* [[getrlimit(2)]], [[getrusage(2)]], [[times(2)]], [[clock(3)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[CPU_SET(3)]], [[get_nprocs(3)]], [[sched_setaffinity(2)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
+* [[prctl(2)]], [[seccomp(2)]]
 * [[personality(2)]]
 
 ## 스레드
