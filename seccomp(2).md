@@ -199,7 +199,7 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 
 추적자에서 시스템 호출 번호를 -1로 바꿔서 그 시스템 호출을 건너뛸 수 있다. 또는 추적자에서 시스템 호출을 유효한 시스템 호출 번호로 바꿔서 요청된 시스템 호출을 바꿀 수 있다. 시스템 호출 건너뛰기를 하는 경우 추적자가 반환 값 레지스터에 넣은 값을 그 시스템 호출이 반환한 것처럼 보이게 된다.
 
-커널 4.8 전에서, 추적자에게 알림을 준 후에는 seccomp 검사를 다시 실행하지 않는다. (따라서 이전 커널에서는 seccomp 기반 샌드박스가 <tt>[[ptrace(2)]]</tt> 사용을, 설령 다른 샌드박스 된 프로세스로부터라 해도, <strong>절대</strong> 허용해서는 안 된다. 극히 조심하지 않으면 ptrace 사용 프로세스가 이 메커니즘을 이용해 seccomp 샌드박스에서 탈줄할 수 있다.)
+커널 4.8 전에서, 추적자에게 알림을 준 후에는 seccomp 검사를 다시 실행하지 않는다. (따라서 이전 커널에서 seccomp 기반 샌드박스에서는 극히 주의하지 않는 한 <tt>[[ptrace(2)]]</tt> 사용을, 설령 다른 샌드박스 된 프로세스에서라 해도, <strong>절대</strong> 허용해서는 안 된다. ptrace 사용 프로세스가 이 메커니즘을 이용해 seccomp 샌드박스에서 탈줄할 수 있다.)
 </dd>
 
 <dt><code>SECCOMP_RET_LOG</code> (리눅스 4.14부터)</dt>
@@ -231,11 +231,11 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 <dt><code>actions_logged</code> (리눅스 4.14부터)</dt>
 <dd>
 
-로그 기록이 허용된 seccomp 필터 반환 행위들의 읽기-쓰기 순서 목록이다. 파일에 쓸 때 순서를 지킬 필요가 없으며, 그래도 파일을 읽을 때는 <code>actions_avail</code> 파일과 같은 방식의 순서가 된다.
+로그 기록이 허용되는 seccomp 필터 반환 행위들의 읽기-쓰기 순서 목록이다. 파일에 쓸 때 순서를 지킬 필요가 없으며, 그래도 파일을 읽을 때는 <code>actions_avail</code> 파일과 같은 방식의 순서가 된다.
 
-어떤 태스크를 감사(audit)하도록 감사 서브시스템이 구성되어 있을 때 <code>actions_logged</code> 값이 특정 필터 반환 행위들이 기록되는 걸 막는 건 아니라는 점에 유의해야 한다. <code>actions_logged</code> 파일에 행위가 없는 경우 그 태스크에 대한 행위를 감사할지 여부에 대한 최종 결정은 감사 서브시스템이 <code>SECCOMP_RET_ALLOW</code> 외의 모든 필터 반환 행위들에 대해 어떻게 할지 내리는 판단에 달려 있다.
+어떤 태스크를 감사(audit)하도록 감사 서브시스템이 구성되어 있을 때 <code>actions_logged</code> 값이 특정 필터 반환 행위들이 기록되는 것을 막지 않는다는 점에 유의해야 한다. <code>actions_logged</code> 파일에 행위가 없는 경우 그 태스크에 대한 행위를 감사할지 여부에 대한 최종 결정은 감사 서브시스템이 <code>SECCOMP_RET_ALLOW</code> 외 모든 필터 반환 행위들에 대해 어떻게 할지 내리는 판단에 달려 있다.
 
-<code>actions_logged</code> 파일에서 문자열 "allow"는 받아들이지 않는다. <code>SECCOMP_RET_ALLOW</code> 행위를 기록하는 것은 가능하지 않기 때문이다. 파일에 "allow"를 쓰려고 하면 <code>EINVAL</code> 오류로 실패한다.
+<code>actions_logged</code> 파일에서 문자열 "allow"는 받아들이지 않는다. <code>SECCOMP_RET_ALLOW</code> 행위를 기록하는 것은 불가능하기 때문이다. 파일에 "allow"를 쓰려고 하면 <code>EINVAL</code> 오류로 실패한다.
 </dd>
 </dl>
 
