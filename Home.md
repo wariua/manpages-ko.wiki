@@ -102,6 +102,8 @@
 * [[packet(7)]], [[raw(7)]], [[pcap_filter(7)]]
 * [[netlink(7)]], [[rtnetlink(7)]], [[sock_diag(7)]]
 * [[getifaddrs(3)]], [[netdevice(7)]]
+* [[ip-netns(8)]]
+* [[tc-netem(8)]], [[tc-bpf(8)]]
 * [[uri(7)]]
 * [[ntop(1)]]
 
