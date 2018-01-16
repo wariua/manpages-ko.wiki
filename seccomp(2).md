@@ -18,7 +18,7 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 
 `seccomp()` 시스템 호출은 호출 프로세스의 안전 컴퓨팅(Secure Computing; seccomp) 상태를 조작한다.
 
-현재 리눅스는 다음 `operations` 값들을 지원한다.
+현재 리눅스는 다음 `operation` 값들을 지원한다.
 
 <dl>
 <dt><code>SECCOMP_SET_MODE_STRICT</code></dt>
