@@ -42,9 +42,9 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
 <dt><code>SECCOMP_SET_MODE_FILTER</code></dt>
 <dd>
 
-<code>args</code>를 통해 전달하는 버클리 패킷 필터(BPF)에 대한 포인터가 허용 시스템 호출을 규정한다. 이 인자는 <code>struct sock_fprog</code>에 대한 포인터이다. 임의의 시스템 호출 및 시스템 호출 인자를 걸러내도록 설계할 수 있다. 필터가 유효하지 않으면 <code>seccomp()</code>가 실패하며 <code>errno</code>로 <code>EINVAL</code>을 반환한다.
+<code>args</code>를 통해 전달하는 버클리 패킷 필터(BPF) 포인터가 허용 시스템 호출을 규정한다. 이 인자는 <code>struct sock_fprog</code>에 대한 포인터이다. 임의의 시스템 호출 및 시스템 호출 인자를 걸러내도록 설계할 수 있다. 필터가 유효하지 않으면 <code>seccomp()</code>가 실패하며 <code>errno</code>로 <code>EINVAL</code>을 반환한다.
 
-필터에서 <tt>[[fork(2)]]</tt>나 <tt>[[clone(2)]]</tt>을 허용하는 경우 자식 프로세스들은 부모와 같은 시스템 호출 필터로 제약을 받게 된다. <tt>[[execve(2)]]</tt>가 허용되는 경우 <tt>[[execve(2)]]</tt> 호출을 거치면서 기존 필터가 보존된다.
+필터에서 <tt>[[fork(2)]]</tt>나 <tt>[[clone(2)]]</tt>을 허용하는 경우 자식 프로세스들은 부모와 같은 시스템 호출 필터의 제약을 받게 된다. <tt>[[execve(2)]]</tt>가 허용되는 경우 <tt>[[execve(2)]]</tt> 호출을 거치면서 기존 필터가 보존된다.
 
 <code>SECCOMP_SET_MODE_FILTER</code> 연산을 사용하기 위해선 호출자가 자기 네임스페이스에서 <code>CAP_SYS_ADMIN</code> 역능을 가지고 있어야 한다. 아니면 스레드에 이미 <code>no_new_privs</code> 비트가 설정되어 있어야 하는데, 스레드 선조가 그 비트를 이미 설정하지 않았다면 스레드에서 다음 호출을 해야 한다.
 
@@ -52,9 +52,9 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
 prctl(PR_SET_NO_NEW_PRIVS, 1);
 ```
 
-그렇지 않으면 <code>SECCOMP_SET_MODE_FILTER</code> 연산이 실패하며 <code>errno</code>로 <code>EACCES</code>를 반환한다. 이 요구 사항은 비특권 프로세스가 악의적 필터를 적용한 후 <tt>[[execve(2)]]</tt>를 이용해 set-user-ID 내지 기타 특권 프로그램을 호출해서 그 프로그램을 탈취할 가능성을 막는다. (예를 들어 <tt>[[setuid(2)]]</tt>로 호출자의 사용자 ID를 0 아닌 값으로 설정하려는 시도를 악의적 필터가 실제 시스템 호출 실행 없이 0을 반환하게 만들 수 있을 것이다. 그래서 어떤 환경에서는 프로그램을 속여서 수퍼유저 특권을 유지하게 하고 위험한 동작을 하게 유도하는 것이 가능할 수도 있다.)
+그렇지 않으면 <code>SECCOMP_SET_MODE_FILTER</code> 연산이 실패하며 <code>errno</code>로 <code>EACCES</code>를 반환한다. 이 요구 사항은 비특권 프로세스가 악의적 필터를 적용한 후 <tt>[[execve(2)]]</tt>를 이용해 set-user-ID 내지 기타 특권 프로그램을 호출해서 그 프로그램을 탈취할 가능성을 막는다. (예를 들어 <tt>[[setuid(2)]]</tt>로 호출자의 사용자 ID를 0 아닌 값으로 설정하려는 시도를 악의적 필터가 실제 시스템 호출 실행 없이 0을 반환하게 만들 수 있을 것이다. 그래서 어떤 환경에서 프로그램을 속여서 수퍼유저 특권을 유지하게 하고 위험한 동작을 유도하는 것이 가능할 수도 있다.)
 
-연계 필터에서 <tt>[[prctl(2)]]</tt>이나 <code>seccomp()</code>를 허용하는 경우 필터를 더 추가할 수도 있다. 평가 시간이 늘어나겠지만 이를 통해 스레드 실행 중에 공격 면적을 더 줄일 수 있다.
+붙인 필터에서 <tt>[[prctl(2)]]</tt>이나 <code>seccomp()</code>를 허용하는 경우 필터를 더 추가할 수도 있다. 평가 시간이 늘어나겠지만 이를 통해 스레드 실행 중에 공격 면적을 더 줄일 수 있다.
 
 <code>SECCOMP_SET_MODE_FILTER</code> 연산은 커널 구성에 <code>CONFIG_SECCOMP_FILTER</code>가 켜져 있는 경우에만 사용 가능하다.
 
@@ -70,7 +70,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
  <dt><code>SECCOMP_FILTER_FLAG_TSYNC</code></dt>
  <dd>
 
-새 필터를 추가할 때 호출 프로세스의 다른 스레드 모두를 같은 seccomp 필터 트리로 동기화시킨다. "필터 트리"란 스레드에 연계된 필터들의 순서 목록이다. (동일한 필터를 각기 <code>seccomp()</code> 호출로 붙인 결과는 이 관점에서 서로 다른 필터이다.)
+새 필터를 추가할 때 호출 프로세스의 다른 스레드 모두를 같은 seccomp 필터 트리로 동기화시킨다. "필터 트리"란 스레드에 붙인 필터들의 순서 있는 목록이다. (동일한 필터를 각기 <code>seccomp()</code> 호출로 붙인 결과는 이 관점에서 서로 다른 필터이다.)
 
 한 스레드라도 같은 필터 트리로 동기화할 수 없으면 호출이 새 seccomp 필터를 붙이지 않고 실패하며 동기화할 수 없는 첫 번째 스레드의 ID를 반환한다. 동일 프로세스의 다른 스레드가 <code>SECCOMP_MODE_STRICT</code> 모드이거나 자체적으로 새 seccomp 필터를 붙여서 호출 스레드의 필터 트리에서 벗어나 있는 경우에 동기화가 실패하게 된다.
  </dd>
@@ -225,13 +225,13 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 <dt><code>actions_avail</code> (리눅스 4.14부터)</dt>
 <dd>
 
-seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 목록이다. 왼쪽에서 오른쪽으로의 순서가 우선도가 내려가는 순서이다. 커널이 지원하는 seccomp 필터 반환 행위들의 집합을 나타낸다.
+seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 있는 목록이다. 왼쪽에서 오른쪽으로의 순서가 우선도가 내려가는 순서이다. 커널이 지원하는 seccomp 필터 반환 행위들의 집합을 나타낸다.
 </dd>
 
 <dt><code>actions_logged</code> (리눅스 4.14부터)</dt>
 <dd>
 
-로그 기록이 허용되는 seccomp 필터 반환 행위들의 읽기-쓰기 순서 목록이다. 파일에 쓸 때 순서를 지킬 필요가 없으며, 그래도 파일을 읽을 때는 <code>actions_avail</code> 파일과 같은 방식의 순서가 된다.
+로그 기록이 허용되는 seccomp 필터 반환 행위들의 읽기-쓰기 순서 있는 목록이다. 파일에 쓸 때 순서를 지킬 필요가 없으며, 그래도 파일을 읽을 때는 <code>actions_avail</code> 파일과 같은 방식의 순서가 된다.
 
 어떤 태스크를 감사(audit)하도록 감사 서브시스템이 구성되어 있을 때 <code>actions_logged</code> 값이 특정 필터 반환 행위들이 기록되는 것을 막지 않는다는 점에 유의해야 한다. <code>actions_logged</code> 파일에 행위가 없는 경우 그 태스크에 대한 행위를 감사할지 여부에 대한 최종 결정은 감사 서브시스템이 <code>SECCOMP_RET_ALLOW</code> 외 모든 필터 반환 행위들에 대해 어떻게 할지 내리는 판단에 달려 있다.
 
@@ -279,7 +279,7 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 <dt><code>ENOMEM</code></dt>
 <dd>메모리 부족.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>호출 스레드에 연계된 필터 프로그램들의 총 길이가 <code>MAX_INSNS_PER_PATH</code>(32768)개 인스트럭션을 넘게 된다. 참고로 이 제한을 계산할 때 기존 필터 프로그램 각각에는 4개 인스트럭션씩 오버헤드를 더한다.</dd>
+<dd>호출 스레드에 붙인 필터 프로그램들의 총 길이가 <code>MAX_INSNS_PER_PATH</code>(32768)개 인스트럭션을 넘게 된다. 참고로 이 제한을 계산할 때 기존 필터 프로그램 각각에는 4개 인스트럭션씩 오버헤드를 더한다.</dd>
 <dt><code>EOPNOTSUPP</code></dt>
 <dd><code>operation</code>이 <code>SECCOMP_GET_ACTION_AVAIL</code>인데 커널이 <code>args</code>로 지정한 필터 반환 행위를 지원하지 않는다.</dd>
 <dt><code>ESRCH</code></dt>
