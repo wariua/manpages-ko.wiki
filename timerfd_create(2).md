@@ -52,7 +52,7 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 <dd>새로운 파일 디스크립터에 <code>O_NONBLOCK</code> 파일 상태 플래그를 설정한다. 이 플래그를 사용하면 같은 결과를 얻기 위해 <tt>[[fcntl(2)]]</tt>을 추가 호출하는 것을 피할 수 있다.</dd>
 
 <dt><code>TFD_CLOEXEC</code></dt>
-<dd>새로운 파일 디스크립터에 exec에서 닫기 플래그(<code>FD_CLOEXEC</code>)를 설정한다. 이게 유용할 수 있는 이유에 대해선 <code>open(2)</code>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
+<dd>새로운 파일 디스크립터에 'exec에서 닫기' 플래그(<code>FD_CLOEXEC</code>)를 설정한다. 이게 유용할 수 있는 이유에 대해선 <code>open(2)</code>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 </dl>
 
 리눅스 버전 2.6.26까지에서는 `flags`를 0으로 지정해야 한다.
