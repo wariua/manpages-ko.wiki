@@ -24,9 +24,9 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 <dt><code>SECCOMP_SET_MODE_STRICT</code></dt>
 <dd>
 
-호출 스레드에게 허용되는 시스템 호출이 <code>read(2)</code>, <code>write(2)</code>, <tt>[[_exit(2)]]</tt> (<tt>[[exit_group(2)]]</tt>은 제외), <tt>[[sigreturn(2)]]</tt>뿐이다. 다른 시스템 호출은 <code>SIGKILL</code> 시그널 전달을 일으킨다. 엄격한 안전 컴퓨팅 모드는 파이프나 소켓 등을 읽어서 얻은 비신뢰 바이트 코드를 실행해야 하는 계산 위주 응용에 유용하다.
+호출 스레드에게 허용되는 시스템 호출이 <code>read(2)</code>, <code>write(2)</code>, <tt>[[_exit(2)]]</tt> (<tt>[[exit_group(2)]]</tt>은 안 됨), <tt>[[sigreturn(2)]]</tt>뿐이다. 다른 시스템 호출은 <code>SIGKILL</code> 시그널 전달을 일으킨다. 엄격한 안전 컴퓨팅 모드는 파이프나 소켓 등을 읽어서 얻은 비신뢰 바이트 코드를 실행해야 하는 계산 위주 응용에 유용하다.
 
-참고로 호출 스레드가 더 이상 <tt>[[sigprocmask(2)]]</tt>를 호출할 수 없기는 하지만 <tt>[[sigreturn(2)]]</tt>을 이용해 <code>SIGKILL</code>과 <code>SIGSTOP</code>을 제외한 모든 시그널들을 차단할 수 있다. 따라서 (예를 들어) 프로세스의 실행 시간을 제약하는 데 <code>alarm(2)</code>으로는 충분치 않다. 확실하게 프로세스를 끝내려면 대신 <code>SIGKILL</code>을 사용해야 한다. <tt>[[timer_create(2)]]</tt>을 <code>SIGEV_SIGNAL</code>로 하고 <code>sigev_signo</code>를 <code>SIGKILL</code>로 설정해서 사용하거나 <tt>[[setrlimit(2)]]</tt>를 이용해 <code>RLIMIT_CPU</code>에 경성 제한을 설정하면 된다.
+참고로 호출 스레드에서 더 이상 <tt>[[sigprocmask(2)]]</tt>를 호출할 수 없기는 하지만 <tt>[[sigreturn(2)]]</tt>을 이용해 <code>SIGKILL</code>과 <code>SIGSTOP</code>을 제외한 모든 시그널들을 차단할 수 있다. 따라서 (예를 들어) 프로세스의 실행 시간을 제약하는 데 <code>alarm(2)</code>으로는 충분치 않다. 확실하게 프로세스를 끝내려면 대신 <code>SIGKILL</code>을 사용해야 한다. <tt>[[timer_create(2)]]</tt>을 <code>SIGEV_SIGNAL</code>로 하고 <code>sigev_signo</code>를 <code>SIGKILL</code>로 설정해서 사용하거나 <tt>[[setrlimit(2)]]</tt>를 이용해 <code>RLIMIT_CPU</code>에 경성 제한을 설정하면 된다.
 
 이 연산은 커널 구성에 <code>CONFIG_SECCOMP</code>가 켜져 있는 경우에만 사용 가능하다.
 
@@ -42,7 +42,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
 <dt><code>SECCOMP_SET_MODE_FILTER</code></dt>
 <dd>
 
-허용되는 시스템 호출을 <code>args</code>를 통해 전달하는 버클리 패킷 필터(BPF)에 대한 포인터로 규정한다. 이 인자는 <code>struct sock_fprog</code>에 대한 포인터이다. 임의의 시스템 호출 및 시스템 호출 인자를 걸러내도록 설계할 수 있다. 필터가 유효하지 않으면 <code>seccomp()</code>가 실패하며 <code>errno</code>로 <code>EINVAL</code>을 반환한다.
+<code>args</code>를 통해 전달하는 버클리 패킷 필터(BPF)에 대한 포인터가 허용 시스템 호출을 규정한다. 이 인자는 <code>struct sock_fprog</code>에 대한 포인터이다. 임의의 시스템 호출 및 시스템 호출 인자를 걸러내도록 설계할 수 있다. 필터가 유효하지 않으면 <code>seccomp()</code>가 실패하며 <code>errno</code>로 <code>EINVAL</code>을 반환한다.
 
 필터에서 <tt>[[fork(2)]]</tt>나 <tt>[[clone(2)]]</tt>을 허용하는 경우 자식 프로세스들은 부모와 같은 시스템 호출 필터로 제약을 받게 된다. <tt>[[execve(2)]]</tt>가 허용되는 경우 <tt>[execve(2)]]</tt> 호출을 거치면서 기존 필터가 보존된다.
 
