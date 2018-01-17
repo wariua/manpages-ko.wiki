@@ -405,7 +405,7 @@ unsigned long long load_half(void *skb, unsigned long long off)
 eBPF/cBPF JIT 컴파일러를 켠 경우에 결과로 나오는 명령 코드 이미지의 디버그 출력을 커널 로그로 찍도록 할 수도 있으며 `dmesg(1)`을 통해 이를 읽을 수 있다.
 
 ```sh
-echo 2 > /proc/sys/net/core/bpf_jit_enable`
+echo 2 > /proc/sys/net/core/bpf_jit_enable
 ```
 
 리눅스 커널 소스 트리의 `tools/net/`에는 `bpf_jit_disasm`이라는 작은 헬퍼 프로그램이 있다. 커널 로그에서 명령 코드 이미지 덤프를 읽어서 역어셈블 결과를 찍어 준다.
