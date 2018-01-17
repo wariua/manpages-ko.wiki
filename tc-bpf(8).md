@@ -6,11 +6,11 @@ BPF - 입력/출력 큐 규제를 위한 BPF 프로그램식 분류자 및 행�
 
 eBPF 분류자(필터) 또는 행위:
 ```
-tc filter ... bpf [ object-file OBJ_FILE ] [section CLS_NAME ] [ export UDS_FILE ]
-  [ verbose ] [ skip_hw | skip_sw ] [ police POLICE_SPEC ] [action ACTION_SPEC ]
-  [ classid CLASSID]
-tc action ... bpf [ object-file OBJ_FILE ] [ section CLS_NAME ] [ export UDS_FILE ]
-  [ verbose ]
+tc filter ... bpf [ object-file OBJ_FILE ] [ section CLS_NAME ]
+  [ export UDS_FILE ] [ verbose ] [ skip_hw | skip_sw ] [ police POLICE_SPEC ]
+  [ action ACTION_SPEC ] [ classid CLASSID ]
+tc action ... bpf [ object-file OBJ_FILE ] [ section CLS_NAME ]
+  [ export UDS_FILE ] [ verbose ]
 ```
 
 cBPF 분류자(필터) 또는 행위:
