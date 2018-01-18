@@ -367,7 +367,7 @@ char __license[] __section("license") = "GPL";
 /* 기타 헬퍼 매크로 */
 #define __section(x) __attribute__((section(x), used))
 #define offsetof(x, y) __builtin_offsetof(x, y)
-#define likely(x) __bulitin_expect(!!(x), 1)
+#define likely(x) __builtin_expect(!!(x), 1)
 #define unlikely(x) __builtin_expect(!!(x), 0)
 
 /* 사용 맵 구조 */
