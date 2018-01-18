@@ -116,18 +116,16 @@ $ ip netns del net0
 
 ## EXAMPLES
 
-`ip netns list`
+<dl>
+<dt>`ip netns list`</dt>
+<dd>현재의 기명 네트워크 네임스페이스 목록 보기</dd>
 
-현재의 기명 네트워크 네임스페이스 목록 보기
+<dt>`ip netns add vpn`</dt>
+<dd>네트워크 네임스페이스 생성하고 이름을 vpn으로 하기</dd>
 
-`ip netns add vpn`
-
-네트워크 네임스페이스 생성하고 이름을 vpn으로 하기
-
-`ip netns exec vpn ip link set lo up`
-
-vpn 네트워크 네임스페이스에서 루프백 인터페이스 올리기
-
+<dt>`ip netns exec vpn ip link set lo up`</dt>
+<dd>vpn 네트워크 네임스페이스에서 루프백 인터페이스 올리기</dd>
+</dl>
 
 ## SEE ALSO
 
