@@ -510,7 +510,7 @@ bpf_asm foobar > /var/bpf/tcp-syn
 tc filter add dev em1 parent 1: bpf bytecode-file /var/bpf/tcp-sync flowid 1:1
 ```
 
-BPF 분류자를 위해 리눅스 커널에서는 `tools/net/` 아래에 `bpf_dbg`라는 작은 BPF 디버거를 추가로 제공한다. 이를 이용해 pcap 파일에 분류자를 돌려 보고, 전통적 프로그램을 단계 실행 하거나 다양한 중단점을 추가하고, 런타임에 레지스터 내용을 찍어 볼 수 있다.
+BPF 분류자를 위해 리눅스 커널에서는 `tools/net/` 아래에 `bpf_dbg`라는 작은 BPF 디버거를 추가로 제공한다. 이를 이용해 pcap 파일에 분류자를 돌려 보고, 전통적 프로그램을 단계 실행 하거나 다양한 중지점을 추가하고, 런타임에 레지스터 내용을 찍어 볼 수 있다.
 
 전통적 BPF로 행위를 구현하는 것에는 상당한 제약이 있다. 패킷 변경을 지원하지 않기 때문이다. 따라서 가능하다면 eBPF로 전환하기를 일반적으로 권장한다.
 
