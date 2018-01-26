@@ -94,6 +94,7 @@ struct timespec {
 <dl>
 <dt><code>EACCES</code></dt>
 <dd>
+
 <code>times</code>가 NULL이거나 두 <code>tv_nsec</code> 값이 모두 <code>UTIME_NOW</code>이며, 다음 중 하나이다.
 
 * 호출자의 실효 사용자 ID가 파일 소유자와 일치하지 않으며, 호출자가 파일에 쓰기 접근권을 가지고 있지 않으며, 호출자에게 특권이 없다 (리눅스: <code>CAP_FOWNER</code> 역능이나 <code>CAP_DAC_OVERRIDE</code> 역능을 가지고 있지 않다).
@@ -122,6 +123,7 @@ struct timespec {
 <dd>(<code>utimensat()</code>) <code>pathname</code>이 상대 경로인데 <code>dirfd</code>가 <code>AT_FDCWD</code>도 아니고 디렉터리를 가리키는 파일 디스크립터도 아니다. 또는 <code>pathname</code>의 접두 요소들 중 하나가 디렉터리가 아니다.</dd>
 <dt><code>EPERM</code></dt>
 <dd>
+
 호출자가 타임스탬프들 중 하나 또는 모두를 현재 시간 아닌 값으로 바꾸려 했거나, 타임스탬프 하나를 현재 시간으로 바꾸고 나머지 타임스탬프는 그대로 두려 했으며, 다음 중 하나이다.
 
 * 호출자의 실효 사용자 ID가 파일 소유자와 일치하지 않으며, 호출자에게 특권이 없다 (리눅스: <code>CAP_FOWNER</code> 역능을 가지고 있지 않다).
