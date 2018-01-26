@@ -120,19 +120,16 @@ dd if=/dev/urandom of=$random_seed count=1 bs=$bytes
 <dl>
 <dt><code>RNDGETENTCNT</code></dt>
 <dd>
-
 입력 풀의 엔트로피 양을 가져온다. 그 내용물은 proc 아래의 <code>entropy_avail</code>과 같게 된다. 인자가 가리키는 int에 결과가 저장된다.
 </dd>
 
 <dt><code>RNDADDTOENDCNT</code></dt>
 <dd>
-
 인자가 가리키는 값만큼 입력 풀의 엔트로피 양을 올리거나 내린다.
 </dd>
 
 <dt><code>RNDGETPOOL</code></dt>
 <dd>
-
 리눅스 2.6.9에서 제거됨.
 </dd>
 
@@ -154,7 +151,6 @@ struct rand_pool_info {
 
 <dt><code>RNDZAPENTCNT</code>, <code>RNDCLEARPOOL</code></dt>
 <dd>
-
 모든 풀의 엔트로피 양을 0으로 만들고 그 풀들에 어떤 (시계 시간 같은) 시스템 데이터를 추가한다.
 </dd>
 </dl>

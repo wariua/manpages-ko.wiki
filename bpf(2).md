@@ -434,19 +434,16 @@ bpf_map_delete_elem(map_fd, void *key)
 
 <dt><code>BPF_PROG_TYPE_KPROBE</code> (리눅스 4.1부터)</dt>
 <dd>
-
 [작성 예정]
 </dd>
 
 <dt><code>BPF_PROG_TYPE_SCHED_CLS</code> (리눅스 4.1부터)</dt>
 <dd>
-
 [작성 예정]
 </dd>
 
 <dt><code>BPF_PROG_TYPE_SCHED_ACT</code> (리눅스 4.1부터)</dt>
 <dd>
-
 [작성 예정]
 </dd>
 </dl>

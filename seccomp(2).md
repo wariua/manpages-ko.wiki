@@ -77,7 +77,6 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
 
  <dt><code>SECCOMP_FILTER_FLAG_LOG</code> (리눅스 4.14부터)</code></dt>
  <dd>
-
 <code>SECCOMP_RET_ALLOW</code>를 제외한 모든 필터 반환 행위들을 기록해야 한다. 관리자가 <code>/proc/sys/kernel/seccomp/actions_logged</code> 파일을 통해 개별 행위의 로그 기록을 막아서 이 플래그를 무시하게 할 수도 있다.
  </dd>
  </dl>
@@ -186,7 +185,6 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 
 <dt><code>SECCOMP_RET_ERRNO</code></dt>
 <dd>
-
 이 값은 시스템 호출을 실행하지 않고 필터 반환 값의 <code>SECCOMP_RET_DATA</code> 부분이 <code>errno</code> 값으로 사용자 공간으로 전달되게 한다.
 </dd>
 
@@ -204,13 +202,11 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 
 <dt><code>SECCOMP_RET_LOG</code> (리눅스 4.14부터)</dt>
 <dd>
-
 이 값은 필터 반환 행위를 로그로 기록한 후 시스템 호출이 실행되게 한다. 관리자가 <code>/proc/sys/kernel/seccomp/actions_logged</code> 파일을 통해 이 행위의 기록 동작을 무시하게 할 수도 있다.
 </dd>
 
 <dt><code>SECCOMP_RET_ALLOW</code></dt>
 <dd>
-
 이 값은 시스템 호출이 실행되게 한다.
 </dd>
 </dl>
@@ -224,7 +220,6 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 <dl>
 <dt><code>actions_avail</code> (리눅스 4.14부터)</dt>
 <dd>
-
 seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 있는 목록이다. 왼쪽에서 오른쪽으로의 순서가 우선도가 내려가는 순서이다. 커널이 지원하는 seccomp 필터 반환 행위들의 집합을 나타낸다.
 </dd>
 

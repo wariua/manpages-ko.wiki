@@ -78,43 +78,36 @@ struct sched_attr {
 
 <dt><code>sched_policy</code></dt>
 <dd>
-
 이 필드는 위에 나열한 `SCHED_*` 값들 중 하나로 스케줄링 정책을 나타낸다.
 </dd>
 
 <dt><code>sched_flags</code></dt>
 <dd>
-
 이 필드는 스케줄링 동작 방식을 제어하는 플래그들을 담는다. 현재 유일하게 정의되어 있는 플래그는 `SCHED_FLAG_RESET_ON_FORK`이다. 이 플래그를 포함시키면 <tt>[[fork(2)]]</tt>로 생성된 자식이 특권적 스케줄링 정책을 물려받지 않는다. 자세한 내용은 <tt>[[sched(7)]]</tt>를 보라.
 </dd>
 
 <dt><code>sched_nice</code></dt>
 <dd>
-
 이 필드는 `sched_policy`를 `SCHED_OTHER`나 `SCHED_BATCH`로 지정할 때 설정할 나이스 값을 나타낸다. 나이스 값은 -20(높은 우선순위)에서 +19(낮은 우선순위)까지 범위의 수이다. <tt>[[sched(7)]]</tt> 참고.
 </dd>
 
 <dt><code>sched_priority</code></dt>
 <dd>
-
 이 필드는 `sched_policy`를 `SCHED_FIFO`나 `SCHED_RR`로 지정할 때 설정할 고정 우선순위를 나타낸다. 이 정책들에서 허용하는 우선순위 범위를 <tt>[[sched_get_priority_min(2)]]</tt>과 <tt>[[sched_get_priority_max(2)]]</tt>를 이용해 알아낼 수 있다. 다른 정책에서는 이 필드를 0으로 지정해야 한다.
 </dd>
 
 <dt><code>sched_runtime</code></dt>
 <dd>
-
 이 필드는 마감 스케줄링의 "런타임" 매개변수를 나타낸다. 나노초 단위로 나타낸 값이다. 이 필드와 다음의 두 필드는 `SCHED_DEADLINE` 스케줄링에서만 쓴다. 더 자세한 내용은 <tt>[[sched(7)]]</tt>를 보라.
 </dd>
 
 <dt><code>sched_deadline</code></dt>
 <dd>
-
 이 필드는 마감 스케줄링의 "마감" 매개변수를 나타낸다. 나노초 단위로 나타낸 값이다.
 </dd>
 
 <dt><code>sched_period</code></dt>
 <dd>
-
 이 필드는 마감 스케줄링의 "주기" 매개변수를 나타낸다. 나노초 단위로 나타낸 값이다.
 </dd>
 </dl>

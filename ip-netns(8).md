@@ -41,13 +41,11 @@ ip netns list-id
 <dl>
 <dt><code>ip netns list</code> - 모든 기명 네트워크 네임스페이스 표시하기</dt>
 <dd>
-
 이 명령은 `/var/run/netns` 내의 네트워크 네임스페이스를 모두 표시한다.
 </dd>
 
 <dt><code>ip netns add NAME</code> - 새 기명 네트워크 네임스페이스 생성하기</dt>
 <dd>
-
 이 명령은 `/var/run/netns/`에서 NAME이 사용 가능하면 새 네트워크 네임스페이스를 만들고 NAME을 부여한다.
 </dd>
 
@@ -77,19 +75,16 @@ $ ip netns del net0
 
 <dt><code>ip netns set NAME SETNSID</code> - 상대 네트워크 네임스페이스에 id 부여하기</dt>
 <dd>
-
 이 명령은 상대 네트워크 네임스페이스에 id를 부여한다. 이 id는 현재 네트워크 네임스페이스에서만 유효하다. 커널이 몇 가지 넷링크 메시지에서 이 id를 사용한다. 커널에서 필요할 때 id가 부여되어 있지 않으면 커널이 자동으로 부여한다. 한번 부여된 후에는 바꾸는 것이 불가능하다.
 </dd>
 
 <dt><code>ip netns identify [PID]</code> - 프로세스의 네트워크 네임스페이스들 이름 알려주기</dt>
 <dd>
-
 이 명령은 `/var/run/netns`를 뒤져서 지정한 프로세스의 네트워크 네임스페이스에 대한 모든 네트워크 네임스페이스 이름을 찾는다. PID를 지정하지 않으면 현재 프로세스를 쓴다.
 </dd>
 
 <dt><code>ip netns pids NAME</code> - 기명 네트워크 네임스페이스 내의 프로세스들 알려주기</dt>
 <dd>
-
 이 명령은 proc을 뒤져서 주 네트워크 네임스페이스가 지정한 네트워크 네임스페이스인 모든 프로세스를 찾는다.
 </dd>
 
@@ -103,13 +98,11 @@ $ ip netns del net0
 
 <dt><code>ip netns monitor</code> - 네트워크 네임스페이스 이름 추가되거나 삭제되면 알려주기</dt>
 <dd>
-
 이 명령은 네트워크 네임스페이스 이름 추가 및 삭제 이벤트를 감시해서 이벤트마다 한 줄씩 찍는다.
 </dd>
 
 <dt><code>ip netns list-id</code> - 네트워크 네임스페이스 id(nsid) 나열하기</dt>
 <dd>
-
 네트워크 네임스페이스 id는 상대 네트워크 네임스페이스를 식별하는 데 쓰인다. 이 명령은 현재 네트워크 네임스페이스의 nsid를 표시하며 대응하는 (`/var/run/netns`에서 온) iproute2 netns 이름이 있으면 알려 준다.
 </dd>
 </dl>

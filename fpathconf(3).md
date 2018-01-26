@@ -24,37 +24,31 @@ long pathconf(const char *path, int name);
 <dl>
 <dt><code>_PC_LINK_MAX</code></dt>
 <dd>
-
 파일에 대한 링크의 최대 개수. <code>fd</code> 내지 <code>path</code>가 디렉터리를 가리키는 경우에는 그 디렉터리 전체에 값이 적용되는 것이다. 대응하는 매크로는 <code>_POSIX_LINK_MAX</code>다.
 </dd>
 
 <dt><code>_PC_MAX_CANON</code></dt>
 <dd>
-
 형식 있는 입력 행의 최대 길이이며 <code>fd</code> 내지 <code>path</code>가 터미널을 가리켜야 한다. 대응하는 매크로는 <code>_POSIX_MAX_CANON</code>이다.
 </dd>
 
 <dt><code>_PC_MAX_INPUT</code></dt>
 <dd>
-
 입력 행의 최대 길이이며 <code>fd</code> 내지 <code>path</code>가 터미널을 가리켜야 한다. 대응하는 매크로는 <code>_POSIX_MAX_INPUT</code>이다.
 </dd>
 
 <dt><code>_PC_NAME_MAX</code></dt>
 <dd>
-
 디렉터리 <code>path</code> 내지 <code>fd</code> 내에 프로세스가 생성할 수 있는 파일명의 최대 길이. 대응하는 매크로는 <code>_POSIX_NAME_MAX</code>이다.
 </dd>
 
 <dt><code>_PC_PATH_MAX</code></dt>
 <dd>
-
 <code>path</code> 내지 <code>fd</code>가 현재 작업 디렉터리일 때 상대 경로명의 최대 길이. 대응하는 매크로는 <code>_POSIX_PATH_MAX</code>이다.
 </dd>
 
 <dt><code>_PC_PIPE_BUF</code></dt>
 <dd>
-
 FIFO나 파이프에 원자적으로 기록할 수 있는 최대 바이트 수. <code>fpathconf()</code>의 경우 <code>fd</code>가 파이프나 FIFO를 가리켜야 한다. <code>pathconf()</code>의 경우 <code>path</code>가 FIFO나 디렉터리를 가리켜야 하며, 후자의 경우 반환 값은 그 디렉터리에 생성되는 FIFO에 해당하는 것이다. 대응하는 매크로는 <code>_POSIX_PIPE_BUF</code>이다.
 </dd>
 
@@ -68,13 +62,11 @@ FIFO나 파이프에 원자적으로 기록할 수 있는 최대 바이트 수. 
 
 <dt><code>_PC_NO_TRUNC</code></dt>
 <dd>
-
 <code>_POSIX_NAME_MAX</code>보다 긴 파일명에 접근하려 하면 오류가 발생하는 경우 0 아닌 값을 반환한다. 대응하는 매크로는 <code>_POSIX_NO_TRUNC</code>이다.
 </dd>
 
 <dt><code>_PC_VDISABLE</code></dt>
 <dd>
-
 특수 문자 처리를 끌 수 있으면 0 아닌 값을 반환하며 <code>fd</code> 내지 <code>path</code>가 터미널을 가리켜야 한다.
 </dd>
 </dl>

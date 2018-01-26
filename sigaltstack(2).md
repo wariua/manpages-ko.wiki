@@ -64,13 +64,11 @@ typedef struct {
 
 <dt><code>ss.ss_sp</code></dt>
 <dd>
-
 이 필드는 스택의 시작 주소를 나타낸다. 대체 스택에서 시그널 핸들러를 호출할 때 <code>ss.ss_sp</code>로 받은 주소를 커널이 자동으로 기반 하드웨어 아키텍처에 맞는 주소 경계로 정렬한다.
 </dd>
 
 <dt><code>ss.ss_size</code></dt>
 <dd>
-
 이 필드는 스택의 크기를 나타낸다. 대체 시그널 스택의 크기에 대한 일반적인 요구들을 만족시키는 크기가 되도록 상수 <code>SIGSTKSZ</code>가 정의되어 있다. 그리고 상수 <code>MINSIGSTKSZ</code>는 시그널 핸들러 실행에 필요한 최소 크기를 규정한다.
 </dd>
 </dl>
@@ -82,7 +80,6 @@ typedef struct {
 <dl>
 <dt><code>SS_ONSTACK</code></dt>
 <dd>
-
 프로세스가 현재 대체 시그널 스택 상에서 실행 중이다. (참고로 프로세스가 대체 시그널 스택 위에서 실행 중이면 그 스택을 바꾸는 것이 불가능하다.)
 </dd>
 
@@ -96,7 +93,6 @@ typedef struct {
 
 <dt><code>SS_AUTODISARM</code></dt>
 <dd>
-
 대체 시그널 스택이 위에서 기술한 것처럼 자동 해제하도록 표시되어 있다.
 </dd>
 </dl>

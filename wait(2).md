@@ -85,25 +85,21 @@ waitpid(-1, &wstatus, 0);
 <dl>
 <dt><code>WIFEXITED(wstatus)</code></dt>
 <dd>
-
 자식이 정상적으로, 즉 <tt>[[exit(3)]]</tt>나 <tt>[[_exit(2)]]</tt>를 호출하거나 <code>main()</code>에서 반환하여 종료했으면 참을 반환한다.
 </dd>
 
 <dt><code>WEXITSTATUS(wstatus)</code></dt>
 <dd>
-
 자식의 종료 상태를 반환한다. 이 값은 자식이 <tt>[[exit(3)]]</tt>나 <tt>[[_exit(2)]]</tt> 호출에 지정한 <code>status</code> 인자나 <code>main()</code>의 return 문에 지정한 인자의 하위 8비트이다. 이 매크로는 <code>WIFEXITED</code>가 참을 반환했을 때만 써야 한다.
 </dd>
 
 <dt><code>WIFSIGNALED(wstatus)</code></dt>
 <dd>
-
 자식 프로세스가 시그널로 종료되었으면 참을 반환한다.
 </dd>
 
 <dt><code>WTERMSIG(wstatus)</code></dt>
 <dd>
-
 자식 프로세스를 종료시킨 시그널의 번호를 반환한다. 이 매크로는 <code>WIFSIGNALED</code>가 참을 반환했을 때만 써야 한다.
 </dd>
 
@@ -117,19 +113,16 @@ waitpid(-1, &wstatus, 0);
 
 <dt><code>WIFSTOPPED(wstatus)</code></dt>
 <dd>
-
 자식 프로세스가 시그널 전달로 인해 정지되었으면 참을 반환한다. <code>WUNTRACED</code>를 써서 호출했거나 자식을 추적 중인 경우(<tt>[[ptrace(2)]]</tt> 참고)에만 가능하다.
 </dd>
 
 <dt><code>WSTOPSIG(wstatus)</code></dt>
 <dd>
-
 자식이 정지하게 만든 시그널의 번호를 반환한다. 이 매크로는 <code>WIFSTOPPED</code>가 참을 반환했을 때만 써야 한다.
 </dd>
 
 <dt><code>WIFCONTINUED(wstatus)</code></dt>
 <dd>
-
 (리눅스 2.6.10부터) 자식 프로세스가 <code>SIGCONT</code> 전달로 인해 재개되었으면 참을 반환한다.
 </dd>
 </dl>
