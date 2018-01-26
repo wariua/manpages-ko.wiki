@@ -131,10 +131,10 @@ struct itimerspec {
 
 다음의 timerfd 한정 명령을 지원한다.
 
-<dl>
-<dt><code>TFD_IOC_SET_TICKS</code> (리눅스 3.17부터)</dt>
-<dd>발생한 타이머 만료 횟수를 조정한다. 인자는 새로운 만료 횟수를 담은 0 아닌 8바이트 정수에 대한 포인터(<code>uint64_t*</code>)이다. 횟수를 설정하고 나서 그 타이머에 대기 중인 프로세스가 있으면 모두 깨운다. 이 명령의 유일한 용도는 체크포인트/복원 목적으로 만료 횟수를 복원하는 것이다. 커널을 <code>CONFIG_CHECKPOINT_RESTORE</code> 옵션으로 구성한 경우에만 이 연산이 사용 가능하다.</dd>
-</dl>
+ <dl>
+ <dt><code>TFD_IOC_SET_TICKS</code> (리눅스 3.17부터)</dt>
+ <dd>발생한 타이머 만료 횟수를 조정한다. 인자는 새로운 만료 횟수를 담은 0 아닌 8바이트 정수에 대한 포인터(<code>uint64_t*</code>)이다. 횟수를 설정하고 나서 그 타이머에 대기 중인 프로세스가 있으면 모두 깨운다. 이 명령의 유일한 용도는 체크포인트/복원 목적으로 만료 횟수를 복원하는 것이다. 커널을 <code>CONFIG_CHECKPOINT_RESTORE</code> 옵션으로 구성한 경우에만 이 연산이 사용 가능하다.</dd>
+ </dl>
 </dd>
 
 <dt><tt>[[close(2)]]</tt></dt>
