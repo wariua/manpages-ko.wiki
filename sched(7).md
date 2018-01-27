@@ -201,7 +201,7 @@ POSIX.1에 따르면 나이스 값은 프로세스별 속성이다. 즉, 프로�
 
 * `SCHED_IDLE` 정책에는 특별한 규칙을 적용한다. 리눅스 커널 2.6.39 전에서는 이 정책으로 동작 중인 비특권 스레드가 `RLIMIT_RTPRIO` 자원 제한 값과 상관없이 자기 정책을 바꿀 수 없다. 리눅스 커널 2.6.39부터는 나이스 값이 `RLIMIT_NICE` 자원 제한(<tt>[[getrlimit(2)]]</tt> 참고)이 허용하는 범위 내에 들어가기만 하면 `SCHED_BATCH`나 `SCHED_OTHER` 정책으로 전환할 수 있다.
 
-특권(`CAP_SYS_NICE`) 스레드는 `RLIMIT_RTPRIO` 제한을 무시한다. 이전 커널에서처럼 스케줄링 정책과 우선순위를 임의로 바꿀 수 있다. `RLIMIT_RTPRIO`에 대한 추가 정보는 <tt>[[getrlimit(2)]]</tt>을 보라.
+특권(`CAP_SYS_NICE`) 스레드는 `RLIMIT_RTPRIO` 제한을 무시한다. 이전 커널에서처럼 스케줄링 정책과 우선순위를 임의로 바꿀 수 있다. `RLIMIT_RTPRIO`에 대한 자세한 내용은 <tt>[[getrlimit(2)]]</tt>을 보라.
 
 #### 실시간 및 마감 프로세스의 CPU 사용량 제한하기
 

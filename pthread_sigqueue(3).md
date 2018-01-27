@@ -35,7 +35,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 <dl>
 <dt><code>EAGAIN</code></td>
-<dd>큐에 넣을 수 있는 시그널 개수 한계에 도달했다. (추가 정보는 <tt>[[signal(7)]]</tt>을 보라.)</dd>
+<dd>큐에 넣을 수 있는 시그널 개수 한계에 도달했다. (자세한 내용은 <tt>[[signal(7)]]</tt>을 보라.)</dd>
 <dt><code>EINVAL</code></td>
 <dd><code>sig</code>가 유효하지 않다.</dd>
 <dt><code>ENOSYS</code></td>

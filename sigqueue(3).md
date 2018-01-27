@@ -40,7 +40,7 @@ union sigval {
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd>큐에 넣을 수 있는 시그널 개수 한계에 도달했다. (추가 정보는 <tt>[[signal(7)]]</tt>을 보라.)</dd>
+<dd>큐에 넣을 수 있는 시그널 개수 한계에 도달했다. (자세한 내용은 <tt>[[signal(7)]]</tt>을 보라.)</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>sig</code>가 유효하지 않다.</dd>
 <dt><code>EPERM</code></dt>
