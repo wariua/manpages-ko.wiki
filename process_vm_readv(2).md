@@ -76,7 +76,7 @@ struct iovec {
 <dt><code>EFAULT</code></dt>
 <dd><code>remote_iov</code>가 나타내는 메모리가 프로세스 <code>pid</code>의 접근 가능 메모리 공간 밖에 있다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>local_iov</code>나 <code>remove_iov</cccode>의 <code>iov_len</code> 값들의 합이 <code>ssize_t</code> 값 범위를 넘어간다.</dd>
+<dd><code>local_iov</code>나 <code>remove_iov</code>의 <code>iov_len</code> 값들의 합이 <code>ssize_t</code> 값 범위를 넘어간다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>flags</code>가 0이 아니다.</dd>
 <dt><code>EINVAL</code></dt>
