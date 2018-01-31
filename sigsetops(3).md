@@ -72,7 +72,7 @@ POSIX.1-2001, POSIX-1.2008.
 
 #### glibc 확장
 
-기능 검사 매크로 `_GNU_SOURCE`가 정의되어 있으면 `<signal.h>`에서 시그널 집합 조작을 위한 또 다른 함수 세 가지를 드러낸다.
+기능 확인 매크로 `_GNU_SOURCE`가 정의되어 있으면 `<signal.h>`에서 시그널 집합 조작을 위한 또 다른 함수 세 가지를 드러낸다.
 
 ```c
 int sigisemptyset(const sigset_t *set);
