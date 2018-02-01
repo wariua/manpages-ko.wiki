@@ -31,13 +31,13 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-이 시스템 호출들은 호출 프로세스("지역 프로세스")와 `pid`로 나타낸 프로세스("원격 프로세스")의 주소 공간들 사이에서 데이터를 전송한다. 데이터가 커널을 거치지 않고 두 프로세스의 주소 공간들 간에 직접 이동한다.
+이 시스템 호출들은 호출 프로세스("지역 프로세스")와 `pid`로 나타낸 프로세스("원격 프로세스")의 주소 공간들 사이에서 데이터를 전송한다. 데이터가 커널을 거치지 않고 두 프로세스 주소 공간 간에 직접 이동한다.
 
-`process_vm_readv()` 시스템 호출은 원격 프로세스에서 지역 프로세스로 데이터를 전송한다. 전송할 데이터를 `remote_iov`와 `riovcnt`로 나타낸다. `remote_iov`는 프로세스 `pid` 내 주소 범위를 기술하는 배열에 대한 포인터이고 `riovcnt`는 `remote_iov`의 항목 개수를 나타낸다. 그 데이터는 `local_iov`와 `liovcnt`로 나타낸 위치로 전송된다. `local_iov`는 호출 프로세스 내 주소 범위를 기술하는 배열에 대한 포인터이고 `liovcnt`는 `local_iov`의 항목 개수를 나타낸다.
+`process_vm_readv()` 시스템 호출은 원격 프로세스에서 지역 프로세스로 데이터를 전송한다. 전송할 데이터를 `remote_iov`와 `riovcnt`로 나타낸다. `remote_iov`는 프로세스 `pid` 내 주소 범위를 기술하는 배열에 대한 포인터이고 `riovcnt`는 `remote_iov`의 항목 개수를 나타낸다. 그 데이터가 `local_iov`와 `liovcnt`로 나타낸 위치로 전송된다. `local_iov`는 호출 프로세스 내 주소 범위를 기술하는 배열에 대한 포인터이고 `liovcnt`는 `local_iov`의 항목 개수를 나타낸다.
 
 `process_vm_writev()` 시스템 호출은 `process_vm_readv()`의 반대이다. 즉, 지역 프로세스에서 원격 프로세스로 데이터를 전송한다. 전송 방향을 제외하고 인자 `liovcnt`, `local_iov`, `riovcnt`, `remote_iov`의 의미는 `process_vm_readv()`에서와 같다.
 
-`local_iov`와 `remote_iov` 인자는 `iovec` 구조체 배열을 가리킨다. `iovec` 구조체는 `<sys/uio.h>`에 다음과 같이 정의되어 있다.
+`local_iov`와 `remote_iov` 인자는 `iovec` 구조체 배열을 가리킨다. 이 구조체는 `<sys/uio.h>`에 다음과 같이 정의되어 있다.
 
 ```c
 struct iovec {
@@ -58,7 +58,7 @@ struct iovec {
 
 전송을 하기 전에 개수 인자들과 `local_iov`를 확인한다. 개수가 너무 크거나, `local_iov`가 유효하지 않거나, 그 주소가 지역 프로세스에서 접근 불가능한 영역을 가리키는 경우 어떤 벡터도 처리하지 않고 즉시 오류를 반환한다.
 
-하지만 이 시스템 호출들은 읽기/쓰기를 하기 직전까지 원격 프로세스의 메모리 영역을 확인하지 않는다. 따라서 `remote_iov` 항목 중 하나가 원격 프로세스에서 유효하지 않은 메모리 영역을 가리키는 경우 불완전 읽기/쓰기가 일어날 수도 있다. (RETURN VALUE 절 참고.) 그 지점 이후로는 읽기/쓰기를 더 시도하지 않는다. 길이를 모르는 (널 종료 C 문자열 같은) 데이터를 원격 프로세스로부터 읽으려 할 때 이를 고려하여 원격 `iovec` 항목 하나가 메모리 페이지(보통 4 KiB) 여러 개에 걸치지 않게 하는 게 좋다. (그 원격 읽기를 `remote_iov` 항목 두 개로 쪼개고 `local_iov` 한 개에 쓰는 것으로 합쳐지게 하라. 첫 번째 읽기 항목이 페이지 경계까지 가고 두 번째가 다음 페이지 경계에서 시작하게 하는 것이다.)
+하지만 이 시스템 호출들은 읽기/쓰기를 하기 직전까지 원격 프로세스의 메모리 영역을 확인하지 않는다. 따라서 `remote_iov` 항목 중 하나가 원격 프로세스에서 유효하지 않은 메모리 영역을 가리키는 경우 불완전 읽기/쓰기가 일어날 수도 있다. (RETURN VALUE 참고.) 그 지점 이후로는 읽기/쓰기를 더 시도하지 않는다. 길이를 모르는 (널 종료 C 문자열 같은) 데이터를 원격 프로세스로부터 읽으려 할 때 이를 고려하여 원격 `iovec` 항목 하나가 메모리 페이지(보통 4 KiB) 여러 개에 걸치지 않게 하는 게 좋다. (그 원격 읽기를 `remote_iov` 항목 두 개로 쪼개고 `local_iov` 한 개에 쓰는 것으로 합쳐지게 하면 된다. 첫 번째 읽기 항목이 페이지 경계까지 가고 두 번째가 다음 페이지 경계에서 시작하는 것이다.)
 
 다른 프로세스에 읽거나 쓰는 권한은 ptrace 접근 모드 `PTRACE_MODE_ATTACH_REALCREDS` 검사로 결정된다. <tt>[[ptrace(2)]]</tt> 참고.
 
@@ -76,13 +76,13 @@ struct iovec {
 <dt><code>EFAULT</code></dt>
 <dd><code>remote_iov</code>가 나타내는 메모리가 프로세스 <code>pid</code>의 접근 가능 메모리 공간 밖에 있다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>local_iov</code>나 <code>remove_iov</code>의 <code>iov_len</code> 값들의 합이 <code>ssize_t</code> 값 범위를 넘어간다.</dd>
+<dd><code>local_iov</code>나 <code>remote_iov</code>의 <code>iov_len</code> 값들의 합이 <code>ssize_t</code> 값 범위를 넘어간다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>flags</code>가 0이 아니다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>liovcnt</code>나 <code>riovcnt</code>가 너무 크다.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd><code>iovec</code> 구조체들의 내부 사본을 위한 메모리를 할당하지 못했다.</dd>
+<dd><code>iovec</code> 구조체의 내부 사본을 위한 메모리를 할당하지 못했다.</dd>
 <dt><code>EPERM</code></dt>
 <dd>호출자가 프로세스 <code>pid</code>의 주소 공간에 접근할 권한을 가지고 있지 않다.</dd>
 <dt><code>ESRCH</code></dt>
@@ -101,7 +101,7 @@ struct iovec {
 
 `process_vm_readv()`와 `process_vm_writev()`가 수행하는 데이터 전송은 어떤 식으로도 원자성이 보장되지 않는다.
 
-이 시스템 호출들은 한 번의 복사 연산으로 메시지를 교환할 수 있게 하여 빠른 메시지 전달을 가능케 하도록 설계되었다. (예를 들어 공유 메모리나 파이프를 사용할 때는 두 번의 복사가 필요해진다.)
+이 시스템 호출들은 한 번의 복사 연산으로 메시지를 교환할 수 있게 하여 빠른 메시지 전달을 가능케 하도록 설계되었다. (예를 들어 공유 메모리나 파이프를 사용한다면 두 번의 복사가 필요할 것이다.)
 
 ## EXAMPLE
 
