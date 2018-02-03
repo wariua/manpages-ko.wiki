@@ -40,7 +40,7 @@ int cacheflush(char *addr, int nbytes, int cache);
 
 ## CONFORMING TO
 
-역사적으로 이 시스템 호출은 RISC/os, IRIX, Ultrix, NetBSD, OpenBSD, FreeBSD를 포함한 모든 MIPS 유닉스 변종들에서 (그리고 일부 비유닉스 MIPS 운영체제들에서도) 사용 가능했다. 그래서 MIPS 운영체제들에서는 이 호출의 존재가 사실상 표준이다.
+역사적으로 이 시스템 호출은 RISC/os, IRIX, Ultrix, NetBSD, OpenBSD, FreeBSD를 포함한 모든 MIPS 유닉스 변종들에서 (그리고 일부 비유닉스 MIPS 운영 체제들에서도) 사용 가능했다. 그래서 MIPS 운영 체제들에서는 이 호출의 존재가 사실상 표준이다.
 
 #### 경고
 
