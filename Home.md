@@ -154,7 +154,7 @@
 * [[assert(3)]], [[assert_perror(3)]]
 * [[core(5)]]
 * [[gdb(1)]]
-* [[gprof(1)]]
+* [[memusage(1)]], [[gprof(1)]]
 * [[nm(1)]], [[objdump(1)]], [[objcopy(1)]], [[readelf(1)]], [[elfedit(1)]]
 * [[strings(1)]]
 * [[ltrace(1)]], [[ptrace(2)]], [[strace(1)]]
