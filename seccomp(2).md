@@ -295,7 +295,7 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 
 `/proc/[pid]/status` 파일의 `Seccomp` 필드를 통해 프로세스의 seccomp 모드를 볼 수 있다. <tt>[[proc(5)]]</tt> 참고.
 
-`seccomp()`는 <tt>[[prctl(2)]]</tt> `PR_SET_SECCOMP` 연산이 제공하는 기능(`flags`를 지원하지 않음)의 상위 집합을 제공한다.
+`seccomp()`는 <tt>[[prctl(2)]]</tt> `PR_SET_SECCOMP` 연산이 제공하는 기능(`flags`를 지원하지 않음)의 상위집합을 제공한다.
 
 리눅스 4.4부터 <tt>[[prctl(2)]]</tt> `PTRACE_SECCOMP_GET_FILTER` 연산을 이용해 프로세스의 seccomp 필터를 얻어올 수 있다.
 

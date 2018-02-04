@@ -175,7 +175,7 @@ struct sched_attr {
 
 ## NOTES
 
-`sched_setattr()`은 <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[nice(2)]]</tt>, 그리고 (특정 사용자에게 속한 모든 프로세스나 특정 그룹의 모든 프로세스들의 우선순위를 설정하는 것을 제외하고) <tt>[[setpriority(2)]]</tt>의 상위 집합 기능을 제공한다. 유사하게 `sched_getattr()`은 <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_getparam(2)]]</tt>, 그리고 (부분적으로) <tt>[[getpriority(2)]]</tt>의 상위 집합 기능을 제공한다.
+`sched_setattr()`은 <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[nice(2)]]</tt>, 그리고 (특정 사용자에게 속한 모든 프로세스나 특정 그룹의 모든 프로세스들의 우선순위를 설정하는 것을 제외하고) <tt>[[setpriority(2)]]</tt>의 상위집합 기능을 제공한다. 유사하게 `sched_getattr()`은 <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_getparam(2)]]</tt>, 그리고 (부분적으로) <tt>[[getpriority(2)]]</tt>의 상위집합 기능을 제공한다.
 
 ## BUGS
 
