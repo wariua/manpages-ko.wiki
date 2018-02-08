@@ -26,7 +26,7 @@ veth - 가상 이더넷 장치
 
 ```
 # ip link add ve_A type veth peer name ve_B   # veth 쌍 생성
-# ethtool -S ve_A         # 쌍의 인터페이스 번호 알아내기
+# ethtool -S ve_A         # 짝의 인터페이스 번호 알아내기
 NIC statistics:
      peer_ifindex: 16
 # ip link | grep '^16:'   # 인터페이스 검색
