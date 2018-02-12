@@ -10,7 +10,7 @@ getcpu - 호출 스레드가 현재 돌고 있는 CPU 및 NUMA 노드 알아내�
 int getcpu(unsigned *cpu, unsigned *node, struct getcpu_cache *tcache);
 ```
 
-*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 

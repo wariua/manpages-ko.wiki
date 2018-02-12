@@ -11,7 +11,7 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
          unsigned long idx1, unsigned long idx2);
 ```
 
-*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 

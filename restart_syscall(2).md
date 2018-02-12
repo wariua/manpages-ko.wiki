@@ -8,7 +8,7 @@ restart_syscall - 정지 시그널로 중단된 후 시스템 호출 재시작 �
 int restart_syscall(void);
 ```
 
-*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 

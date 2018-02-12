@@ -10,7 +10,7 @@ gettid - 스레드 식별자 얻기
 pid_t gettid(void);
 ```
 
-*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 

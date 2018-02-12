@@ -11,7 +11,7 @@ int rt_tgsigqueueinfo(pid_t tgid, pid_t tid, int sig,
                       siginfo_t *uinfo);
 ```
 
-*주의*: 이 시스템 호출들에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출들에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 

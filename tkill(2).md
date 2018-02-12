@@ -10,7 +10,7 @@ int tkill(int tid, int sig);
 int tgkill(int tgid, int tid, int sig);
 ```
 
-*주의*: 이 시스템 호출들에 대한 glibc 래퍼가 없다. NOTES를 보라.
+*주의*: 이 시스템 호출들에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 
