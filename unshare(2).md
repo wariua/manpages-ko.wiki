@@ -52,7 +52,7 @@ int unshare(int flags);
 
 <dt><code>CLONE_NEWPID</code> (리눅스 3.8부터)</dt>
 <dd>
-이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_NEWPID</code> 플래그와 효과가 같다. PID 네임스페이스를 공유 해제해서 호출 프로세스가 기존 어느 프로세스와도 공유하지 않는 자식들을 위한 새 PID 네임스페이스를 가지도록 한다. 호출 프로세스는 새 네임스페이스로 이동하지 *않는다*. 호출 프로세스가 생성하는 첫 번째 자식이 프로세스 ID 1을 가지고 되고 그 새 네임스페이스에서 `init(1)`의 역할을 맡는다. <code>CLONE_NEWPID</code>는 자동으로 <code>CLONE_THREAD</code>까지 함의한다. <code>CLONE_NEWPID</code>를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다. 추가 내용은 <tt>[[pid_namespaces(7)]]</tt> 참고.
+이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_NEWPID</code> 플래그와 효과가 같다. PID 네임스페이스를 공유 해제해서 호출 프로세스가 기존 어느 프로세스와도 공유하지 않는 자식들을 위한 새 PID 네임스페이스를 가지도록 한다. 호출 프로세스가 새 네임스페이스로 이동하지 <em>않는다</em>. 호출 프로세스가 생성하는 첫 번째 자식이 프로세스 ID 1을 가지게 되어 그 새 네임스페이스에서 <code>init(1)</code>의 역할을 맡는다. <code>CLONE_NEWPID</code>는 자동으로 <code>CLONE_THREAD</code>까지 함의한다. <code>CLONE_NEWPID</code>를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다. 추가 내용은 <tt>[[pid_namespaces(7)]]</tt> 참고.
 </dd>
 
 <dt><code>CLONE_NEWUSER</code> (리눅스 3.8부터)</dt>
@@ -60,9 +60,9 @@ int unshare(int flags);
 
 이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_NEWUSER</code> 플래그와 효과가 같다. 사용자 네임스페이스를 공유 해제해서 호출 프로세스가 기존 어느 프로세스와도 공유하지 않는 새 사용자 네임스페이스로 이동하게 한다. <code>CLONE_NEWUSER</code> 플래그를 쓴 <tt>[[clone(2)]]</tt>으로 생성하는 자식 프로세스에서처럼 호출자가 새 네임스페이스에서 완전한 역능 집합을 얻는다.
 
-<code>CLONE_NEWUSER</code>를 위해선 호출 프로세스가 다중 스레드가 아니어야 한다. <code>CLONE_NEWUSER</code> 지정은 자동으로 <code>CLONE_THREAD</code>를 함의한다. 리눅스 3.9부터 <code>CLONE_NEWUSER</code>가 자동으로 <code>CLONE_FS</code>를 함의하기도 한다. <code>CLONE_NEWUSER</code>에서는 호출 프로세스의 사용자 ID 및 그룹 ID가 호출 시점 호출 프로세스의 사용자 네임스페이스 내의 사용자 ID 및 그룹 ID로 매핑 되어 있기를 요구한다.
+<code>CLONE_NEWUSER</code>를 위해선 호출 프로세스가 다중 스레드가 아니어야 한다. <code>CLONE_NEWUSER</code> 지정은 자동으로 <code>CLONE_THREAD</code>를 함의한다. 리눅스 3.9부터 <code>CLONE_NEWUSER</code>가 자동으로 <code>CLONE_FS</code>를 함의하기도 한다. <code>CLONE_NEWUSER</code>를 위해선 호출 프로세스의 사용자 ID 및 그룹 ID가 호출 시점의 호출 프로세스 사용자 네임스페이스 내의 사용자 ID 및 그룹 ID로 매핑 되어 있어야 한다.
 
-추가 내용은 <tt>[[user_namespaces(7)]]</tt> 참고.
+사용자 네임스페이스에 대한 추가 내용은 <tt>[[user_namespaces(7)]]</tt> 참고.
 </dd>
 
 <dt><code>CLONE_NEWUTS</code> (리눅스 2.6.19부터)</dt>
@@ -72,13 +72,13 @@ int unshare(int flags);
 
 <dt><code>CLONE_SYSVSEM</code> (리눅스 2.6.26부터)</dt>
 <dd>
-이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_SYSVSEM</code> 플래그의 효과를 뒤집는다. 시스템 V 세마포어 조정(`semadj`) 값을 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 새로운 빈 `semadj` 목록을 가지도록 한다. 이 프로세스가 현재 `semadj` 목록에 대한 참조를 가진 마지막 프로세스이면 그 목록의 조정 사항들이 `semop(2)`에서 기술하는 대로 해당 세마포어들에 적용된다.
+이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_SYSVSEM</code> 플래그의 효과를 뒤집는다. 시스템 V 세마포어 조정(<code>semadj</code>) 값들을 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 새로운 빈 <code>semadj</code> 목록을 가지도록 한다. 이 프로세스가 현재 <code>semadj</code> 목록에 대한 참조를 가진 마지막 프로세스이면 그 목록의 조정 사항들이 <code>semop(2)</code>에서 기술하는 대로 해당 세마포어들에 적용된다.
 </dd>
 </dl>
 
 추가로 호출자가 단일 스레드이면 (즉 다른 프로세스 내지 스레드와 주소 공간을 공유하고 있지 않으면) `flags`에 `CLONE_THREAD`, `CLONE_SIGHAND`, `CLONE_VM`을 지정할 수 있다. 그 경우에 그 플래그들은 효과가 없다. (그리고 `CLONE_THREAD` 지정이 자동으로 `CLONE_VM`을 함의하고 `CLONE_VM` 지정이 자동으로 `CLONE_SIGHAND`를 함의하기도 한다.) 프로세스가 다중 스레드인 경우에는 이 플래그 사용 시 오류 결과가 나온다.
 
-`flags`를 0으로 지정하는 경우 `unshare()`는 no-op이다. 현재 프로세스의 실행 문맥에 어떤 변경도 이뤄지지 않는다.
+`flags`를 0으로 지정하는 경우 `unshare()`는 no-op이다. 현재 프로세스의 실행 문맥에 어떤 변경도 하지 않는다.
 
 ## RETURN VALUE
 
@@ -103,7 +103,7 @@ int unshare(int flags);
 리눅스 3.11부터 리눅스 4.8까지에서는 이 경우 진단 오류가 <code>EUSERS</code>였다.
 </dd>
 <dt><code>ENOSPC</code> (리눅스 4.9부터)</dt>
-<dd><code>flags</code>의 값들 중 하나가 새 사용자 네임스페이스 생성을 나타내지만 그렇게 하면 <code>/proc/sys/user</code> 안의 대응 파일에 규정된 제한을 초과하게 된다. 자세한 내용은 <code>[[namespaces(7)]]</tt> 참고.</dd>
+<dd><code>flags</code>의 값들 중 하나가 새 사용자 네임스페이스 생성을 나타내지만 그렇게 하면 <code>/proc/sys/user</code> 안의 대응 파일에 규정된 제한을 초과하게 된다. 자세한 내용은 <tt>[[namespaces(7)]]</tt> 참고.</dd>
 <dt><code>EPERM</code></dt>
 <dd>호출 프로세스가 이 동작에 필요한 특권을 가지고 있지 않다.</dd>
 <dt><code>EPERM</code></dt>
@@ -124,11 +124,11 @@ int unshare(int flags);
 
 ## NOTES
 
-<tt>[[clone(2)]]</tt>으로 새 프로세스를 생성할 때 공유할 수 있는 프로세스 속성들 모두를 `unshare()`로 공유 해제할 수 있는 것은 아니다. 구체적으로 커널 3.8 현재 `unshare()`는 `CLONE_SIGHAND`, `CLONE_THREAD`, `CLONE_VM`의 효과를 뒤집는 플래그를 구현하고 있지 않다. 필요하면 향후 그런 기능이 추가될 수도 있다.
+<tt>[[clone(2)]]</tt>으로 새 프로세스를 생성할 때 공유할 수 있는 프로세스 속성들을 모두 `unshare()`로 공유 해제할 수 있는 건 아니다. 구체적으로 커널 3.8 현재 `unshare()`는 `CLONE_SIGHAND`, `CLONE_THREAD`, `CLONE_VM`의 효과를 뒤집는 플래그를 구현하고 있지 않다. 필요하면 향후 그런 기능이 추가될 수도 있다.
 
 ## EXAMPLE
 
-아래 프로그램은 `unshare(1)` 명령을 간단하게 구현한 것이다. 네임스페이스 한 가지 또는 그 이상을 공유 해제하고 명령행 인자로 받은 명령을 실행한다. 다음은 이 프로그램 사용 예인데, 새 마운트 네임스페이스에 셸을 실행하고서 원래 셸과 새 셸이 분리된 마운트 네임스페이스에 있는지 확인한다.
+아래 프로그램은 `unshare(1)` 명령을 간단하게 구현한 것이다. 네임스페이스 한 가지 또는 그 이상을 공유 해제하고 명령행 인자로 받은 명령을 실행한다. 다음은 이 프로그램 사용 예인데, 새 마운트 네임스페이스에서 셸을 실행하고서 원래 셸과 새 셸이 분리된 마운트 네임스페이스에 있는지 확인한다.
 
 ```
 $ readlink /proc/$$/ns/mnt
