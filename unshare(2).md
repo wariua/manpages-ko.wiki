@@ -37,7 +37,7 @@ int unshare(int flags);
 
 <dt><code>CLONE_NEWIPC</code> (리눅스 2.6.19부터)</dt>
 <dd>
-이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_NEWIPC</code> 플래그와 효과가 같다. IPC 네임스페이스를 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 IPC 네임스페이스의 개별 사본을 가지도록 한다.
+이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_NEWIPC</code> 플래그와 효과가 같다. IPC 네임스페이스를 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 IPC 네임스페이스의 개별 사본을 가지도록 한다. 이 플래그 지정은 자동으로 <code>CLONE_SYSVSEM</code>까지 함의한다. <code>CLONE_NEWIPC</code>를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다.
 </dd>
 
 <dt><code>CLONE_NEWNET</code> (리눅스 2.6.24부터)</dt>
