@@ -15,11 +15,11 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
 
 ## DESCRIPTION
 
-`kcmp()` 시스템 호출을 이용해 `pid1`과 `pid2`로 나타낸 두 프로세스가 가상 메모리나 파일 디스크립터 등의 커널 자원을 공유하는지 여부를 확인할 수 있다.
+`kcmp()` 시스템 호출을 이용해 `pid1`과 `pid2`로 나타낸 두 프로세스가 가상 메모리나 파일 디스크립터 등의 커널 자원을 공유하는지 확인할 수 있다.
 
 `kcmp()` 이용 권한은 `pid1`과 `pid2` 모두에 대한 ptrace 접근 모드 `PTRACE_MODE_READ_REALCREDS` 검사에 따라 결정된다. <tt>[[ptrace(2)]]</tt> 참고.
 
-`type` 인자는 두 프로세스에서 어느 자원을 비교할지 나타낸다. 다음 값들 중 하나이다.
+`type` 인자는 두 프로세스에서 어떤 자원을 비교할지 나타낸다. 다음 값들 중 하나이다.
 
 <dl>
 <dt><code>KCMP_FILE</code></dt>
@@ -29,32 +29,32 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
 
 <dt><code>KCMP_FILES</code></dt>
 <dd>
-프로세스들이 동일한 열린 파일 디스크립터 세트를 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FILES</code> 플래그 논의를 보라.
+프로세스들이 동일한 열린 파일 디스크립터 세트를 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FILES</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_FS</code></dt>
 <dd>
-프로세스들이 같은 파일 시스템 정보(즉 파일 모드 생성 마스크, 작업 디렉터리, 파일 시스템 루트)를 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FS</code> 플래그 논의를 보라.
+프로세스들이 같은 파일 시스템 정보(즉 파일 모드 생성 마스크, 작업 디렉터리, 파일 시스템 루트)를 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FS</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_IO</code></dt>
 <dd>
-프로세스들이 I/O 문맥을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_IO</code> 플래그 논의를 보라.
+프로세스들이 I/O 문맥을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_IO</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_SIGHAND</code></dt>
 <dd>
-프로세스들이 동일한 시그널 처리 방식 테이블을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SIGHAND</code> 플래그 논의를 보라.
+프로세스들이 동일한 시그널 처리 방식 테이블을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SIGHAND</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_SYSVSEM</code></dt>
 <dd>
-프로세스들이 동일한 시스템 V 세마포어 연산 취소 목록을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SYSVSEM</code> 플래그 논의를 보라.
+프로세스들이 동일한 시스템 V 세마포어 연산 취소 목록을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SYSVSEM</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_VM</code></dt>
 <dd>
-프로세스들이 동일한 주소 공간을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_VM</code> 플래그 논의를 보라.
+프로세스들이 동일한 주소 공간을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_VM</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_EPOLL_TFD</code></dt>
@@ -70,7 +70,7 @@ struct kcmp_epoll_slot {
 };
 ```
 
-이 구조체에서 <code>efd</code>는 <code>epoll_create(2)</code>가 반환한 epoll 파일 디스크립터이고, <code>tfd</code>는 대상 파일 디스크립터 번호이고, <code>toff</code>는 0부터 세는 대상 파일 오프셋이다. 같은 파일 디스크립터 번호로 서로 다른 여러 대상을 등록할 수 있기 때문에 특정 오프셋 설정이 각각을 조사하는 데 도움이 된다.
+이 구조체에서 <code>efd</code>는 <code>epoll_create(2)</code>가 반환한 epoll 파일 디스크립터이고, <code>tfd</code>는 대상 파일 디스크립터 번호이고, <code>toff</code>는 0부터 세는 대상 파일 오프셋이다. 같은 파일 디스크립터 번호로 서로 다른 여러 대상을 등록할 수 있기 때문에 오프셋 지정이 각각을 조사하는 데 도움이 된다.
 </dd>
 </dl>
 
@@ -80,7 +80,7 @@ struct kcmp_epoll_slot {
 
 `kcmp()` 성공 호출의 반환 값은 커널 포인터들의 산술 비교 결과이다. (커널에서 자원을 비교할 때 자원의 메모리 주소를 사용한다.)
 
-가장 쉬운 설명 방법은 예를 드는 것이다. `v1`과 `v2`가 적당한 자원들의 주소라고 할 때 반환 값은 다음 중 하나이다.
+가장 쉬운 설명 방법은 예를 드는 것이다. `v1`과 `v2`가 적당한 자원 주소라고 할 때 반환 값은 다음 중 하나이다.
 
 <dl>
 <dt>0</dt>
