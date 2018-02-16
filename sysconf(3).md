@@ -41,12 +41,12 @@ POSIX에서는 특정 옵션이 지원되는지, 또는 특정 구성 상수나 
 
 <dt><code>HOST_NAME_MAX</code> - <code>_SC_HOST_NAME_MAX</code></dt>
 <dd>
-<code>gethostname(2)</code>이 반환하는 호스트명의 종료 널 바이트 제외 최대 길이. <code>_POSIX_HOST_NAME_MAX</code>(255)보다 작지 않아야 한다.
+<code>gethostname(2)</code>이 반환하는 호스트명의 종료용 널 바이트 제외 최대 길이. <code>_POSIX_HOST_NAME_MAX</code>(255)보다 작지 않아야 한다.
 </dd>
 
 <dt><code>LOGIN_NAME_MAX</code> - <code>_SC_LOGIN_NAME_MAX</code></dt>
 <dd>
-로그인 이름의 종료 널 바이트 포함 최대 길이. <code>_POSIX_LOGIN_NAME_MAX</code>(9)보다 작지 않아야 한다.
+로그인 이름의 종료용 널 바이트 포함 최대 길이. <code>_POSIX_LOGIN_NAME_MAX</code>(9)보다 작지 않아야 한다.
 </dd>
 
 <dt><code>NGROUPS_MAX</code> - <code>_SC_NGROUPS_MAX</code></dt>
@@ -86,7 +86,7 @@ POSIX에서는 특정 옵션이 지원되는지, 또는 특정 구성 상수나 
 
 <dt><code>TTY_NAME_MAX</code> - <code>_SC_TTY_NAME_MAX</code></dt>
 <dd>
-터미널 장치 이름의 종료 널 바이트 포함 최대 길이. <code>_POSIX_TTY_NAME_MAX</code>(9)보다 작지 않아야 한다.
+터미널 장치 이름의 종료용 널 바이트 포함 최대 길이. <code>_POSIX_TTY_NAME_MAX</code>(9)보다 작지 않아야 한다.
 </dd>
 
 <dt><code>TZNAME_MAX</code> - <code>_SC_TZNAME_MAX</code></dt>
