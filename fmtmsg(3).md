@@ -53,7 +53,7 @@ int fmtmsg(long classification, const char *label,
 <dl>
 <dt><code>MM_APPL</code></dt><dd>응용이 탐지했음.</dd>
 <dt><code>MM_UTIL</code></dt><dd>유틸리티가 탐지했음.</dd>
-<dt><code>MM_OPSYS</code></dt><dd>운영체제가 탐지했음.</dd>
+<dt><code>MM_OPSYS</code></dt><dd>운영 체제가 탐지했음.</dd>
 </dl>
 
 네 번째 값은 사건의 심각도를 보여 준다.
