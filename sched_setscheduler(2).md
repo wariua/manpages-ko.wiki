@@ -86,13 +86,13 @@ POSIX.1-2001, POSIX.1-2008 (하지만 아래 BUGS 참고). `SCHED_BATCH` 및 `SC
 
 `sched_setscheduler()`와 `sched_getscheduler()`를 사용할 수 있는 POSIX 시스템에는 `<unistd.h>`에 `_POSIX_PRIORITY_SCHEDULING`이 정의되어 있다.
 
-POSIX.1에서는 비특권 스레드가 `sched_setscheduler()`를 호출하기 위해 필요한 권한들에 대해 상술하지 않으며, 그래서 시스템에 따라 세부 사항이 다르다. 예를 들어 솔라리스 7 매뉴얼 페이지에서는 호출자의 실제 사용자 ID나 실효 사용자 ID가 대상의 실제 사용자 ID나 저장된 set-user-ID와 일치해야 한다고 말한다.
+POSIX.1에서는 비특권 스레드가 `sched_setscheduler()`를 호출하기 위해 필요한 권한들에 대해 상술하지 않으며, 그래서 시스템에 따라 세부 사항이 다르다. 예를 들어 솔라리스 7 매뉴얼 페이지에서는 호출자의 실제 사용자 ID나 실효 사용자 ID가 대상의 실제 사용자 ID나 저장된 set-user-ID와 일치해야 한다고 한다.
 
 리눅스에서 스케줄링 정책과 매개변수는 사실 스레드별 속성이다. <tt>[[gettid(2)]]</tt> 호출이 반환한 값을 `pid` 인자로 전달할 수 있다. `pid`를 0으로 지정하면 호출 스레드의 속성에 대해 동작하게 되고 <tt>[[getpid(2)]]</tt> 호출이 반환한 값을 전달하면 스레드 그룹의 주 스레드의 속성들에 대해 동작하게 된다. (POSIX 스레드 API를 쓰고 있다면 `sched_*(2)` 시스템 호출 대신 <tt>[[pthread_setschedparam(3)]]</tt>, <tt>[[pthread_getschedparam(3)]]</tt>, <tt>[[pthread_setschedprio(3)]]</tt>을 사용하라.)
 
 ## BUGS
 
-POSIX.1에서는 성공 시 `sched_setscheduler()`가 이전 스케줄링 정책을 반환해야 한다고 말한다. 리눅스의 `sched_setscheduler()`는 이 요구 사항을 준수하지 않는데, 성공 시 항상 0을 반환한다.
+POSIX.1에서는 성공 시 `sched_setscheduler()`가 이전 스케줄링 정책을 반환해야 한다고 한다. 리눅스의 `sched_setscheduler()`는 이 요구 사항을 준수하지 않는데, 성공 시 항상 0을 반환한다.
 
 ## SEE ALSO
 
