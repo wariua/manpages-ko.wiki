@@ -138,7 +138,7 @@
 
 ## 메모리
 
-* [[malloc(3)]], [[brk(2)]], [[malloc_trim(3)]], [[mallopt(3)]], [[malloc_info(3)]], [[malloc_get_state(3)]], [[malloc_stats(3)]], [[mallinfo(3)]], [[mcheck(3)]], [[mtrace(3)]], [[malloc_hook(3)]], [[posix_memalign(3)]], [[malloc_usable_size(3)]]
+* [[malloc(3)]], [[brk(2)]], [[malloc_trim(3)]], [[mallopt(3)]], [[malloc_info(3)]], [[malloc_stats(3)]], [[mallinfo(3)]], [[malloc_get_state(3)]], [[mcheck(3)]], [[mtrace(3)]], [[malloc_hook(3)]], [[posix_memalign(3)]], [[malloc_usable_size(3)]]
 * [[alloca(3)]]
 * [[end(3)]], [[getpagesize(2)]]
 * [[mmap(2)]], [[mmap2(2)]], [[mremap(2)]], [[msync(2)]], [[remap_file_pages(2)]]
