@@ -88,7 +88,7 @@ SUSv2에서는 `malloc()`, `calloc()`, `realloc()`이 실패 시에 `errno`를 `
 
 ## SEE ALSO
 
-<tt>[[valgrind(1)]]</tt>, <tt>[[brk(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[alloca(3)]]</tt>, `malloc_get_state(3)`, <tt>[[malloc_info(3)]]</tt>, <tt>[[malloc_trim(3)]]</tt>, <tt>[[malloc_usable_size(3)]]</tt>, <tt>[[mallopt(3)]]</tt>, <tt>[[mcheck(3)]]</tt>, <tt>[[mtrace(3)]]</tt>, <tt>[[posix_memalign(3)]]</tt>
+<tt>[[valgrind(1)]]</tt>, <tt>[[brk(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[alloca(3)]]</tt>, <tt>[[malloc_get_state(3)]]</tt>, <tt>[[malloc_info(3)]]</tt>, <tt>[[malloc_trim(3)]]</tt>, <tt>[[malloc_usable_size(3)]]</tt>, <tt>[[mallopt(3)]]</tt>, <tt>[[mcheck(3)]]</tt>, <tt>[[mtrace(3)]]</tt>, <tt>[[posix_memalign(3)]]</tt>
 
 ----
 
