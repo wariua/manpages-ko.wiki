@@ -125,8 +125,7 @@ main(void)
         errExit("pkey_alloc");
 
     /*
-     * "pkey"가 설정된 메모리에 대한 접근 끄기.
-     * 설령 현재 아무 권한이 없더라도.
+     * "pkey"가 설정된 메모리(현재는 없음)에 대한 접근 끄기
      */
     status = pkey_set(pkey, PKEY_DISABLE_ACCESS, 0);
     if (status)
