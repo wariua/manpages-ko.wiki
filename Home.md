@@ -61,7 +61,6 @@
 
 ## 스레드
 
-* [[attributes(7)]]
 * [[pthreads(7)]], [[nptl(7)]]
 * [[pthread_create(3)]], [[pthread_once(p)]], [[pthread_atfork(p)]], [[pthread_atfork(3)]]
 * [[pthread_equal(3)]], [[pthread_self(3)]]
@@ -81,6 +80,7 @@
 * [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_setaffinity_np(3)]], [[pthread_yield(3)]]
 * [[gettid(2)]], [[tkill(2)]]
 * [[membarrier(2)]]
+* [[attributes(7)]]
 
 ## 프로세스 간 통신
 
