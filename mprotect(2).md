@@ -90,7 +90,7 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 
 ## NOTES
 
-리눅스에서는 프로세스의 주소 공간 내의 (커널 vsyscall 영역을 제외한) 어느 주소에도 `mprotect()` 호출이 항상 허용된다. 특히 이를 이용해 기존의 코드 매핑을 쓰기 가능으로 바꿀 수 있다.
+리눅스에서는 프로세스 주소 공간 내의 (커널 vsyscall 영역을 제외한) 어느 주소에도 `mprotect()` 호출을 항상 허용한다. 특히 이를 이용해 기존의 코드 매핑을 쓰기 가능으로 바꿀 수 있다.
 
 `PROT_EXEC`에 `PROT_READ`와는 다른 어떤 효력이 있는지 여부는 프로세서 아키텍처, 커널 버전, 프로세스 상태에 따라 정해진다. 프로세스 인격 플래그(<tt>[[personality(2)]]</tt> 참고)에 `READ_IMPLIES_EXEC`가 설정돼 있으면 `PROT_READ`를 지정할 때 `PROT_EXEC`가 암묵적으로 추가된다.
 
