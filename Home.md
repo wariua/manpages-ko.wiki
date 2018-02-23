@@ -35,7 +35,7 @@
 * [[bsearch(3)]], [[hsearch(3)]], [[lsearch(3)]], [[tsearch(3)]]
 * [[queue(3)]], [[insque(3)]]
 * [[gdbm(3)]]
-* [[endian(3)]], [[byteorder(3)]], [[bswap(3)]]
+* [[endian(3)]], [[byteorder(3)]], [[bswap(3)]], [[swab(3)]]
 * [[charsets(7)]], [[iso_8859-1(7)]], [[unicode(7)]], [[utf-8(8)]]
 * [[locale(7)]], [[nl_langinfo(3)]], [[setlocale(3)]]
 * [[gettext(3)]], [[ngettext(3)]], [[textdomain(3)]], [[bind_text_domain_codeset(3)]], [[bindtextdomain(3)]]
