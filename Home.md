@@ -82,6 +82,8 @@
 * [[membarrier(2)]]
 * [[attributes(7)]]
 
+참고: 3p 섹션 페이지들은 기본적으로 요구 사항 문서임. 하지만 다른 페이지들과 어감을 맞추기 위해 "shall"을 "~해야 한다"가 아니라 "~한다"로 번역함.
+
 ## 프로세스 간 통신
 
 * [[signal(7)]], [[signal(2)]], [[bsd_signal(3)]], [[sysv_signal(3)]], [[sigaction(2)]], [[sigset(3)]], [[sigvec(3)]], [[siginterrupt(3)]], [[restart_syscall(2)]], [[sigprocmask(2)]], [[sigpending(2)]], [[sigsetops(3)]], [[sigwaitinfo(2)]], [[sigwait(3)]], [[sigsuspend(2)]], [[sigpause(3)]], [[rt_sigqueueinfo(2)]], [[sigqueue(3)]], [[kill(2)]], [[killpg(3)]], [[raise(3)]], [[pause(2)]], [[sigreturn(2)]], [[sigaltstack(2)]], [[signalfd(2)]], [[signal-safety(7)]]
