@@ -17,7 +17,7 @@ long pathconf(const char *path, int name);
 
 `pathconf()`는 파일명 `path`에 대해 구성 옵션 `name`의 값을 얻는다.
 
-`<unistd.h>`에 정의된 대응하는 매크로들은 최소값이다. 다를 수도 있는 값을 응용에서 이용하고 싶으면 더 후한 결과를 내놓을 수도 있는 `fpathconf()`나 `pathconf()` 호출을 할 수 있다.
+`<unistd.h>`에 정의된 대응하는 매크로들은 최솟값이다. 다를 수도 있는 값을 응용에서 이용하고 싶으면 더 후한 결과를 내놓을 수도 있는 `fpathconf()`나 `pathconf()` 호출을 할 수 있다.
 
 `name`을 다음 상수들 중 하나로 설정하면 다음 구성 옵션들을 반환한다.
 

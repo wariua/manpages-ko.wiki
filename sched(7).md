@@ -26,9 +26,9 @@ sched - CPU 스케줄링 개요
 <dt><tt>[[sched_getparam(2)]]</tt></dt>
 <dd>지정한 스레드의 스케줄링 매개변수 가져오기.</dd>
 <dt><tt>[[sched_get_priority_max(2)]]</tt></dt>
-<dd>지정한 스케줄링 정책에 사용 가능한 우선순위 최대값 반환.</dd>
+<dd>지정한 스케줄링 정책에 사용 가능한 우선순위 최댓값 반환.</dd>
 <dt><tt>[[sched_get_priority_min(2)]]</tt></dt>
-<dd>지정한 스케줄링 정책에 사용 가능한 우선순위 최소값 반환.</dd>
+<dd>지정한 스케줄링 정책에 사용 가능한 우선순위 최솟값 반환.</dd>
 <dt><tt>[[sched_rr_get_interval(2)]]</tt></dt>
 <dd>"라운드 로빈" 스케줄링 정책으로 스케줄 하는 스레드들에 쓰는 단위 시간 가져오기.</dd>
 <dt><tt>[[sched_yield(2)]]</tt></dt>

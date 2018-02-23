@@ -107,7 +107,7 @@ POSIX.1 표준이 승인된 연도와 월을 <code>YYYYMML</code> 형식으로 �
 <dl>
 <dt><code>BC_BASE_MAX</code> - <code>_SC_BC_BASE_MAX</code></dt>
 <dd>
-<code>bc(1)</code> 유틸리티가 받아들이는 <code>obase</code> 최대값을 나타낸다.
+<code>bc(1)</code> 유틸리티가 받아들이는 <code>obase</code> 최댓값을 나타낸다.
 </dd>
 
 <dt><code>BC_DIM_MAX</code> - <code>_SC_BC_DIM_MAX</code></dt>
@@ -117,7 +117,7 @@ POSIX.1 표준이 승인된 연도와 월을 <code>YYYYMML</code> 형식으로 �
 
 <dt><code>BC_SCALE_MAX</code> - <code>_SC_BC_SCALE_MAX</code></dt>
 <dd>
-<code>bc(1)</code>가 허용하는 <code>scale</code> 최대값을 나타낸다.
+<code>bc(1)</code>가 허용하는 <code>scale</code> 최댓값을 나타낸다.
 </dd>
 
 <dt><code>BC_STRING_MAX</code> - <code>_SC_BC_STRING_MAX</code></dt>
