@@ -309,7 +309,7 @@ main(int argc, char *argv[])
     if (s != 0)
         handle_error_en(s, "pthread_create");
 
-    /* 필요 없는 속성 객체 파괴 */
+    /* 필요 없는 속성 객체 파기 */
 
     if (!use_null_attrib) {
       s = pthread_attr_destroy(&attr);
