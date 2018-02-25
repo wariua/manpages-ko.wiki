@@ -4,7 +4,7 @@
 
 ## NAME
 
-pthread_barrierattr_getpshared, pthread_barrierattr_setpshared - 배리어 속성 객체의 프로세스 공유 속성 얻기 및 설정하기
+pthread_barrierattr_getpshared, pthread_barrierattr_setpshared - 배리어 속성 객체의 process-shared 속성 얻기 및 설정하기
 
 ## SYNOPSIS
 
@@ -21,7 +21,7 @@ int pthread_barrierattr_setpshared(pthread_barrierattr_t *attr,
 
 `pthread_barrierattr_getpshared()` 함수는 `attr`이 가리키는 속성 객체로부터 `process-shared` 속성의 값을 얻는다. `pthread_barrierattr_setpshared()` 함수는 `attr`이 가리키는 초기화 된 속성 객체의 `process-shared` 속성을 설정한다.
 
-`process-shared` 속성을 `PTHREAD_PROCESS_SHARED`로 설정하면 배리어를 할당한 메모리에 접근 가능한 아무 스레드나 그 배리어를 조작할 수 있게 허용한다. `process-shared` 속성이 `PTHREAD_PROCESS_PRIVATE`이면 배리어를 초기화 한 스레드와 같은 프로세스 내에서 생성한 스레드만 그 배리어를 조작해야 한다. 그런 배리어를 다른 프로세스의 스레드가 조작하려고 하는 경우의 동작 방식은 규정되어 있지 않다. 속성의 기본값은 `PTHREAD_PROCESS_PRIVATE`이다. 두 상수 `PTHREAD_PROCESS_SHARED`와 `PTHREAD_PROCESS_PRIVATE`이 `<pthread.h>`에 정의되어 있다.
+`process-shared` 속성을 `PTHREAD_PROCESS_SHARED`로 설정하면 배리어를 할당한 메모리에 접근 가능한 아무 스레드나 그 배리어를 조작할 수 있게 허용한다. `process-shared` 속성이 `PTHREAD_PROCESS_PRIVATE`이면 배리어를 초기화 한 스레드와 같은 프로세스 내에서 생성한 스레드만 그 배리어를 조작할 수 있다. 그런 배리어를 다른 프로세스의 스레드가 조작하려고 하는 경우의 동작 방식은 규정되어 있지 않다. 속성의 기본값은 `PTHREAD_PROCESS_PRIVATE`이다. 두 상수 `PTHREAD_PROCESS_SHARED`와 `PTHREAD_PROCESS_PRIVATE`이 `<pthread.h>`에 정의되어 있다.
 
 추가적인 속성들과 그 기본값, 그리고 속성 값을 얻고 설정하기 위한 연계 함수의 이름은 구현에서 규정한다.
 

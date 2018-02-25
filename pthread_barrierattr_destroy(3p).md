@@ -17,13 +17,13 @@ int pthread_barrierattr_init(pthread_barrierattr_t *attr);
 
 ## DESCRIPTION
 
-`pthread_barrierattr_destroy()` 함수는 배리어 속성 객체를 파기한다. 파기된 `attr` 속성 객체를 `pthread_barrierattr_init()`으로 다시 초기화 할 수 있다. 객체가 파기된 후 그 외 방식으로 참조하는 경우의 결과는 규정되어 있지 않다. 구현 시 `attr`이 가리키는 객체를 `pthread_barrierattr_destroy()`에서 비유효 값으로 설정하게 할 수도 있다.
+`pthread_barrierattr_destroy()` 함수는 배리어 속성 객체를 파기한다. 파기된 `attr` 속성 객체를 `pthread_barrierattr_init()`으로 다시 초기화 할 수 있다. 그 외 방식으로 파기된 객체를 참조하는 경우의 결과는 규정되어 있지 않다. 구현 시 `attr`이 가리키는 객체를 `pthread_barrierattr_destroy()`에서 비유효 값으로 설정하도록 할 수도 있다.
 
-`pthread_barrierattr_init()` 함수는 배리어 속성 객체 `attr`을 구현에서 정의하는 모든 속성들의 기본값으로 초기화 한다.
+`pthread_barrierattr_init()` 함수는 배리어 속성 객체 `attr`을 구현에서 정의하는 모든 속성들에서 기본값으로 초기화 한다.
 
 이미 초기화 된 `attr` 속성 객체를 지정해서 `pthread_barrierattr_init()`을 호출하는 경우의 결과는 규정되어 있지 않다.
 
-배리어 속성 객체를 이용해 하나 이상의 배리어를 초기화 한 후에 그 속성 객체에 영향을 주는 (파기 포함) 어느 함수도 이미 초기화 된 배리어에는 영향을 주지 않는다.
+배리어 속성 객체를 이용해 하나 이상의 배리어를 초기화 한 후에는 그 속성 객체에 영향을 주는 (파기 포함) 어떤 함수도 이미 초기화 된 배리어에 영향을 주지 않는다.
 
 `pthread_barrierattr_destroy()`의 `attr` 인자로 지정한 값이 초기화 된 배리어 속성 객체를 가리키고 있지 않은 경우의 동작 방식은 규정되어 있지 않다.
 
