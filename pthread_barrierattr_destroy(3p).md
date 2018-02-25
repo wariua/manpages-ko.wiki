@@ -40,7 +40,7 @@ int pthread_barrierattr_init(pthread_barrierattr_t *attr);
 <dd>배리어 속성 객체를 초기화 하기 위한 충분한 메모리가 존재하지 않는다.</dd>
 </dl>
 
-이 함수들은 오류 코드 `[EINTR]`를 반환하지 않는다.
+이 함수들은 오류 코드 `[EINTR]`을 반환하지 않는다.
 
 <em>이하는 규범적이지 않은 내용이다.</em>
 

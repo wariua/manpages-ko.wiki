@@ -42,7 +42,7 @@ int pthread_barrierattr_setpshared(pthread_barrierattr_t *attr,
 <dd><code>process-shared</code> 속성에 지정한 새 값이 적법한 값인 <code>PTHREAD_PROCESS_SHARED</code>나 <code>PTHREAD_PROCESS_PRIVATE</code> 중 하나가 아니다.</dd>
 </dl>
 
-이 함수들은 오류 코드 `[EINTR]`를 반환하지 않는다.
+이 함수들은 오류 코드 `[EINTR]`을 반환하지 않는다.
 
 <em>이하는 규범적이지 않은 내용이다.</em>
 

@@ -34,7 +34,7 @@ int pthread_barrier_wait(pthread_barrier_t *barrier);
 
 ## ERRORS
 
-이 함수는 오류 코드 `[EINTR]`를 반환하지 않는다.
+이 함수는 오류 코드 `[EINTR]`을 반환하지 않는다.
 
 <em>이하는 규범적이지 않은 내용이다.</em>
 
