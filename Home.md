@@ -19,7 +19,7 @@
 * [[getopt(3)]], [[getsubopt(3)]]
 * [[stdarg(3)]]
 * [[chroot(2)]], [[pivot_root(2)]]
-* [[namespace(7)]], [[cgroup_namespaces(7)]], [[mount_namespaces(7)]], [[pid_namespaces(7)]], [[user_namespaces(7)]], [[ioctl_ns(2)]], [[setns(2)]], [[unshare(2)]], [[kcmp(2)]]
+* [[namespace(7)]], [[cgroup_namespaces(7)]], [[mount_namespaces(7)]], [[pid_namespaces(7)]], [[user_namespaces(7)]], [[network_namespaces(7)]], [[ioctl_ns(2)]], [[setns(2)]], [[unshare(2)]], [[kcmp(2)]]
 * [[proc(5)]], [[sysfs(5)]], [[sysinfo(2)]], [[get_phys_pages(3)]]
 * [[offsetof(3)]]
 * [[random(7)]], [[getrandom(2)]], [[random(4)]], [[getentropy(3)]], [[rand(3)]], [[random(3)]], [[random_r(3)]], [[drand48(3)]], [[drand48_r(3)]]
