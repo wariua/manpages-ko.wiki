@@ -17,7 +17,7 @@ int pkey_free(int pkey);
 
 `pkey_alloc()`의 `flags` 인자는 아직 지원하지 않으며 0으로 설정해야 한다.
 
-`pkey_alloc()`의 `access_rights` 인자에는 0개 이상의 보호 연산을 담을 수 있다.
+`pkey_alloc()`의 `access_rights` 인자에는 0개 이상의 비활성화 연산을 담을 수 있다.
 
 <dl>
 <dt><code>PKEY_DISABLE_ACCESS</code></dt>
@@ -39,7 +39,7 @@ int pkey_free(int pkey);
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>pkey</code>나 <code>flags</code>, <code>access_rights</code>가 유효하지 않다.</dd>
+<dd><code>pkey</code>, <code>flags</code>, <code>access_rights</code>가 유효하지 않다.</dd>
 <dt><code>ENOSPC</code></dt>
 <dd>
 
@@ -61,7 +61,7 @@ int pkey_free(int pkey);
 
 운영 체제가 보호 키를 지원하는지 여부와 상관없이 언제나 `pkey_alloc()`은 호출해도 안전하다. 이를 pkey 지원 탐지를 위한 다른 메커니즘 대신 사용할 수 있으며, 운영 체제에 pkey 지원이 없으면 그냥 `ENOSPC` 오류로 실패하게 된다.
 
-커널에서는 할당된 보호 키들에 대해서만 하드웨어 권한 레지스터(PKRU)의 내용물이 보존된다고 보장한다. 키가 할당되어 있지 않을 때는 (`pkey_alloc()` 호출이 키를 반환하기 전이나 `pkey_free()`를 통해 키를 해제한 후) 언제든 그 키의 접근권에 영향을 주는 권한 레지스터의 내용을 커널이 임의로 바꿀 수 있다.
+커널에서는 할당된 보호 키들에 대해서만 하드웨어 권한 레지스터(PKRU)의 내용물이 보존된다고 보장한다. 키가 할당되어 있지 않을 때는 (`pkey_alloc()` 호출이 키를 반환하기 전이나 `pkey_free()`를 통해 키를 해제한 후에는) 언제든 그 키의 접근권에 영향을 주는 권한 레지스터의 내용을 커널이 임의로 바꿀 수도 있다.
 
 ## EXAMPLE
 
