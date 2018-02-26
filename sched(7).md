@@ -65,7 +65,7 @@ sched - CPU 스케줄링 개요
 
 2) 블록 된 `SCHED_FIFO` 스레드가 실행 가능해지면 자기 우선순위의 목록 끝에 삽입된다.
 
-3) <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setattr(2)]]</tt>, <tt>[[pthread_setschedparam(3)]]</tt>, <tt>[[pthread_setschedprio(3)]]</tt> 호출 때문에 `pid`가 가리키는 실행 중 내지 실행 가능인 `SCHED_FIFO` 스레드의 우선순위가 바뀌는 경우 목록 내 스레드 위치에 대한 영향은 스레드 우선순위 변경 방향에 따라 달라진다.
+3) <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setattr(2)]]</tt>, <tt>[[pthread_setschedparam(3)]]</tt>, <tt>[[pthread_setschedprio(3)]]</tt> 호출 때문에 `pid`가 가리키는 실행 중이거나 실행 가능인 `SCHED_FIFO` 스레드의 우선순위가 바뀌는 경우 스레드의 목록 내 위치에 대한 영향은 스레드 우선순위가 바뀌는 방향에 따라 달라진다.
 
    - 스레드의 우선순위가 올라가는 경우 그 새 우선순위의 목록 끝에 들어간다. 그로 인해 현재 실행 중인 같은 우선순위의 스레드를 선점할 수도 있다.
 
