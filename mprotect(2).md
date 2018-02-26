@@ -80,7 +80,7 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 
 ## VERSIONS
 
-리눅스 4.9에서 `pkey_mprotect()`가 처음 등장했다. glibc 지원은 아직 없다.
+리눅스 4.9에서 `pkey_mprotect()`가 처음 등장했다. glibc 2.27에서 라이브러리 지원이 추가되었다.
 
 ## CONFORMING TO
 
@@ -188,4 +188,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2018-02-02

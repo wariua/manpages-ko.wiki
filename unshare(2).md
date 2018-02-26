@@ -110,7 +110,7 @@ int unshare(int flags);
 <dd><code>flags</code>에 <code>CLONE_NEWUSER</code>를 지정했는데 호출자의 실효 사용자 ID나 실효 그룹 ID 중 하나가 부모 네임스페이스에 매핑 되어 있지 않다. (<tt>[[user_namespaces(7)]]</tt> 참고.)</dd>
 <dt><code>EPERM</code> (리눅스 3.9부터)</dt>
 <dd><code>flags</code>에 <code>CLONE_NEWUSER</code>를 지정했는데 호출자가 chroot 환경 안에 있다. (즉, 호출자의 루트 디렉터리가 호출자가 위치한 마운트 네임스페이스의 루트 디렉터리와 일치하지 않는다.)</dd>
-<dt><code>EUSERS</code> (리눅스 3.11부터)</dt>
+<dt><code>EUSERS</code> (리눅스 3.11부터 리눅스 4.8까지)</dt>
 <dd><code>flags</code>에 <code>CLONE_NEWUSER</code>를 지정했는데 중첩 사용자 네임스페이스 수 제한을 초과하게 되었다. 위의 <code>ENOSPC</code> 오류 논의 참고.</dd>
 </dl>
 
@@ -134,7 +134,6 @@ int unshare(int flags);
 $ readlink /proc/$$/ns/mnt
 mnt:[4026531840]
 $ sudo ./unshare -m /bin/bash
-[sudo] password for cecilia:
 # readlink /proc/$$/ns/mnt
 mnt:[4026532325]
 ```
@@ -212,4 +211,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2018-02-02

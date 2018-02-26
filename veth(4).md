@@ -35,8 +35,8 @@ NIC statistics:
 
 ## SEE ALSO
 
-<tt>[[clone(2)]]</tt>, `ip(8)`, `ip-link(8)`, <tt>[[ip-netns(8)]]</tt>
+<tt>[[clone(2)]]</tt>, <tt>[[network_namespaces(7)]]</tt>, `ip(8)`, `ip-link(8)`, <tt>[[ip-netns(8)]]</tt>
 
 ----
 
-2017-10-03
+2018-02-02

@@ -168,7 +168,7 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 <dt><code>SECCOMP_RET_TRAP</code></dt>
 <dd>
 
-이 값은 시스템 호출을 실행하지 않고 커널이 유발 프로세스에게 <code>SIGSYS</code> 시그널을 보내게 한다. <code>siginfo_t</code> 구조체(<tt>[[sigaction(2)]]</tt> 참고)의 시그널과 관련된 여러 필드들이 설정된다.
+이 값은 커널이 유발 프로세스에게 스레드 지향 <code>SIGSYS</code> 시그널을 보내게 한다. (시스템 호출은 실행되지 않는다.) <code>siginfo_t</code> 구조체(<tt>[[sigaction(2)]]</tt> 참고)의 시그널과 관련된 여러 필드들이 설정된다.
 
 * <code>si_signo</code>가 <code>SIGSYS</code>를 담는다.
 
@@ -180,7 +180,7 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 
 * <code>si_errno</code>가 필터 반환 값의 <code>SECCOMP_RET_DATA</code> 부분을 담는다.
 
-프로그램 카운터는 시스템 호출이 이뤄진 것처럼 되어 있을 것이다. (즉, 시스템 호출 인스트럭션을 가리키지 않는다.) 반환 값 레지스터는 아키텍처별로 다른 값을 담는데, 실행 재개 시 그 시스템 호출에 적절한 어떤 값으로 설정한다. (이 아키텍처 의존성은 <code>ENOSYS</code>로 바꿔 버리면 어떤 유용한 정보를 덮어 쓸 수도 있을 것이기 때문이다.)
+프로그램 카운터는 시스템 호출이 이뤄진 것처럼 되어 있을 것이다. (즉, 프로그램 카운터가 시스템 호출 인스트럭션을 가리키지 않는다.) 반환 값 레지스터는 아키텍처별로 다른 값을 담는데, 실행 재개 시 그 시스템 호출에 적절한 어떤 값으로 설정한다. (이 아키텍처 의존성은 <code>ENOSYS</code>로 바꿔 버리면 어떤 유용한 정보를 덮어 쓸 수도 있을 것이기 때문이다.)
 </dd>
 
 <dt><code>SECCOMP_RET_ERRNO</code></dt>
@@ -497,4 +497,4 @@ McCanne, S. and Jacobson, V. (1992) <em>The BSD Packet Filter: A New Architectur
 
 ----
 
-2017-11-13
+2018-02-02

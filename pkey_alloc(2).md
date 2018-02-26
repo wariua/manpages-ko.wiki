@@ -15,7 +15,7 @@ int pkey_free(int pkey);
 
 `pkey_alloc()`은 보호 키(pkey)를 할당한다. 그 키를 <tt>[[pkey_mprotect(2)]]</tt>에 전달할 수 있다.
 
-`pkey_alloc()`의 `flags` 인자는 아직 지원하지 않으며 0으로 설정해야 한다.
+`pkey_alloc()`의 `flags`는 향후 용도를 위해 예약되어 있으며 현재는 항상 0으로 지정해야 한다.
 
 `pkey_alloc()`의 `access_rights` 인자에는 0개 이상의 비활성화 연산을 담을 수 있다.
 
@@ -33,7 +33,7 @@ int pkey_free(int pkey);
 
 ## RETURN VALUE
 
-성공 시 `pkey_alloc()`은 양수 보호 키 값을 반환한다. `pkey_free()`는 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 적절히 설정한다.
+성공 시 `pkey_alloc()`은 양수 보호 키 값을 반환한다. 성공 시 `pkey_free()`는 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 적절히 설정한다.
 
 ## ERRORS
 
@@ -51,7 +51,7 @@ int pkey_free(int pkey);
 
 ## VERSIONS
 
-리눅스 커널 4.9에서 `pkey_alloc()`과 `pkey_free()`가 추가되었다. glibc 지원은 아직 없다.
+리눅스 커널 4.9에서 `pkey_alloc()`과 `pkey_free()`가 추가되었다. glibc 2.27에서 라이브러리 지원이 추가되었다.
 
 ## CONFORMING TO
 
@@ -73,4 +73,4 @@ int pkey_free(int pkey);
 
 ----
 
-2017-09-15
+2018-02-02
