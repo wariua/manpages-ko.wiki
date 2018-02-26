@@ -45,14 +45,14 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 이 클럭들 각각의 현재 값은 <tt>[[clock_gettime(2)]]</tt>을 이용해 얻어 올 수 있다.
 
-리눅스 2.6.27부터는 `flags`에서 다음 값들을 비트 OR 하여 `timerfd_create()`의 동작 방식을 바꿀 수 있다.
+리눅스 2.6.27부터 `flags`에 다음 값들을 비트 OR 해서 `timerfd_create()`의 동작 방식을 바꿀 수 있다.
 
 <dl>
 <dt><code>TFD_NONBLOCK</code></dt>
-<dd>새로운 열린 파일 기술 항목에 <code>O_NONBLOCK</code> 파일 상태 플래그를 설정한다. 이 플래그를 사용하면 같은 결과를 얻기 위해 <tt>[[fcntl(2)]]</tt>을 추가 호출하는 것을 피할 수 있다.</dd>
+<dd>새 열린 파일 기술 항목에 <code>O_NONBLOCK</code> 파일 상태 플래그를 설정한다. 이 플래그를 사용하면 같은 결과를 얻기 위해 <tt>[[fcntl(2)]]</tt>을 추가로 호출하지 않아도 된다.</dd>
 
 <dt><code>TFD_CLOEXEC</code></dt>
-<dd>새로운 파일 디스크립터에 'exec에서 닫기' 플래그(<code>FD_CLOEXEC</code>)를 설정한다. 이게 유용할 수 있는 이유에 대해선 <code>open(2)</code>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
+<dd>새 파일 디스크립터에 'exec에서 닫기'(<code>FD_CLOEXEC</code>) 플래그를 설정한다. 이게 유용할 수 있는 이유에 대해선 <code>open(2)</code>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 </dl>
 
 리눅스 버전 2.6.26까지에서는 `flags`를 0으로 지정해야 한다.
@@ -103,7 +103,7 @@ struct itimerspec {
 
 #### 타이머 파일 디스크립터 조작
 
-`timerfd_create()`가 반환한 파일 디스크립터는 다음 연산을 지원한다.
+`timerfd_create()`가 반환하는 파일 디스크립터는 다음 연산을 지원한다.
 
 <dl>
 <dt><code>read(2)</code></dt>
@@ -121,7 +121,7 @@ struct itimerspec {
 <dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
 <dd>
 
-타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다 (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그).
+타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다. (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)
 
 파일 디스크립터가 <code>pselect(2)</code>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
 </dd>
@@ -133,13 +133,13 @@ struct itimerspec {
 
  <dl>
  <dt><code>TFD_IOC_SET_TICKS</code> (리눅스 3.17부터)</dt>
- <dd>발생한 타이머 만료 횟수를 조정한다. 인자는 새로운 만료 횟수를 담은 0 아닌 8바이트 정수에 대한 포인터(<code>uint64_t*</code>)이다. 횟수를 설정하고 나서 그 타이머에 대기 중인 프로세스가 있으면 모두 깨운다. 이 명령의 유일한 용도는 체크포인트/복원 목적으로 만료 횟수를 복원하는 것이다. 커널을 <code>CONFIG_CHECKPOINT_RESTORE</code> 옵션으로 구성한 경우에만 이 연산이 사용 가능하다.</dd>
+ <dd>발생한 타이머 만료 횟수를 조정한다. 인자는 새 만료 횟수를 담은 0 아닌 8바이트 정수에 대한 포인터(<code>uint64_t*</code>)이다. 횟수를 설정하고 나서 그 타이머에 대기 중인 프로세스가 있으면 모두 깨운다. 이 명령의 유일한 용도는 체크포인트/복원 목적으로 만료 횟수를 복원하는 것이다. 커널을 <code>CONFIG_CHECKPOINT_RESTORE</code> 옵션으로 구성한 경우에만 이 연산이 사용 가능하다.</dd>
  </dl>
 </dd>
 
 <dt><tt>[[close(2)]]</tt></dt>
 <dd>
-파일 디스크립터가 더 이상 필요하지 않으면 이를 닫아야 한다. 동일 타이머 객체에 연계된 파일 디스크립터들이 모두 닫혔을 때 커널이 타이머를 해제하고 그 자원들을 해제한다.
+파일 디스크립터가 더 이상 필요하지 않으면 닫아야 한다. 동일 타이머 객체에 연계된 모든 파일 디스크립터가 닫혔을 때 커널이 타이머를 해제하고 그 자원을 해제한다.
 </dd>
 </dl>
 
@@ -171,7 +171,7 @@ struct itimerspec {
 <dt><code>ENFILE</code></dt>
 <dd>열린 파일 총 개수에 대한 시스템 전역 제한에 도달했다.</dd>
 <dt><code>ENODEV</code></dt>
-<dd>(내부적인) 익명 아이노드 장치를 마운트 할 수 없었다.</dd>
+<dd>(내부적으로 쓰는) 익명 아이노드 장치를 마운트 할 수 없었다.</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>타이머를 생성하기에 커널 메모리가 충분하지 않았다.</dd>
 </dl>
