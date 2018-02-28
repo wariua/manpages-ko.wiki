@@ -14,7 +14,6 @@
 * [[elf(5)]]
 * [[bpf(2)]]
 * [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[flockfile(3)]], [[fpurge(3)]], [[setbuf(3)]]
-* [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
 * [[getcontext(3)]], [[makecontext(3)]], [[setjmp(3)]]
 * [[getopt(3)]], [[getsubopt(3)]]
 * [[stdarg(3)]]
@@ -138,6 +137,7 @@
 * [[ioprio_set(2)]]
 * [[mkdtemp(3)]], [[mkstemp(3)]], [[mktemp(3)]], [[tempnam(3)]], [[tmpfile(3)]], [[tmpnam(3)]]
 * [[loop(4)]]
+* [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
 
 ## 메모리
 
