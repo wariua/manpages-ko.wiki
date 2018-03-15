@@ -49,7 +49,7 @@ O32 ABI의 MIPS, 32비트 ABI의 PowerPC, Xtensa에서도 비슷한 문제가 �
 
 영향 받는 시스템 호출은 <tt>[[fadvise64_64(2)|posix_fadvise(2)]]</tt>, <tt>[[ftruncate64(2)|truncate(2)]]</tt>, <tt>[[posix_fadvise(2)]]</tt>, <tt>[[pread64(2)|pread(2)]]</tt>, <tt>[[pwrite64(2)|pwrite(2)]]</tt>, <tt>[[readahead(2)]]</tt>, <tt>[[sync_file_range(2)]]</tt>, <tt>[[truncate64(2)|truncate(2)]]</tt>이다.
 
-`_llseek(2)`, <tt>[[preadv(2)]]</tt>, <tt>[[preadv2(2)]]</tt>, <tt>[[pwritev(2)]]</tt>, <tt>[[pwritev2(2)]]</tt>처럼 직접 64비트 값을 쪼개고 합치는 시스템 호출들은 영향을 받지 않는다. 역사적 잔재들의 멋진 세계에 온 것을 환영한다.
+<tt>[[_llseek(2)]]</tt>, <tt>[[preadv(2)]]</tt>, <tt>[[preadv2(2)]]</tt>, <tt>[[pwritev(2)]]</tt>, <tt>[[pwritev2(2)]]</tt>처럼 직접 64비트 값을 쪼개고 합치는 시스템 호출들은 영향을 받지 않는다. 역사적 잔재들의 멋진 세계에 온 것을 환영한다.
 
 #### 아키텍처 호출 규약
 

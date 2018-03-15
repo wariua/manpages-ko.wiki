@@ -85,7 +85,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `linkat(2)`                      | POSIX.1-2008에서 추가            |
 | `listen(2)`                      |                                  |
 | <tt>[[longjmp(3)]]</tt>          | POSIX.1-2016에서 추가, 아래 참고 |
-| `lseek(2)`                       |                                  |
+| <tt>[[lseek(2)]]</tt>            |                                  |
 | `lstat(2)`                       |                                  |
 | <tt>[[memccpy(3)]]</tt>          | POSIX.1-2016에서 추가            |
 | <tt>[[memchr(3)]]</tt>           | POSIX.1-2016에서 추가            |
