@@ -20,7 +20,7 @@ int sigpause(int sig);      /* 시스템 V / 유닉스 95 */
 
 ## RETURN VALUE
 
-`sigpause()`가 반환한 경우 시그널에 의해 중단된 것이므로 반환값이 -1이고 `errno`가 `EINTR`로 설정된다.
+`sigpause()`가 반환한 경우 시그널에 의해 중단된 것이므로 반환 값이 -1이고 `errno`가 `EINTR`로 설정된다.
 
 ## ATTRIBUTES
 
