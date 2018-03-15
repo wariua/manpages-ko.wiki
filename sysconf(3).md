@@ -102,7 +102,7 @@ POSIX.1 표준이 승인된 연도와 월을 <code>YYYYMML</code> 형식으로 �
 
 #### POSIX.2 변수들
 
-다음은 유틸리티들에 제한값을 주는 POSIX.2 값들이다.
+다음은 유틸리티들에 제한 값을 주는 POSIX.2 값들이다.
 
 <dl>
 <dt><code>BC_BASE_MAX</code> - <code>_SC_BC_BASE_MAX</code></dt>
