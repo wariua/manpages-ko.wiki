@@ -123,7 +123,7 @@
 * [[pread(2)]], [[readv(2)]]
 * [[sync(2)]], [[bdflush(2)]], [[fsync(2)]], [[sync_file_range(2)]]
 * [[euidaccess(3)]]
-* [[fallocate(2)]], [[posix_fallocate(3)]], [[truncate(2)]], [[lseek(2)]], [[_llseek(2)]], [[lseek64(3)]]
+* [[fallocate(2)]], [[posix_fallocate(3)]], [[truncate(2)]]
 * [[fcntl(2)]]
 * [[glob(7)]], [[glob(3)]], [[fnmatch(3)]], [[wordexp(3)]]
 * [[scandir(3)]], [[fts(3)]], [[ftw(3)]]
