@@ -47,7 +47,7 @@ numa - 불균일 기억 장치 접근 개요
 <dd>더러워진 페이지 개수.</dd>
 
 <dt><code>mapped=&lt;pages&gt;</code></dt>
-<dd>매핑 된 페이지 총 개수. <code>dirty</code> 및 <code>anon</code> 페이지들과 다른 경우.</dd>
+<dd>매핑 된 페이지 총개수. <code>dirty</code> 및 <code>anon</code> 페이지들과 다른 경우.</dd>
 
 <dt><code>mapmax=&lt;count&gt;</code></dt>
 <dd>훑는 동안 만난 최대 mapcount (한 페이지를 매핑 하고 있는 프로세스들의 수). 해당 메모리 범위 내에서 이뤄지고 있는 공유의 정도를 나타내는 지표로 사용할 수 있다.</dd>

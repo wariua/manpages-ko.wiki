@@ -90,7 +90,7 @@ eventfd 파일 디스크립터가 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</t
 <dt><code>EMFILE</code></dt>
 <dd>열린 파일 디스크립터 개수에 대한 프로세스별 제한에 도달했다.</dd>
 <dt><code>ENFILE</code></dt>
-<dd>열린 파일 총 개수에 대한 시스템 전역 제한에 도달했다.</dd>
+<dd>열린 파일 총개수에 대한 시스템 전역 제한에 도달했다.</dd>
 <dt><code>ENODEV</code></dt>
 <dd>(내부적으로 쓰는) 익명 아이노드 장치를 마운트 할 수 없었다.</dd>
 <dt><code>ENOMEM</code></dt>
