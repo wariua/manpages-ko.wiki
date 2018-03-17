@@ -15,7 +15,7 @@ ssize_t copy_file_range(int fd_in, loff_t *off_in,
 
 ## DESCRIPTION
 
-`copy_file_range()` 시스템 호출은 커널에서 사용자 공간으로 데이터를 보내고 받는 추가 비용 없이 커널 내에서 두 파일 디스크립터 간에 복사를 수행한다. 파일 디스크립터 `fd_in`에서 파일 디스크립터 `fd_out`으로 최대 `len` 바이트까지 데이터를 복사하며, 대상 파일에서 요청 범위 내에 존재하는 데이터가 있으면 덮어 쓴다.
+`copy_file_range()` 시스템 호출은 커널에서 사용자 공간으로 데이터를 보내고 받는 추가 비용 없이 커널 내에서 두 파일 디스크립터 간에 복사를 수행한다. 파일 디스크립터 `fd_in`에서 파일 디스크립터 `fd_out`으로 최대 `len` 바이트까지 데이터를 복사하며, 대상 파일에서 요청 범위 내에 데이터가 존재하면 덮어 쓴다.
 
 `off_in`에 다음 의미론이 적용되며, 비슷한 내용이 `off_out`에도 적용된다.
 
@@ -49,7 +49,7 @@ ssize_t copy_file_range(int fd_in, loff_t *off_in,
 <dt><code>ENOSPC</code></dt>
 <dd>대상 파일 시스템에 복사를 완료하기 위한 충분한 공간이 없다.</dd>
 <dt><code>EXDEV</code></dt>
-<dd><code>file_in</code>과 <code>file_out</code>이 가리키는 파일이 동일한 같은 파일 시스템 상에 있지 않다.</dd>
+<dd><code>file_in</code>과 <code>file_out</code>이 가리키는 파일이 같은 파일 시스템 상에 있지 않다.</dd>
 </dl>
 
 ## VERSIONS
@@ -62,7 +62,7 @@ ssize_t copy_file_range(int fd_in, loff_t *off_in,
 
 ## NOTES
 
-`file_in`이 희소 파일이면 요청 범위 내에 존재하는 구멍을 `copy_file_range()`가 채워 버릴 수 있다. 루프 안에서 `copy_file_range()`를 호출하면서 <tt>[[lseek(2)]]</tt> `SEEK_DATA` 및 `SEEK_HOLE` 동작으로 데이터 세그먼트의 위치를 알아내는 게 도움이 될 수 있다.
+`file_in`이 희소 파일이면 요청 범위 내에 존재하는 구멍을 `copy_file_range()`가 채워 버릴 수 있다. 루프 안에서 `copy_file_range()`를 호출하면서 <tt>[[lseek(2)]]</tt> `SEEK_DATA` 및 `SEEK_HOLE` 동작으로 데이터 세그먼트의 위치를 알아내는 방식이 좋을 수 있다.
 
 `copy_file_range()`는 파일 시스템에서 reflink(즉 여러 아이노드가 동일 copy-on-write 디스크 블록에 대한 포인터 공유)나 서버 측 복사(NFS인 경우) 사용 같은 "복사 가속" 기법을 적용할 기회를 준다.
 

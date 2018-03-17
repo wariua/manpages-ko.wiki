@@ -10,12 +10,12 @@ vmsplice - 사용자 페이지를 파이프로 연결하기
 #include <sys/uio.h>
 
 ssize_t vmsplice(int fd, const struct iovec *iov,
-                 unsgned long nr_segs, unsigned int flags);
+                 unsigned long nr_segs, unsigned int flags);
 ```
 
 ## DESCRIPTION
 
-`vmsplice()` 시스템 호출은 `iov`가 기술하는 `nr_segs` 개 사용자 메모리 범위를 파이프로 맵 한다. 파일 디스크립터 `fd`는 파이프를 가리켜야 한다.
+`vmsplice()` 시스템 호출은 `iov`가 기술하는 `nr_segs` 개 사용자 메모리 범위를 파이프로 보낸다. 파일 디스크립터 `fd`는 파이프를 가리켜야 한다.
 
 포인터 `iov`는 `<sys/uio.h>`에 정의된 `iovec` 구조체의 배열을 가리킨다.
 
@@ -30,13 +30,13 @@ struct iovec {
 
 <dl>
 <dt><code>SPLICE_F_MOVE</code></dt>
-<dd><code>vmsplice()</code>에서는 쓰지 않음. <tt>[[splice(2)]]</tt> 참고.</dd>
+<dd><code>vmsplice()</code>에서는 쓰지 않는다. <tt>[[splice(2)]]</tt> 참고.</dd>
 <dt><code>SPLICE_F_NONBLOCK</code></dt>
 <dd>I/O에서 블록 하지 않는다. 자세한 내용은 <tt>[[splice(2)]]</tt> 참고.</dd>
 <dt><code>SPLICE_F_MORE</code></dt>
 <dd>현재 <code>vmsplice()</code>에 아무 효과가 없지만 향후에 구현될 수도 있다. <tt>[[splice(2)]]</tt> 참고.</dd>
 <dt><code>SPLICE_F_GIFT</code></dt>
-<dd>사용자 페이지가 커널에 주는 선물이다. 응용에서 그 메모리를 절대 변경해서는 안 되며, 만약 그러면 페이지 캐시와 디스크 상의 데이터가 달라질 수 있다. 커널에 페이지를 선물한다는 것은 이어지는 <tt>[[splice(2)]]</tt> <code>SPLICE_F_MOVE</code>에서 그 페이지를 성공적으로 이동시킬 수 있다는 뜻이다. 이 플래그를 지정하지 않으면 이어지는 <tt>[[splice(2)]]</tt> <code>SPLICE_F_MOVE</code>에서 페이지를 복사해야 한다. 또한 데이터의 위치와 길이 모두 페이지에 맞게 정렬되어 있어야 한다.</dd>
+<dd>사용자 페이지가 커널에 주는 선물이다. 응용에서 그 메모리를 절대 변경해서는 안 되며, 만약 그러면 페이지 캐시와 디스크 상의 데이터가 달라질 수 있다. 커널에 페이지를 선물한다는 것은 이어지는 <tt>[[splice(2)]]</tt> <code>SPLICE_F_MOVE</code>에서 그 페이지를 성공적으로 옮길 수 있다는 뜻이다. 이 플래그를 지정하지 않으면 이어지는 <tt>[[splice(2)]]</tt> <code>SPLICE_F_MOVE</code>에서 페이지를 복사해야 한다. 데이터의 위치와 길이 모두 페이지에 맞게 정렬되어 있어야 한다.</dd>
 </dl>
 
 ## RETURN VALUE
@@ -66,7 +66,7 @@ struct iovec {
 
 ## NOTES
 
-전달하는 조각 개수에 대한 제한에 있어서 `vmsplice()`는 다른 벡터 방식 읽기/쓰기 함수들을 따른다. 그 제한은 `<limits.h>`에 정의된 `IOV_MAX`이다. 현재 그 제한 값은 1024이다.
+전달하는 조각 개수 제한에 있어서 `vmsplice()`는 다른 벡터 방식 읽기/쓰기 함수들을 따른다. 그 제한은 `<limits.h>`에 정의된 `IOV_MAX`이다. 현재 그 제한 값은 1024이다.
 
 ## SEE ALSO
 

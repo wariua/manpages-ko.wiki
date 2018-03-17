@@ -13,7 +13,7 @@ ssize_t tee(int fd_in, int fd_out, size_t len, unsigned int flags);
 
 ## DESCRIPTION
 
-`tee()`는 파일 디스크립터 `fd_in`이 가리키는 파이프에서 온 데이터를 파일 디스크립터 `fd_out`이 가리키는 파이프로 최대 `len` 바이트까지 복제한다. `fd_in`으로부터 복제한 데이터를 소모하지 않는다. 따라서 이어지는 <tt>[[splice(2)]]</tt>로 그 데이터를 복사할 수 있다.
+`tee()`는 파일 디스크립터 `fd_in`이 가리키는 파이프에서 온 데이터를 파일 디스크립터 `fd_out`이 가리키는 파이프로 최대 `len` 바이트까지 복제한다. `fd_in`에서 복제한 데이터를 소모하지 않는다. 따라서 이어지는 <tt>[[splice(2)]]</tt>로 그 데이터를 복사할 수 있다.
 
 `flags`는 다음 값을 0개 이상 OR 해서 구성한 비트 마스크이다.
 
@@ -25,12 +25,12 @@ ssize_t tee(int fd_in, int fd_out, size_t len, unsigned int flags);
 <dt><code>SPLICE_F_MORE</code></dt>
 <dd>현재 <code>tee()</code>에 아무 효과가 없지만 향후에 구현될 수도 있다. <tt>[[splice(2)]]</tt> 참고.</dd>
 <dt><code>SPLICE_F_GIFT</code></dt>
-<code>tee()</code>에서는 쓰지 않음. <tt>[[vmsplice(2)]]</tt> 참고.
+<code>tee()</code>에서는 쓰지 않는다. <tt>[[vmsplice(2)]]</tt> 참고.
 </dl>
 
 ## RETURN VALUE
 
-성공 완료 시 `tee()`는 입력과 출력 사이에서 복제한 바이트 수를 반환한다. 반환 값 0은 이동시킬 데이터가 없었으며 `fd_in`이 가리키는 파이프의 쓰기 쪽에 연결된 쓰기 수행자가 없어서 블록 하는 것이 의미가 없었음을 뜻한다.
+성공 완료 시 `tee()`는 입력과 출력 간에 복제한 바이트 수를 반환한다. 반환 값 0은 이동시킬 데이터가 없었으며 `fd_in`이 가리키는 파이프의 쓰기 쪽에 연결된 쓰기 수행자가 없어서 블록 하는 것이 의미가 없었음을 뜻한다.
 
 오류 시 `tee()`는 -1을 반환하며 오류를 나타내도록 `errno`를 설정한다.
 
@@ -55,7 +55,7 @@ ssize_t tee(int fd_in, int fd_out, size_t len, unsigned int flags);
 
 ## NOTES
 
-개념적으로 `tee()`는 두 파이프 간에 데이터를 복사한다. 하지만 실제로는 어떤 진짜 복사도 이뤄지지 않는다. 내부적으로 `tee()`는 입력에 대한 참조만 잡아서 데이터를 출력 쪽으로 할당한다.
+개념적으로 `tee()`는 두 파이프 간에 데이터를 복사한다. 하지만 실제로는 어떤 데이터 복사도 이뤄지지 않는다. 내부적으로 `tee()`는 입력에 대한 참조만 잡고서 데이터를 출력 쪽으로 할당한다.
 
 ## EXAMPLE
 
@@ -113,7 +113,7 @@ main(int argc, char *argv[])
                 break;
 
         /*
-         * stdin을 파일로 연결해서 데이터 잡아먹기.
+         * stdin을 파일로 연결해서 데이터 먹기.
          */
         while (len > 0) {
             slen = splice(STDIN_FILENO, NULL, fd, NULL,
