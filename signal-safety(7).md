@@ -104,7 +104,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[open(2)]]</tt>             |                                  |
 | <tt>[[openat(2)]]</tt>           | POSIX.1-2008에서 추가            |
 | <tt>[[pause(2)]]</tt>            |                                  |
-| `pipe(2)`                        |                                  |
+| <tt>[[pipe(2)]]</tt>             |                                  |
 | <tt>[[poll(2)]]</tt>             |                                  |
 | `posix_trace_event(3)`           |                                  |
 | `pselect(2)`                     |                                  |
@@ -149,7 +149,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `sleep(3)`                       |                                  |
 | <tt>[[sockatmark(3)]]</tt>       | POSIX.1-2004에서 추가            |
 | `socket(2)`                      |                                  |
-| `socketpair(2)`                  |                                  |
+| <tt>[[socketpair(2)]]</tt>       |                                  |
 | `stat(2)`                        |                                  |
 | <tt>[[stpcpy(3)]]</tt>           | POSIX.1-2016에서 추가            |
 | <tt>[[stpncpy(3)]]</tt>          | POSIX.1-2016에서 추가            |

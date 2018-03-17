@@ -115,7 +115,7 @@ eventfd 파일 디스크립터가 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</t
 
 ## NOTES
 
-응용에서 파이프(`pipe(2)` 참고)를 이벤트 전달용으로만 쓰는 경우 모두에서 파이프 대신 eventfd 파일 디스크립터를 사용할 수 있다. eventfd의 커널 오버헤드가 파이프보다 훨씬 낮으며 파일 디스크립터가 한 개만 필요하다. (파이프에서는 두 개가 필요하다.)
+응용에서 파이프(<tt>[[pipe(2)]]</tt> 참고)를 이벤트 전달용으로만 쓰는 경우 모두에서 파이프 대신 eventfd 파일 디스크립터를 사용할 수 있다. eventfd의 커널 오버헤드가 파이프보다 훨씬 낮으며 파일 디스크립터가 한 개만 필요하다. (파이프에서는 두 개가 필요하다.)
 
 커널에서 사용 시 eventfd 파일 디스크립터는 커널에서 사용자 공간으로의 가교가 될 수 있다. 그래서 예를 들어 KAIO(커널 AIO) 같은 기능에서 어떤 동작이 완료되었을 때 파일 디스크립터로 알릴 수 있다.
 
@@ -219,7 +219,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[futex(2)]]</tt>, `pipe(2)`, <tt>[[poll(2)]]</tt>, `read(2)`, `select(2)`, <tt>[[signalfd(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, `write(2)`, <tt>[[epoll(7)]]</tt>, <tt>[[sem_overview(7)]]</tt>
+<tt>[[futex(2)]]</tt>, <tt>[[pipe(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, `select(2)`, <tt>[[signalfd(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, `write(2)`, <tt>[[epoll(7)]]</tt>, <tt>[[sem_overview(7)]]</tt>
 
 ----
 
