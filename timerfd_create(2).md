@@ -118,7 +118,7 @@ struct itimerspec {
 연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류로 실패한다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
 </dd>
 
-<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
+<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수)</dt>
 <dd>
 
 타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다. (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)

@@ -27,9 +27,9 @@ int eventfd(unsigned int initval, int flags);
 <dd>새 파일 디스크립터 읽기에 세마포어 같은 동작 방식을 제공한다. 아래 참고.</dd>
 </dl>
 
-리눅스 버전 2.6.26까지에서는 `flags` 인자를 사용하지 않으며 0으로 지정해야 한다.
+리눅스 버전 2.6.26까지는 `flags` 인자를 사용하지 않으며 0으로 지정해야 한다.
 
-`eventfd()`는 반환 값으로 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 가리킬 수 있다. 그 파일 디스크립터에 다음 연산을 수행할 수 있다.
+`eventfd()`는 반환 값으로 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 참조할 수 있다. 그 파일 디스크립터에 다음 연산을 수행할 수 있다.
 
 <dl>
 <dt><code>read(2)</code></dt>
@@ -53,10 +53,10 @@ int eventfd(unsigned int initval, int flags);
 
 <code>write(2)</code> 호출은 버퍼에 준 8바이트 정수 값을 카운터에 더한다. 카운터에 저장할 수 있는 최댓값은 가장 큰 부호 없는 64비트 정수에서 1을 뺀 것(즉 0xfffffffffffffffe)이다. 더한 결과가 그 최댓값을 초과하게 될 것 같으면 그 파일 디스크립터에 <code>read(2)</code>가 이뤄질 때까지 <code>write(2)</code>가 블록 한다. 파일 디스크립터를 논블록으로 만들었으면 <code>EAGAIN</code> 오류로 실패한다.
 
-제공받은 버퍼의 크기가 8바이트보다 작거나 값 0xffffffffffffffff를 쓰려고 시도하면 <code>write(2)</code>가 <code>EINVAL</code> 오류로 실패한다.
+제공 버퍼의 크기가 8바이트보다 작거나 값 0xffffffffffffffff를 쓰려고 시도하면 <code>write(2)</code>가 <code>EINVAL</code> 오류로 실패한다.
 </dd>
 
-<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수들)</dt>
+<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수)</dt>
 <dd>
 
 반환되는 파일 디스크립터가 다음과 같이 <tt>[[poll(2)]]</tt> (<tt>[[epoll(7)]]</tt>도 비슷함) 및 <code>select(2)</code>를 지원한다.
@@ -67,16 +67,16 @@ int eventfd(unsigned int initval, int flags);
 
 * 카운터 값 넘침을 탐지한 경우 <code>select(2)</code>는 파일 디스크립터가 읽기 가능하면서 동시에 쓰기 가능하다고 표시하며 <tt>[[poll(2)]]</tt>은 <code>POLLERR</code> 이벤트를 반환한다. 위에서 언급한 것처럼 <code>write(2)</code>는 절대 카운터를 넘치게 할 수 없다. 하지만 KAIO 서브시스템에서 eventfd "알림 발송"을 2^64번 수행한다면 넘침이 발생할 수 있다. (이론적으로 가능한 것이고 실제로는 가능성이 낮다.) 넘침이 발생했으면 <code>read(2)</code>가 가장 큰 <code>uint64_t</code> 값(즉 0xffffffffffffffff)을 반환하게 된다.
 
-eventfd 파일 디스크립터가 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
+eventfd 파일 디스크립터는 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
 </dd>
 
 <dt><tt>[[close(2)]]</tt></dt>
 <dd>
-파일 디스크립터가 더 이상 필요하지 않으면 닫아야 한다. 동일 eventfd 객체에 연계된 모든 파일 디스크립터가 닫혔을 때 커널이 그 객체를 위한 자원을 해제한다.
+파일 디스크립터가 더 이상 필요하지 않으면 닫아야 한다. 동일 eventfd 객체에 연계된 모든 파일 디스크립터가 닫혔을 때 커널이 그 객체의 자원을 해제한다.
 </dd>
 </dl>
 
-<tt>[[fork(2)]]</tt>로 생긴 자식이 `eventfd()`로 만든 파일 디스크립터의 사본을 물려받는다. 복제된 파일 디스크립터는 동일한 eventfd 객체에 연계되어 있다. 'exec에서 닫기' 플래그를 설정하지 않았으면 <tt>[[execve(2)]]</tt>를 거치면서 `eventfd()`로 만든 파일 디스크립터가 유지된다.
+<tt>[[fork(2)]]</tt>로 생성된 자식은 `eventfd()`로 만든 파일 디스크립터의 사본을 물려받는다. 복제된 파일 디스크립터는 동일한 eventfd 객체에 연계되어 있다. 'exec에서 닫기' 플래그를 설정하지 않았으면 <tt>[[execve(2)]]</tt>를 거치면서 `eventfd()`로 만든 파일 디스크립터가 유지된다.
 
 ## RETURN VALUE
 
@@ -99,7 +99,7 @@ eventfd 파일 디스크립터가 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</t
 
 ## VERSIONS
 
-리눅스 커널 2.6.22부터 `eventfd()`가 사용 가능하다. glibc 버전 2.8부터 잘 동작하는 지원이 제공된다. 리눅스 커널 2.6.27부터 `eventfd2()` 시스템 호출(NOTES 참고)이 사용 가능하다. 버전 2.9부터 glibc의 `eventfd()` 래퍼가 커널 지원 시 `eventfd2()` 시스템 호출을 이용한다.
+리눅스 커널 2.6.22부터 `eventfd()`가 사용 가능하다. glibc 버전 2.8부터 잘 동작하는 지원을 제공한다. 리눅스 커널 2.6.27부터 `eventfd2()` 시스템 호출(NOTES 참고)이 사용 가능하다. 버전 2.9부터 glibc의 `eventfd()` 래퍼가 커널 지원 시 `eventfd2()` 시스템 호출을 이용한다.
 
 ## ATTRIBUTES
 
@@ -115,11 +115,11 @@ eventfd 파일 디스크립터가 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</t
 
 ## NOTES
 
-응용에서 파이프(<tt>[[pipe(2)]]</tt> 참고)를 이벤트 전달용으로만 쓰는 경우 모두에서 파이프 대신 eventfd 파일 디스크립터를 사용할 수 있다. eventfd의 커널 오버헤드가 파이프보다 훨씬 낮으며 파일 디스크립터가 한 개만 필요하다. (파이프에서는 두 개가 필요하다.)
+응용에서 파이프(<tt>[[pipe(2)]]</tt> 참고)를 이벤트 전달용으로만 쓰는 모든 경우에서 파이프 대신 eventfd 파일 디스크립터를 사용할 수 있다. eventfd의 커널 오버헤드가 파이프보다 훨씬 낮으며 파일 디스크립터가 한 개만 필요하다. (파이프에서는 두 개가 필요하다.)
 
 커널에서 사용 시 eventfd 파일 디스크립터는 커널에서 사용자 공간으로의 가교가 될 수 있다. 그래서 예를 들어 KAIO(커널 AIO) 같은 기능에서 어떤 동작이 완료되었을 때 파일 디스크립터로 알릴 수 있다.
 
-eventfd 파일 디스크립터에서 중요한 점은 여느 파일 디스크립터들처럼 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 이용해 상태를 확인할 수 있다는 점이다. 그래서 응용에서 "전통적" 파일의 준비 상태와 eventfd 인터페이스를 지원하는 커널 메커니즘의 준비 상태를 동시에 확인할 수 있다. (`eventfd()` 인터페이스가 없으면 그 메커니즘을 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 통해 다중화 할 수 없었을 것이다.)
+eventfd 파일 디스크립터의 핵심은 여느 파일 디스크립터들처럼 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 이용해 상태를 확인할 수 있다는 점이다. 그래서 응용에서 "전통적" 파일의 준비 상태와 eventfd 인터페이스를 지원하는 커널 메커니즘의 준비 상태를 동시에 확인할 수 있다. (`eventfd()` 인터페이스가 없으면 그 메커니즘을 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 통해 다중화 할 수 없었을 것이다.)
 
 프로세스의 `/proc/[pid]/fdinfo` 디렉터리 내의 대응하는 파일 디스크립터 항목을 통해 eventfd 카운터의 현재 값을 볼 수 있다. 자세한 내용은 <tt>[[proc(5)]]</tt> 참고.
 
@@ -129,7 +129,7 @@ eventfd 파일 디스크립터에서 중요한 점은 여느 파일 디스크립
 
 #### glibc 추가 기능
 
-GNU C 라이브러리에서 새로운 타입 하나와 함수 두 개를 정의하고 있는데, 이는 eventfd 파일 디스크립터 읽기와 쓰기의 세부 동작을 일부 추상화 하려는 시도이다.
+GNU C 라이브러리에서 새로운 타입 하나와 함수 두 개를 정의하고 있는데, 이는 eventfd 파일 디스크립터 읽기와 쓰기의 세부 사항을 좀 추상화 해 보려는 것이다.
 
 ```c
 typedef uint64_t eventfd_t;
@@ -138,7 +138,7 @@ int eventfd_read(int fd, eventfd_t *value);
 int eventfd_write(int fd, eventfd_t value);
 ```
 
-이 함수들은 eventfd 파일 디스크립터에 읽기 및 쓰기 동작을 수행하며, 올바른 수의 바이트를 전송했으면 0을 반환하고 아니면 -1을 반환한다.
+이 함수들은 eventfd 파일 디스크립터에 읽기 및 쓰기 동작을 수행하며, 정확한 수의 바이트를 전송했으면 0을 반환하고 아니면 -1을 반환한다.
 
 ## EXAMPLE
 
