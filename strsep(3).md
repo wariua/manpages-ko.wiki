@@ -26,7 +26,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-`*stringp`가 NULL이면 `strsep()` 함수는 NULL을 반환하며 다른 아무것도 하지 않는다. 그 외의 경우에 이 함수는 문자열 `*stringp` 내에서 문자열 `delim`의 바이트들 중 하나로 구분되는 첫 번째 토큰을 찾는다. 구분자를 널 바이트(`'\0'`)로 덮어 써서 이 토큰의 끝을 만들며 그 토큰 다음을 가리키도록 `*stringp`를 갱신한다. 구분자를 찾지 못한 경우에는 문자열 `*stringp` 전체가 토큰이 되며 `*stringp`를 NULL로 만든다.
+`*stringp`가 NULL이면 `strsep()` 함수는 NULL을 반환하며 다른 아무것도 하지 않는다. 그 외의 경우에 이 함수는 문자열 `*stringp` 내에서 문자열 `delim`의 바이트들 중 하나로 구분되는 첫 번째 토큰을 찾는다. 구분자를 널 바이트(`'\0'`)로 덮어 써서 토큰 끝을 표시하며 그 토큰 다음을 가리키도록 `*stringp`를 갱신한다. 구분자를 찾지 못한 경우에는 문자열 `*stringp` 전체가 토큰이 되며 `*stringp`를 NULL로 만든다.
 
 ## RETURN VALUE
 
