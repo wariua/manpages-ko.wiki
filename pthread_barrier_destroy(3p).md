@@ -18,7 +18,7 @@ int pthread_barrier_init(pthread_barrier_barrier_t *restrict barrier,
 
 ## DESCRIPTION
 
-`pthread_barrier_destroy()` 함수는 `barrier`가 가리키는 배리어를 파기하고 그 배리어에서 쓰는 모든 자원을 해제한다. 배리어를 또 다른 `pthread_barrier_init()` 호출로 다시 초기화 하기 전까지는 이후 그 배리어 사용의 효과가 규정되어 있지 않다. 구현 시 이 함수에서 `barrier`를 비유효 값으로 설정하도록 할 수도 있다. 배리어에 블록 하고 있는 스레드가 있을 때 `pthread_barrier_destroy()`를 호출하거나 초기화 안 된 배리어로 이 함수를 호출하는 경우의 결과는 규정되어 있지 않다.
+`pthread_barrier_destroy()` 함수는 `barrier`가 가리키는 배리어를 파기하고 그 배리어에서 쓰는 모든 자원을 해제한다. 배리어를 또 다른 `pthread_barrier_init()` 호출로 다시 초기화 하기 전까지는 이후 그 배리어 사용의 결과가 규정되어 있지 않다. 구현 시 이 함수에서 `barrier`를 비유효 값으로 설정하도록 할 수도 있다. 배리어에 블록 하고 있는 스레드가 있을 때 `pthread_barrier_destroy()`를 호출하거나 초기화 안 된 배리어로 이 함수를 호출하는 경우의 결과는 규정되어 있지 않다.
 
 `pthread_barrier_init()` 함수는 `barrier`가 가리키는 배리어를 사용하기 위해 필요한 자원이 있으면 할당하고서 그 배리어를 `attr`이 가리키는 속성들로 초기화 한다. `attr`이 NULL이면 기본 배리어 속성들을 사용하며, 기본 배리어 속성 객체의 주소를 전달하는 경우와 효과가 같다. 배리어에 블록 하고 있는 (즉 `pthread_barrier_wait()` 호출에서 반환하지 않은) 함수가 있을 때 `pthread_barrier_init()`을 호출하는 경우의 결과는 규정되어 있지 않다. 배리어를 먼저 초기화 하지 않고서 쓰는 경우의 결과는 규정되어 있지 않다. 이미 초기화 된 배리어를 지정해서 `pthread_barrier_init()`을 호출하는 경우의 결과는 규정되어 있지 않다.
 
