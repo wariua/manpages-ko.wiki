@@ -13,11 +13,11 @@ uintmax_t strtoumax(const char *nptr, char **endptr, int base);
 
 ## DESCRIPTION
 
-이 함수들은 <tt>[[strtol(3)]]</tt> 및 <tt>[[strtoul(3)]]</tt>과 같되, 각각 `intmax_t` 및 `uintmax_t` 타입의 값을 반환한다.
+이 함수들은 <tt>[[strtol(3)]]</tt> 및 <tt>[[strtoul(3)]]</tt>과 같되, 각각 `intmax_t` 및 `uintmax_t` 타입 값을 반환한다.
 
 ## RETURN VALUE
 
-성공 시 변환 값을 반환한다. 변환할 것이 없으면 0을 반환한다. 오버플로우나 언더플로우 시에는 `INTMAX_MAX`나 `INTMAX_MIN`, 또는 `UINTMAX_MAX`를 반환하며 `errno`를 `ERANGE`로 설정한다.
+성공 시 변환한 값을 반환한다. 변환할 것이 없으면 0을 반환한다. 오버플로우나 언더플로우 시에는 `INTMAX_MAX`나 `INTMAX_MIN`, 또는 `UINTMAX_MAX`를 반환하며 `errno`를 `ERANGE`로 설정한다.
 
 ## ATTRIBUTES
 
