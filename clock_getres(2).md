@@ -105,7 +105,7 @@ POSIX.1-2001, POSIX.1-2008, SUSv2.
 
 ## AVAILABILITY
 
-이 함수들을 사용 가능한 POSIX 시스템에서는 `<unistd.h>`에 심볼 `_POSIX_TIMERS`가 0보다 큰 값으로 정의되어 있다. 심볼 `_POSIX_MONOTONIC_CLOCK`, `_POSIX_CPUTIME`, `_POSIX_THREAD_CPUTIME`은 `CLOCK_MONOTONIC`, `CLOCK_PROCESS_CPUTIME_ID`, `CLOCK_THREAD_CPUTIME_ID`가 사용 가능함을 나타낸다. (<tt>[[sysconf(3)]]</tt>도 참고.)
+이 함수들이 사용 가능한 POSIX 시스템에는 `<unistd.h>`에 심볼 `_POSIX_TIMERS`가 0보다 큰 값으로 정의되어 있다. 심볼 `_POSIX_MONOTONIC_CLOCK`, `_POSIX_CPUTIME`, `_POSIX_THREAD_CPUTIME`은 `CLOCK_MONOTONIC`, `CLOCK_PROCESS_CPUTIME_ID`, `CLOCK_THREAD_CPUTIME_ID`가 사용 가능함을 나타낸다. (<tt>[[sysconf(3)]]</tt>도 참고.)
 
 ## NOTES
 
