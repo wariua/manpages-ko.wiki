@@ -75,7 +75,7 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 <dt><code>ENOMEM</code></dt>
 <dd>[<code>addr</code>, <code>addr+len-1</code>] 구간 내의 주소가 프로세스의 주소 공간에서 유효하지 않거나, 한 개 이상의 맵 되지 않은 페이지를 나타낸다. (커널 2.4.19 전에서는 이 경우에 잘못해서 <code>EFAULT</code> 오류를 생성했다.)</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>메모리 영역의 보호를 변경하면 상이한 속성(가령 읽기 보호 대 읽기/쓰기 보호)의 매핑 총개수가 허용 최대치를 초과하게 된다. (예를 들어 현재 <code>PROT_READ|PROT_WRITE</code>로 보호하는 영역 중간의 어느 범위를 <code>PROT_READ</code> 보호로 만들면 양쪽의 읽기/쓰기 매핑과 가운데의 읽기 전용 매핑을 합쳐서 세 개 매핑이 나온다.)</dd>
+<dd>메모리 영역의 보호를 변경하면 상이한 속성(가령 읽기 보호와 읽기/쓰기 보호)의 매핑 총개수가 허용 최대치를 초과하게 된다. (예를 들어 현재 <code>PROT_READ|PROT_WRITE</code>로 보호하는 영역 중간의 어느 범위를 <code>PROT_READ</code> 보호로 만들면 양쪽의 읽기/쓰기 매핑과 가운데의 읽기 전용 매핑을 합쳐서 세 개 매핑이 생긴다.)</dd>
 </dl>
 
 ## VERSIONS
