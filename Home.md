@@ -105,7 +105,7 @@
 * [[inet(3)]], [[inet_ntop(3)]], [[inet_pton(3)]], [[inet_net_pton(3)]], [[ether_aton(3)]]
 * [[getaddrinfo(3)]], [[getaddrinfo_a(3)]], [[gethostbyname(3)]], [[getnameinfo(3)]], [[getservent(3)]], [[hosts(5)]], [[nsswitch.conf(5)]], [[protocols(5)]], [[resolv.conf(5)]], [[resolver(3)]], [[services(5)]]
 * [[rpc(3)]], [[xdr(3)]]
-* [[packet(7)]], [[raw(7)]], [[pcap_filter(7)]]
+* [[packet(7)]], [[raw(7)]], [[pcap-filter(7)]]
 * [[netlink(7)]], [[rtnetlink(7)]], [[sock_diag(7)]]
 * [[vsock(7)]]
 * [[netdevice(7)]], [[getifaddrs(3)]], [[if_nameindex(3)]], [[if_nametoindex(3)]]
