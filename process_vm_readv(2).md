@@ -46,7 +46,7 @@ struct iovec {
 };
 ```
 
-배열 순서 대로 버퍼들을 처리한다. 즉 `process_vm_readv()`에서 `local_iov[0]`를 완전히 채운 다음 `local_iov[1]`로 진행하는 식이다. 또한 `remote_iov[0]`를 완전히 읽은 다음 `remote_iov[1]`로 진행한다.
+배열 순서대로 버퍼들을 처리한다. 즉 `process_vm_readv()`에서 `local_iov[0]`를 완전히 채운 다음 `local_iov[1]`로 진행하는 식이다. 또한 `remote_iov[0]`를 완전히 읽은 다음 `remote_iov[1]`로 진행한다.
 
 마찬가지로 `process_vm_writev()`에서는 `local_iov[0]`의 내용을 모두 쓴 다음 `local_iov[1]`로 진행하고 `remote_iov[0]`를 완전히 채운 다음 `remote_iov[1]`로 진행한다.
 
