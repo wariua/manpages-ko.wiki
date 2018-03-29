@@ -40,7 +40,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 지정한 데이터에 한 번만 접근하려 한다.
 
-2.6.18 전의 커널에서 <code>POSIX_FADV_NOREUSE</code>는 <code>POSIX_FADV_WILLNEED</code>와 의미론이 같았다. 버그였던 것 같다. 커널 2.6.18부터 이 플래그는 no-op이다.
+2.6.18 전의 커널에서 <code>POSIX_FADV_NOREUSE</code>는 <code>POSIX_FADV_WILLNEED</code>와 동작이 같았다. 버그였던 것 같다. 커널 2.6.18부터 이 플래그는 no-op이다.
 </dd>
 
 <dt><code>POSIX_FADV_WILLNEED</code></dt>

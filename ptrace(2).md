@@ -460,7 +460,7 @@ ptrace(PTRACE_GETSIGINFO, pid, 0, &siginfo)
 <dt><code>PTRACE_EVENT_STOP</code></dt>
 <dd><code>PTRACE_INTERRUPT</code> 명령이나 그룹-정지, 새 자식에 붙었을 때의 (<code>PTRACE_SEIZE</code>로 붙은 경우에만) 최초 ptrace 정지에 의해 유발되는 정지.</dd>
 <dt><code>PTRACE_EVENT_SECCOMP</code></dt>
-<dd>추적자가 <code>PTRACE_O_TRACESECCOMP</code>를 설정했을 때 피추적자 시스템 호출 진입 시 <tt>[[seccomp(2)]]</tt> 규칙에 의한 정지. seccomp 이벤트 메시지 데이터(seccomp 필터 규칙의 <code>SECCOMP_RET_DATA</code> 부분)를 <code>PTRACE_GETEVENTMSG</code>로 가져올 수 있다. 이 정지의 의미론을 아래의 별도 절에서 자세히 설명한다.</dd>
+<dd>추적자가 <code>PTRACE_O_TRACESECCOMP</code>를 설정했을 때 피추적자 시스템 호출 진입 시 <tt>[[seccomp(2)]]</tt> 규칙에 의한 정지. seccomp 이벤트 메시지 데이터(seccomp 필터 규칙의 <code>SECCOMP_RET_DATA</code> 부분)를 <code>PTRACE_GETEVENTMSG</code>로 가져올 수 있다. 이 정지의 동작 방식을 아래의 별도 절에서 자세히 설명한다.</dd>
 </dl>
 
 `PTRACE_EVENT` 정지에서 `PTRACE_GETSIGINFO`는 `si_signo`에 `SIGTRAP`을 반환하며 `si_code`가 `(event<<8) | SIGTRAP`으로 설정되어 있다.
