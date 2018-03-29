@@ -27,7 +27,7 @@ int pthread_getconcurrency(void);
 
 `pthread_getconcurrency()`는 항상 성공하며 앞선 `pthread_setconcurrency()` 호출로 설정한 동시성 수준을 반환한다. 앞서 `pthread_setconcurrency()`를 호출한 적이 없으면 0을 반환한다.
 
-# ERRORS
+## ERRORS
 
 `pthread_setconcurrency()`가 다음 오류로 실패할 수 있다.
 

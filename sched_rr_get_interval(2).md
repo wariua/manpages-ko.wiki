@@ -29,7 +29,7 @@ struct timespec {
 
 성공 시 `sched_rr_get_interval()`은 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 적절히 설정한다.
 
-### ERRORS
+## ERRORS
 
 <dl>
 <dt><code>EFAULT</code></dt>
