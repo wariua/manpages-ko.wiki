@@ -19,13 +19,13 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 `pthread_getspecific()` 함수는 현재 호출 스레드에 대해서 지정한 `key`에 결속되어 있는 값을 반환한다.
 
-`pthread_setspecific()` 함수는 앞선 `pthread_key_create()` 호출을 통해 얻은 `key`에 스레드별 `value`를 연계한다. 같은 키에 스레드마다 다른 값을 결속할 수 있다. 보통 그 값은 호출 스레드에서 사용하기 위해 준비한 동적 할당 메모리 블록에 대한 포인터이다.
+`pthread_setspecific()` 함수는 앞선 `pthread_key_create()` 호출을 통해 얻은 `key`에 스레드별 `value`를 연계한다. 같은 키에 스레드마다 다른 값을 결속할 수 있다. 보통 그 값은 호출 스레드에서 사용하려고 준비한 동적 할당 메모리 블록에 대한 포인터이다.
 
-`pthread_key_create()`로 얻은 것이 아닌 `key` 값에 대해서, 또는 `pthread_key_delete()`로 `key`를 삭제한 후에 `pthread_getspecific()` 내지 `pthread_setspecific()`을 호출하는 결과는 규정되어 있지 않다.
+`pthread_key_create()`로 얻은 것이 아닌 `key` 값에 대해서, 또는 `pthread_key_delete()`로 `key`를 삭제한 후에 `pthread_getspecific()`이나 `pthread_setspecific()`을 호출하는 경우의 결과는 규정되어 있지 않다.
 
-`pthread_getspecific()`과 `pthread_setspecific()` 모두 스레드별 데이터 소멸자 함수 내에서 호출 가능하다. 소멸 중인 스레드별 데이터 키에 대해 `pthread_getspecific()`을 호출하면 (소멸자 시작 후에) `pthread_setspecific()`으로 그 값을 바꾸지 않았다면 NULL 값을 반환한다. 스레드별 데이터 소멸자 루틴 내에서 `pthread_setspecific()`을 호출하는 결과가 (최소 `PTHREAD_DESTRUCTOR_ITERATIONS`번의 소멸 시도 후) 저장 값 유실이나 무한 루프일 수 있다.
+`pthread_getspecific()`과 `pthread_setspecific()` 모두 스레드별 데이터 소멸자 함수 내에서 호출 가능하다. 소멸 중인 스레드별 데이터 키에 대해 `pthread_getspecific()`을 호출하면 (소멸자 시작 후에) `pthread_setspecific()`으로 그 값을 바꾸지 않았다면 NULL 값을 반환한다. 스레드별 데이터 소멸자 루틴 내에서 `pthread_setspecific()`을 호출하는 경우의 결과는 (최소 `PTHREAD_DESTRUCTOR_ITERATIONS`번의 소멸 시도 후) 저장 값 유실이나 무한 루프일 수 있다.
 
-두 함수 모두 매크로로 구현되어 있을 수도 있다.
+두 함수 모두 매크로로 구현되어 있을 수 있다.
 
 ## RETURN VALUE
 
@@ -58,7 +58,7 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 ## RATIONALE
 
-스레드별 데이터에 상태를 유지하는 기능들에는 `pthread_getspecific()`의 성능과 편의성이 아주 중요하다. 탐지가 필수인 오류가 없으며 탐지할 수 있을 오류는 유효하지 않은 키의 사용뿐이기 때문에 `pthread_getspecific()` 기능은 오류 보고보다 속도와 단순함을 선호하도록 설계되어 왔다.
+스레드별 데이터에 상태를 유지하는 기능들에는 `pthread_getspecific()`의 성능과 편의성이 아주 중요하다. 의무적으로 탐지해야 하는 오류가 없으며 탐지할 수 있을 유일한 오류는 유효하지 않은 키 사용뿐이기 때문에 `pthread_getspecific()` 기능은 오류 보고보다 속도와 단순함을 선호하도록 설계되어 왔다.
 
 `pthread_setspecific()`의 `key` 인자로 지정한 값이 `pthread_key_create()`으로 얻은 키 값을 가리키지 않거나 `pthread_key_delete()`로 삭제된 키를 가리키고 있음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
