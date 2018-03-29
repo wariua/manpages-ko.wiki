@@ -161,7 +161,7 @@
 * [[assert(3)]], [[assert_perror(3)]]
 * [[core(5)]]
 * [[gdb(1)]]
-* [[memusage(1)]], [[gprof(1)]]
+* [[memusage(1)]], [[gprof(1)]], [[profil(3)]]
 * [[ltrace(1)]], [[ptrace(2)]], [[strace(1)]]
 * [[perf_event_open(2)]]
 * [[valgrind(1)]], [[callgrind_annotate(1)]], [[callgrind_control(1)]], [[cg_annotate(1)]], [[ms_print(1)]]
