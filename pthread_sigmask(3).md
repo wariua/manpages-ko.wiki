@@ -66,7 +66,7 @@ $ kill -TERM %1
 [1]+  Terminated              ./a.out
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <pthread.h>

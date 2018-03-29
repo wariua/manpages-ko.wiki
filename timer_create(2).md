@@ -119,7 +119,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 리눅스 4.10부터는 POSIX 타이머 지원이 구성 가능 옵션이며 기본적으로 켜져 있다. `CONFIG_POSIX_TIMERS` 옵션을 통해 커널 지원을 끌 수 있다.
 
-#### C 라이브러리/커널 차이
+### C 라이브러리/커널 차이
 
 POSIX 타이머 API의 구현 일부를 glibc에서 제공한다. 구체적으로 다음과 같다.
 
@@ -149,7 +149,7 @@ Caught signal 34
     overrun count = 10004886
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <stdlib.h>

@@ -145,7 +145,7 @@ glibc 2.3.4부터 <code>M_CHECK_ACTION</code> 매개변수의 기본값은 3이�
 <code>M_TRIM_THRESHOLD</code> 변경은 (매개변수를 낮게 설정했을 때) 시스템 호출 횟수가 늘어나는 것과
 </dd> (매개변수를 높게 설정했을 때) 힙 상단의 안 쓰는 메모리를 낭비하는 것 사이의 타협이다.
 
-#### 환경 변수
+### 환경 변수
 
 여러 환경 변수들을 정의하여 `mallopt()`로 제어하는 것과 동일한 일부 매개변수들을 변경할 수 있다. 환경 변수 사용은 프로그램 소스 코드를 바꿀 필요가 없다는 장점이 있다. 효과가 있으려면 첫 번째 메모리 할당 함수 호출 전에 이 변수들을 정의해야 한다. (`mallopt()`를 통해 같은 매개변수를 조정하는 경우에는 `mallopt()` 설정이 우선시된다.) 보안적 이유 때문에 set-user-ID 및 set-group-ID 프로그램에서는 이 변수들이 무시된다.
 
@@ -260,7 +260,7 @@ main(): returned from first free() call
 main(): returned from second free() call
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <malloc.h>

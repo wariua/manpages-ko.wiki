@@ -24,11 +24,11 @@ int fmtmsg(long classification, const char *label,
 
 `tag` 인자는 추가 정보를 찾을 수 있는 온라인 문서에 대한 참조이다. `label`의 값과 고유한 식별 번호를 담아야 할 것이다.
 
-#### 더미 인자
+### 더미 인자
 
 인자 각각이 더미 값을 가질 수 있다. 더미 분류 값인 `MM_NULLMC`(`0L`)는 어떤 출력도 나타내지 않고, 그래서 아무 것도 찍히지 않는다. 더미 심각도 값인 `NO_SEV`(`0`)는 어떤 심각도도 제공하지 않는다는 말이다. `MM_NULLLBL`, `MM_NULLTXT`, `MM_NULLACT`, `MM_NULLTAG`는 `((char *) 0)`, 즉 빈 문자열과 동의어이며 `MM_NULLSEV`는 `NO_SEV`와 동의어이다.
 
-#### `classification` 인자
+### `classification` 인자
 
 `classification` 인자는 4가지 종류의 정보를 기술하는 값들을 합친 것이다.
 
@@ -63,7 +63,7 @@ int fmtmsg(long classification, const char *label,
 <dt><code>MM_NRECOV</code></dt><dd>복구 불가능한 오류임.</dd>
 </dl>
 
-#### `severity` 인자
+### `severity` 인자
 
 `severity` 인자는 다음 값들 중 하나를 받을 수 있다.
 

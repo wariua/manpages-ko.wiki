@@ -58,7 +58,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## NOTES
 
-#### glibc 참고 사항
+### glibc 참고 사항
 
 `pathname`이 NULL인 경우에 glibc의 `futimesat()` 래퍼 함수는 `dirfd`가 가리키는 파일의 시간들을 갱신한다.
 

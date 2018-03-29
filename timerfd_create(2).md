@@ -22,7 +22,7 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 이 세 가지 시스템 호출 사용법은 <tt>[[timer_create(2)]]</tt>, <tt>[[timer_settime(2)]]</tt>, <tt>[[timer_gettime(2)]]</tt>과 비슷하다. (<tt>[[timer_getoverrun(2)]]</tt>에 대응하는 것은 없다. 아래에서 설명하듯 `read(2)`로 그 기능성을 제공하기 때문이다.)
 
-#### `timerfd_create()`
+### `timerfd_create()`
 
 `timerfd_create()`는 새 타이머 객체를 생성하고 그 타이머를 가리키는 파일 디스크립터를 반환한다. `clockid` 인자는 타이머 진행을 특징 짓는 클럭을 나타내며 다음 중 한 가지여야 한다.
 
@@ -57,7 +57,7 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 리눅스 버전 2.6.26까지에서는 `flags`를 0으로 지정해야 한다.
 
-#### `timerfd_settime()`
+### `timerfd_settime()`
 
 `timerfd_settime()`은 파일 디스크립터 `fd`가 가리키는 타이머를 장전(시작)하거나 해제(정지)한다.
 
@@ -93,7 +93,7 @@ struct itimerspec {
 
 `old_value` 인자가 NULL이 아니면 가리키는 `itimerspec` 구조체를 이용해 호출 시점에 적용 중이던 타이머 설정을 반환한다. 이어지는 `timerfd_gettime()` 설명을 참고하라.
 
-#### `timerfd_gettime()`
+### `timerfd_gettime()`
 
 `timerfd_gettime()`은 파일 디스크립터 `fd`가 가리키는 타이머의 현재 설정을 담은 `itimerspec` 구조체를 `curr_value`로 반환한다.
 
@@ -101,7 +101,7 @@ struct itimerspec {
 
 `it_interval` 필드는 타이머의 간격을 반환한다. 이 구조체의 두 필드가 모두 0이라면 `curr_value.it_value`로 지정한 시간에 한 번만 만료되도록 타이머가 설정되어 있는 것이다.
 
-#### 타이머 파일 디스크립터 조작
+### 타이머 파일 디스크립터 조작
 
 `timerfd_create()`가 반환하는 파일 디스크립터는 다음 연산을 지원한다.
 
@@ -143,11 +143,11 @@ struct itimerspec {
 </dd>
 </dl>
 
-#### <tt>[[fork(2)]]</tt> 의미론
+### <tt>[[fork(2)]]</tt> 의미론
 
 `timerfd_create()`으로 생성한 파일 디스크립터의 사본을 <tt>[[fork(2)]]</tt> 후에 자식이 물려받는다. 그 파일 디스크립터는 부모에서의 대응하는 파일 디스크립터와 같은 기반 타이머 객체를 가리키며, 자식에서 `read(2)` 하면 그 타이머의 만료에 대한 정보를 반환하게 된다.
 
-#### <tt>[[execve(2)]]</tt> 의미론
+### <tt>[[execve(2)]]</tt> 의미론
 
 `timerfd_create()`으로 생성한 파일 디스크립터가 <tt>[[execve(2)]]</tt>를 거치면서 보존되며, 타이머가 장전되어 있었다면 계속 타이머 만료가 발생한다.
 
@@ -227,7 +227,7 @@ a.out 3 1 100
 ^C                  # control+C 입력해서 프로그램 중단
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <sys/timerfd.h>

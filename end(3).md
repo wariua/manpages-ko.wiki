@@ -49,7 +49,7 @@ First address past:
     uninitialized data (end)   0x804a024
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <stdio.h>

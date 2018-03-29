@@ -94,7 +94,7 @@ $ ./a.out 'a/bbb///cc;xxx:yyy:' ':;' '/'
          --> yyy
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <stdio.h>

@@ -72,7 +72,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 POSIX에서는 `sigtimedwait()`의 `timeout` 인자에서 NULL 값의 의미를 명세 안 된 것으로 남겨두어 이를 `sigwaitinfo()` 호출과 같은 의미로 하는 가능성을 허용하며, 실제로 리눅스에서 그렇게 한다.
 
-#### C 라이브러리/커널 차이
+### C 라이브러리/커널 차이
 
 리눅스에서 `sigwaitinfo()`는 `sigtimedwait()` 위에 구현된 라이브러리 함수이다.
 

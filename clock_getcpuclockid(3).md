@@ -67,7 +67,7 @@ $ ./a.out 1                 # init 프로세스의 CPU 클럭 보기
 CPU-time clock for PID 1 is 2.213466748 seconds
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #define _XOPEN_SOURCE 600

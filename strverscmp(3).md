@@ -44,7 +44,7 @@ $ ./a.out jan1 jan10
 jan1 < jan10
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #define _GNU_SOURCE

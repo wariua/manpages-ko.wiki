@@ -42,7 +42,7 @@ int cacheflush(char *addr, int nbytes, int cache);
 
 역사적으로 이 시스템 호출은 RISC/os, IRIX, Ultrix, NetBSD, OpenBSD, FreeBSD를 포함한 모든 MIPS 유닉스 변종들에서 (그리고 일부 비유닉스 MIPS 운영 체제들에서도) 사용 가능했다. 그래서 MIPS 운영 체제들에서는 이 호출의 존재가 사실상 표준이다.
 
-#### 경고
+### 경고
 
 이식 가능해야 하는 프로그램에서는 `cacheflush()`를 사용하지 말아야 한다. 리눅스에서 이 호출은 MIPS 아키텍처에서 처음 등장했다. 요즘은 일부 다른 아키텍처들에서도 `cacheflush()` 시스템 호출을 제공하지만 인자가 다르다.
 

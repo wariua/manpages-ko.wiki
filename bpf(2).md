@@ -16,7 +16,7 @@ int bpf(int cmd, union bpf_attr *attr, unsigned int size);
 
 eBPF는 cBPF를 여러 방식으로 확장한 것이다. (eBPF에서 제공하는 `BPF_CALL` 명령 코드 확장을 통해) 정해진 커널 내 함수들을 호출할 수 있으며 eBPF 맵 같은 공유 자료 구조에 접근할 수 있다.
 
-#### 확장 BPF 설계/구조
+### 확장 BPF 설계/구조
 
 eBPF 맵은 다양한 종류의 데이터 저장을 위한 범용 자료 구조이다. 데이터 타입들을 일반적으로 이진 바이트 열로 다루며, 그래서 사용자가 맵 생성 시점에 키의 크기와 값의 크기를 지정할 뿐이다. 다시 말해 맵이 있을 때 그 키/값은 어떤 구조든 가질 수 있다.
 
@@ -42,7 +42,7 @@ eBPF 프로그램을 다양한 이벤트에 연계할 수 있다. 그 이벤트�
        |---  -----|  |------|          map_3        |           |
      map_1       map_2                              --| map_4 |--
 
-#### 인자
+### 인자
 
 `cmd` 인자가 `bpf()` 시스템 호출이 수행할 연산을 결정한다. 각 연산은 `bpf_attr` 타입 공용체에 대한 포인터인 `attr`을 통해 추가 인자를 받는다 (아래 참고). `size` 인자는 `attr`이 가리키는 공용체의 크기이다.
 
@@ -106,7 +106,7 @@ union bpf_attr {
 } __attribute__((aligned(8)));
 ```
 
-#### eBPF 맵
+### eBPF 맵
 
 맵은 다양한 데이터 타입을 저장할 수 있는 범용 자료 구조이다. 이를 통해 eBPF 커널 프로그램들 사이에서, 그리고 커널과 사용자 공간 응용 사이에서 데이터 공유가 가능하다.
 
@@ -122,7 +122,7 @@ union bpf_attr {
 
 다양한 `bpf()` 명령으로 맵에 접근하는 방법을 아래 래퍼 함수들이 보여 준다. 이 함수들은 `cmd` 인자를 이용해 각기 다른 연산을 호출한다.
 
-##### `BPF_MAP_CREATE`
+#### `BPF_MAP_CREATE`
 
 `BPF_MAP_CREATE` 명령은 새로운 맵을 만들고 그 맵을 가리키는 새 파일 디스크립터를 반환한다.
 
@@ -195,7 +195,7 @@ enum bpf_map_type {
 
 `map_type`이 커널에서 사용 가능한 맵 구현들 중 하나를 선택한다. eBPF 프로그램은 모든 맵 종류에 동일한 `bpf_map_lookup_elem()` 및 `bpf_map_update_elem()` 헬퍼 함수를 사용해 접근한다. 아래에 여러 맵 종류에 대한 자세한 내용이 있다.
 
-##### `BPF_MAP_LOOKUP_ELEM`
+#### `BPF_MAP_LOOKUP_ELEM`
 
 `BPF_MAP_LOOKUP_ELEM` 명령은 파일 디스크립터 `fd`가 가리키는 맵에서 주어진 `key`로 항목을 찾는다.
 
@@ -217,7 +217,7 @@ bpf_lookup_elem(int fd, const void *key, void *value)
 
 항목을 찾지 못하면 연산이 -1을 반환하며 `errno`를 `ENOENT`로 설정한다.
 
-##### `BPF_MAP_UPDATE_ELEM`
+#### `BPF_MAP_UPDATE_ELEM`
 
 `BPF_MAP_UPDATE_ELEM` 명령은 파일 디스크립터 `fd`가 가리키는 맵에서 주어진 `key`/`value`로 항목을 생성 또는 갱신한다.
 
@@ -250,7 +250,7 @@ bpf_update_elem(int fd, const void *key, const void *value,
 
 성공 시 연산이 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 `EINVAL`이나 `EPERM`, `ENOMEM`, `E2BIG`으로 설정한다. `E2BIG`은 맵 내의 항목 수가 맵 생성 시 지정한 `max_entries` 제한에 도달했다는 뜻이다. `flags`가 `BPF_NOEXIST`인데 `key`를 가진 항목이 이미 맵에 존재하면 `EEXIST`를 반환한다. `flags`가 `BPF_EXIST`인데 `key`를 가진 항목이 맵에 존재하지 않으면 `ENOENT`를 반환한다.
 
-##### `BPF_MAP_DELETE_ELEM`
+#### `BPF_MAP_DELETE_ELEM`
 
 `BPF_MAP_DELETE_ELEM` 명령은 파일 디스크립터 `fd`가 가리키는 맵에서 키가 `key`인 항목을 삭제한다.
 
@@ -269,7 +269,7 @@ bpf_delete_elem(int fd, const void *key)
 
 성공 시 0을 반환한다. 항목을 찾지 못하면 -1을 반환하며 `errno`를 `ENOENT`로 설정한다.
 
-##### `BPF_MAP_GET_NEXT_KEY`
+#### `BPF_MAP_GET_NEXT_KEY`
 
 `BPF_MAP_GET_NEXT_KEY` 명령은 파일 디스크립터 `fd`가 가리키는 맵에서 `key`로 항목을 찾아서 `next_key`가 가리키는 버퍼를 그 다음 항목의 키로 설정한다.
 
@@ -289,11 +289,11 @@ bpf_get_next_key(int fd, const void *key, void *next_key)
 
 `key`를 찾으면 연산이 0을 반환하며 `next_key`가 가리키는 버퍼를 다음 항목의 키로 설정한다. `key`를 찾지 못하면 연산이 0을 반환하며 `next_key`가 가리키는 버퍼를 첫 번째 항목의 키로 설정한다. `key`가 마지막 항목이면 -1을 반환하며 `errno`를 `ENOENT`로 설정한다. 가능한 다른 `errno` 값은 `ENOMEM`, `EFAULT`, `EPERM`, `EINVAL`이다. 이 방법을 사용해 맵의 항목 전체를 순회할 수 있다.
 
-##### `close(map_fd)`
+#### `close(map_fd)`
 
 파일 디스크립터 `fd`가 가리키는 맵을 삭제한다. 맵을 생성한 사용자 공간 프로그램이 종료할 때 모든 맵들이 자동으로 삭제된다. (하지만 NOTES를 보라.)
 
-#### eBPF 맵 종류
+### eBPF 맵 종류
 
 다음 종류의 맵을 지원한다.
 
@@ -358,7 +358,7 @@ void bpf_tail_call(void *context, void *prog_map,
 </dd>
 </dl>
 
-#### eBPF 프로그램
+### eBPF 프로그램
 
 `BPF_PROG_LOAD` 명령을 사용해 eBPF 프로그램을 커널로 적재한다. 이 명령의 반환 값은 그 eBPF 프로그램에 연계된 새 파일 디스크립터이다.
 
@@ -417,7 +417,7 @@ eBPF 프로그램 종류에 대한 자세한 내용은 아래를 보라.
 
 eBPF 프로그램에서 맵에 접근할 수 있으므로 eBPF 프로그램들 사이에서, 그리고 eBPF 프로그램과 사용자 공간 프로그램 사이에서 데이터를 교환하는 데 맵을 쓴다. 예를 들어 eBPF 프로그램이 (kprobe, 패킷 같은) 다양한 이벤트를 처리하고서 맵에 데이터를 저장할 수 있고, 그러면 사용자 공간 프로그램이 그 맵에서 데이터를 가져올 수 있다. 반대로 사용자 공간 프로그램이 맵을 설정 메커니즘으로 사용할 수 있다. 맵을 어떤 값들로 채우면 eBPF 프로그램이 그걸 확인해서 그 값에 따라 도중에 동작 방식을 변경할 수 있다.
 
-#### eBPF 프로그램 종류
+### eBPF 프로그램 종류
 
 eBPF 프로그램 종류(`prog_type`)가 프로그램에서 호출할 수 있는 커널 헬퍼 함수들의 집합을 결정한다. 또한 프로그램 종류가 프로그램 입력(문맥)을, 즉 (eBPF 프로그램에게 첫 번째 인자로 전달되는 데이터 덩어리인) `struct bpf_context`의 형식을 결정한다.
 
@@ -461,7 +461,7 @@ bpf_map_delete_elem(map_fd, void *key)
 </dd>
 </dl>
 
-#### 이벤트
+### 이벤트
 
 프로그램을 적재하고 나면 이를 이벤트에 연계할 수 있다. 다양한 커널 서브시스템마다 이를 위한 각자의 방법이 있다.
 

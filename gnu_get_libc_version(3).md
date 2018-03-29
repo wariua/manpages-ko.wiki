@@ -43,7 +43,7 @@ GNU libc version: 2.8
 GNU libc release: stable
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <gnu/libc-version.h>

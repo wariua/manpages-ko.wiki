@@ -16,7 +16,7 @@ int sched_getattr(pid_t pid, struct sched_attr *attr,
 
 ## DESCRIPTION
 
-#### `sched_setattr()`
+### `sched_setattr()`
 
 `sched_setattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드를 위한 스케줄링 정책과 연관 속성들을 설정한다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 설정하게 된다.
 
@@ -114,7 +114,7 @@ struct sched_attr {
 
 `flags` 인자는 향후 인터페이스 확장을 위한 것이다. 현재 구현에서는 0으로 지정해야 한다.
 
-#### `sched_getattr()`
+### `sched_getattr()`
 
 `sched_getattr()` 시스템 호출은 `pid`로 지정한 ID의 스레드를 위한 스케줄링 정책과 관련 속성들을 가져온다. `pid`가 0이면 호출 스레드의 스케줄링 정책과 속성을 가져오게 된다.
 

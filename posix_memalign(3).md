@@ -102,7 +102,7 @@ glibc 2.1.91부터 `posix_memalign()` 함수가 사용 가능하다.
 
 `aligned_alloc()` 함수는 C11 표준에 명세되어 있다.
 
-#### 헤더
+### 헤더
 
 `posix_memalign()`이 `<stdlib.h>`에 선언되어 있다는 것에는 모두가 동의한다.
 

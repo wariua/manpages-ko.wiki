@@ -115,7 +115,7 @@ Scheduler attributes of new thread
 
 참고로 `-i i` 옵션을 생략했어도 출력이 동일했을 것이다. 스케줄러 상속 속성에 `PTHREAD_INHERIT_SCHED`가 기본값이기 때문이다.
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 /* pthreads_sched_test.c */

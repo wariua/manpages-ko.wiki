@@ -64,7 +64,7 @@ Main thread CPU time:      0.376
 Subthread CPU time:        0.992
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 /* "-lrt"로 링크 */

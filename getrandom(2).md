@@ -65,7 +65,7 @@ ssize_t getrandom(void *buf, size_t buflen, unsigned int flags);
 
 `/dev/random` 및 `/dev/urandom`과 달리 `getrandom()`에는 경로명이나 파일 디스크립터 사용이 수반되지 않는다. 따라서 <tt>[[chroot(2)]]</tt> 때문에 `/dev` 경로명이 보이지 않게 되는 경우나 라이브러리에서 이 파일들 중 하나를 연 파일 디스크립터를 응용이 (가령 데몬이 개시 과정 중에) 닫는 경우에 `getrandom()`이 유용할 수 있다.
 
-#### 반환하는 최대 바이트 수
+### 반환하는 최대 바이트 수
 
 리눅스 3.19 현재 다음 제한이 적용된다.
 
@@ -73,7 +73,7 @@ ssize_t getrandom(void *buf, size_t buflen, unsigned int flags);
 
 * `random` 원천으로부터 읽어들일 때 최대 512바이트를 반환한다.
 
-#### 시그널 핸들러에 의한 중단
+### 시그널 핸들러에 의한 중단
 
 `urandom` 원천으로부터 읽어들일 때 (`GRND_RANDOM`이 설정되어 있지 않을 때) `getrandom()`은 (`GRND_NONBLOCK` 플래그를 지정하지 않았다면) 엔트로피 풀이 초기화 될 때까지 블록 하게 된다. 많은 수의 (256 넘는) 바이트를 읽도록 요청하면 그 바이트들을 생성하여 커널 메모리에서 `buf`로 복사할 때까지 `getrandom()`이 블록 하게 된다. `random` 원천으로부터 읽어들일 때 (`GRND_RANDOM`이 설정되어 있을 때) `getrandom()`은 (`GRND_NONBLOCK` 플래그를 지정하지 않았다면) 사용 가능한 난수 바이트가 있게 될 때까지 블록 하게 된다.
 

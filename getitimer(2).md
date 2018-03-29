@@ -54,7 +54,7 @@ struct timeval {
 };
 ```
 
-#### `getitimer()`
+### `getitimer()`
 
 `getitimer()` 함수는 `which`로 지정한 타이머의 현재 값을 `curr_value`가 가리키는 버퍼에 넣는다.
 
@@ -62,7 +62,7 @@ struct timeval {
 
 `it_interval` 하위 구조체에는 타이머 간격이 채워진다. `it_interval`의 두 필드가 모두 0이면 이 타이머는 단발성이다. (즉, 한 번만 만료된다.)
 
-#### `setitimer()`
+### `setitimer()`
 
 `setitimer()` 함수는 `new_value`로 지정한 값으로 타이머를 설정하여 `which`로 지정한 타이머를 장전하거나 해제한다. `old_value`가 NULL이 아니면 그 버퍼를 이용해 타이머의 이전 값을 (즉, `getitimer()`가 반환하는 것과 같은 정보를) 반환한다.
 

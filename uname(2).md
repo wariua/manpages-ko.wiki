@@ -57,7 +57,7 @@ POSIX.1-2001, POSIX.1-2008, SVr4. 4.3BSD에는 `uname()` 호출이 없다.
 
 `/proc/sys/kernel/{ostype,hostname,osrelease,version,domainname}`을 통해서도 utsname 정보 일부에 접근할 수 있다.
 
-#### C 라이브러리/커널 차이
+### C 라이브러리/커널 차이
 
 시간이 흐르며 `utsname` 구조체가 커지면서 세 가지 `uname()` 버전이 생겼다. `sys_olduname()` (슬롯 `__NR_oldolduname`), `sys_uname()` (슬롯 `__NR_olduname`), 그리고 `sys_newuname()` (슬롯 `__NR_uname`)이다. 첫 번째에서는 모든 필드를 길이 9로 사용했고, 두 번째에서는 65를 사용했다. 세 번째에서도 65를 사용하지만 `domainname` 필드를 추가한다. glibc의 `uname()` 래퍼 함수에서 이런 세부 사항을 응용에게 감춰 주고 커널이 제공하는 가장 최신 버전의 시스템 호출을 부른다.
 

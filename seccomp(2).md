@@ -91,7 +91,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
 </dd>
 </dl>
 
-#### 필터
+### 필터
 
 `SECCOMP_SET_MODE_FILTER`를 통해 필터를 추가할 때 `args`가 필터 프로그램을 가리킨다.
 
@@ -213,7 +213,7 @@ seccomp 필터가 반환할 수 있는 행위 값들을 우선도 역순으로 �
 
 위와 다른 행위 값을 지정하는 경우에는 필터 행위를 `SECCOMP_RET_KILL_PROCESS`(리눅스 4.14부터)나 `SECCOMP_RET_KILL_THREAD`(리눅스 4.13까지)로 처리한다.
 
-#### `/proc` 인터페이스
+### `/proc` 인터페이스
 
 `/proc/sys/kernel/seccomp` 디렉터리 내의 파일들이 seccomp 정보 및 설정 인터페이스를 추가로 제공한다.
 
@@ -234,7 +234,7 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 </dd>
 </dl>
 
-#### seccomp 행위 감사 기록
+### seccomp 행위 감사 기록
 
 리눅스 4.14부터 커널은 seccomp 필터가 반환하는 행위를 감사 로그에 기록하는 장치를 제공한다. 커널은 행위의 종류, `actions_logged` 파일에 그 행위가 있는지 여부, 커널 감사가 (가령 커널 부트 옵션 `audit=1`을 통해) 켜져 있는지 여부에 따라서 행위를 기록할지를 판단한다. 규칙은 다음과 같다.
 
@@ -299,7 +299,7 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 
 리눅스 4.4부터 <tt>[[prctl(2)]]</tt> `PTRACE_SECCOMP_GET_FILTER` 연산을 이용해 프로세스의 seccomp 필터를 얻어올 수 있다.
 
-#### 경고
+### 경고
 
 프로그램에 seccomp 필터를 적용할 때 고려해야 하는 다음과 같은 미묘한 사항들이 있다.
 
@@ -317,7 +317,7 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 
 더불어 응용에서 수행해야 할 법한 적법한 동작에 대해 필터가 예상 외의 실패를 유발하여 seccomp 필터 적용이 응용에 버그를 유발할 위험도 있다. 아주 드물게 쓰이는 응용 코드 경로에서 그런 버그가 발생한다면 seccomp 필터 테스트 때 발견하기 어려울 수도 있다.
 
-#### seccomp 관련 BPF 세부 사항
+### seccomp 관련 BPF 세부 사항
 
 seccomp 필터에 한정된 다음과 같은 BPF 세부 사항이 있다.
 
@@ -384,7 +384,7 @@ $ syscall_nr preadv
 $ ./a.out 295 0xC000003E 99 /bin/whoami
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <errno.h>

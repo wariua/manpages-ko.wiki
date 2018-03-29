@@ -36,7 +36,7 @@ offsets: i=0; c=4; d=8 a=16
 sizeof(struct s)=16
 ```
 
-#### 프로그램 소스
+### 프로그램 소스
 
 ```c
 #include <stddef.h>
