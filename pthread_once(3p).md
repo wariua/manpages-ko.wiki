@@ -82,7 +82,7 @@ int random_function()
 
 참고로 일부 컴파일러에서 `&<배열_이름>` 구문을 허용하지 않으므로 `pthread_once_t`는 배열일 수 없다.
 
-`pthread_once()`의 `once_control` 인자로 지정한 값이 `PTHREAD_ONCE_INIT`으로 초기화 한 `pthread_once_t` 객체를 가리키고 있지 않음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_once()`의 `once_control` 인자로 지정한 값이 `PTHREAD_ONCE_INIT`으로 초기화 한 `pthread_once_t` 객체를 가리키고 있지 않음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 

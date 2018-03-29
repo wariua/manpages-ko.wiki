@@ -60,7 +60,7 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 스레드별 데이터에 상태를 유지하는 기능들에는 `pthread_getspecific()`의 성능과 편의성이 아주 중요하다. 의무적으로 탐지해야 하는 오류가 없으며 탐지할 수 있을 유일한 오류는 유효하지 않은 키 사용뿐이기 때문에 `pthread_getspecific()` 기능은 오류 보고보다 속도와 단순함을 선호하도록 설계되어 왔다.
 
-`pthread_setspecific()`의 `key` 인자로 지정한 값이 `pthread_key_create()`으로 얻은 키 값을 가리키지 않거나 `pthread_key_delete()`로 삭제된 키를 가리키고 있음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_setspecific()`의 `key` 인자로 지정한 값이 `pthread_key_create()`으로 얻은 키 값을 가리키지 않거나 `pthread_key_delete()`로 삭제된 키를 가리키고 있음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 

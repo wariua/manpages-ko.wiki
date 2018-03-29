@@ -59,11 +59,11 @@ int pthread_barrier_init(pthread_barrier_barrier_t *restrict barrier,
 
 ## RATIONALE
 
-`pthread_barrier_destroy()`의 `barrier` 인자로 지정한 값이 초기화 된 배리어 객체를 가리키고 있지 않음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_barrier_destroy()`의 `barrier` 인자로 지정한 값이 초기화 된 배리어 객체를 가리키고 있지 않음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
-`pthread_barrier_init()`의 `attr` 인자로 지정한 값이 초기화 된 배리어 속성 객체를 가리키고 있지 않음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_barrier_init()`의 `attr` 인자로 지정한 값이 초기화 된 배리어 속성 객체를 가리키고 있지 않음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
-`pthread_barrier_destroy()`나 `pthread_barrier_init()`의 `barrier` 인자로 지정한 값을 다른 스레드가 사용 중임을 (가령 `pthread_barrier_wait()` 호출 내에 있음을), 또는 `pthread_barrier_init()`의 `barrier` 인자로 지정한 값이 이미 초기화 된 배리어 객체를 가리키고 있음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EBUSY]` 오류를 보고하기를 권장한다.
+`pthread_barrier_destroy()`나 `pthread_barrier_init()`의 `barrier` 인자로 지정한 값을 다른 스레드가 사용 중임을 (가령 `pthread_barrier_wait()` 호출 내에 있음을), 또는 `pthread_barrier_init()`의 `barrier` 인자로 지정한 값이 이미 초기화 된 배리어 객체를 가리키고 있음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EBUSY]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 

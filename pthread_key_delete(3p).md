@@ -50,7 +50,7 @@ int pthread_key_delete(pthread_key_t key);
 
 키를 삭제해도 안전하다는 것을 응용에서 확신하려면 그 키를 사용할 가능성이 조금이라도 있는 모든 스레드에서 다시는 그 키를 사용하지 않을 것임을 알아야 한다. 예를 들어 내리려는 모듈이 있을 때 모든 클라이언트 스레드가 정리 프로시저를 호출해서 참조 카운트를 0으로 설정하여 모듈에 더는 볼일이 없다고 선언한다면 안전을 확신할 수 있을 것이다.
 
-`pthread_key_delete()`의 `key` 인자로 지정한 값이 `pthread_key_create()`으로 얻은 키 값을 가리키지 않거나 `pthread_key_delete()`로 삭제된 키를 가리키고 있음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_key_delete()`의 `key` 인자로 지정한 값이 `pthread_key_create()`으로 얻은 키 값을 가리키지 않거나 `pthread_key_delete()`로 삭제된 키를 가리키고 있음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 

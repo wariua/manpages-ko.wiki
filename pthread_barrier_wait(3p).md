@@ -48,7 +48,7 @@ int pthread_barrier_wait(pthread_barrier_t *barrier);
 
 ## RATIONALE
 
-`pthread_barrier_wait()`의 `barrier` 인자로 지정한 값이 초기화 된 배리어 객체를 가리키고 있지 않음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_barrier_wait()`의 `barrier` 인자로 지정한 값이 초기화 된 배리어 객체를 가리키고 있지 않음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 

@@ -56,7 +56,7 @@ int pthread_barrierattr_setpshared(pthread_barrierattr_t *attr,
 
 ## RATIONALE
 
-`pthread_barrierattr_getpshared()`나 `pthread_barrierattr_setpshared()`의 `attr` 인자로 지정한 값이 초기화 된 배리어 속성 객체를 가리키고 있지 않음을 구현에서 감지한 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
+`pthread_barrierattr_getpshared()`나 `pthread_barrierattr_setpshared()`의 `attr` 인자로 지정한 값이 초기화 된 배리어 속성 객체를 가리키고 있지 않음을 구현에서 감지하는 경우 함수를 실패 처리하고 `[EINVAL]` 오류를 보고하기를 권장한다.
 
 ## FUTURE DIRECTIONS
 
