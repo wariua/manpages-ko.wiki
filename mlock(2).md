@@ -61,7 +61,7 @@ int munlockall(void);
 
 <dt><code>MCL_ONFAULT</code> (리눅스 4.4부터)</dt>
 <dd>
-<code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 사용한다. 현재(<code>MCL_CURRENT</code>) 내지 향후(<code>MCL_FUTURE</code>) 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시한다. <code>MCL_CURRENT</code>와 사용하면 현재 페이지들을 모두 고정하는데, `mlockall()`이 부재 페이지를 폴트로 들이지는 않는다. <code>MCL_FUTURE</code>와 사용하면 향후 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시하는데, 매핑 생성 시 고정으로 인해 매핑이 채워지지는 않는다. <code>MCL_ONFAULT</code>는 <code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 써야 한다.
+<code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 사용한다. 현재(<code>MCL_CURRENT</code>) 내지 향후(<code>MCL_FUTURE</code>) 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시한다. <code>MCL_CURRENT</code>와 사용하면 현재 페이지들을 모두 고정하는데, <code>mlockall()</code>이 부재 페이지를 폴트로 들이지는 않는다. <code>MCL_FUTURE</code>와 사용하면 향후 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시하는데, 매핑 생성 시 고정으로 인해 매핑이 채워지지는 않는다. <code>MCL_ONFAULT</code>는 <code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 써야 한다.
 </dd>
 </dl>
 
@@ -117,7 +117,7 @@ int munlockall(void);
 
 <dl>
 <dt><code>EPERM</code></dt>
-<dd>(리눅스 2.6.8 및 이전) 호출자에게 특권(</code>CAP_IPC_LOCK</code>)이 없다.</dd>
+<dd>(리눅스 2.6.8 및 이전) 호출자에게 특권(<code>CAP_IPC_LOCK</code>)이 없다.</dd>
 </dl>
 
 ## VERSIONS
