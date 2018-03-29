@@ -37,7 +37,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dd>응용에서 지정한 주소 범위에 조만간 접근할 예정이다. 따라서 미리 읽기가 이득일 수 있다.</dd>
 
 <dt><code>POSIX_MADV_DONTNEED</code></dt>
-<dd>응용에서 지정한 주소 범위에 조만간은 접근하지 않을 예정이다.</dd>
+<dd>응용에서 지정한 주소 범위에 당분간은 접근하지 않을 예정이다.</dd>
 </dl>
 
 ## RETURN VALUE
@@ -65,9 +65,9 @@ POSIX.1-2001.
 
 ## NOTES
 
-POSIX.1에서는 `len`이 0일 때 구현에서 오류를 내놓는 것을 허용한다. 리눅스에서는 `len`을 0으로 지정하는 것이 (성공적인 no-op로) 허용된다.
+POSIX.1에서는 `len`이 0일 때 구현에서 오류를 내놓는 것을 허용한다. 리눅스에서는 `len`을 0으로 지정하는 것이 (성공을 반환하는 no-op로) 허용된다.
 
-glibc에서는 <tt>[[madvise(2)]]</tt>를 이용해 이 함수를 구현한다. 그런데 glibc 2.6부터 `POSIX_MADV_DONTNEED`를 no-op로 처리하는데, 대응하는 <tt>[[madvise(2)]]</tt> 값 `MADV_DONTNEED`의 동작이 파괴적 방식이기 때문이다.
+glibc에서는 <tt>[[madvise(2)]]</tt>를 이용해 이 함수를 구현한다. 그런데 glibc 2.6부터 `POSIX_MADV_DONTNEED`를 no-op로 처리한다. 대응하는 <tt>[[madvise(2)]]</tt> 값 `MADV_DONTNEED`의 동작이 파괴적 방식이기 때문이다.
 
 ## SEE ALSO
 
