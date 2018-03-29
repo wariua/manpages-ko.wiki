@@ -29,7 +29,7 @@ typedef struct ucontext_t {
 
 `sigset_t`와 `stack_t`는 `<signal.h>`에 정의되어 있다. 여기서 `uc_link`는 현재 문맥이 종료되었을 때 재개될 문맥을 가리키며 (현재 문맥을 <tt>[[makecontext(3)]]</tt>으로 만든 경우), `uc_sigmask`는 이 문맥에서 차단된 시그널들의 집합이고 (<tt>[[sigprocmask(2)]]</tt> 참고), `uc_stack`은 이 문맥에서 사용하는 스택이고 (<tt>[[sigaltstack(2)]]</tt> 참고), `uc_context`는 저장된 문맥의 장치별 표현으로 호출 스레드의 장치 레지스터들이 포함된다.
 
-`getcontext()` 함수는 `ucp`가 가리키는 구조체를 현재의 활성 문맥으로 초기화한다.
+`getcontext()` 함수는 `ucp`가 가리키는 구조체를 현재의 활성 문맥으로 초기화 한다.
 
 `setcontext()` 함수는 `ucp`가 가리키는 사용자 문맥을 복원한다. 호출 성공 시 반환하지 않는다. 그 문맥은 `getcontext()`나 <tt>[[makecontext(3)]]</tt> 호출로 얻은 것이거나 시그널 핸들러에 세 번째 인자로 전달된 것이어야 한다.
 
