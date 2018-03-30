@@ -57,7 +57,7 @@ ssize_t sendfile(int out_fd, int in_fd, off_t *offset, size_t count);
 
 ## VERSIONS
 
-리눅스 2.2에서 `sendfile()`이 처음 등장했다. glibc 2.1부터 헤더 파일 `<sys/sendfile.h>`이 존재한다.
+리눅스 2.2에서 `sendfile()`이 처음 등장했다. glibc 2.1부터 포함 파일 `<sys/sendfile.h>`이 존재한다.
 
 ## CONFORMING TO
 
