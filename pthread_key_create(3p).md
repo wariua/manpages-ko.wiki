@@ -36,7 +36,7 @@ int pthread_key_create(pthread_key_t *key, void (*destructor)(void*));
 <dt><code>EAGAIN</code></dt>
 <dd>시스템에서 스레드별 데이터 키를 하나 더 만드는 데 필요한 자원이 부족하거나, 프로세스당 키 총개수에 대한 시스템 제한인 <code>PTHREAD_KEYS_MAX</code>를 초과했다.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>키를 생성하기 위한 충분한 메모리가 존재하지 않는다.</dd>
+<dd>키를 생성하기에 충분한 메모리가 없다.</dd>
 </dl>
 
 `pthread_key_create()` 함수는 오류 코드 `[EINTR]`을 반환하지 않는다.

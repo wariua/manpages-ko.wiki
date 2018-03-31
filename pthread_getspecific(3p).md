@@ -21,9 +21,9 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 `pthread_setspecific()` 함수는 앞선 `pthread_key_create()` 호출을 통해 얻은 `key`에 스레드별 `value`를 연계한다. 같은 키에 스레드마다 다른 값을 결속할 수 있다. 보통 그 값은 호출 스레드에서 사용하려고 준비한 동적 할당 메모리 블록에 대한 포인터이다.
 
-`pthread_key_create()`로 얻은 것이 아닌 `key` 값에 대해서, 또는 `pthread_key_delete()`로 `key`를 삭제한 후에 `pthread_getspecific()`이나 `pthread_setspecific()`을 호출하는 경우의 결과는 규정되어 있지 않다.
+`pthread_key_create()`로 얻은 것이 아닌 `key` 값에 대해서, 또는 `pthread_key_delete()`로 `key`를 삭제한 후에 `pthread_getspecific()`이나 `pthread_setspecific()`을 호출하는 결과는 규정되어 있지 않다.
 
-`pthread_getspecific()`과 `pthread_setspecific()` 모두 스레드별 데이터 소멸자 함수 내에서 호출 가능하다. 소멸 중인 스레드별 데이터 키에 대해 `pthread_getspecific()`을 호출하면 (소멸자 시작 후에) `pthread_setspecific()`으로 그 값을 바꾸지 않았다면 NULL 값을 반환한다. 스레드별 데이터 소멸자 루틴 내에서 `pthread_setspecific()`을 호출하는 경우의 결과는 (최소 `PTHREAD_DESTRUCTOR_ITERATIONS`번의 소멸 시도 후) 저장 값 유실이나 무한 루프일 수 있다.
+`pthread_getspecific()`과 `pthread_setspecific()` 모두 스레드별 데이터 소멸자 함수 내에서 호출 가능하다. 소멸 중인 스레드별 데이터 키에 대해 `pthread_getspecific()`을 호출하면 (소멸자 시작 후에) `pthread_setspecific()`으로 그 값을 바꾸지 않았다면 NULL 값을 반환한다. 스레드별 데이터 소멸자 루틴 내에서 `pthread_setspecific()`을 호출하는 결과는 (최소 `PTHREAD_DESTRUCTOR_ITERATIONS`번의 소멸 시도 후) 저장 값 유실이나 무한 루프일 수 있다.
 
 두 함수 모두 매크로로 구현되어 있을 수 있다.
 
@@ -41,7 +41,7 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 <dl>
 <dt><code>ENOMEM</code></dt>
-<dd>NULL 아닌 값을 키에 연계하기 위한 충분한 메모리가 존재하지 않는다.</dd>
+<dd>NULL 아닌 값을 키에 연계하기에 충분한 메모리가 없다.</dd>
 </dl>
 
 `pthread_setspecific()` 함수는 오류 코드 `[EINTR]`을 반환하지 않는다.

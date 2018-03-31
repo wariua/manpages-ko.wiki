@@ -17,7 +17,7 @@ int pthread_barrierattr_init(pthread_barrierattr_t *attr);
 
 ## DESCRIPTION
 
-`pthread_barrierattr_destroy()` 함수는 배리어 속성 객체를 파기한다. 파기된 `attr` 속성 객체를 `pthread_barrierattr_init()`으로 다시 초기화 할 수 있다. 그 외 방식으로 파기된 객체를 참조하는 경우의 결과는 규정되어 있지 않다. 구현 시 `attr`이 가리키는 객체를 `pthread_barrierattr_destroy()`에서 비유효 값으로 설정하도록 할 수도 있다.
+`pthread_barrierattr_destroy()` 함수는 배리어 속성 객체를 파기한다. 파기된 `attr` 속성 객체를 `pthread_barrierattr_init()`으로 다시 초기화 할 수 있다. 파기된 객체를 그 외 방식으로 참조하는 결과는 규정되어 있지 않다. 구현 시 `attr`이 가리키는 객체를 `pthread_barrierattr_destroy()`에서 비유효 값으로 설정하도록 할 수도 있다.
 
 `pthread_barrierattr_init()` 함수는 배리어 속성 객체 `attr`을 구현에서 정의하는 모든 속성들에서 기본값으로 초기화 한다.
 
@@ -37,7 +37,7 @@ int pthread_barrierattr_init(pthread_barrierattr_t *attr);
 
 <dl>
 <dt><code>ENOMEM</code></dt>
-<dd>배리어 속성 객체를 초기화 하기 위한 충분한 메모리가 존재하지 않는다.</dd>
+<dd>배리어 속성 객체를 초기화 하기에 충분한 메모리가 없다.</dd>
 </dl>
 
 이 함수들은 오류 코드 `[EINTR]`을 반환하지 않는다.
