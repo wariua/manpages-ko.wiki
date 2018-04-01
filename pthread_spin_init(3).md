@@ -52,9 +52,9 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd>시스템에 새 스핀락을 초기화 하기 위한 충분한 자원이 없다.</dd>
+<dd>시스템에 새 스핀락을 초기화 하기에 충분한 자원이 없다.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>스핀락을 초기화 하기 위한 충분한 메모리가 없다.</dd>
+<dd>스핀락을 초기화 하기에 충분한 메모리가 없다.</dd>
 </dl>
 
 ## VERSIONS
