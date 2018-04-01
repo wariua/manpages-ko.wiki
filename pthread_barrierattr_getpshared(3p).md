@@ -35,7 +35,7 @@ int pthread_barrierattr_setpshared(pthread_barrierattr_t *attr,
 
 ## ERRORS
 
-다음 경우에 `pthread_barrierattr_setpshared()`가 실패할 수 있다.
+다음 경우에 `pthread_barrierattr_setpshared()`가 실패할 수도 있다.
 
 <dl>
 <dt><code>EINVAL</code></dt>
