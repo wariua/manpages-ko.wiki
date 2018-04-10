@@ -529,20 +529,6 @@ while (n1 != NULL) {
         free(n1);
         n1 = n2;
 }
-
-TAILQ_INIT(&head);
-n2 = malloc(sizeof(struct entry));  /* 바로 앞에 삽입 */
-CIRCLEQ_INSERT_BEFORE(&head, n1, n2, entries);
-                                    /* 순방향 순회 */
-for (np = head.cqh_first; np != (void *)&head;
-        np = np->entries.cqe_next)
-    np-> ...
-                                    /* 역방향 순회 */
-for (np = head.cqh_last; np != (void *)&head; np = np->entries.cqe_prev)
-    np-> ...
-                                    /* 삭제 */
-while (head.cqh_first != (void *)&head)
-    CIRCLEQ_REMOVE(&head, head.cqh_first, entries);
 ```
 
 ## CONFORMING TO
