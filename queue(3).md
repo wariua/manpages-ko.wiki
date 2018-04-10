@@ -529,6 +529,7 @@ while (n1 != NULL) {
         free(n1);
         n1 = n2;
 }
+TAILQ_INIT(&head);
 ```
 
 ## CONFORMING TO
