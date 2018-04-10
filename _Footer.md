@@ -1,4 +1,4 @@
-[[Sect_Various|잡다구리]] | [[Sect_Process|프로세스]] | [[Sect_Thread|스레드]] | [[Sect_IPC|IPC]] | [[Sect_Network|네트워크]] | [[Sect_File|파일]] | [[Sect_Memory|메모리]] | [[Sect_TroubleShooting|문제해결]]
+[[잡다구리|Sect_Various]] | [[프로세스|Sect_Process]] | [[스레드|Sect_Thread]] | [[IPC|Sect_IPC]] | [[네트워크|Sect_Network]] | [[파일|Sect_File]] | [[메모리|Sect_Memory]] | [[문제해결|Sect_TroubleShooting]]
 
 라이선스:
 
