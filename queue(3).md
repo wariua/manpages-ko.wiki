@@ -129,10 +129,10 @@ TAILQ_SWAP(TAILQ_HEAD *head1, TAILQ_HEAD *head2, TYPE, TAILQ_ENTRY NAME);
 이 매크로들은 네 가지 자료 구조(단일 연결 리스트, 단일 연결 꼬리 큐, 리스트, 꼬리 큐)에 대해 정의되어 동작한다. 네 가지 구조 모두 다음 기능성을 지원한다.
 
  1. 리스트 머리에 새 항목 삽입하기.
- 2. 리스트 임의 항목 뒤에 새 항목 삽입하기.
+ 2. 리스트 내 임의 항목 뒤에 새 항목 삽입하기.
  3. 리스트 머리에서 O(1)으로 항목 제거하기.
  4. 순방향으로 리스트 순회하기.
- 5. 두 리스트의 내용을 서로 바꾸기.
+ 5. 두 리스트의 내용 서로 바꾸기.
 
 단일 연결 리스트는 네 가지 자료 구조 중 가장 단순하며 위 기능들만 지원한다. 단일 연결 리스트는 데이터 양이 많고 제거가 없는 응용에, 또는 LIFO 큐 구현에 잘 맞는다. 단일 연결 리스트에는 추가로 다음 기능성이 있다.
 
@@ -162,7 +162,7 @@ TAILQ_SWAP(TAILQ_HEAD *head1, TAILQ_HEAD *head2, TYPE, TAILQ_ENTRY NAME);
  1. 각 항목에 포인터가 한 개가 아니라 두 개 필요하다.
  2. 코드 크기와 (제거를 제외한) 연산 실행 시간이 단일 연결 자료 구조의 두 배 정도이다.
 
-연결 리스트는 가장 단순한 이중 연결 자료 구조이다. 위에 더해서 다음 기능성이 추가로 있다.
+연결 리스트는 가장 단순한 이중 연결 자료 구조이다. 위에다 추가로 다음 기능성이 있다.
 
  1. 역방향으로 순회할 수 있다.
 
@@ -192,7 +192,7 @@ TAILQ_SWAP(TAILQ_HEAD *head1, TAILQ_HEAD *head2, TYPE, TAILQ_ENTRY NAME);
 SLIST_HEAD(HEADNAME, TYPE) head;
 ```
 
-`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 리스트로 연결하는 항목들의 타입이다. 이후 리스트 머리에 대한 포인터를 다음처럼 선언할 수 있다.
+`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 리스트로 연결할 항목들의 타입이다. 이후 다음처럼 리스트 머리에 대한 포인터를 선언할 수 있다.
 
 ```c
 struct HEADNAME *headp;
@@ -268,7 +268,7 @@ while (!SLIST_EMPTY(&head)) {           /* 리스트 삭제 */
 STAILQ_HEAD(HEADNAME, TYPE) head;
 ```
 
-`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 꼬리 큐로 연결하는 항목들의 타입이다. 이후 꼬리 큐 머리에 대한 포인터를 다음처럼 선언할 수 있다.
+`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 꼬리 큐로 연결할 항목들의 타입이다. 이후 다음처럼 꼬리 큐 머리에 대한 포인터를 선언할 수 있다.
 
 ```c
 struct HEADNAME *headp;
@@ -296,7 +296,7 @@ struct HEADNAME *headp;
 
 매크로 `STAILQ_INSERT_AFTER`는 새 항목 `elm`을 항목 `listelm` 뒤에 삽입한다.
 
-매크로 `STAILQ_NEXT`는 꼬리 큐 내의 다음 항목을 반환하며, 그 항목이 마지막이면 NULL을 반환한다.
+매크로 `STAILQ_NEXT`는 꼬리 큐 내의 다음 항목을 반환하며, 현 항목이 마지막이면 NULL을 반환한다.
 
 매크로 `STAILQ_REMOVE_HEAD`는 항목 `elm`을 꼬리 큐의 머리에서 제거한다. 최고의 효율성을 위해선 꼬리 큐의 머리에서 항목을 제거할 때 범용 `STAILQ_REMOVE` 매크로 대신 명시적으로 이 매크로를 쓰는 게 좋다.
 
@@ -334,13 +334,13 @@ free(n3);
                                         /* 순방향 순회 */
 STAILQ_FOREACH(np, &head, entries)
         np-> ...
-                                        /* TailQ 삭제 */
+                                        /* 꼬리 큐 삭제 */
 while (!STAILQ_EMPTY(&head)) {
         n1 = STAILQ_FIRST(&head);
         STAILQ_REMOVE_HEAD(&head, entries);
         free(n1);
 }
-                                        /* 더 빠른 TailQ 삭제 */
+                                        /* 더 빠른 꼬리 큐 삭제 */
 n1 = STAILQ_FIRST(&head);
 while (n1 != NULL) {
         n2 = STAILQ_NEXT(n1, entries);
@@ -358,7 +358,7 @@ STAILQ_INIT(&head);
 LIST_HEAD(HEADNAME, TYPE) head;
 ```
 
-`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 리스트로 연결하는 항목들의 타입이다. 이후 리스트 머리에 대한 포인터를 다음처럼 선언할 수 있다.
+`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 리스트로 연결할 항목들의 타입이다. 이후 다음처럼 리스트 머리에 대한 포인터를 선언할 수 있다.
 
 ```c
 struct HEADNAME *headp;
@@ -384,7 +384,7 @@ struct HEADNAME *headp;
 
 매크로 `LIST_INSERT_BEFORE`는 새 항목 `elm`을 항목 `listelm` 앞에 삽입한다.
 
-매크로 `LIST_NEXT`는 리스트 내의 다음 항목을 반환하며, 그 항목이 마지막이면 NULL을 반환한다.
+매크로 `LIST_NEXT`는 리스트 내의 다음 항목을 반환하며, 현 항목이 마지막이면 NULL을 반환한다.
 
 매크로 `LIST_REMOVE`는 항목 `elm`을 리스트에서 제거한다.
 
@@ -440,7 +440,7 @@ LIST_INIT(&head);
 TAILQ_HEAD(HEADNAME, TYPE) head;
 ```
 
-`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 꼬리 큐로 연결하는 항목들의 타입이다. 이후 꼬리 큐 머리에 대한 포인터를 다음처럼 선언할 수 있다.
+`HEADNAME`은 정의하려는 구조체의 이름이고 `TYPE`은 꼬리 큐로 연결할 항목들의 타입이다. 이후 다음처럼 꼬리 큐 머리에 대한 포인터를 선언할 수 있다.
 
 ```c
 struct HEADNAME *headp;
@@ -458,7 +458,7 @@ struct HEADNAME *headp;
 
 매크로 `TAILQ_FIRST`는 꼬리 큐의 첫 번째 항목을 반환하며 꼬리 큐가 비어 있으면 NULL을 반환한다.
 
-매크로 `TAILQ_FOREACH`는 `head`가 가리키는 꼬리 큐를 순방향으로 순회하면서 각 항목을 차례로 `var`에 할당한다. 루프가 정상적으로 끝나거나 항목이 없는 경우에 `var`가 NULL로 설정된다.
+매크로 `TAILQ_FOREACH`는 `head`가 가리키는 꼬리 큐를 순방향으로 순회하면서 각 항목을 차례로 `var`에 할당한다. 루프가 정상적으로 끝나거나 항목이 없는 경우에 `var`를 NULL로 설정한다.
 
 매크로 `TAILQ_FOREACH_REVERSE`는 `head`가 가리키는 꼬리 큐를 역방향으로 순회하면서 각 항목을 차례로 `var`에 할당한다.
 
@@ -474,9 +474,9 @@ struct HEADNAME *headp;
 
 매크로 `TAILQ_LAST`는 꼬리 큐의 마지막 항목을 반환한다. 꼬리 큐가 비어 있으면 반환 값이 NULL이다.
 
-매크로 `TAILQ_NEXT`는 꼬리 큐 내의 다음 항목을 반환하며, 그 항목이 마지막이면 NULL을 반환한다.
+매크로 `TAILQ_NEXT`는 꼬리 큐 내의 다음 항목을 반환하며, 현 항목이 마지막이면 NULL을 반환한다.
 
-매크로 `TAILQ_PREV`는 꼬리 큐 내의 이전 항목을 반환하며, 그 항목이 첫 번째이면 NULL을 반환한다.
+매크로 `TAILQ_PREV`는 꼬리 큐 내의 이전 항목을 반환하며, 현 항목이 첫 번째이면 NULL을 반환한다.
 
 매크로 `TAILQ_REMOVE`는 항목 `elm`을 꼬리 큐에서 제거한다.
 
@@ -516,13 +516,13 @@ TAILQ_FOREACH(np, &head, entries)
                                         /* 역방향 순회 */
 TAILQ_FOREACH_REVERSE(np, &head, tailhead, entries)
         np-> ...
-                                        /* TailQ 삭제 */
+                                        /* 꼬리 큐 삭제 */
 while (!TAILQ_EMPTY(&head)) {
         n1 = TAILQ_FIRST(&head);
         TAILQ_REMOVE(&head, n1, entries);
         free(n1);
 }
-                                        /* 더 빠른 TailQ 삭제 */
+                                        /* 더 빠른 꼬리 큐 삭제 */
 n1 = TAILQ_FIRST(&head);
 while (n1 != NULL) {
         n2 = TAILQ_NEXT(n1, entries);
