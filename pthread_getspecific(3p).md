@@ -37,7 +37,7 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 `pthread_getspecific()`은 어떤 오류도 반환하지 않는다.
 
-`pthread_setspecific()` 함수는 다음 경우에 실패한다.
+다음 경우에 `pthread_setspecific()` 함수가 실패한다.
 
 <dl>
 <dt><code>ENOMEM</code></dt>
