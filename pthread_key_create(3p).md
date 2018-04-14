@@ -71,7 +71,7 @@ func()
 }
 ```
 
-참고로 `pthread_getspecific()`이나 `pthread_setspecific()`을 쓰기 전에 키를 초기화 해야 한다. 모듈 초기화 루틴에서 명시적으로 `pthread_key_create()` 호출을 할 수도 있고 이 예에서처럼 최초 호출에서 암묵적으로 할 수도 있다. 초기화 전에 키를 사용하려는 시도는 모두 프로그래밍 오류이며, 그래서 아래 코드는 잘못된 것이다.
+참고로 `pthread_getspecific()`이나 `pthread_setspecific()`을 쓰기 전에 키를 초기화 해야 한다. 모듈 초기화 루틴에서 명시적으로 `pthread_key_create()` 호출을 할 수도 있고 이 예에서처럼 최초 호출에서 묵시적으로 할 수도 있다. 초기화 전에 키를 사용하려는 시도는 모두 프로그래밍 오류이며, 그래서 아래 코드는 잘못된 것이다.
 
 ```c
 static pthread_key_t key;
