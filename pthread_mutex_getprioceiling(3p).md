@@ -4,7 +4,7 @@
 
 ## NAME
 
-pthread_mutex_getprioceiling, pthread_mutex_setprioceiling - 뮤텍스의 우선순위 상한 얻고 설정하기 (<strong>실시간 스레드</strong>)
+pthread_mutex_getprioceiling, pthread_mutex_setprioceiling - 뮤텍스의 우선순위 상한 얻기 및 설정하기 (<strong>실시간 스레드</strong>)
 
 ## SYNOPSIS
 
