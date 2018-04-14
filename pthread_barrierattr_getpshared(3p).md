@@ -4,7 +4,7 @@
 
 ## NAME
 
-pthread_barrierattr_getpshared, pthread_barrierattr_setpshared - 배리어 속성 객체의 process-shared 속성 얻기 및 설정하기
+pthread_barrierattr_getpshared, pthread_barrierattr_setpshared - 배리어 속성 객체의 프로세스 공유 속성 얻기 및 설정하기
 
 ## SYNOPSIS
 
