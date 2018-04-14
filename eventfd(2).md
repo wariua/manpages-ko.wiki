@@ -29,7 +29,7 @@ int eventfd(unsigned int initval, int flags);
 
 리눅스 버전 2.6.26까지는 `flags` 인자를 사용하지 않으며 0으로 지정해야 한다.
 
-`eventfd()`는 반환 값으로 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 참조할 수 있다. 그 파일 디스크립터에 다음 연산을 수행할 수 있다.
+`eventfd()`는 반환 값으로 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 참조할 수 있다. 그 파일 디스크립터에 다음 작업을 수행할 수 있다.
 
 <dl>
 <dt><code>read(2)</code></dt>

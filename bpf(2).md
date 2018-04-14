@@ -12,7 +12,7 @@ int bpf(int cmd, union bpf_attr *attr, unsigned int size);
 
 ## DESCRIPTION
 
-`bpf()` 시스템 호출은 확장 버클리 패킷 필터(extended Berkeley Packet Filter)와 관련된 다양한 연산을 수행한다. 확장 BPF(eBPF)는 네트워크 패킷 필터링에 쓰는 원래의 ("전통적") BPF(cBPF)와 비슷하다. cBPF 프로그램과 eBPF 프로그램 모두 적재 전에 커널이 정적 분석을 하여 실행 시스템에 해를 끼치지 않도록 한다.
+`bpf()` 시스템 호출은 확장 버클리 패킷 필터(extended Berkeley Packet Filter)와 관련된 다양한 작업을 수행한다. 확장 BPF(eBPF)는 네트워크 패킷 필터링에 쓰는 원래의 ("전통적") BPF(cBPF)와 비슷하다. cBPF 프로그램과 eBPF 프로그램 모두 적재 전에 커널이 정적 분석을 하여 실행 시스템에 해를 끼치지 않도록 한다.
 
 eBPF는 cBPF를 여러 방식으로 확장한 것이다. (eBPF에서 제공하는 `BPF_CALL` 명령 코드 확장을 통해) 정해진 커널 내 함수들을 호출할 수 있으며 eBPF 맵 같은 공유 자료 구조에 접근할 수 있다.
 
@@ -44,7 +44,7 @@ eBPF 프로그램을 다양한 이벤트에 연계할 수 있다. 그 이벤트�
 
 ### 인자
 
-`cmd` 인자가 `bpf()` 시스템 호출이 수행할 연산을 결정한다. 각 연산은 `bpf_attr` 타입 공용체에 대한 포인터인 `attr`을 통해 추가 인자를 받는다 (아래 참고). `size` 인자는 `attr`이 가리키는 공용체의 크기이다.
+`cmd` 인자가 `bpf()` 시스템 호출이 수행할 작업을 결정한다. 각 작업은 `bpf_attr` 타입 공용체에 대한 포인터인 `attr`을 통해 추가 인자를 받는다 (아래 참고). `size` 인자는 `attr`이 가리키는 공용체의 크기이다.
 
 `cmd`로 주는 값은 다음 중 하나이다.
 
@@ -120,7 +120,7 @@ union bpf_attr {
 
  * 값의 바이트 단위 크기
 
-다양한 `bpf()` 명령으로 맵에 접근하는 방법을 아래 래퍼 함수들이 보여 준다. 이 함수들은 `cmd` 인자를 이용해 각기 다른 연산을 호출한다.
+다양한 `bpf()` 명령으로 맵에 접근하는 방법을 아래 래퍼 함수들이 보여 준다. 이 함수들은 `cmd` 인자를 이용해 각기 다른 작업을 호출한다.
 
 #### `BPF_MAP_CREATE`
 
@@ -144,7 +144,7 @@ bpf_create_map(enum bpf_map_type map_type,
 }
 ```
 
-새 맵은 `map_type`으로 지정한 종류이고 `key_size`, `value_size`, `max_entries`로 지정한 속성을 가진다. 성공 시 이 연산은 파일 디스크립터를 반환한다. 오류 시 -1을 반환하며 `errno`를 `EINVAL`이나 `EPERM`, `ENOMEM`으로 설정한다.
+새 맵은 `map_type`으로 지정한 종류이고 `key_size`, `value_size`, `max_entries`로 지정한 속성을 가진다. 성공 시 이 동작은 파일 디스크립터를 반환한다. 오류 시 -1을 반환하며 `errno`를 `EINVAL`이나 `EPERM`, `ENOMEM`으로 설정한다.
 
 프로그램 적재 과정에서 프로그램이 올바로 초기화 한 `key`로 `bpf_map_*_elem()` 헬퍼 함수를 호출하며 맵 항목 `value`를 지정한 `value_size` 너머로 접근하지 않음을 검증기에서 확인하는 데 `key_size`와 `value_size` 속성을 사용한다. 예를 들어 `key_size`를 8로 해서 맵을 생성했는데 eBPF 프로그램에서 다음 호출을 하면 프로그램이 거부될 것이다.
 
@@ -213,9 +213,9 @@ bpf_lookup_elem(int fd, const void *key, void *value)
 }
 ```
 
-항목을 찾으면 연산이 0을 반환하며 항목의 값을 `value`에 저장한다. `value`는 `value_size` 바이트 크기의 버퍼를 가리켜야 한다.
+항목을 찾으면 동작이 0을 반환하며 항목의 값을 `value`에 저장한다. `value`는 `value_size` 바이트 크기의 버퍼를 가리켜야 한다.
 
-항목을 찾지 못하면 연산이 -1을 반환하며 `errno`를 `ENOENT`로 설정한다.
+항목을 찾지 못하면 동작이 -1을 반환하며 `errno`를 `ENOENT`로 설정한다.
 
 #### `BPF_MAP_UPDATE_ELEM`
 
@@ -248,7 +248,7 @@ bpf_update_elem(int fd, const void *key, const void *value,
 <dd>기존 항목을 갱신한다.</dd>
 </dl>
 
-성공 시 연산이 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 `EINVAL`이나 `EPERM`, `ENOMEM`, `E2BIG`으로 설정한다. `E2BIG`은 맵 내의 항목 수가 맵 생성 시 지정한 `max_entries` 제한에 도달했다는 뜻이다. `flags`가 `BPF_NOEXIST`인데 `key`를 가진 항목이 이미 맵에 존재하면 `EEXIST`를 반환한다. `flags`가 `BPF_EXIST`인데 `key`를 가진 항목이 맵에 존재하지 않으면 `ENOENT`를 반환한다.
+성공 시 동작이 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 `EINVAL`이나 `EPERM`, `ENOMEM`, `E2BIG`으로 설정한다. `E2BIG`은 맵 내의 항목 수가 맵 생성 시 지정한 `max_entries` 제한에 도달했다는 뜻이다. `flags`가 `BPF_NOEXIST`인데 `key`를 가진 항목이 이미 맵에 존재하면 `EEXIST`를 반환한다. `flags`가 `BPF_EXIST`인데 `key`를 가진 항목이 맵에 존재하지 않으면 `ENOENT`를 반환한다.
 
 #### `BPF_MAP_DELETE_ELEM`
 
@@ -287,7 +287,7 @@ bpf_get_next_key(int fd, const void *key, void *next_key)
 }
 ```
 
-`key`를 찾으면 연산이 0을 반환하며 `next_key`가 가리키는 버퍼를 다음 항목의 키로 설정한다. `key`를 찾지 못하면 연산이 0을 반환하며 `next_key`가 가리키는 버퍼를 첫 번째 항목의 키로 설정한다. `key`가 마지막 항목이면 -1을 반환하며 `errno`를 `ENOENT`로 설정한다. 가능한 다른 `errno` 값은 `ENOMEM`, `EFAULT`, `EPERM`, `EINVAL`이다. 이 방법을 사용해 맵의 항목 전체를 순회할 수 있다.
+`key`를 찾으면 동작이 0을 반환하며 `next_key`가 가리키는 버퍼를 다음 항목의 키로 설정한다. `key`를 찾지 못하면 동작이 0을 반환하며 `next_key`가 가리키는 버퍼를 첫 번째 항목의 키로 설정한다. `key`가 마지막 항목이면 -1을 반환하며 `errno`를 `ENOENT`로 설정한다. 가능한 다른 `errno` 값은 `ENOMEM`, `EFAULT`, `EPERM`, `EINVAL`이다. 이 방법을 사용해 맵의 항목 전체를 순회할 수 있다.
 
 #### `close(map_fd)`
 
@@ -303,7 +303,7 @@ bpf_get_next_key(int fd, const void *key, void *next_key)
 
 해시 테이블 맵의 특징은 다음과 같다.
 
- * 사용자 공간 프로그램이 맵을 생성하고 없앤다. 사용자 공간 프로그램과 eBPF 프로그램 모두 검색, 갱신, 삭제 연산을 수행할 수 있다.
+ * 사용자 공간 프로그램이 맵을 생성하고 없앤다. 사용자 공간 프로그램과 eBPF 프로그램 모두 검색, 갱신, 삭제 작업을 수행할 수 있다.
 
  * 커널이 키/값 쌍의 할당과 해제를 맡는다.
 
@@ -319,7 +319,7 @@ bpf_get_next_key(int fd, const void *key, void *next_key)
 
 배열 맵의 특징은 다음과 같다.
 
- * 가능한 최고 속도의 검색에 최적화되어 있다. 향후에 검증기/JIT 컴파일러가 상수 키를 사용하는 <code>lookup()</code> 연산을 인식해서 이를 상수 포인터로 최적화할 수도 있다. 상수 아닌 키를 포인터 직접 계산으로 최적화하는 것도 가능한데, eBPF 프로그램의 수명 동안 포인터와 <code>value_size</code>가 고정돼 있기 때문이다. 다시 말해 검증기/JIT 컴파일러가 <code>array_map_lookup_elem()</code>을 '인라인'으로 만들면서도 여전히 사용자 공간에서 이 맵에 동시 접근 가능하도록 할 수 있다.
+ * 가능한 최고 속도의 검색에 최적화되어 있다. 향후에 검증기/JIT 컴파일러가 상수 키를 사용하는 <code>lookup()</code> 작업을 인식해서 이를 상수 포인터로 최적화할 수도 있다. 상수 아닌 키를 포인터 직접 계산으로 최적화하는 것도 가능한데, eBPF 프로그램의 수명 동안 포인터와 <code>value_size</code>가 고정돼 있기 때문이다. 다시 말해 검증기/JIT 컴파일러가 <code>array_map_lookup_elem()</code>을 '인라인'으로 만들면서도 여전히 사용자 공간에서 이 맵에 동시 접근 가능하도록 할 수 있다.
 
  * 모든 배열 항목들은 사전 할당되며 초기화 시점에 0으로 초기화 된다.
 
@@ -548,7 +548,7 @@ main(int argc, char **argv)
 
 ## RETURN VALUE
 
-성공 호출 시 반환 값은 연산에 따라 다르다.
+성공 호출 시 반환 값은 작업에 따라 다르다.
 
 <dl>
 <dt><code>BPF_MAP_CREATE</code></dt>

@@ -38,9 +38,9 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 `pthread_spin_destroy()` 함수는 앞서 초기화 한 스핀락을 파기하고 그 락을 위해 할당했던 자원을 해제한다. 앞서 초기화 하지 않은 스핀락을 파기하거나 다른 스레드가 락을 잡고 있는 동안 스핀락을 파기하는 결과는 규정되어 있지 않다.
 
-스핀락을 파기하고 나서 `pthread_spin_init()`으로 다시 초기화 하는 것 외에 락에 어떤 연산이든 수행하는 결과는 규정되어 있지 않다.
+스핀락을 파기하고 나서 `pthread_spin_init()`으로 다시 초기화 하는 것 외에 락에 어떤 작업이든 수행하는 결과는 규정되어 있지 않다.
 
-`lock`이 가리키는 객체의 *사본*에 <tt>[[pthread_spin_lock(3)]]</tt>, <tt>[[pthread_spin_unlock(3)]]</tt>, `pthread_spin_destroy()` 같은 연산을 수행하는 결과는 규정되어 있지 않다.
+`lock`이 가리키는 객체의 *사본*에 <tt>[[pthread_spin_lock(3)]]</tt>, <tt>[[pthread_spin_unlock(3)]]</tt>, `pthread_spin_destroy()` 같은 작업을 수행하는 결과는 규정되어 있지 않다.
 
 ## RETURN VALUE
 

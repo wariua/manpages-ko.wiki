@@ -17,7 +17,7 @@ int pkey_free(int pkey);
 
 `pkey_alloc()`의 `flags`는 향후 용도를 위해 예약되어 있으며 현재는 항상 0으로 지정해야 한다.
 
-`pkey_alloc()`의 `access_rights` 인자에는 0개 이상의 비활성화 연산을 담을 수 있다.
+`pkey_alloc()`의 `access_rights` 인자에는 0개 이상의 비활성화 동작을 담을 수 있다.
 
 <dl>
 <dt><code>PKEY_DISABLE_ACCESS</code></dt>
@@ -27,7 +27,7 @@ int pkey_free(int pkey);
 <dd>반환된 보호 키의 대상 메모리에 쓰기 접근을 못 하게 한다.</dd>
 </dl>
 
-`pkey_free()`는 보호 키를 해제하고 이후 할당에 쓸 수 있게 만든다. 보호 키를 해제한 후에는 어떤 보호 키 관련 연산에도 더는 사용할 수 없다.
+`pkey_free()`는 보호 키를 해제하고 이후 할당에 쓸 수 있게 만든다. 보호 키를 해제한 후에는 어떤 보호 키 관련 작업에도 더는 사용할 수 없다.
 
 <tt>[[pkey_mprotect(2)]]</tt>에 의해 어느 주소 범위로 할당되어서 아직 사용 중인 보호 키에 대해 응용에서 `pkey_free()`를 호출하지 말아야 한다. 이 경우의 동작은 규정되어 있지 않으며 오류를 유발할 수도 있다.
 

@@ -59,7 +59,7 @@ asm volatile ("" : : : "memory")
 
 ## RETURN VALUE
 
-성공 시 `MEMBARRIER_CMD_QUERY` 연산은 지원 명령들의 비트 마스크를 반환하며, `MEMBARRIER_CMD_SHARED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED` 연산은 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 적절히 설정한다.
+성공 시 `MEMBARRIER_CMD_QUERY` 동작은 지원 명령들의 비트 마스크를 반환하며, `MEMBARRIER_CMD_SHARED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED` 동작은 0을 반환한다. 오류 시 -1을 반환하며 `errno`를 적절히 설정한다.
 
 한 명령에 대해서 `flags`를 0으로 설정 시 이 시스템 호출이 재부팅 때까지 항상 같은 값을 반환한다고 보장된다. 즉, 같은 인자로 하는 이후 호출이 같은 결과를 낳는다. 따라서 `flags`를 0으로 설정 시 첫 번째 `membarrier()` 호출에서만 오류 처리가 필요하다.
 

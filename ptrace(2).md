@@ -770,7 +770,7 @@ Yama 리눅스 보안 모듈(LSM)이 설치된 (즉 `CONFIG_SECURITY_YAMA`로 �
 
 더 엄밀하게 말해 Yama LSM은 다음 두 종류의 동작을 제한한다.
 
-* ptrace 접근 모드 `PTRACE_MODE_ATTACH` 검사를 수행하는 모든 연산. 예를 들어 `ptrace()`, `PTRACE_ATTACH`. (위의 "ptrace 접근 모드 검사" 참고.)
+* ptrace 접근 모드 `PTRACE_MODE_ATTACH` 검사를 수행하는 모든 동작. 예를 들어 `ptrace()`, `PTRACE_ATTACH`. (위의 "ptrace 접근 모드 검사" 참고.)
 
 * `ptrace()` `PTRACE_TRACEME`
 
@@ -790,7 +790,7 @@ Yama 리눅스 보안 모듈(LSM)이 설치된 (즉 `CONFIG_SECURITY_YAMA`로 �
 
 <code>PTRACE_MODE_ATTACH</code> 검사가 필요한 동작을 수행할 때 호출 프로세스가 대상 프로세스의 사용자 네임스페이스에서 <code>CAP_SYS_PTRACE</code> 역능을 가지고 있거나 대상 프로세스와 기정 관계를 가지고 있어야 한다. 기본적으로 기정 관계란 대상 프로세스가 호출자의 자손이어야 한다는 것이다.
 
-대상 프로세스에서 <tt>[[prctl(2)]]</tt> <code>PR_SET_PTRACER</code> 연산을 사용해서 그 대상에 <code>PTRACE_MODE_ATTACH</code> 동작을 수행할 수 있게 허용할 추가 PID를 선언할 수 있다. 자세한 내용은 커널 소스 파일 <code>Documentation/admin-guide/LSM/Yama.rst</code>를 (리눅스 4.13 전에선 <code>Documentation/security/Yama.txt</code>를) 보라.
+대상 프로세스에서 <tt>[[prctl(2)]]</tt> <code>PR_SET_PTRACER</code> 동작을 사용해서 그 대상에 <code>PTRACE_MODE_ATTACH</code> 동작을 수행할 수 있게 허용할 추가 PID를 선언할 수 있다. 자세한 내용은 커널 소스 파일 <code>Documentation/admin-guide/LSM/Yama.rst</code>를 (리눅스 4.13 전에선 <code>Documentation/security/Yama.txt</code>를) 보라.
 
 <code>PTRACE_TRACEME</code> 사용에 변화가 없다.
 </dd>

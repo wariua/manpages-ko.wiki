@@ -49,7 +49,7 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
 
 <dt><code>KCMP_SYSVSEM</code></dt>
 <dd>
-프로세스들이 동일한 시스템 V 세마포어 연산 취소 목록을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SYSVSEM</code> 플래그 논의 참고.
+프로세스들이 동일한 시스템 V 세마포어 작업 취소 목록을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_SYSVSEM</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_VM</code></dt>

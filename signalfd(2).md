@@ -30,7 +30,7 @@ int signalfd(int fd, const sigset_t *mask, int flags);
 
 리눅스 버전 2.6.26까지는 `flags` 인자를 사용하지 않으며 0으로 지정해야 한다.
 
-`signalfd()`가 반환하는 파일 디스크립터는 다음 연산을 지원한다.
+`signalfd()`가 반환하는 파일 디스크립터는 다음 작업을 지원한다.
 
 <dl>
 <dt><code>read(2)</code></dt>

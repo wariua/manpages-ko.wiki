@@ -28,11 +28,11 @@ int seccomp(unsigned int operation, unsigned int flags, void *args);
 
 참고로 호출 스레드에서 더 이상 <tt>[[sigprocmask(2)]]</tt>를 호출할 수 없기는 하지만 <tt>[[sigreturn(2)]]</tt>을 이용해 <code>SIGKILL</code>과 <code>SIGSTOP</code>을 제외한 모든 시그널들을 차단할 수 있다. 따라서 (예를 들어) 프로세스의 실행 시간을 제약하는 데 <code>alarm(2)</code>으로는 충분치 않다. 확실하게 프로세스를 끝내려면 대신 <code>SIGKILL</code>을 사용해야 한다. <tt>[[timer_create(2)]]</tt>을 <code>SIGEV_SIGNAL</code>로 하고 <code>sigev_signo</code>를 <code>SIGKILL</code>로 설정해서 사용하거나 <tt>[[setrlimit(2)]]</tt>를 이용해 <code>RLIMIT_CPU</code>에 경성 제한을 설정하면 된다.
 
-이 연산은 커널 구성에 <code>CONFIG_SECCOMP</code>가 켜져 있는 경우에만 사용 가능하다.
+이 동작은 커널 구성에 <code>CONFIG_SECCOMP</code>가 켜져 있는 경우에만 사용 가능하다.
 
 <code>flags</code>의 값이 0이어야 하고 <code>args</code>가 NULL이어야 한다.
 
-이 연산은 다음 호출과 기능적으로 동일하다.
+이 동작은 다음 호출과 기능적으로 동일하다.
 
 ```c
 prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
@@ -46,19 +46,19 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
 
 필터에서 <tt>[[fork(2)]]</tt>나 <tt>[[clone(2)]]</tt>을 허용하는 경우 자식 프로세스들은 부모와 같은 시스템 호출 필터의 제약을 받게 된다. <tt>[[execve(2)]]</tt>가 허용되는 경우 <tt>[[execve(2)]]</tt> 호출을 거치면서 기존 필터가 보존된다.
 
-<code>SECCOMP_SET_MODE_FILTER</code> 연산을 사용하기 위해선 호출자가 자기 네임스페이스에서 <code>CAP_SYS_ADMIN</code> 역능을 가지고 있어야 한다. 아니면 스레드에 이미 <code>no_new_privs</code> 비트가 설정되어 있어야 하는데, 스레드 선조가 그 비트를 이미 설정하지 않았다면 스레드에서 다음 호출을 해야 한다.
+<code>SECCOMP_SET_MODE_FILTER</code> 동작을 사용하기 위해선 호출자가 자기 네임스페이스에서 <code>CAP_SYS_ADMIN</code> 역능을 가지고 있어야 한다. 아니면 스레드에 이미 <code>no_new_privs</code> 비트가 설정되어 있어야 하는데, 스레드 선조가 그 비트를 이미 설정하지 않았다면 스레드에서 다음 호출을 해야 한다.
 
 ```c
 prctl(PR_SET_NO_NEW_PRIVS, 1);
 ```
 
-그렇지 않으면 <code>SECCOMP_SET_MODE_FILTER</code> 연산이 실패하며 <code>errno</code>로 <code>EACCES</code>를 반환한다. 이 요구 사항은 비특권 프로세스가 악의적 필터를 적용한 후 <tt>[[execve(2)]]</tt>를 이용해 set-user-ID 내지 기타 특권 프로그램을 호출해서 그 프로그램을 탈취할 가능성을 막는다. (예를 들어 <tt>[[setuid(2)]]</tt>로 호출자의 사용자 ID를 0 아닌 값으로 설정하려는 시도를 악의적 필터가 실제 시스템 호출 실행 없이 0을 반환하게 만들 수 있을 것이다. 그래서 어떤 환경에서 프로그램을 속여서 수퍼유저 특권을 유지하게 하고 위험한 동작을 유도하는 것이 가능할 수도 있다.)
+그렇지 않으면 <code>SECCOMP_SET_MODE_FILTER</code> 동작이 실패하며 <code>errno</code>로 <code>EACCES</code>를 반환한다. 이 요구 사항은 비특권 프로세스가 악의적 필터를 적용한 후 <tt>[[execve(2)]]</tt>를 이용해 set-user-ID 내지 기타 특권 프로그램을 호출해서 그 프로그램을 탈취할 가능성을 막는다. (예를 들어 <tt>[[setuid(2)]]</tt>로 호출자의 사용자 ID를 0 아닌 값으로 설정하려는 시도를 악의적 필터가 실제 시스템 호출 실행 없이 0을 반환하게 만들 수 있을 것이다. 그래서 어떤 환경에서 프로그램을 속여서 수퍼유저 특권을 유지하게 하고 위험한 동작을 유도하는 것이 가능할 수도 있다.)
 
 붙인 필터에서 <tt>[[prctl(2)]]</tt>이나 <code>seccomp()</code>를 허용하는 경우 필터를 더 추가할 수도 있다. 평가 시간이 늘어나겠지만 이를 통해 스레드 실행 중에 공격 면적을 더 줄일 수 있다.
 
-<code>SECCOMP_SET_MODE_FILTER</code> 연산은 커널 구성에 <code>CONFIG_SECCOMP_FILTER</code>가 켜져 있는 경우에만 사용 가능하다.
+<code>SECCOMP_SET_MODE_FILTER</code> 동작은 커널 구성에 <code>CONFIG_SECCOMP_FILTER</code>가 켜져 있는 경우에만 사용 가능하다.
 
-<code>flags</code>가 0이면 이 연산은 다음 호출과 기능적으로 동일하다.
+<code>flags</code>가 0이면 이 동작은 다음 호출과 기능적으로 동일하다.
 
 ```c
 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
@@ -295,9 +295,9 @@ seccomp 필터 반환 행위들의 문자열 형태로 된 읽기 전용 순서 
 
 `/proc/[pid]/status` 파일의 `Seccomp` 필드를 통해 프로세스의 seccomp 모드를 볼 수 있다. <tt>[[proc(5)]]</tt> 참고.
 
-`seccomp()`는 <tt>[[prctl(2)]]</tt> `PR_SET_SECCOMP` 연산이 제공하는 기능(`flags`를 지원하지 않음)의 상위집합을 제공한다.
+`seccomp()`는 <tt>[[prctl(2)]]</tt> `PR_SET_SECCOMP` 동작이 제공하는 기능(`flags`를 지원하지 않음)의 상위집합을 제공한다.
 
-리눅스 4.4부터 <tt>[[prctl(2)]]</tt> `PTRACE_SECCOMP_GET_FILTER` 연산을 이용해 프로세스의 seccomp 필터를 얻어올 수 있다.
+리눅스 4.4부터 <tt>[[prctl(2)]]</tt> `PTRACE_SECCOMP_GET_FILTER` 동작을 이용해 프로세스의 seccomp 필터를 얻어올 수 있다.
 
 ### 경고
 
