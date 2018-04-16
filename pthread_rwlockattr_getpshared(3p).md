@@ -39,7 +39,7 @@ int pthread_rwlockattr_setpshared(pthread_rwlockattr_t *attr,
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd>속성에 지정한 새 값이 그 속성의 적법 값 범위를 벗어난다.</dd>
+<dd>속성에 지정한 새 값이 그 속성의 적법한 값 범위를 벗어난다.</dd>
 </dl>
 
 이 함수들은 오류 코드 `[EINTR]`을 반환하지 않는다.
