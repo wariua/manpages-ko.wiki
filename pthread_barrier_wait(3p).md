@@ -44,7 +44,7 @@ int pthread_barrier_wait(pthread_barrier_t *barrier);
 
 ## APPLICATION USAGE
 
-이 함수를 쓰는 응용에서 POSIX.1-2008 Base Definitions 권의 <em>Section 3.287, Priority Inversion</em>에서 논의하는 우선순위 역전을 겪을 수 있다.
+이 함수를 쓰는 응용에서 POSIX.1-2008 Base Definitions 권의 <em>3.287절 Priority Inversion</em>에서 논의하는 우선순위 역전을 겪을 수 있다.
 
 ## RATIONALE
 
@@ -58,7 +58,7 @@ int pthread_barrier_wait(pthread_barrier_t *barrier);
 
 <tt>[[pthread_barrier_destroy()|pthread_barrier_destroy(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, <em>Section 3.287, Priority Inversion</em>, <em>Section 4.11, Memory Synchronization</em>, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, <em>3.287절 Priority Inversion</em>, <em>4.11절 Memory Synchronization</em>, `<pthread.h>`
 
 ## COPYRIGHT
 

@@ -90,7 +90,7 @@ int pthread_mutex_timedlock(pthread_mutex_t *restrict mutex,
 
 <tt>[[pthread_mutex_destroy()|pthread_mutex_destroy(3p)]]</tt>, <tt>[[pthread_mutex_lock()|pthread_mutex_lock(3p)]]</tt>, `time()`
 
-The Base Definitions volume of POSIX.1-2008, <em>Section 4.11, Memory Synchronization</em>, `<pthread.h>`, `<time.h>`
+POSIX.1-2008 Base Definitions 권, <em>4.11절 Memory Synchronization</em>, `<pthread.h>`, `<time.h>`
 
 ## COPYRIGHT
 
