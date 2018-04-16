@@ -27,7 +27,7 @@ pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 
 `pthread_mutex_init()` 함수는 `mutex`가 가리키는 뮤텍스를 `attr`이 가리키는 속성들로 초기화 한다. `attr`이 NULL이면 기본 뮤텍스 속성들을 사용한다. 즉 기본 뮤텍스 속성 객체의 주소를 전달하는 것과 효과가 같다. 초기화 성공 시 뮤텍스는 초기화 되고 풀려 있는 상태가 된다.
 
-동기화 수행에는 `mutex` 자체만 사용할 수 있다. `mutex`의 사본을 `pthread_mutex_lock()`, `pthread_mutex_trylock()`, `pthread_mutex_unlock()`, `pthread_mutex_destroy()` 호출에서 참조하는 결과는 규정되어 있지 않다.
+`mutex` 자체만 동기화 수행에 사용할 수 있다. `mutex`의 사본을 `pthread_mutex_lock()`, `pthread_mutex_trylock()`, `pthread_mutex_unlock()`, `pthread_mutex_destroy()` 호출에서 참조하는 결과는 규정되어 있지 않다.
 
 이미 초기화 된 뮤텍스를 초기화 하려는 시도의 결과는 규정되어 있지 않다.
 
