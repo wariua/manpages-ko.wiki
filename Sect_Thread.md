@@ -14,7 +14,7 @@
 * [[pthread_cond_destroy(3p)]], [[pthread_cond_timedwait(3p)]], [[pthread_cond_signal(3p)]], [[pthread_cond_broadcast(3p)]], [[pthread_condattr_destroy(3p)]], [[pthread_condattr_getpshared(3p)]], [[pthread_condattr_getclock(3p)]]
 * [[pthread_spin_init(3)]], [[pthread_spin_lock(3)]]
 * [[pthread_mutex_destroy(3p)]], [[pthread_mutex_lock(3p)]], [[pthread_mutex_timedlock(3p)]], [[pthread_mutex_getprioceiling(3p)]], [[pthread_mutex_consistent(3)]], [[pthread_mutexattr_init(3)]], [[pthread_mutexattr_getpshared(3)]], [[pthread_mutexattr_gettype(3p)]], [[pthread_mutexattr_setrobust(3)]], [[pthread_mutexattr_getprotocol(3p)]], [[pthread_mutexattr_getprioceiling(3p)]]
-* [[pthread_rwlock_destroy(3p)]], [[pthread_rwlock_rdlock(3p)]], [[pthread_rwlock_timedrdlock(3p)]], [[pthread_rwlock_timedwrlock(3p)]], [[pthread_rwlock_trywrlock(3p)]], [[pthread_rwlockattr_destroy(3p)]], [[pthread_rwlockattr_getpshared(3p)]], [[pthread_rwlockattr_setkind_np(3)]]
+* [[pthread_rwlock_destroy(3p)]], [[pthread_rwlock_rdlock(3p)]], [[pthread_rwlock_timedrdlock(3p)]], [[pthread_rwlock_timedwrlock(3p)]], [[pthread_rwlock_trywrlock(3p)]], [[pthread_rwlock_unlock(3p)]], [[pthread_rwlockattr_destroy(3p)]], [[pthread_rwlockattr_getpshared(3p)]], [[pthread_rwlockattr_setkind_np(3)]]
 * [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_setaffinity_np(3)]], [[pthread_yield(3)]]
 * [[gettid(2)]], [[tkill(2)]]
 * [[membarrier(2)]]
