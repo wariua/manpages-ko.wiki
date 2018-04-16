@@ -15,7 +15,7 @@ int pthread_mutexattr_destroy(pthread_mutexattr_t *attr);
 
 ## DESCRIPTION
 
-`pthread_mutexattr_init()` 함수는 `attr`이 가리키는 뮤텍스 속성 객체를 구현에서 정의하는 모든 속성에 기본값을 사용해서 초기화 한다.
+`pthread_mutexattr_init()` 함수는 `attr`이 가리키는 뮤텍스 속성 객체를 구현에서 정의하는 모든 속성에 대한 기본값으로 초기화 한다.
 
 이미 초기화 된 뮤텍스 속성 객체를 초기화 하는 결과는 규정되어 있지 않다.
 
