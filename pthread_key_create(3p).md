@@ -128,7 +128,7 @@ pthread_setspecific(key, new);
 
 <tt>[[pthread_getspecific()|pthread_getspecific(3p)]]</tt>, <tt>[[pthread_key_delete()|pthread_key_delete(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

@@ -64,7 +64,7 @@ int pthread_barrierattr_init(pthread_barrierattr_t *attr);
 
 <tt>[[pthread_barrierattr_getpshared()|pthread_barrierattr_getpshared(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

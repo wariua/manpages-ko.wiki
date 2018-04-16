@@ -66,7 +66,7 @@ int pthread_mutexattr_setprioceiling(pthread_mutexattr_t *attr,
 
 <tt>[[pthread_cond_destroy()|pthread_cond_destroy(3p)]]</tt>, <tt>[[pthread_create()|pthread_create(3)]]</tt>, <tt>[[pthread_mutex_destroy()|pthread_mutex_destroy(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

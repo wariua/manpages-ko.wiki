@@ -70,7 +70,7 @@ int pthread_setspecific(pthread_key_t key, const void *value);
 
 <tt>[[pthread_key_create()|pthread_key_create(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

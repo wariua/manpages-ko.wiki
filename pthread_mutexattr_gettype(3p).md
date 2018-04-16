@@ -70,7 +70,7 @@ int pthread_mutexattr_settype(pthread_mutexattr_t *attr, int type);
 
 <tt>[[pthread_cond_timedwait()|pthread_cond_timedwait(3p)]]</tt>, <tt>[[pthread_mutex_lock()|pthread_mutex_lock(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

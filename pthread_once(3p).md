@@ -90,7 +90,7 @@ int random_function()
 
 ## SEE ALSO
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

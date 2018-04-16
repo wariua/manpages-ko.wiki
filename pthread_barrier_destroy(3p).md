@@ -73,7 +73,7 @@ int pthread_barrier_init(pthread_barrier_barrier_t *restrict barrier,
 
 <tt>[[pthread_barrier_wait()|pthread_barrier_wait(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 

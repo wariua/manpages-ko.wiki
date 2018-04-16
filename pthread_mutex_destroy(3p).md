@@ -190,7 +190,7 @@ obj_done(struct obj *op)
 
 <tt>[[pthread_mutex_getprioceiling()|pthread_mutex_getprioceiling(3p)]]</tt>, <tt>[[pthread_mutex_getrobust()|pthread_mutex_getrobust(3)]]</tt>, <tt>[[pthread_mutex_lock()|pthread_mutex_lock(3p)]]</tt>, <tt>[[pthread_mutex_timedlock()|pthread_mutex_timedlock(3p)]]</tt>, <tt>[[pthread_mutexattr_getpshared()|pthread_mutexattr_getpshared(3p)]]</tt>
 
-The Base Definitions volume of POSIX.1-2008, `<pthread.h>`
+POSIX.1-2008 Base Definitions 권, `<pthread.h>`
 
 ## COPYRIGHT
 
