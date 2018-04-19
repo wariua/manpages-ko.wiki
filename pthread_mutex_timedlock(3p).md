@@ -52,7 +52,7 @@ int pthread_mutex_timedlock(pthread_mutex_t *restrict mutex,
 <dt><code>ENOTRECOVERABLE</code></dt>
 <dd>뮤텍스가 보호하는 상태가 복구 가능하지 않다.</dd>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
 <dt><code>ETIMEDOUT</code></dt>
 <dd>지정한 타임아웃 만료 전에 뮤텍스를 잠글 수 없었다.</dd>
 </dl>
@@ -63,7 +63,7 @@ int pthread_mutex_timedlock(pthread_mutex_t *restrict mutex,
 <dt><code>EDEADLK</code></dt>
 <dd>교착 조건을 탐지했다.</dd>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
 </dl>
 
 이 함수는 오류 코드 `[EINTR]`을 반환하지 않는다.

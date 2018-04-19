@@ -52,7 +52,7 @@ int pthread_mutex_setprioceiling(pthread_mutex_t *restrict mutex,
 <dt><code>ENOTRECOVERABLE</code></dt>
 <dd>뮤텍스가 견고 뮤텍스이며 뮤텍스가 보호하는 상태가 복구 가능하지 않다.</dd>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다. (<code>pthread_mutex_lock()</code> 참고.)</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다. (<code>pthread_mutex_lock()</code> 참고.)</dd>
 </dl>
 
 다음 경우에 `pthread_mutex_setprioceiling()` 함수가 실패할 수도 있다.
@@ -63,7 +63,7 @@ int pthread_mutex_setprioceiling(pthread_mutex_t *restrict mutex,
 <dt><code>EINVAL</code></dt>
 <dd><code>prioceiling</code>으로 요청한 우선순위가 범위를 벗어난다.</dd>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다. (<code>pthread_mutex_lock()</code> 참고.)</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다. (<code>pthread_mutex_lock()</code> 참고.)</dd>
 </dl>
 
 이 함수들은 오류 코드 `[EINTR]`을 반환하지 않는다.

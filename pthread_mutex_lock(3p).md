@@ -61,7 +61,7 @@ int pthread_mutex_unlock(pthread_mutex_t *mutex);
 <dt><code>ENOTRECOVERABLE</code></dt>
 <dd>뮤텍스가 보호하는 상태가 복구 가능하지 않다.</dd>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드를 포함한 프로세스가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
 </dl>
 
 다음 경우에 `pthread_mutex_lock()` 함수가 실패한다.
@@ -89,7 +89,7 @@ int pthread_mutex_unlock(pthread_mutex_t *mutex);
 
 <dl>
 <dt><code>EOWNERDEAD</code></dt>
-<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡고 있는 동안 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
+<dd>뮤텍스가 견고 뮤텍스이며 이전 소유자 스레드가 뮤텍스 락을 잡은 채로 종료했다. 호출 스레드가 뮤텍스 락을 획득하게 되며 상태를 정상으로 만드는 것은 새 소유자의 몫이다.</dd>
 </dl>
 
 다음 경우에 `pthread_mutex_lock()` 함수가 실패할 수도 있다.
