@@ -1,1 +1,1 @@
-[[pthread_mutexattr_getrobust(3)]]
+[[pthread_mutexattr_setrobust(3)]]
