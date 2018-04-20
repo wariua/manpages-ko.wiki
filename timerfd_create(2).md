@@ -85,7 +85,7 @@ struct itimerspec {
 
 <dl>
 <dt><code>TFD_TIMER_ABSTIME</code></dt>
-<dd><code>new_value.it_value</code>를 타이머 클럭에서의 절대값으로 해석한다. 타이머의 클럭이 <code>new_value.it_value</code>로 지정한 값에 도달할 때 타이머가 만료된다.</dd>
+<dd><code>new_value.it_value</code>를 타이머 클럭에서의 절댓값으로 해석한다. 타이머의 클럭이 <code>new_value.it_value</code>로 지정한 값에 도달할 때 타이머가 만료된다.</dd>
 
 <dt><code>TFD_TIMER_CANCEL_ON_SET</code></dt>
 <dd><code>TFD_TIMER_ABSTIME</code>과 함께 이 플래그를 지정하고 이 타이머의 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이면 실제 시간 클럭이 불연속적 변경(<code>settimeofday(2)</code>나 <tt>[[clock_settime(2)]]</tt> 같은 것)을 겪을 때 이 타이머를 취소할 수 있다고 표시한다. 그런 변경이 일어날 때 파일 디스크립터에 대한 현재나 미래의 <code>read(2)</code>가 <code>ECANCELED</code> 오류로 실패하게 된다.</dd>
@@ -97,7 +97,7 @@ struct itimerspec {
 
 `timerfd_gettime()`은 파일 디스크립터 `fd`가 가리키는 타이머의 현재 설정을 담은 `itimerspec` 구조체를 `curr_value`로 반환한다.
 
-`it_value` 필드는 타이머가 다음 만료될 때까지 남은 시간을 반환한다. 이 구조체의 두 필드가 모두 0이라면 타이머가 현재 해제되어 있는 것이다. 타이머를 설정할 때 `TFD_TIMER_ABSTIME` 플래그를 지정했는지와 무관하게 이 필드는 항상 상대값을 담고 있다.
+`it_value` 필드는 타이머가 다음 만료될 때까지 남은 시간을 반환한다. 이 구조체의 두 필드가 모두 0이라면 타이머가 현재 해제되어 있는 것이다. 타이머를 설정할 때 `TFD_TIMER_ABSTIME` 플래그를 지정했는지와 무관하게 이 필드는 항상 상댓값을 담고 있다.
 
 `it_interval` 필드는 타이머의 간격을 반환한다. 이 구조체의 두 필드가 모두 0이라면 `curr_value.it_value`로 지정한 시간에 한 번만 만료되도록 타이머가 설정되어 있는 것이다.
 

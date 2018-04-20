@@ -58,7 +58,7 @@ waitpid(-1, &wstatus, 0);
 
 <dl>
 <dt><code>< -1</code></dt>
-<dd>프로세스 그룹 ID가 <code>pid</code>의 절대값과 같은 아무 자식 프로세스나 기다리기</dd>
+<dd>프로세스 그룹 ID가 <code>pid</code>의 절댓값과 같은 아무 자식 프로세스나 기다리기</dd>
 <dt><code>-1</code></dt>
 <dd>아무 자식 프로세스나 기다리기</dd>
 <dt><code>0</code></dt>

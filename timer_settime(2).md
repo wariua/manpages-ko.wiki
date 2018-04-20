@@ -44,9 +44,9 @@ struct itimerspec {
 
 `new_value->it_interval` 필드는 초와 나노초로 타이머의 주기를 나타낸다. 이 필드가 0이 아니면 장전된 타이머가 만료될 때마다 `new_value->it_interval`에 지정한 값으로 타이머를 재장전한다. `new_value->it_interval`이 0 값이면 `it_value`로 지정한 시간에 한 번만 타이머가 만료된다.
 
-기본적으로 `new_value->it_value`로 지정하는 최초 만료 시간은 호출 시점에 타이머 클럭의 현재 시간을 기준으로 상대적으로 해석한다. `flags`에 `TIMER_ABSTIME`을 지정해서 바꿀 수 있는데, 그렇게 하면 `new_value->it_value`를 타이머 클럭에서 측정한 절대값으로 해석한다. 즉 클럭 값이 `new_value->it_value`로 지정한 값에 도달할 때 타이머가 만료된다. 지정한 절대 시간이 이미 지났으면 타이머가 즉시 발화되며 초과 횟수(<tt>[[timer_getoverrun(2)]]</tt> 참고)가 그에 맞게 설정된다.
+기본적으로 `new_value->it_value`로 지정하는 최초 만료 시간은 호출 시점에 타이머 클럭의 현재 시간을 기준으로 상대적으로 해석한다. `flags`에 `TIMER_ABSTIME`을 지정해서 바꿀 수 있는데, 그렇게 하면 `new_value->it_value`를 타이머 클럭에서 측정한 절댓값으로 해석한다. 즉 클럭 값이 `new_value->it_value`로 지정한 값에 도달할 때 타이머가 만료된다. 지정한 절대 시간이 이미 지났으면 타이머가 즉시 발화되며 초과 횟수(<tt>[[timer_getoverrun(2)]]</tt> 참고)가 그에 맞게 설정된다.
 
-`CLOCK_REALTIME` 클럭 기반의 절대값 타이머가 장전되어 있는 동안 그 클럭의 값을 조정하는 경우에는 타이머 만료가 적절히 조정된다. `CLOCK_REALTIME` 클럭 기반의 상대값 타이머에는 클럭 조정이 영향을 주지 않는다.
+`CLOCK_REALTIME` 클럭 기반의 절댓값 타이머가 장전되어 있는 동안 그 클럭의 값을 조정하는 경우에는 타이머 만료가 적절히 조정된다. `CLOCK_REALTIME` 클럭 기반의 상댓값 타이머에는 클럭 조정이 영향을 주지 않는다.
 
 `old_value`가 NULL이 아니면 그 버퍼를 이용해 타이머의 이전 간격(`old_value->it_interval`)과 타이머가 다음으로 만료될 때까지 남았던 시간(`old_value->it_value`)을 반환한다.
 
