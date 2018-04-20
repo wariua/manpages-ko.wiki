@@ -223,7 +223,7 @@ main(int argc, char *argv[])
     if (s != 0)
         handle_error_en(s, "pthread_attr_destroy");
 
-    /* 이제 각 스레드를 합류시키고 반환 값을 표시 */
+    /* 이제 각 스레드와 합류하고 반환 값을 표시 */
 
     for (tnum = 0; tnum < num_threads; tnum++) {
         s = pthread_join(tinfo[tnum].thread_id, &res);
