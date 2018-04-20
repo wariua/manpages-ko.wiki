@@ -1,12 +1,12 @@
 # 스레드
 
 * [[pthreads(7)]], [[nptl(7)]]
-* [[pthread_create(3)]], [[pthread_once(3p)]], [[pthread_atfork(3)]]
+* [[pthread_create(3)]], [[pthread_exit(3)]], [[pthread_detach(3)]], [[pthread_join(3)]], [[pthread_tryjoin_np(3)]]
 * [[pthread_equal(3)]], [[pthread_self(3)]]
 * [[pthread_attr_init(3)]], [[pthread_attr_setdetachstate(3)]], [[pthread_attr_setguardsize(3)]], [[pthread_attr_setschedpolicy(3)]], [[pthread_attr_setschedparam(3)]], [[pthread_attr_setinheritsched(3)]], [[pthread_attr_setaffinity_np(3)]], [[pthread_attr_setscope(3)]], [[pthread_attr_setstack(3)]], [[pthread_attr_setstackaddr(3)]], [[pthread_attr_setstacksize(3)]], [[pthread_getattr_np(3)]], [[pthread_getattr_default_np(3)]]
-* [[pthread_detach(3)]], [[pthread_exit(3)]], [[pthread_join(3)]], [[pthread_tryjoin_np(3)]]
 * [[pthread_kill(3)]], [[pthread_kill_other_threads_np(3)]], [[pthread_sigmask(3)]], [[pthread_sigqueue(3)]]
 * [[pthread_cancel(3)]], [[pthread_setcancelstate(3)]], [[pthread_setcanceltype(3)]], [[pthread_testcancel(3)]], [[pthread_cleanup_push(3)]], [[pthread_cleanup_push_defer_np(3)]]
+* [[pthread_once(3p)]], [[pthread_atfork(3)]]
 * [[pthread_getspecific(3p)]], [[pthread_key_create(3p)]], [[pthread_key_delete(3p)]]
 * [[pthread_setname_np(3)]]
 * [[pthread_getcpuclockid(3)]]
