@@ -24,7 +24,7 @@ int shutdown(int sockfd, int how);
 <dt><code>EBADF</code></dt>
 <dd><code>sockfd</code>가 유효한 파일 디스크립터가 아니다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>how</code>로 유효하지 않은 값을 지정하였다. (하지만 BUGS 절을 보라.)</dd>
+<dd><code>how</code>로 유효하지 않은 값을 지정하였다. (하지만 BUGS 참고.)</dd>
 <dt><code>ENOTCONN</code></dt>
 <dd>지정한 소켓이 연결되어 있지 않다.</dd>
 <dt><code>ENOTSOCK</code></dt>
