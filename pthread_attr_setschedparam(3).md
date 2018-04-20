@@ -54,7 +54,7 @@ POSIX.1에서는 `pthread_attr_setschedparam()`에서 `ENOTSUP` 오류도 기록
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setschedparam()`, `pthread_attr_getschedparam()` | 스레드 안전성 | MT-Safe |
+| `pthread_attr_setschedparam()`,<br>`pthread_attr_getschedparam()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

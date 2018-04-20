@@ -32,7 +32,7 @@ int malloc_set_state(void *state);
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `malloc_get_state()`, `malloc_set_state()` | 스레드 안전성 | MT-Safe |
+| `malloc_get_state()`,<br>`malloc_set_state()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

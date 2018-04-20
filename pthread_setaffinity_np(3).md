@@ -55,7 +55,7 @@ glibc 버전 2.3.4부터 이 함수들을 제공한다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setaffinity_np()`, `pthread_getaffinity_np()` | 스레드 안전성 | MT-Safe |
+| `pthread_setaffinity_np()`,<br>`pthread_getaffinity_np()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

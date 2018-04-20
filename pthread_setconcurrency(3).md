@@ -48,7 +48,7 @@ glibc 버전 2.1부터 이 함수들이 사용 가능하다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setconcurrency()`, `pthread_getconcurrency()` | 스레드 안전성 | MT-Safe |
+| `pthread_setconcurrency()`,<br>`pthread_getconcurrency()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

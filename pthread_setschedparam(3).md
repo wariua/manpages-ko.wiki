@@ -63,7 +63,7 @@ POSIX.1에서는 `pthread_setschedparam()`에서 `ENOTSUP` 오류("스케줄링 
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setschedparam()`, `pthread_getschedparam()` | 스레드 안전성 | MT-Safe |
+| `pthread_setschedparam()`,<br>`pthread_getschedparam()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

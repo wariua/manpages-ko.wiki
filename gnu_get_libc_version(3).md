@@ -27,7 +27,7 @@ glibc 버전 2.1에서 이 함수들이 처음 등장했다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `gnu_get_libc_version()`, `gnu_get_libc_release()` | 스레드 안전성 | MT-Safe |
+| `gnu_get_libc_version()`,<br>`gnu_get_libc_release()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

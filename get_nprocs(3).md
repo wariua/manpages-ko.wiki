@@ -27,7 +27,7 @@ DESCRIPTION의 내용 대로.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `get_nprocs()`, `get_nprocs_conf()` | 스레드 안전성 | MT-Safe |
+| `get_nprocs()`,<br>`get_nprocs_conf()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

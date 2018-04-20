@@ -52,7 +52,7 @@ glibc 버전 2.12에 이 함수들이 처음 등장했다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_setname_np()`, `pthread_getname_np()` | 스레드 안전성 | MT-Safe |
+| `pthread_setname_np()`,<br>`pthread_getname_np()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

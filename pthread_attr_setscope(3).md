@@ -56,7 +56,7 @@ POSIX.1에서는 구현체가 이 경합 범위들 중 최소 한 가지를 지�
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setscope()`, `pthread_attr_getscope()` | 스레드 안전성 | MT-Safe |
+| `pthread_attr_setscope()`,<br>`pthread_attr_getscope()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

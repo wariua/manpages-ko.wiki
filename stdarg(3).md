@@ -75,7 +75,7 @@ va_end(aq);
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `va_start()`, `va_end()`, `va_copy()` | 스레드 안전성 | MT-Safe |
+| `va_start()`, `va_end()`,<br>`va_copy()` | 스레드 안전성 | MT-Safe |
 | `va_arg()` | 스레드 안전성 | MT-Safe race:ap |
 
 ## CONFORMING TO

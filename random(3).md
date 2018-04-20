@@ -60,7 +60,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `random()`, `srandom()`, `initstate()`, `setstate()` | 스레드 안전성 | MT-Safe |
+| `random()`, `srandom()`,<br>`initstate()`, `setstate()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 

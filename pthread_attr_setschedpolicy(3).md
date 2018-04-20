@@ -44,7 +44,7 @@ POSIX.1에서는 `pthread_attr_setschedpolicy()`에서 선택적인 `ENOTSUP` �
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `pthread_attr_setschedpolicy()`, `pthread_attr_getschedpolicy()` | 스레드 안전성 | MT-Safe |
+| `pthread_attr_setschedpolicy()`,<br>`pthread_attr_getschedpolicy()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
