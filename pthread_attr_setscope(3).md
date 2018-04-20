@@ -45,9 +45,9 @@ POSIX.1에서는 구현체가 이 경합 범위들 중 최소 한 가지를 지�
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>scope</code>에 유효하지 않은 값을 지정하였다.</dd>
+<dd><code>scope</code>에 유효하지 않은 값을 지정했다.</dd>
 <dt><code>ENOTSUP</code></dt>
-<dd><code>scope</code>에 리눅스에서 지원하지 않는 <code>PTHREAD_SCOPE_PROCESS</code> 값을 지정하였다.</dd>
+<dd><code>scope</code>에 리눅스에서 지원하지 않는 <code>PTHREAD_SCOPE_PROCESS</code> 값을 지정했다.</dd>
 </dl>
 
 ## ATTRIBUTES
