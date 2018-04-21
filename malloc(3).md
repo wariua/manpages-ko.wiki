@@ -37,7 +37,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 realloc(ptr, nmemb * size);
 ```
 
-하지만 `realloc()` 호출과 달리 `reallocarray()`는 곱셈이 넘치게 될 경우에 안전하게 실패한다. 그런 넘침이 일어나는 경우 `reallocarray()`는 NULL을 반환하고 `errno`를 `ENOMEM`으로 설정하며, 원래 메모리 블록을 그대로 남겨둔다.
+하지만 `realloc()` 호출과 달리 `reallocarray()`는 곱셈이 넘치게 될 경우에 안전하게 실패한다. 그런 오버플로우가 일어나는 경우 `reallocarray()`는 NULL을 반환하고 `errno`를 `ENOMEM`으로 설정하며, 원래 메모리 블록을 그대로 남겨둔다.
 
 ## RETURN VALUE
 
