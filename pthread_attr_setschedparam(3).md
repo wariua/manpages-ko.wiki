@@ -17,7 +17,7 @@ int pthread_attr_getschedparam(const pthread_attr_t *attr,
 
 ## DESCRIPTION
 
-`pthread_attr_setschedparam()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄링 매개변수 속성들을 `param`이 가리키는 버퍼에 지정한 값들로 설정한다. 이 속성들이 스레드 속성 객체 `attr`을 이용해 생성한 스레드의 스케줄링 매개변수들을 결정한다.
+`pthread_attr_setschedparam()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄링 매개변수 속성들을 `param`이 가리키는 버퍼에 지정한 값들로 설정한다. 이 속성들이 스레드 속성 객체 `attr`을 이용해 생성하는 스레드의 스케줄링 매개변수들을 결정한다.
 
 `pthread_attr_getschedparam()`은 스레드 속성 객체 `attr`의 스케줄링 매개변수 속성들을 `param`이 가리키는 버퍼로 반환한다.
 

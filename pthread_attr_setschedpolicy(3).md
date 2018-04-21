@@ -15,7 +15,7 @@ int pthread_attr_getschedpolicy(const pthread_attr_t *attr, int *policy);
 
 ## DESCRIPTION
 
-`pthread_attr_setschedpolicy()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄링 정책 속성을 `policy`에 지정한 값으로 설정한다. 이 속성이 스레드 속성 객체 `attr`을 이용해 생성한 스레드의 스케줄링 정책을 결정한다.
+`pthread_attr_setschedpolicy()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄링 정책 속성을 `policy`에 지정한 값으로 설정한다. 이 속성은 스레드 속성 객체 `attr`을 이용해 생성하는 스레드의 스케줄링 정책을 결정한다.
 
 `policy`에 지원하는 값은 `SCHED_FIFO`, `SCHED_RR`, `SCHED_OTHER`이며 <tt>[[sched(7)]]</tt>에서 그 의미를 기술한다.
 

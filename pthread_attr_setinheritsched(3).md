@@ -17,7 +17,7 @@ int pthread_attr_getinheritsched(const pthread_attr_t *attr,
 
 ## DESCRIPTION
 
-`pthread_attr_setinheritsched()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄러 상속 속성을 `inheritsched`에 지정한 값으로 설정한다. 스케줄러 상속 속성은 스레드 속성 객체 `attr`을 이용해 생성한 스레드가 스케줄링 속성들을 호출 스레드로부터 물려받을지 아니면 `attr`에서 가져올지를 결정한다.
+`pthread_attr_setinheritsched()` 함수는 `attr`이 가리키는 스레드 속성 객체의 스케줄러 상속 속성을 `inheritsched`에 지정한 값으로 설정한다. 스케줄러 상속 속성은 스레드 속성 객체 `attr`을 이용해 생성하는 스레드가 스케줄링 속성들을 호출 스레드로부터 물려받을지 아니면 `attr`에서 가져올지를 결정한다.
 
 다음 속성들이 스케줄러 상속 속성의 영향을 받는다: 스케줄링 정책(<tt>[[pthread_attr_setschedpolicy(3)]]</tt>), 스케줄링 우선순위(<tt>[[pthread_attr_setschedparam(3)]]</tt>), 경합 범위(<tt>[[pthread_attr_setscope(3)]]</tt>).
 
@@ -26,12 +26,12 @@ int pthread_attr_getinheritsched(const pthread_attr_t *attr,
 <dl>
 <dt><code>PTHREAD_INHERIT_SCHED</code></dt>
 <dd>
-<code>attr</code>을 이용해 생성한 스레드가 호출 스레드로부터 스케줄링 속성들을 물려받는다. <code>attr</code> 내의 스케줄링 정책들은 무시한다.
+<code>attr</code>을 이용해 생성하는 스레드가 호출 스레드로부터 스케줄링 속성들을 물려받는다. <code>attr</code> 내의 스케줄링 정책들은 무시한다.
 </dd>
 
 <dt><code>PTHREAD_EXPLICIT_SCHED</code></dt>
 <dd>
-<code>attr</code>을 이용해 생성한 스레드가 속성 객체에 지정된 값들로부터 스케줄링 속성들을 가져온다.
+<code>attr</code>을 이용해 생성하는 스레드가 속성 객체에 지정된 값들로부터 스케줄링 속성들을 가져온다.
 </dd>
 </dl>
 

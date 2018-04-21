@@ -18,7 +18,7 @@ int pthread_attr_getaffinity_np(const pthread_attr_t *attr,
 
 ## DESCRIPTION
 
-`pthread_attr_setaffinity_np()` 함수는 `attr`이 가리키는 스레드 속성 객체의 CPU 친화성 마스크 속성을 `cpuset`에 지정한 값으로 설정한다. 이 속성이 스레드 속성 객체 `attr`을 이용해 생성한 스레드의 CPU 친화성 마스크를 결정한다.
+`pthread_attr_setaffinity_np()` 함수는 `attr`이 가리키는 스레드 속성 객체의 CPU 친화성 마스크 속성을 `cpuset`에 지정한 값으로 설정한다. 이 속성은 스레드 속성 객체 `attr`을 이용해 생성하는 스레드의 CPU 친화성 마스크를 결정한다.
 
 `pthread_attr_getaffinity_np()` 함수는 `attr`이 가리키는 스레드 속성 객체의 CPU 친화성 마스크를 `cpuset`이 가리키는 버퍼로 반환한다.
 
