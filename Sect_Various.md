@@ -1,4 +1,4 @@
-# 잡다구리
+# 잡다
 
 * [[boot(7)]], [[bootparam(7)]], [[initrd(4)]], [[bootup(7)]]
 * [[kexec_load(2)]], [[reboot(2)]]
