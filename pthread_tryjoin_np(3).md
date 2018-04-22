@@ -18,7 +18,7 @@ int pthread_timedjoin_np(pthread_t thread, void **retval,
 
 ## DESCRIPTION
 
-이 함수들은 <tt>[[pthread_join(3)]]</tt>과 같은 방식으로 동작하되, 이 페이지에서 기술하는 차이점들이 있다.
+이 함수들은 이 페이지에서 기술하는 차이들을 제외하면 <tt>[[pthread_join(3)]]</tt>과 같은 방식으로 동작한다.
 
 `pthread_tryjoin_np()` 함수는 스레드 `thread`와 논블로킹 합류를 수행하여 그 스레드의 종료 상태를 `*retval`에 반환한다. `thread`가 아직 종료하지 않았으면 <tt>[[pthread_join(3)]]</tt>처럼 블록 하지 않고 호출이 오류를 반환한다.
 
