@@ -27,7 +27,7 @@ int pthread_cond_signal(pthread_cond_t *cond);
 
 `pthread_cond_wait()`이나 `pthread_cond_timedwait()`을 호출한 스레드가 대기 동안 조건 변수에 연계시켜 둔 뮤텍스를 현재 소유하고 있는지와 상관없이 스레드에서 `pthread_cond_broadcast()`나 `pthread_cond_signal()` 함수를 호출할 수 있다. 하지만 예측 가능한 스케줄링 동작이 필요한 경우에는 `pthread_cond_broadcast()`나 `pthread_cond_signal()`을 호출하는 스레드에서 그 뮤텍스를 잠그게 된다.
 
-현재 `cond`에 블록 되어 있는 스레드가 없으면 `pthread_cond_broadcast()` 및 `pthread_cond_signal()` 함수에 아무 효과도 없다.
+현재 `cond`에 블록 되어 있는 스레드가 없으면 `pthread_cond_broadcast()` 및 `pthread_cond_signal()` 함수의 효과가 없다.
 
 `pthread_cond_broadcast()`나 `pthread_cond_signal()`의 `cond` 인자로 지정한 값이 초기화 된 조건 변수를 가리키고 있지 않은 경우의 동작 방식은 규정되어 있지 않다.
 
