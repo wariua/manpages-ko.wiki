@@ -29,7 +29,7 @@ int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
 
 `attr` 인자는 `pthread_attr_t` 구조체를 가리키는데, 그 내용물을 스레드 생성 시점에 사용해서 새 스레드의 속성을 결정한다. <tt>[[pthread_attr_init(3)]]</tt> 및 관련 함수들로 이 구조체를 초기화 한다. `attr`이 NULL이면 기본 속성으로 스레드를 생성한다.
 
-`pthread_create()` 호출이 성공하면 반환 전에 새 스레드의 ID를 `thread`가 가리키는 버퍼에 저장한다. 이후의 다른 pthread 함수 호출에서 이 식별자를 사용해 스레드를 나타낸다.
+`pthread_create()` 호출이 성공하면 반환 전에 새 스레드의 ID를 `thread`가 가리키는 버퍼에 저장한다. 이후의 다른 pthreads 함수 호출에서 이 식별자를 사용해 스레드를 나타낸다.
 
 새 스레드는 생성자 스레드의 시그널 마스크 사본을 물려받는다 (<tt>[[pthread_sigmask(3)]]</tt>). 새 스레드의 미처리 시그널 집합은 비어 있다 (<tt>[[sigpending(2)]]</tt>). 새 스레드는 생성자 스레드의 대체 시그널 스택을 물려받지 않는다 (<tt>[[sigaltstack(2)]]</tt>).
 
@@ -84,7 +84,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 ## EXAMPLE
 
-아래 프로그램은 `pthread_create()` 및 pthread API의 다른 여러 함수들의 사용 방식을 보여 준다.
+아래 프로그램은 `pthread_create()` 및 pthreads API의 다른 여러 함수들의 사용 방식을 보여 준다.
 
 NPTL 스레딩 구현을 제공하는 시스템에서의 다음 실행에서 스택 크기 기본값은 "스택 크기" 자원 제한의 값이다.
 
