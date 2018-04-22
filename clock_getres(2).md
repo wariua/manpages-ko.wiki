@@ -117,7 +117,7 @@ POSIX.1에서 다음과 같이 명세하고 있다.
 
 일부 아키텍처에서는 `clock_gettime()` 구현을 <tt>[[vdso(7)]]</tt>로 제공한다.
 
-### 역사가 된 SMP 시스템에서의 주의 사항
+### SMP 시스템 관련 역사적 기록
 
 리눅스에 `CLOCK_PROCESS_CPUTIME_ID` 및 `CLOCK_THREAD_CPUTIME_ID`에 대한 커널 지원이 추가되기 전에 glibc에서는 여러 플랫폼들에서 CPU의 타이머 레지스터(i386의 TSC, Itanium의 AR.ITC)를 이용해 이 클럭들을 구현했다. 이런 레지스터들은 CPU마다 값이 다를 수도 있으며 그로 인해 프로세스가 다른 CPU로 이전하는 경우 이 클럭들이 **엉터리 결과**를 내놓을 수도 있다.
 
