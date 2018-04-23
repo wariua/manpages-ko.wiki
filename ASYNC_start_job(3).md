@@ -40,10 +40,10 @@ ASYNC_JOB 생성은 꽤 비용이 큰 동작이다. 따라서 효율성을 위�
 <dd>풀에 현재 사용 가능한 작업이 없다. 이 호출을 이후에 다시 시도할 수 있다.</dd>
 
 <dt><code>ASYNC_PAUSE</code></dt>
-<dd>작업이 성공적으로 시작됐지만 완료되기 전에 "정지"되었다. (아래 <code>ASYNC_pause_job()</code> 참고.) 작업에 대한 핸들이 <code>\*job</code>에 들어간다. (원한다면) 다른 작업을 수행하고 이후에 작업을 재시작할 수 있다. 작업을 재시작하려면 <code>\*job</code>에 작업 핸들을 줘서 다시 <code>ASYNC_start_job()</code>을 호출하면 된다. 작업을 재시작할 때 <code>func</code>, <code>args</code>, <code>size</code> 매개변수는 무시된다. 작업을 재시작할 때는 <strong>반드시</strong> 그 작업을 처음 시작했던 스레드에서 <code>ASYNC_start_job()</code>을 호출해야 한다.</dd>
+<dd>작업이 성공적으로 시작됐지만 완료되기 전에 "정지"되었다. (아래 <code>ASYNC_pause_job()</code> 참고.) 작업에 대한 핸들이 <code>*job</code>에 들어간다. (원한다면) 다른 작업을 수행하고 이후에 작업을 재시작할 수 있다. 작업을 재시작하려면 <code>*job</code>에 작업 핸들을 줘서 다시 <code>ASYNC_start_job()</code>을 호출하면 된다. 작업을 재시작할 때 <code>func</code>, <code>args</code>, <code>size</code> 매개변수는 무시된다. 작업을 재시작할 때는 <strong>반드시</strong> 그 작업을 처음 시작했던 스레드에서 <code>ASYNC_start_job()</code>을 호출해야 한다.</dd>
 
 <dt><code>ASYNC_FINISH</code></dt>
-<dd>작업이 끝났다. <code>\*job</code>이 NULL이 되고 <code>func</code>의 반환 값이 <code>\*ret</code>에 들어간다.</dd>
+<dd>작업이 끝났다. <code>*job</code>이 NULL이 되고 <code>func</code>의 반환 값이 <code>*ret</code>에 들어간다.</dd>
 </dl>
 
 어느 시점이든 스레드별로 최대 1개 작업이 활동적으로 실행 중일 수 있다. (그리고 여러 작업이 중지돼 있을 수 있다.) `ASYNC_get_current_job()`을 이용해 현재 실행 중인 ASYNC_JOB에 대한 포인터를 얻을 수 있다. 현재 실행 중인 작업이 없으면 NULL을 반환한다.
