@@ -45,7 +45,7 @@ int pthread_key_create(pthread_key_t *key, void (*destructor)(void*));
 
 ## EXAMPLES
 
-다음 예의 함수는 최초 호출 때 스레드별 데이터 키를 초기화 하며, 필요 시 초기화를 해서 스레드별 객체를 호출 스레드에 연결해 준다.
+다음 예의 함수는 최초 호출 때 스레드별 데이터 키를 초기화 하며, 필요시 초기화를 해서 스레드별 객체를 호출 스레드에 연결해 준다.
 
 ```c
 static pthread_key_t key;

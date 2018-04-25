@@ -34,7 +34,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dd>모든 POSIX.2 표준 유틸리티들을 찾을 수 있는 곳을 나타내는 <code>PATH</code> 변수를 위한 값.</dd>
 </dl>
 
-`buf`가 NULL이 아니고 `len`이 0이 아니면 `confstr()`이 문자열 값을 `buf`로 복사하는데, 필요 시 `len - 1` 바이트로 자르고 널 바이트(`'\0'`)로 끝낸다. `confstr()` 반환 값을 `len`과 비교하여 이 경우를 탐지할 수 있다.
+`buf`가 NULL이 아니고 `len`이 0이 아니면 `confstr()`이 문자열 값을 `buf`로 복사하는데, 필요시 `len - 1` 바이트로 자르고 널 바이트(`'\0'`)로 끝낸다. `confstr()` 반환 값을 `len`과 비교하여 이 경우를 탐지할 수 있다.
 
 `len`이 0이고 `buf`가 NULL이면 `confstr()`이 아래 정의된 대로 값을 반환하기만 한다.
 
