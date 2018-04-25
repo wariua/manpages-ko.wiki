@@ -256,7 +256,7 @@ main(int argc, char *argv[])
     printf("Sleeping for %d seconds\n", atoi(argv[1]));
     sleep(atoi(argv[1]));
 
-    /* 타이머 시그널 잠금을 풀어서 타이머 알림이
+    /* 타이머 시그널 차단을 풀어서 타이머 알림이
        전달될 수 있게 함 */
 
     printf("Unblocking signal %d\n", SIG);
