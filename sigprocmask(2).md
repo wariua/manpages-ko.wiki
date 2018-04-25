@@ -7,14 +7,14 @@ sigprocmask, rt_sigprocmask - 블록 된 시그널 조사하고 바꾸기
 ```c
 #include <signal.h>
 
-/* glibc 래퍼 함수 프로토타입 */
+/* glibc 래퍼 함수 원형 */
 int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);
 
-/* 기반 시스템 호출 프로토타입 */
+/* 기반 시스템 호출 원형 */
 int rt_sigprocmask(int how, const kernel_sigset_t *set,
                    kernel_sigset_t *oldset, size_t sigsetsize);
 
-/* 구식 시스템 호출 프로토타입 (폐기됐음) */
+/* 구식 시스템 호출 원형 (폐기됐음) */
 int sigprocmask(int how, const old_kernel_sigset_t *set,
                 old_kernel_sigset_t *oldset);
 ```
