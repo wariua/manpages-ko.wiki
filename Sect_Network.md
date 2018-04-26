@@ -16,4 +16,4 @@
 * [[tc-bpf(8)]]
 * [[uri(7)]]
 * [[ntop(1)]]
-* [[ASYNC_start_job(3)]], [[ASYNC_WAIT_CTX_new(3)]], [[SSL_get_all_async_fds(3)]], [[SSLCTX_set_mode(3)]]
+* [[ASYNC_start_job(3)]], [[ASYNC_WAIT_CTX_new(3)]], [[SSL_get_all_async_fds(3)]], [[SSL_CTX_set_mode(3)]]
