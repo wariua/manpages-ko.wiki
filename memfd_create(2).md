@@ -30,7 +30,7 @@ int memfd_create(const char *name, unsigned int flags);
 <dd>파일에 대한 봉인 동작을 허용한다. <tt>[[fcntl(2)]]</tt>의 <code>F_ADD_SEALS</code> 및 <code>F_GET_SEALS</code> 동작 논의와 아래 NOTES를 참고하라. 최초 봉인 집합은 비어 있다. 이 플래그가 설정돼 있지 않으면 최초 봉인 집합이 <code>F_SEAL_SEAL</code>이 된다. 즉 파일에 다른 봉인을 설정할 수 없다.</dd>
 
 <dt><code>MFD_HUGETLB</code> (리눅스 4.14부터)</dt>
-<dd>익명 파일이 거대 페이지를 이용해 hugetlbfs 파일 시스템 안에 만들어지게 된다. hugetlbfs에 대한 추가 내용은 리눅스 커널 소스 파일 <code>Documentation/vm/hugetlbpage.txt</code>를 보라. hugetlbfs 파일 시스템은 파일 봉인 동작을 지원하지 않는다. 따라서 <code>flags</code>에 <code>MFD_HUGETLB</code>와 <code>MFD_ALLOW_SEALING</code>을 함께 지정하는 것은 허용 안 된다.</dd>
+<dd>익명 파일이 거대 페이지를 이용해 hugetlbfs 파일 시스템 안에 만들어지게 된다. hugetlbfs에 대한 자세한 내용은 리눅스 커널 소스 파일 <code>Documentation/vm/hugetlbpage.txt</code>를 보라. hugetlbfs 파일 시스템은 파일 봉인 동작을 지원하지 않는다. 따라서 <code>flags</code>에 <code>MFD_HUGETLB</code>와 <code>MFD_ALLOW_SEALING</code>을 함께 지정하는 것은 허용 안 된다.</dd>
 
 <dt><code>MFD_HUGE_2MB</code>, <code>MFD_HUGE_1GB</code>, ...</dt>
 <dd>
