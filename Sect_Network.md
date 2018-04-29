@@ -12,7 +12,7 @@
 * [[netlink(7)]], [[rtnetlink(7)]], [[sock_diag(7)]]
 * [[vsock(7)]]
 * [[netdevice(7)]], [[getifaddrs(3)]], [[if_nameindex(3)]], [[if_nametoindex(3)]]
-* [[ip-netns(8)]], [[veth(4)]]
+* [[network_namespaces(7)]], [[ip-netns(8)]], [[veth(4)]]
 * [[tc-bpf(8)]]
 * [[uri(7)]]
 * [[ntop(1)]]

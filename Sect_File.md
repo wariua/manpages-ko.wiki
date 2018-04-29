@@ -2,7 +2,7 @@
 
 * [[basename(3)]], [[canonicalize_file_name(3)]], [[realpath(3)]]
 * [[hier(7)]], [[path_resolution(7)]], [[symlink(7)]], [[inode(7)]]
-* [[mount(2)]]
+* [[mount(2)]], [[mount_namespaces(7)]]
 * [[open(2)]], [[open_by_handle_at(2)]], [[close(2)]], [[fcloseall(3)]], [[umask(2)]], [[getumask(3)]]
 * [[pread(2)]], [[readv(2)]]
 * [[sync(2)]], [[bdflush(2)]], [[fsync(2)]], [[sync_file_range(2)]]
