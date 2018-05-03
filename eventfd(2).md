@@ -56,18 +56,18 @@ int eventfd(unsigned int initval, int flags);
 제공 버퍼의 크기가 8바이트보다 작거나 값 0xffffffffffffffff를 쓰려고 시도하면 <code>write(2)</code>가 <code>EINVAL</code> 오류로 실패한다.
 </dd>
 
-<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수)</dt>
+<dt><tt>[[poll(2)]]</tt>, <tt>[[select(2)]]</tt> (기타 유사 함수)</dt>
 <dd>
 
-반환되는 파일 디스크립터가 다음과 같이 <tt>[[poll(2)]]</tt> (<tt>[[epoll(7)]]</tt>도 비슷함) 및 <code>select(2)</code>를 지원한다.
+반환되는 파일 디스크립터가 다음과 같이 <tt>[[poll(2)]]</tt> (<tt>[[epoll(7)]]</tt>도 비슷함) 및 <tt>[[select(2)]]</tt>를 지원한다.
 
-* 카운터 값이 0보다 크면 파일 디스크립터가 읽기 가능하다. (<code>select(2)</code>의 <code>readfds</code> 인자, <tt>[[poll(2)]]</tt>의 <code>POLLIN</code> 플래그)
+* 카운터 값이 0보다 크면 파일 디스크립터가 읽기 가능하다. (<tt>[[select(2)]]</tt>의 <code>readfds</code> 인자, <tt>[[poll(2)]]</tt>의 <code>POLLIN</code> 플래그)
 
-* 블록 되지 않고 적어도 "1" 값을 기록할 수 있으면 파일 디스크립터가 쓰기 가능하다. (<code>select(2)</code>의 <code>writefds</code> 인자, <tt>[[poll(2)]]</tt>의 <code>POLLOUT</code> 플래그)
+* 블록 되지 않고 적어도 "1" 값을 기록할 수 있으면 파일 디스크립터가 쓰기 가능하다. (<tt>[[select(2)]]</tt>의 <code>writefds</code> 인자, <tt>[[poll(2)]]</tt>의 <code>POLLOUT</code> 플래그)
 
-* 카운터 값 오버플로우를 감지한 경우 <code>select(2)</code>는 파일 디스크립터가 읽기 가능하면서 동시에 쓰기 가능하다고 표시하며 <tt>[[poll(2)]]</tt>은 <code>POLLERR</code> 이벤트를 반환한다. 위에서 언급한 것처럼 <code>write(2)</code>는 절대 카운터를 넘치게 할 수 없다. 하지만 KAIO 서브시스템에서 eventfd "알림 발송"을 2^64번 수행한다면 넘침이 발생할 수 있다. (이론적으로 가능한 것이고 실제로는 가능성이 낮다.) 넘침이 발생했으면 <code>read(2)</code>가 가장 큰 <code>uint64_t</code> 값(즉 0xffffffffffffffff)을 반환하게 된다.
+* 카운터 값 오버플로우를 감지한 경우 <tt>[[select(2)]]</tt>는 파일 디스크립터가 읽기 가능하면서 동시에 쓰기 가능하다고 표시하며 <tt>[[poll(2)]]</tt>은 <code>POLLERR</code> 이벤트를 반환한다. 위에서 언급한 것처럼 <code>write(2)</code>는 절대 카운터를 넘치게 할 수 없다. 하지만 KAIO 서브시스템에서 eventfd "알림 발송"을 2^64번 수행한다면 넘침이 발생할 수 있다. (이론적으로 가능한 것이고 실제로는 가능성이 낮다.) 넘침이 발생했으면 <code>read(2)</code>가 가장 큰 <code>uint64_t</code> 값(즉 0xffffffffffffffff)을 반환하게 된다.
 
-eventfd 파일 디스크립터는 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
+eventfd 파일 디스크립터는 <tt>[[pselect(2)]]</tt>와 <tt>[[ppoll(2)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
 </dd>
 
 <dt><tt>[[close(2)]]</tt></dt>
@@ -119,7 +119,7 @@ eventfd 파일 디스크립터는 <code>pselect(2)</code>와 <tt>[[ppoll(2)]]</t
 
 커널에서 사용 시 eventfd 파일 디스크립터는 커널에서 사용자 공간으로의 가교가 될 수 있다. 그래서 예를 들어 KAIO(커널 AIO) 같은 기능에서 어떤 동작이 완료되었을 때 파일 디스크립터로 알릴 수 있다.
 
-eventfd 파일 디스크립터의 핵심은 여느 파일 디스크립터들처럼 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 이용해 상태를 확인할 수 있다는 점이다. 그래서 응용에서 "전통적" 파일의 준비 상태와 eventfd 인터페이스를 지원하는 커널 메커니즘의 준비 상태를 동시에 확인할 수 있다. (`eventfd()` 인터페이스가 없으면 그 메커니즘을 `select(2)`나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 통해 다중화 할 수 없었을 것이다.)
+eventfd 파일 디스크립터의 핵심은 여느 파일 디스크립터들처럼 <tt>[[select(2)]]</tt>나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 이용해 상태를 확인할 수 있다는 점이다. 그래서 응용에서 "전통적" 파일의 준비 상태와 eventfd 인터페이스를 지원하는 커널 메커니즘의 준비 상태를 동시에 확인할 수 있다. (`eventfd()` 인터페이스가 없으면 그 메커니즘을 <tt>[[select(2)]]</tt>나 <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>을 통해 다중화 할 수 없었을 것이다.)
 
 프로세스의 `/proc/[pid]/fdinfo` 디렉터리 내의 대응하는 파일 디스크립터 항목을 통해 eventfd 카운터의 현재 값을 볼 수 있다. 자세한 내용은 <tt>[[proc(5)]]</tt> 참고.
 
@@ -219,7 +219,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[futex(2)]]</tt>, <tt>[[pipe(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, `select(2)`, <tt>[[signalfd(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, `write(2)`, <tt>[[epoll(7)]]</tt>, <tt>[[sem_overview(7)]]</tt>
+<tt>[[futex(2)]]</tt>, <tt>[[pipe(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, <tt>[[select(2)]]</tt>, <tt>[[signalfd(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, `write(2)`, <tt>[[epoll(7)]]</tt>, <tt>[[sem_overview(7)]]</tt>
 
 ----
 

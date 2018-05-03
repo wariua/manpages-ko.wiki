@@ -107,7 +107,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[pipe(2)]]</tt>             |                                  |
 | <tt>[[poll(2)]]</tt>             |                                  |
 | `posix_trace_event(3)`           |                                  |
-| `pselect(2)`                     |                                  |
+| <tt>[[pselect(2)]]</tt>          |                                  |
 | <tt>[[pthread_kill(3)]]</tt>     | POSIX.1-2013에서 추가            |
 | <tt>[[pthread_self(3)]]</tt>     | POSIX.1-2013에서 추가            |
 | <tt>[[pthread_sigmask(3)]]</tt>  | POSIX.1-2013에서 추가            |
@@ -121,7 +121,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `rename(2)`                      |                                  |
 | `renameat(2)`                    | POSIX.1-2008에서 추가            |
 | `rmdir(2)`                       |                                  |
-| `select(2)`                      |                                  |
+| <tt>[[select(2)]]</tt>           |                                  |
 | `sem_post(3)`                    |                                  |
 | <tt>[[send(2)]]</tt>             |                                  |
 | <tt>[[sendmsg(2)]]</tt>          |                                  |

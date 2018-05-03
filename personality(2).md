@@ -44,7 +44,7 @@ int personality(unsigned long persona);
 <dd>효과 없음(?).</dd>
 
 <dt><code>STICKY_TIMEOUTS</code> (리눅스 1.2.0부터)</dt>
-<dd>이 플래그가 설정돼 있으면 <code>select(2)</code>, <code>pselect(2)</code>, <tt>[[ppoll(2)]]</tt>이 시그널 핸들러에 의해 중단될 때 반환되는 타임아웃 인자를 변경하지 않는다.</dd>
+<dd>이 플래그가 설정돼 있으면 <tt>[[select(2)]]</tt>, <tt>[[pselect(2)]]</tt>, <tt>[[ppoll(2)]]</tt>이 시그널 핸들러에 의해 중단될 때 반환되는 타임아웃 인자를 변경하지 않는다.</dd>
 
 <dt><code>UNAME26</code> (리눅스 3.1부터)</dt>
 <dd><tt>[[uname(2)]]</tt>이 3.x 버전 번호 대신 2.6.40+ 버전 번호를 보고하게 한다. 2.6.x에서 3.x로의 커널 버전 부여 방식 변경을 처리할 수 없는 문제 응용들을 지원하기 위한 임시방편으로 추가되었다.</dd>

@@ -18,7 +18,7 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 ## DESCRIPTION
 
-이 시스템 호출들은 파일 디스크립터를 통해 타이머 만료 알림을 전달하는 타이머를 생성하고 조작한다. <tt>[[setitimer(2)]]</tt>나 <tt>[[timer_create(2)]]</tt>의 대안이 되어 주는데 `select(2)`, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 그 파일 디스크립터를 감시할 수 있다는 장점이 있다.
+이 시스템 호출들은 파일 디스크립터를 통해 타이머 만료 알림을 전달하는 타이머를 생성하고 조작한다. <tt>[[setitimer(2)]]</tt>나 <tt>[[timer_create(2)]]</tt>의 대안이 되어 주는데 <tt>[[select(2)]]</tt>, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 그 파일 디스크립터를 감시할 수 있다는 장점이 있다.
 
 이 세 가지 시스템 호출 사용법은 <tt>[[timer_create(2)]]</tt>, <tt>[[timer_settime(2)]]</tt>, <tt>[[timer_gettime(2)]]</tt>과 비슷하다. (<tt>[[timer_getoverrun(2)]]</tt>에 대응하는 것은 없다. 아래에서 설명하듯 `read(2)`로 그 기능성을 제공하기 때문이다.)
 
@@ -118,12 +118,12 @@ struct itimerspec {
 연계된 클럭이 <code>CLOCK_REALTIME</code>이나 <code>CLOCK_REALTIME_ALARM</code>이고, 타이머가 절대이고 (<code>TFD_TIMER_ABSTIME</code>), <code>timerfd_settime()</code> 호출 때 <code>TFD_TIMER_CANCEL_ON_SET</code> 플래그를 지정했다면 실제 시간 클럭이 불연속적 변경을 거치는 경우 <code>read(2)</code>가 <code>ECANCELED</code> 오류로 실패한다. (이를 통해 읽기를 하는 응용에서 클럭에 불연속적 변경이 일어났음을 알아챌 수 있다.)
 </dd>
 
-<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수)</dt>
+<dt><tt>[[poll(2)]]</tt>, <tt>[[select(2)]]</tt> (기타 유사 함수)</dt>
 <dd>
 
-타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다. (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)
+타이머 만료가 한 번 이상 일어났을 때 파일 디스크립터가 읽기 가능하다. (<tt>[[select(2)]]</tt> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)
 
-파일 디스크립터가 <code>pselect(2)</code>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
+파일 디스크립터가 <tt>[[pselect(2)]]</tt>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
 </dd>
 
 <dt><code>ioctl(2)</code></dt>
@@ -326,7 +326,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[eventfd(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, `select(2)`, <tt>[[setitimer(2)]]</tt>, <tt>[[signalfd(2)]]</tt>, <tt>[[timer_create(2)]]</tt>, <tt>[[timer_gettime(2)]]</tt>, <tt>[[timer_settime(2)]]</tt>, <tt>[[epoll(7)]]</tt>, <tt>[[time(7)]]</tt>
+<tt>[[eventfd(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, <tt>[[select(2)]]</tt>, <tt>[[setitimer(2)]]</tt>, <tt>[[signalfd(2)]]</tt>, <tt>[[timer_create(2)]]</tt>, <tt>[[timer_gettime(2)]]</tt>, <tt>[[timer_settime(2)]]</tt>, <tt>[[epoll(7)]]</tt>, <tt>[[time(7)]]</tt>
 
 ----
 

@@ -110,7 +110,7 @@ dd if=/dev/urandom of=$random_seed count=1 bs=$bytes
 <dd>이 파일은 <code>/dev/random</code>에게서 엔트로피를 기다리며 잠들어 있는 프로세스들을 깨우기 위해 필요한 엔트로피 비트 수를 담고 있다. 기본값은 64이다.</dd>
 
 <dt><code>write_wakeup_threshold</code></dt>
-<dd>이 파일은 <code>/dev/random</code> 쓰기 접근을 <code>select(2)</code> 내지 <tt>[[poll(2)]]</tt> 하는 프로세스들을 깨우는 엔트로피 비트 수 기준을 담고 있다. 이 기준 아래이면 깨운다. 파일에 쓰기를 해서 이 값들을 바꿀 수 있다.</dd>
+<dd>이 파일은 <code>/dev/random</code> 쓰기 접근을 <tt>[[select(2)]]</tt> 내지 <tt>[[poll(2)]]</tt> 하는 프로세스들을 깨우는 엔트로피 비트 수 기준을 담고 있다. 이 기준 아래이면 깨운다. 파일에 쓰기를 해서 이 값들을 바꿀 수 있다.</dd>
 
 <dt><code>uuid</code> 및 <code>boot_id</code></dt>
 <dd>이 읽기 전용 파일들은 6fd5a44b-35f4-4ad4-a9b9-6b9be13e1fe9 같은 난수열을 담고 있다. 전자는 읽을 때마다 새로 생성하며 후자는 한 번만 생성한다.</dd>

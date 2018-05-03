@@ -12,7 +12,7 @@ int signalfd(int fd, const sigset_t *mask, int flags);
 
 ## DESCRIPTION
 
-`signalfd()`는 파일 디스크립터를 생성하며, 이를 이용해 호출자를 대상으로 하는 시그널을 받을 수 있다. 시그널 핸들러나 <tt>[[sigwaitinfo(2)]]</tt> 사용의 대안이 되는데, `select(2)`, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 파일 디스크립터를 감시할 수 있다는 장점이 있다.
+`signalfd()`는 파일 디스크립터를 생성하며, 이를 이용해 호출자를 대상으로 하는 시그널을 받을 수 있다. 시그널 핸들러나 <tt>[[sigwaitinfo(2)]]</tt> 사용의 대안이 되는데, <tt>[[select(2)]]</tt>, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 파일 디스크립터를 감시할 수 있다는 장점이 있다.
 
 `mask` 인자는 호출자가 파일 디스크립터를 통해 받고 싶은 시그널들의 집합을 나타낸다. <tt>[[sigsetops(3)]]</tt>에서 기술하는 매크로들로 그 시그널 세트의 내용을 초기화 할 수 있다. 보통은 그 시그널 집합을 <tt>[[sigprocmask(2)]]</tt>로 차단해야 하는데, 파일 디스크립터를 통해 수신할 시그널들이 기본 처리 방식에 따라 처리되는 것을 막기 위해서이다. signalfd 파일 디스크립터를 통해 `SIGKILL`이나 `SIGSTOP` 시그널을 받는 것은 불가능하다. `mask`에 그 시그널들을 지정하면 조용히 무시된다.
 
@@ -43,12 +43,12 @@ int signalfd(int fd, const sigset_t *mask, int flags);
 <code>mask</code> 내의 시그널 어느 것도 프로세스에 미처리 상태가 아니면 <code>mask</code> 내의 시그널 중 하나가 프로세스에게 생성될 때까지 <code>read(2)</code>가 블록 한다. 파일 디스크립터를 논블록으로 만들었으면 <code>EAGAIN</code> 오류로 실패한다.
 </dd>
 
-<dt><tt>[[poll(2)]]</tt>, <code>select(2)</code> (기타 유사 함수)</dt>
+<dt><tt>[[poll(2)]]</tt>, <tt>[[select(2)]]</tt> (기타 유사 함수)</dt>
 <dd>
 
-<code>mask</code> 내의 시그널이 하나 이상 프로세스에 미처리 상태인 경우에 파일 디스크립터가 읽기 가능하다. (<code>select(2)</code> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)
+<code>mask</code> 내의 시그널이 하나 이상 프로세스에 미처리 상태인 경우에 파일 디스크립터가 읽기 가능하다. (<tt>[[select(2)]]</tt> <code>readfds</code> 인자, <tt>[[poll(2)]]</tt> <code>POLLIN</code> 플래그.)
 
-signalfd 파일 디스크립터는 <code>pselect(2)</code>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
+signalfd 파일 디스크립터는 <tt>[[pselect(2)]]</tt>, <tt>[[ppoll(2)]]</tt>, <tt>[[epoll(7)]]</tt> 같은 다른 파일 디스크립터 다중화 API도 지원한다.
 </dd>
 
 <dt><tt>[[close(2)]]</tt></dt>
@@ -138,7 +138,7 @@ struct signalfd_siginfo {
 
 ## NOTES
 
-프로세스에서 signalfd 파일 디스크립터를 여러 개 만들 수 있다. 그래서 각 파일 디스크립터로 다른 시그널을 받는 게 가능하다. (`select(2)`, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 파일 디스크립터를 감시하는 경우에 유용할 수 있다. 도착하는 시그널에 따라 다른 파일 디스크립터가 준비 상태가 된다.) 한 시그널이 여러 파일 디스크립터의 `mask`에 등장하는 경우에는 그 파일 디스크립터들 중 어느 것에서도 그 시그널의 발생을 (한 번) 읽을 수 있다.
+프로세스에서 signalfd 파일 디스크립터를 여러 개 만들 수 있다. 그래서 각 파일 디스크립터로 다른 시그널을 받는 게 가능하다. (<tt>[[select(2)]]</tt>, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 파일 디스크립터를 감시하는 경우에 유용할 수 있다. 도착하는 시그널에 따라 다른 파일 디스크립터가 준비 상태가 된다.) 한 시그널이 여러 파일 디스크립터의 `mask`에 등장하는 경우에는 그 파일 디스크립터들 중 어느 것에서도 그 시그널의 발생을 (한 번) 읽을 수 있다.
 
 `mask`에 `SIGKILL`이나 `SIGSTOP`을 포함시키려는 시도는 조용히 무시된다.
 
@@ -148,7 +148,7 @@ struct signalfd_siginfo {
 
 비유효 메모리 주소 접근으로 인한 `SIGSEGV`나 산술 오류로 인한 `SIGFPE`처럼 동기적으로 생성되는 시그널을 받는 데 signalfd 메커니즘을 이용할 수 없다. 그런 시그널은 시그널 핸들러를 통해서만 잡을 수 있다.
 
-앞서 기술한 것처럼 일반적인 사용 방식에서는 `signalfd()`를 통해 받을 시그널들을 막아 둔다. 자식 프로세스를 만들어서 (signalfd 파일 디스크립터를 필요로 하지 않는) 어떤 헬퍼 프로그램을 실행하려는 경우라면 보통은 <tt>[[fork(2)]]</tt>를 호출한 다음 <tt>[[execve(2)]]</tt> 호출 전에 그 시그널들을 풀어서 헬퍼 프로그램이 기대하는 시그널을 볼 수 있도록 하고 싶을 것이다. 하지만 프로그램에서 호출하는 어떤 라이브러리 함수에 의해 무대 뒤에서 헬퍼 프로그램이 생성되는 경우에는 그게 불가능할 것이다. 그런 경우에는 전통적인 시그널 핸들러로 후퇴해야 한다. 핸들러에서 어떤 파일 디스크립터에 쓰기를 하고 그걸 `select(2)`, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 감시하면 된다.
+앞서 기술한 것처럼 일반적인 사용 방식에서는 `signalfd()`를 통해 받을 시그널들을 막아 둔다. 자식 프로세스를 만들어서 (signalfd 파일 디스크립터를 필요로 하지 않는) 어떤 헬퍼 프로그램을 실행하려는 경우라면 보통은 <tt>[[fork(2)]]</tt>를 호출한 다음 <tt>[[execve(2)]]</tt> 호출 전에 그 시그널들을 풀어서 헬퍼 프로그램이 기대하는 시그널을 볼 수 있도록 하고 싶을 것이다. 하지만 프로그램에서 호출하는 어떤 라이브러리 함수에 의해 무대 뒤에서 헬퍼 프로그램이 생성되는 경우에는 그게 불가능할 것이다. 그런 경우에는 전통적인 시그널 핸들러로 후퇴해야 한다. 핸들러에서 어떤 파일 디스크립터에 쓰기를 하고 그걸 <tt>[[select(2)]]</tt>, <tt>[[poll(2)]]</tt>, <tt>[[epoll(7)]]</tt>로 감시하면 된다.
 
 ### C 라이브러리/커널 차이
 
@@ -228,7 +228,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[eventfd(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, `select(2)`, <tt>[[sigaction(2)]]</tt>, <tt>[[sigprocmask(2)]]</tt>, <tt>[[sigwaitinfo(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, <tt>[[sigsetops(3)]]</tt>, <tt>[[sigwait(3)]]</tt>, <tt>[[epoll(7)]]</tt>, <tt>[[signal(7)]]</tt>
+<tt>[[eventfd(2)]]</tt>, <tt>[[poll(2)]]</tt>, `read(2)`, <tt>[[select(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[sigprocmask(2)]]</tt>, <tt>[[sigwaitinfo(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, <tt>[[sigsetops(3)]]</tt>, <tt>[[sigwait(3)]]</tt>, <tt>[[epoll(7)]]</tt>, <tt>[[signal(7)]]</tt>
 
 ----
 
