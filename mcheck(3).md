@@ -18,25 +18,25 @@ enum mcheck_status mprobe(void *ptr);
 
 ## DESCRIPTION
 
-`mcheck()` 함수는 <tt>[[malloc(3)]]</tt> 계열 메모리 할당 함수들에 디버깅 훅을 설치한다. 그러면 힙 상태에 대한 어떤 무모순성 검사들을 수행하게 된다. 그 검사를 통해 메모리 블록을 여러 번 해제하거나 할당한 메모리 블록 바로 앞의 관리용 자료 구조를 오염시키는 것 같은 응용 오류를 탐지할 수 있다.
+`mcheck()` 함수는 <tt>[[malloc(3)]]</tt> 계열 메모리 할당 함수들에 디버깅 훅을 설치한다. 그러면 힙 상태에 대한 무모순성 검사 몇 가지를 수행하게 된다. 그 검사를 통해 메모리 블록을 여러 번 해제하거나 할당 메모리 블록 바로 앞의 관리용 자료 구조를 오염시키는 것 같은 응용 오류를 탐지할 수 있다.
 
-효과가 있으려면 <tt>[[malloc(3)]]</tt> 내지 관련 함수를 처음 호출하기 전에 `mcheck()` 함수를 호출해야 한다. 그렇게 하는 게 어려운 경우에는 `-lmcheck`로 프로그램을 링크 하면 첫 번째 메모리 할당 함수 호출 앞에 (NULL 인자로) 묵시적인 `mcheck()` 호출이 들어간다.
+효과가 있으려면 <tt>[[malloc(3)]]</tt> 내지 관련 함수를 처음 호출하기 전에 `mcheck()` 함수를 호출해야 한다. 그렇게 하는 게 어려운 경우에는 `-lmcheck`로 프로그램을 링크 하면 메모리 할당 함수 최초 호출 앞에 묵시적인 `mcheck()` 호출이 (NULL 인자로) 들어간다.
 
 `mcheck_pedantic()` 함수는 `mcheck()`와 비슷하되, 메모리 할당 함수들 중 하나를 호출할 때마다 모든 할당 블록에 대해 검사를 수행한다. 아주 느릴 수 있다!
 
-`mcheck_check_all()` 함수는 모든 할당 블록에 대해 즉시 검사를 수행하게 한다. 이 호출은 앞서 `mcheck()`를 호출했을 때에만 효과가 있다.
+`mcheck_check_all()` 함수는 모든 할당 블록에 대해 즉시 검사를 수행하게 한다. 이 호출은 앞서 `mcheck()`를 호출했을 때만 효과가 있다.
 
-힙에서 모순성을 탐지하면 호출자가 제공한 `abortfunc`가 가리키는 함수를 시스템에서 부른다. 유일한 인자 `mstatus`는 탐지한 모순성 종류를 나타낸다. `abortfunc`가 NULL인 경우 기본 함수에서는 `stderr`로 오류 메시지를 찍고 <tt>[[abort(3)]]</tt>를 호출한다.
+힙에서 모순성을 탐지하면 `abortfunc`가 가리키는 호출자 제공 함수를 시스템에서 부른다. 유일한 인자 `mstatus`는 탐지한 모순성 종류를 나타낸다. `abortfunc`가 NULL인 경우 기본 함수에서는 `stderr`로 오류 메시지를 찍고 <tt>[[abort(3)]]</tt>를 호출한다.
 
 `mprobe()` 함수는 `ptr`이 가리키는 할당 메모리 블록에 대해 무모순성 검사를 수행한다. 앞서 `mcheck()` 함수를 호출했어야 한다. (안 그러면 `mprobe()`가 `MCHECK_DISABLED`를 반환한다.)
 
 다음은 `mprobe()`가 반환하거나 `abortfunc` 호출 시 `mstatus` 인자로 전달되는 값들에 대한 설명이다.
 
 <dl>
-<dt><code>MCHECK_DISABLED</code> (<code>mprobe()</code> 전용)</dt>
+<dt><code>MCHECK_DISABLED</code> (<code>mprobe()</code> 한정)</dt>
 <dd>메모리 할당 함수를 처음 호출하기 전에 <code>mcheck()</code>를 호출하지 않았다. 무모순성 검사가 불가능하다.</dd>
 
-<dt><code>MCHECK_OK</code> (<code>mprobe()</code> 전용)</dt>
+<dt><code>MCHECK_OK</code> (<code>mprobe()</code> 한정)</dt>
 <dd>모순성을 탐지하지 못했다.</dd>
 
 <dt><code>MCHECK_HEAD</code></dt>
