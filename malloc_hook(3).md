@@ -23,9 +23,9 @@ void (*__after_morecore_hook)(void);
 
 ## DESCRIPTION
 
-GNU C 라이브러리에서는 훅 함수를 적절히 지정해서 <tt>[[malloc(3)]]</tt>, <tt>[[realloc(3)]]</tt>, <tt>[[free(3)]]</tt>의 동작 방식을 바꿀 수 있다. 예를 들어 동적 메모리 할당을 하는 프로그램을 디버깅 하는 데 이 훅들을 쓰는 게 도움이 될 수 있다.
+GNU C 라이브러리 사용 시 적절한 훅 함수를 지정해서 <tt>[[malloc(3)]]</tt>, <tt>[[realloc(3)]]</tt>, <tt>[[free(3)]]</tt>의 동작 방식을 바꿀 수 있다. 예를 들어 동적 메모리 할당을 하는 프로그램을 디버깅 하는 데 이 훅들이 도움이 될 수 있다.
 
-변수 `__malloc_initialize_hook`은 malloc 구현이 초기화 될 때 딱 한 번 호출되는 함수를 가리킨다. 약한 변수이므로 응용에서 다음 같은 정의로 오버라이드 할 수 있다.
+변수 `__malloc_initialize_hook`은 malloc 구현에서 초기화를 할 때 딱 한 번 호출되는 함수를 가리킨다. 약한 변수이므로 응용에서 다음과 같은 정의로 오버라이드 할 수 있다.
 
 ```c
 void (*__malloc_initialize_hook)(void) = my_init_hook;
@@ -33,7 +33,7 @@ void (*__malloc_initialize_hook)(void) = my_init_hook;
 
 그러면 함수 `my_init_hook()`에서 모든 훅들을 초기화 할 수 있다.
 
-`__malloc_hook`, `__realloc_hook`, `__memalign_hook`, `__free_hook`이 가리키는 네 가지 함수는 마지막 인자 `caller`가 있는 걸 제외하면 각각 함수 <tt>[[malloc(3)]]</tt>, <tt>[[realloc(3)]]</tt>, <tt>[[memalign(3)]]</tt>, <tt>[[free(3)]]</tt>와 원형이 같다. `caller`는 <tt>[[malloc(3)]]</tt> 등의 호출자의 주소이다.
+`__malloc_hook`, `__realloc_hook`, `__memalign_hook`, `__free_hook`이 가리키는 네 함수는 마지막 인자 `caller`가 있는 걸 제외하면 각각 함수 <tt>[[malloc(3)]]</tt>, <tt>[[realloc(3)]]</tt>, <tt>[[memalign(3)]]</tt>, <tt>[[free(3)]]</tt>와 원형이 같다. `caller`는 <tt>[[malloc(3)]]</tt> 등의 호출자의 주소이다.
 
 변수 `__after_morecore_hook`은 <tt>[[sbrk(2)]]</tt>에 추가 메모리 요청이 있으면 처리 후 호출되는 함수를 가리킨다.
 
