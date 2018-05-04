@@ -97,7 +97,7 @@ struct timespec {
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `clock_getres()`, `clock_gettime()`, `clock_settime()` | 스레드 안전성 | MT-Safe |
+| `clock_getres()`, `clock_gettime()`,<br>`clock_settime()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
