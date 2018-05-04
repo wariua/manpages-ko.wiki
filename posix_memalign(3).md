@@ -87,7 +87,7 @@ glibc 2.1.91부터 `posix_memalign()` 함수가 사용 가능하다.
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `aligned_alloc()`,<br>`memalign()`,<br>`posix_memalign()` | 스레드 안전성 | MT-Unsafe init const:mallopt |
+| `aligned_alloc()`,<br>`memalign()`,<br>`posix_memalign()` | 스레드 안전성 | MT-Safe |
 | `valloc()`,<br>`pvalloc()` | 스레드 안전성 | MT-Unsafe init |
 
 ## CONFORMING TO
