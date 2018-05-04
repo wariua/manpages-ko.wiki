@@ -92,7 +92,7 @@ glibc 2.1.91부터 `posix_memalign()` 함수가 사용 가능하다.
 
 ## CONFORMING TO
 
-`valloc()` 함수는 3.0BSD에서 등장했다. 4.3BSD에서 구식으로, 그리고 SUSv2에서 legacy로 기록되어 있다. POSIX.1에는 등장하지 않는다.
+`valloc()` 함수는 3.0BSD에서 등장했다. 4.3BSD에서 구식으로, 그리고 SUSv2에서 legacy로 적고 있다. POSIX.1에는 등장하지 않는다.
 
 `pvalloc()` 함수는 GNU 확장이다.
 

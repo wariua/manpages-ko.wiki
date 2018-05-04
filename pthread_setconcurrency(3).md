@@ -36,7 +36,7 @@ int pthread_getconcurrency(void);
 <dd><code>new_level</code>이 음수이다.</dd>
 </dl>
 
-POSIX.1에서는 `EAGAIN` 오류("`new_value`로 지정한 값이 시스템 자원 초과를 일으키게 됨")도 기록하고 있다.
+POSIX.1에서는 `EAGAIN` 오류("`new_value`로 지정한 값이 시스템 자원 초과를 일으키게 됨")도 적고 있다.
 
 ## VERSIONS
 

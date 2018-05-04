@@ -31,7 +31,7 @@ int pthread_setschedprio(pthread_t thread, int prio);
 <dd>ID가 <code>thread</code>인 스레드를 찾을 수 없다.</dd>
 </dl>
 
-POSIX.1에서는 `pthread_setschedparam(3)`에서 `ENOTSUP` 오류("우선순위를 지원하지 않는 값으로 설정하려고 시도했음")도 기록하고 있다.
+POSIX.1에서는 `pthread_setschedparam(3)`에서 `ENOTSUP` 오류("우선순위를 지원하지 않는 값으로 설정하려고 시도했음")도 적고 있다.
 
 ## VERSIONS
 

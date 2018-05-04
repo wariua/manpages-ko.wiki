@@ -36,7 +36,7 @@ int pthread_attr_getschedpolicy(const pthread_attr_t *attr, int *policy);
 <dd><code>policy</code>에 유효하지 않은 값.</dd>
 </dl>
 
-POSIX.1에서는 `pthread_attr_setschedpolicy()`에서 선택적인 `ENOTSUP` 오류("속성을 지원하지 않는 값으로 설정하려고 시도했음")도 기록하고 있다.
+POSIX.1에서는 `pthread_attr_setschedpolicy()`에서 선택적인 `ENOTSUP` 오류("속성을 지원하지 않는 값으로 설정하려고 시도했음")도 적고 있다.
 
 ## ATTRIBUTES
 

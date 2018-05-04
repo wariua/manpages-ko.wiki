@@ -43,7 +43,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dd><code>stacksize</code>가 <code>PTHREAD_STACK_MIN</code>(16384)바이트보다 작다. 일부 시스템에서는 <code>stackaddr</code>이나 <code>stackaddr + stacksize</code>가 올바로 정렬되어 있지 않은 경우에도 이 오류가 발생할 수 있다.</dd>
 </dl>
 
-POSIX.1에서는 `stackaddr` 및 `stacksize`가 기술하는 스택이 호출자에게 읽기와 쓰기 모두 가능하지 않은 경우 `EACCES` 오류도 기록하고 있다.
+POSIX.1에서는 `stackaddr` 및 `stacksize`가 기술하는 스택이 호출자에게 읽기와 쓰기 모두 가능하지 않은 경우 `EACCES` 오류도 적고 있다.
 
 ## VERSIONS
 

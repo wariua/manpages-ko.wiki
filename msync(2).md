@@ -24,7 +24,7 @@ int msync(void *addr, size_t length, int flags);
 <dd>갱신을 요청하고 완료되기를 기다린다.</dd>
 
 <dt><code>MS_INVALIDATE</code></dt>
-<dd>같은 파일의 다른 매핑들을 무효화하도록 요청한다. (그래서 지금 기록하는 최신 값들로 갱신될 수 있게 한다.)</dd>
+<dd>같은 파일의 다른 매핑들을 무효화하도록 요청한다. (그래서 방금 써넣은 최신 값들로 갱신될 수 있게 한다.)</dd>
 </dl>
 
 ## RETURN VALUE

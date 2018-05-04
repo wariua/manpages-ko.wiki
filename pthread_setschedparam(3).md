@@ -55,7 +55,7 @@ struct sched_param {
 <dd>호출자가 지정한 스케줄링 정책 및 매개변수를 설정하기 위한 적절한 특권을 가지고 있지 않다.</dd>
 </dl>
 
-POSIX.1에서는 `pthread_setschedparam()`에서 `ENOTSUP` 오류("스케줄링 정책 및 매개변수를 지원하지 않는 값으로 설정하려고 시도했음")도 기록하고 있다.
+POSIX.1에서는 `pthread_setschedparam()`에서 `ENOTSUP` 오류("스케줄링 정책 및 매개변수를 지원하지 않는 값으로 설정하려고 시도했음")도 적고 있다.
 
 ## ATTRIBUTES
 

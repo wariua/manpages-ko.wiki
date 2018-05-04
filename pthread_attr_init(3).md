@@ -29,7 +29,7 @@ int pthread_attr_destroy(pthread_attr_t *attr);
 
 ## ERRORS
 
-POSIX.1에서는 `pthread_attr_init()`에 `ENOMEM` 오류도 기록하고 있다. 리눅스에서는 이 함수들이 항상 성공한다. (그렇기는 하지만 이식 가능하고 미래를 대비하는 응용에서는 가능한 오류 반환을 처리해야 할 것이다.)
+POSIX.1에서는 `pthread_attr_init()`에 `ENOMEM` 오류도 적고 있다. 리눅스에서는 이 함수들이 항상 성공한다. (그렇기는 하지만 이식 가능하고 미래를 대비하는 응용에서는 가능한 오류 반환을 처리해야 할 것이다.)
 
 ## ATTRIBUTES
 

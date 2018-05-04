@@ -25,7 +25,7 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 `pid`로 지정한 스레드가 현재 `mask`로 지정한 CPU들 중 하나에서 돌고 있지 않으면 `mask`에서 지정한 CPU들 중 하나로 스레드를 옮긴다.
 
-`sched_getaffinity()`는 ID가 `pid`인 스레드의 친화성 마스크를 `mask`가 가리키는 `cpu_set_t` 구조체에 기록한다. `cpusetsize` 인자는 `mask`의 (바이트 단위) 크기를 나타낸다. `pid`가 0이면 호출 스레드의 마스크를 반환한다.
+`sched_getaffinity()`는 ID가 `pid`인 스레드의 친화성 마스크를 `mask`가 가리키는 `cpu_set_t` 구조체에 써넣는다. `cpusetsize` 인자는 `mask`의 (바이트 단위) 크기를 나타낸다. `pid`가 0이면 호출 스레드의 마스크를 반환한다.
 
 ## RETURN VALUE
 
