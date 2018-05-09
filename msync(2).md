@@ -12,13 +12,13 @@ int msync(void *addr, size_t length, int flags);
 
 ## DESCRIPTION
 
-`msync()`는 <tt>[[mmap(2)]]</tt>으로 메모리로 맵 한 파일의 코어 내 사본에 이뤄진 변경 내용을 파일 시스템으로 내린다. 이 호출을 쓰지 않으면 <tt>[[munmap(2)]]</tt>을 호출하기 전에는 변경 내용들이 기록된다는 보장이 없다. 더 정확히는 `addr`에서 시작하고 길이가 `length`인 메모리 영역에 대응하는 파일 부분을 갱신한다.
+`msync()`는 <tt>[[mmap(2)]]</tt>으로 메모리로 맵 한 파일의 코어 내 사본에 이뤄진 변경 내용을 파일 시스템으로 내린다. 이 호출을 쓰지 않으면 <tt>[[munmap(2)]]</tt>을 호출하기 전에는 변경 내용이 기록된다는 보장이 없다. 더 정확하게는 `addr`에서 시작하고 길이가 `length`인 메모리 영역에 대응하는 파일 부분을 갱신한다.
 
 `flags` 인자에는 `MS_ASYNC`와 `MS_SYNC` 중 딱 하나를 지정해야 하며, 선택적으로 `MS_INVALIDATE` 비트까지 포함시킬 수 있다. 이 비트들의 의미는 다음과 같다.
 
 <dl>
 <dt><code>MS_ASYNC</code></dt>
-<dd>갱신을 예약하도록 하고 호출은 즉시 반환한다.</dd>
+<dd>갱신을 예약하게 하고 호출은 즉시 반환한다.</dd>
 
 <dt><code>MS_SYNC</code></dt>
 <dd>갱신을 요청하고 완료되기를 기다린다.</dd>
@@ -46,7 +46,7 @@ int msync(void *addr, size_t length, int flags);
 
 POSIX.1-2001, POSIX.1-2008.
 
-리눅스 1.3.21에서 이 호출이 도입했을 때는 `ENOMEM` 대신 `EFAULT`를 썼다. 리눅스 2.4.19에서 POSIX 값 `ENOMEM`으로 바뀌었다.
+리눅스 1.3.21에서 이 호출이 도입했을 때는 `ENOMEM` 대신 `EFAULT`를 썼다. 리눅스 2.4.19에서 POSIX 값인 `ENOMEM`으로 바뀌었다.
 
 ## AVAILABILITY
 
