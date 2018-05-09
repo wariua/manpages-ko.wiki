@@ -34,7 +34,7 @@ ASYNC_JOB 생성은 꽤 비용이 큰 동작이다. 따라서 효율성을 위�
 
 <dl>
 <dt><code>ASYNC_ERR</code></dt>
-<dd>작업 시작 시도 중 오류가 발생했다. 자세한 내용은 OpenSSL 오류 큐(가령 `ERR_print_errors(3)`)를 확인하라.</dd>
+<dd>작업 시작 시도 중 오류가 발생했다. 자세한 내용은 OpenSSL 오류 큐(가령 <code>ERR_print_errors(3)</code>)를 확인하라.</dd>
 
 <dt><code>ASYNC_NO_JOBS</code></dt>
 <dd>풀에 현재 사용 가능한 작업이 없다. 이 호출을 이후에 다시 시도할 수 있다.</dd>
