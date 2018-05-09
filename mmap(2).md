@@ -56,7 +56,7 @@ int munmap(void *addr, size_t length);
 <dt><code>MAP_ANON</code></dt>
 <dd><code>MAP_ANONYMOUS</code>의 동의어. 사용하지 말 것.</dd>
 
-<dt><code>MAP_ANOMYMOUS</code></dt>
+<dt><code>MAP_ANONYMOUS</code></dt>
 <dd>매핑이 파일을 기반으로 하지 않는다. 매핑 내용물은 0으로 채워진다. <code>fd</code> 인자를 무시한다. 하지만 일부 구현에서는 <code>MAP_ANONYMOUS</code> (또는 <code>MAP_ANON</code>) 지정 시 <code>fd</code>가 -1이기를 요구하므로 이식 가능한 응용에서는 그렇게 하는 게 좋다. <code>offset</code> 인자는 0이어야 할 것이다. <code>MAP_ANONYMOUS</code>를 <code>MAP_SHARED</code>와 결합해 쓰는 것은 리눅스 커널 2.4부터 지원한다.</dd>
 
 <dt><code>MAP_DENYWRITE</code></dt>
