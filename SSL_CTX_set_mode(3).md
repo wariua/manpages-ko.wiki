@@ -30,7 +30,7 @@ long SSL_get_mode(SSL *ssl);
 
 <dl>
 <dt><code>SSL_MODE_ENABLE_PARTIAL_WRITE</code></dt>
-<dd><code>SSL_write_ex(..., n, &r)</code>가 <code>0 < r < n</code>인 <code>r</code>을 반환하는 것을 (즉 한 바이트만 썼을 때에도 성공을 보고하는 것을) 허용한다. <code>SSL_write()</code>와 비슷한 방식으로 동작한다. 설정돼 있지 않으면 (기본 동작) <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code>가 덩어리 전체를 쓴 다음에만 성공을 보고한다. <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code>가 성공으로 반환하고 나면 <code>r</code> 바이트만 써진 것이므로 다음 <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code> 호출에서는 남아 있는 <code>n-r</code> 바이트만 보내야 한다. 즉 <code>write()</code>와 비슷하다.</dd>
+<dd><code>SSL_write_ex(..., n, &r)</code>가 <code>0 < r < n</code>인 <code>r</code>을 반환하는 것을 (즉 한 바이트만 썼을 때에도 성공을 보고하는 것을) 허용한다. <code>SSL_write()</code>에도 비슷하게 동작한다. 설정돼 있지 않으면 (기본 동작) <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code>가 덩어리 전체를 쓴 다음에만 성공을 보고한다. <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code>가 성공으로 반환하고 나면 <code>r</code> 바이트만 써진 것이므로 다음 <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code> 호출에서는 남아 있는 <code>n-r</code> 바이트만 보내야 한다. 즉 <code>write()</code>와 비슷하다.</dd>
 
 <dt><code>SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER</code></dt>
 <dd>바뀐 버퍼 위치로 <code>SSL_write_ex()</code> 내지 <code>SSL_write()</code>를 재시도할 수 있게 만든다. (버퍼 내용물은 동일하게 유지돼야 한다.) 이 동작 방식이 기본이 아닌 건 논블로킹 <code>SSL_write()</code>가 논블로킹 <code>write()</code>처럼 동작한다는 오인을 피하기 위해서이다.</dd>
@@ -50,7 +50,7 @@ ClientHello에 TLS_FALLBACK_SCSV를 보낸다. 프로토콜 버전을 내려서 
 </dd>
 
 <dt><code>SSL_MODE_ASYNC</code></dt>
-<dd>비동기 처리를 켠다. 이 모드가 설정돼 있으면 암호 연산 수행에 비동기 가능 엔진을 쓰는 경우 TLS I/O 동작이 <code>SSL_ERROR_WANT_ASYNC</code>로 재시도를 나타낼 수 있다. <code>SSL_get_error(3)</code> 참고.</dd>
+<dd>비동기 처리를 켠다. 이 모드가 설정돼 있으면 암호 연산 수행에 비동기 지원 엔진을 쓰는 경우 TLS I/O 동작이 <code>SSL_ERROR_WANT_ASYNC</code>로 재시도 필요를 나타낼 수 있다. <code>SSL_get_error(3)</code> 참고.</dd>
 </dl>
 
 ## RETURN VALUES
