@@ -230,7 +230,7 @@ main(): returned from first free() call
 ======= Memory map: ========
 001e4000-001fe000 r-xp 00000000 08:06 1083555    /lib/libgcc_s.so.1
 001fe000-001ff000 r--p 00019000 08:06 1083555    /lib/libgcc_s.so.1
-[some lines omitted]
+[일부 행 생략]
 b7814000-b7817000 rw-p 00000000 00:00 0
 bff53000-bff74000 rw-p 00000000 00:00 0          [stack]
 Aborted (core dumped)
