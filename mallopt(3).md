@@ -135,7 +135,7 @@ glibc 2.3.4부터 <code>M_CHECK_ACTION</code> 매개변수의 기본값은 3이�
 이 매개변수의 기본값은 128\*1024이다.
 </dd>
 
-<dt><code>_M_TRIM_THRESHOLD</code></dt>
+<dt><code>M_TRIM_THRESHOLD</code></dt>
 <dd>
 
 힙 상단의 연속된 유휴 메모리가 충분히 커지면 <tt>[[free(3)]]</tt>에서 <tt>[[sbrk(2)]]</tt>를 사용해 그 메모리를 시스템으로 되돌려준다. (상당한 양의 메모리를 해제한 후에도 오랫동안 실행되는 프로그램에서 이 동작이 유용할 수 있다.) <code>M_TRIM_THRESHOLD</code> 매개변수는 <tt>[[sbrk(2)]]</tt>를 이용해 힙을 줄이기 위해 그 메모리 블록이 도달해야 하는 최소 크기(바이트 단위)를 지정한다.
