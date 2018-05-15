@@ -14,11 +14,11 @@ void *mremap(void *old_address, size_t old_size,
 
 ## DESCRIPTION
 
-`mremap()`은 기존 메모리 매핑을 확장(또는 축소)한다. 동시에 옮기는 게 가능할 수도 있다. (`flags` 인자와 사용 가능한 가상 주소 공간에 따라 정해진다.)
+`mremap()`은 기존 메모리 매핑을 확장(또는 축소)하며, 동시에 옮기는 것도 가능하다. (`flags` 인자와 사용 가능한 가상 주소 공간에 따라 정해진다.)
 
-`old_address`는 확장(또는 축소)하려는 가상 메모리 블록의 이전 주소이다. `old_address`가 페이지에 정렬되어 있어야 함에 유의하라. `old_size`는 그 가상 메모리 블록의 이전 크기이다. `new_size`는 요청하는 그 가상 메모리 블록의 조정 후 크기이다. 선택적인 다섯 번째 인자 `new_address`를 줄 수도 있다. 아래 `MREMAP_FIXED` 설명을 보라.
+`old_address`는 확장(또는 축소)하려는 가상 메모리 블록의 이전 주소이다. `old_address`가 페이지에 정렬되어 있어야 함에 유의해야 한다. `old_size`는 그 가상 메모리 블록의 이전 크기이다. `new_size`는 그 가상 메모리 블록의 조정 후의 요청 크기이다. 선택적인 다섯 번째 인자 `new_address`를 줄 수도 있다. 아래 `MREMAP_FIXED` 설명을 보라.
 
-`old_size`의 값이 0이고 `old_address`가 공유 가능 매핑(<tt>[[mmap(2)]]</tt> `MAP_SHARED` 참고)을 가리키는 경우에는 `mremap()`이 동일 페이지들의 새 매핑을 만들게 된다. `new_size`가 새 매핑의 크기가 되며 새 매핑의 위치를 `new_address`로 지정할 수도 있다. 아래 `MREMAP_FIXED` 설명을 보라. 이 방식으로 새 매핑을 요청하는 경우에는 `MREMAP_MAYMOVE` 플래그도 함께 지정해야 한다.
+`old_size`의 값이 0이고 `old_address`가 공유 가능 매핑(<tt>[[mmap(2)]]</tt> `MAP_SHARED` 참고)을 가리키는 경우에는 `mremap()`이 동일 페이지들로 새 매핑을 만들게 된다. `new_size`가 새 매핑의 크기가 되며 새 매핑의 위치를 `new_address`로 지정할 수도 있다. 아래 `MREMAP_FIXED` 설명을 보라. 이 방식으로 새 매핑을 요청하는 경우에는 `MREMAP_MAYMOVE` 플래그도 함께 지정해야 한다.
 
 리눅스에서 메모리는 페이지들로 나눠져 있다. 사용자 프로세스에는 (한 개 또는) 여러 개의 선형 가상 메모리 세그먼트가 있다. 각 가상 메모리 세그먼트에는 실제 메모리 페이지에 대한 한 개 또는 그 이상의 매핑이 (페이지 테이블 내에) 있다. 가상 메모리 세그먼트에는 각자의 보호 방식(접근권)이 있어서 그 메모리에 잘못된 방식으로 접근하면 (가령 읽기 전용 세그먼트에 쓰기) 세그멘테이션 위반이 발생할 수 있다. 세그먼트 밖의 가상 메모리에 접근해도 세그멘테이션 위반이 발생하게 된다.
 
@@ -31,7 +31,7 @@ void *mremap(void *old_address, size_t old_size,
 <dd>기본적으로 현재 위치에서 매핑을 확장할 충분한 공간이 없으면 <code>mremap()</code>이 실패한다. 이 플래그를 지정하면 필요시 커널에서 매핑을 재배치하는 것을 허용한다. 매핑이 재배치되면 이전 매핑 위치에 대한 절대 포인터가 유효하지 않게 된다. (매핑 시작 주소를 기준으로 한 오프셋을 쓰는 게 좋다.)</dd>
 
 <dt><code>MREMAP_FIXED</code> (리눅스 2.3.31부터)</dt>
-<dd>이 플래그는 <tt>[[mmap(2)]]</tt>의 <code>MAP_FIXED</code> 플래그와 비슷한 역할을 한다. 이 플래그를 지정하면 <code>mremap()</code>이 다섯 번째 인자 <code>void *new_address</code>를 받는데 그 인자는 매핑을 이동시킬 페이지에 정렬된 주소를 나타낸다. <code>new_address</code>와 <code>new_size</code>로 지정한 주소 범위에 기존 매핑이 있었으면 맵을 해제한다. <code>MREMAP_FIXED</code>를 지정하는 경우 <code>MREMAP_MAYMOVE</code>도 함께 지정해야 한다.</dd>
+<dd>이 플래그는 <tt>[[mmap(2)]]</tt>의 <code>MAP_FIXED</code> 플래그와 비슷한 역할을 한다. 이 플래그를 지정하면 <code>mremap()</code>이 다섯 번째 인자 <code>void *new_address</code>를 받는데 그 인자는 매핑을 이동시킬 페이지 정렬 주소를 나타낸다. <code>new_address</code>와 <code>new_size</code>로 지정한 주소 범위에 기존 매핑이 있으면 맵을 해제한다. <code>MREMAP_FIXED</code>를 지정하는 경우 <code>MREMAP_MAYMOVE</code>도 함께 지정해야 한다.</dd>
 </dl>
 
 `old_address`와 `old_size`로 지정한 메모리 세그먼트가 (<tt>[[mlock(2)]]</tt> 등으로) 잠겨 있으면 세그먼트 크기 조정 및/또는 재배치 과정에서 그 잠김이 유지된다. 그에 따라 프로세스에 의해 잠긴 메모리 양이 바뀔 수 있다.
