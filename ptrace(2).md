@@ -261,7 +261,7 @@ status>>8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP<<8))
 
 피추적자에게 <code>SIGKILL</code>을 보내서 종료시킨다. (<code>addr</code>과 <code>data</code>는 무시한다.)
 
-<em>이 동작은 사라질 예정이니 사용하지 마라!</em> 대신 <tt>[[kill(2)]]</tt>이나 <tt>[[tgkill(2)]]</tt>을 이용해 직접 <code>SIGKILL</code>을 보내면 된다. <code>PTRACE_KILL</code>의 문제는 피추적자가 시그널-전달-정지(signal-delivery-stop) 상태여야 하고 안 그러면 동작하지 않을 수 있다는 점이다. (즉 성공적으로 완료하고서 피추적자를 죽이지 않을 수가 있다.) 반면 직접 <code>SIGKILL</code>을 보내는 방식에는 그런 제한이 없다.
+<em>이 동작은 제거 예정이므로 사용하지 말 것!</em> 대신 <tt>[[kill(2)]]</tt>이나 <tt>[[tgkill(2)]]</tt>을 이용해 직접 <code>SIGKILL</code>을 보내면 된다. <code>PTRACE_KILL</code>의 문제는 피추적자가 시그널-전달-정지(signal-delivery-stop) 상태여야 하고 안 그러면 동작하지 않을 수 있다는 점이다. (즉 성공적으로 완료하고서 피추적자를 죽이지 않을 수가 있다.) 반면 직접 <code>SIGKILL</code>을 보내는 방식에는 그런 제한이 없다.
 </dd>
 
 <dt><code>PTRACE_INTERRUPT</code> (리눅스 3.4부터)</dt>

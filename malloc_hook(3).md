@@ -43,7 +43,7 @@ void (*__malloc_initialize_hook)(void) = my_init_hook;
 
 ## NOTES
 
-이 훅 함수들은 다중 스레드 프로그램에서 쓰기에 안전하지 않고, 그래서 현재 제거 예정이다. glibc 2.24부터 API에서 `__malloc_initialize_hook`이 없어졌다. 프로그래머들은 대신 "malloc"이나 "free" 같은 함수를 정의해서 내보내는(export) 방식으로 관련 함수 호출을 선점해야 한다.
+이 훅 함수들은 다중 스레드 프로그램에서 쓰기에 안전하지 않고, 그래서 현재 제거 예정 상태이다. glibc 2.24부터 API에서 `__malloc_initialize_hook`이 없어졌다. 프로그래머들은 대신 "malloc"이나 "free" 같은 함수를 정의해서 내보내는(export) 방식으로 관련 함수 호출을 선점해야 한다.
 
 ## EXAMPLE
 

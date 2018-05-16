@@ -40,7 +40,7 @@ _syscallX(type,name,type1,arg1,type2,arg2,...)
 
 ## CONFORMING TO
 
-이 매크로를 쓰는 방식은 리눅스 전용이며, 폐기되었다.
+이 매크로를 쓰는 방식은 리눅스 전용이며, 제거 예정이다.
 
 ## NOTES
 

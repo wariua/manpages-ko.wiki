@@ -14,7 +14,7 @@ int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);
 int rt_sigprocmask(int how, const kernel_sigset_t *set,
                    kernel_sigset_t *oldset, size_t sigsetsize);
 
-/* 구식 시스템 호출 원형 (폐기됐음) */
+/* 구식 시스템 호출 원형 (제거 예정) */
 int sigprocmask(int how, const old_kernel_sigset_t *set,
                 old_kernel_sigset_t *oldset);
 ```

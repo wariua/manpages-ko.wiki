@@ -54,7 +54,7 @@ int munmap(void *addr, size_t length);
 <dd>매핑을 프로세스 주소 공간의 처음 2기가바이트 안에 넣는다. x86-64 상에서 64비트 프로그램에만 이 플래그를 지원한다. 스레드 스택을 메모리의 처음 2GB 내의 어딘가에 할당해서 일부 초기 64비트 프로세서들에서 문맥 전환 성능을 개선할 수 있도록 추가된 것이다. 요즘의 x86-64 프로세서에는 이런 성능 문제가 없기 때문에 이 플래그를 쓸 필요가 없다. <code>MAP_FIXED</code>가 설정돼 있는 경우 <code>MAP_32BIT</code> 플래그를 무시한다.</dd>
 
 <dt><code>MAP_ANON</code></dt>
-<dd><code>MAP_ANONYMOUS</code>의 동의어. 쓰지 말 것.</dd>
+<dd><code>MAP_ANONYMOUS</code>의 동의어. 제거 예정.</dd>
 
 <dt><code>MAP_ANONYMOUS</code></dt>
 <dd>매핑이 파일을 기반으로 하지 않으며 내용물이 0으로 채워진다. <code>fd</code> 인자를 무시한다. 하지만 일부 구현에서는 <code>MAP_ANONYMOUS</code> (또는 <code>MAP_ANON</code>) 지정 시 <code>fd</code>가 -1이기를 요구하므로 이식 가능한 응용에서는 그렇게 하는 게 좋다. <code>offset</code> 인자는 0이어야 할 것이다. <code>MAP_ANONYMOUS</code>를 <code>MAP_SHARED</code>와 결합해 쓰는 것은 리눅스 커널 2.4부터 지원한다.</dd>
