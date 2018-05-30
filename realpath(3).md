@@ -24,15 +24,15 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-`realpath()`는 널 종료 문자열 `path`에서 심볼릭 링크를 모두 확장하고 `/./`, `/../`, 추가 '`/`' 문자를 풀어서 정규화 된 절대 경로명을 만들어 낸다. 결과로 나온 경로명을 `resolved_path`가 가리키는 버퍼에 최대 `PATH_MAX` 바이트까지의 널 종료 문자열로 저장한다. 결과 경로에는 심볼릭 링크나 `/./`, `/../` 요소가 없게 된다.
+`realpath()`는 널 종료 문자열 `path`에서 심볼릭 링크를 모두 확장하고 `/./`, `/../`, 중복 '`/`' 문자를 풀어서 정규화 된 절대 경로명을 만들어 낸다. 결과로 나온 경로명을 `resolved_path`가 가리키는 버퍼에 최대 `PATH_MAX` 바이트까지의 널 종료 문자열로 저장한다. 결과 경로에는 심볼릭 링크나 `/./`, `/../` 요소가 없게 된다.
 
-`resolved_path`를 NULL로 지정하면 `realpath()`에서 <tt>[[malloc(3)]]</tt>을 사용해 풀린 경로명을 담을 `PATH_MAX` 바이트까지의 버퍼를 할당하고 그 버퍼에 대한 포인터를 반환한다. 호출자가 <tt>[[free(3)]]</tt>를 써서 그 버퍼를 해제해야 한다.
+`resolved_path`를 NULL로 지정하면 `realpath()`에서 <tt>[[malloc(3)]]</tt>을 사용해 풀린 경로명을 담을 최대 `PATH_MAX` 바이트 버퍼를 할당하고 그 버퍼에 대한 포인터를 반환한다. 호출자가 <tt>[[free(3)]]</tt>를 써서 그 버퍼를 해제해야 한다.
 
 ## RETURN VALUE
 
 오류가 없으면 `realpath()`는 `resolved_path`에 대한 포인터를 반환한다.
 
-아니면 NULL을 반환하고 배열 `resolved_path`의 내용이 규정되어 있지 않으며 오류를 나타내도록 `errno`를 설정한다.
+아니면 NULL을 반환하며 그때 배열 `resolved_path`의 내용은 규정돼 있지 않다. 그리고 오류를 나타내도록 `errno`를 설정한다.
 
 ## ERRORS
 
@@ -71,13 +71,13 @@ POSIX.1-2001에서는 `resolved_path`가 NULL일 때의 동작을 구현에서 �
 
 ## NOTES
 
-4.4BSD와 솔라리스에서 경로명 길이 제한은 (`<sys/param.h>`에 있는) `MAXPATHLEN`이다. SUSv2에서는 `<limits.h>`에 있거나 <tt>[[pathconf(3)]]</tt> 함수로 얻을 수 있는 `PATH_MAX` 및 `NAME_MAX`를 규정한다. 일반적으로 소스가 다음과 같이 될 것이다.
+4.4BSD와 솔라리스에서 경로명 길이 제한은 (`<sys/param.h>`에 있는) `MAXPATHLEN`이다. SUSv2에서는 `<limits.h>`에 있거나 <tt>[[pathconf(3)]]</tt> 함수로 얻을 수 있는 `PATH_MAX` 및 `NAME_MAX`를 규정하고 있다. 일반적으로 소스가 다음과 같이 될 것이다.
 
 ```c
 #ifdef PATH_MAX
   path_max = PATH_MAX;
 #else
-  path_max = path_conf(path, _PC_PATH_MAX);
+  path_max = pathconf(path, _PC_PATH_MAX);
   if (path_max <= 0)
     path_max = 4096;
 #endif
@@ -87,11 +87,11 @@ POSIX.1-2001에서는 `resolved_path`가 NULL일 때의 동작을 구현에서 �
 
 ### GNU 확장
 
-호출이 `EACCES`나 `ENOENT`로 실패하고 `resolved_path`가 NULL이 아니면 읽기 가능하지 않거나 존재하지 않는 `path`의 선두부를 `resolved_path`로 반환한다.
+호출이 `EACCES`나 `ENOENT`로 실패하고 `resolved_path`가 NULL이 아니면 읽기 가능하지 않거나 존재하지 않은 `path`의 선두부를 `resolved_path`로 반환한다.
 
 ## BUGS
 
-이 함수의 POSIX.1-2001 표준 버전에는 설계상 결함이 있다. 출력 버퍼 `resolved_path`에 적절한 크기를 결정하는 것이 불가능하기 때문이다. POSIX.1-2001에 따르면 `PATH_MAX` 크기의 버퍼로 충분하지만 `PATH_MAX`가 꼭 상수로 정의되어 있어야 하는 건 아니고 <tt>[[pathconf(3)]]</tt>로 얻어야 할 수도 있다. 그런데 <tt>[[pathconf(3)]]</tt>에 묻는 것이 실제로 도움이 되지 않는 것이, 한편으로는 POSIX에서 <tt>[[pathconf(3)]]</tt>의 결과가 아주 커서 메모리 할당에 부적합할 수도 있다고 경고하고 있으며 또한 <tt>[[pathconf(3)]]</tt>가 `PATH_MAX`에 제한이 없음을 뜻하는 -1을 반환할 수도 있다. POSIX.1-2001에 표준화 되어 있지 않지만 POSIX.1-2008에는 표준화 되어 있는 `resolved_path == NULL` 기능을 통해 이 설계 문제를 피할 수 있다.
+이 함수의 POSIX.1-2001 표준 버전에는 설계상 결함이 있다. 출력 버퍼 `resolved_path`에 적절한 크기를 결정하는 것이 불가능하기 때문이다. POSIX.1-2001에 따르면 `PATH_MAX` 크기의 버퍼로 충분하지만 `PATH_MAX`가 꼭 상수로 정의되어 있어야 하는 것이 아니고 <tt>[[pathconf(3)]]</tt>로 얻어야 할 수도 있다. 그런데 <tt>[[pathconf(3)]]</tt>에 묻는 것이 실제로 도움이 되지 않는 것이, 한편으로는 POSIX에서 <tt>[[pathconf(3)]]</tt>의 결과가 아주 커서 메모리 할당에 부적합할 수도 있다고 경고하고 있으며 또한 <tt>[[pathconf(3)]]</tt>가 `PATH_MAX`에 제한이 없음을 뜻하는 -1을 반환할 수도 있다. POSIX.1-2001에 표준화 되어 있지 않지만 POSIX.1-2008에는 표준화 되어 있는 `resolved_path == NULL` 기능을 통해 이 설계 문제를 피할 수 있다.
 
 ## SEE ALSO
 
