@@ -28,7 +28,7 @@ socket(AF_VSOCK, socket_type, 0);
 
 프로세스에서 `bind(2)`로 소켓 주소에 결속하고서 `listen(2)`을 호출하여 들어오는 연결에 귀를 기울일 수 있다.
 
-`send(2)` 내지 `write(2)` 계열 시스템 호출을 이용해 데이터를 송신하고 `recv(2)` 내지 `read(2)` 계열 시스템 호출을 이용해 데이터를 수신한다.
+<tt>[[send(2)]]</tt> 내지 `write(2)` 계열 시스템 호출을 이용해 데이터를 송신하고 <tt>[[recv(2)]]</tt> 내지 `read(2)` 계열 시스템 호출을 이용해 데이터를 수신한다.
 
 ### 주소 형식
 
@@ -87,7 +87,7 @@ ioctl(socket, IOCTL_VM_SOCKETS_GET_LOCAL_CID, &cid);
 <dt><code>ENOTCONN</code></dt>
 <dd>연결 안 된 소켓이어서 동작을 수행할 수 없음.</dd>
 <dt><code>EOPNOTSUPP</code></dt>
-<dd>동작을 지원하지 않음. <code>MSG_OOB</code> 플래그가 <code>send(2)</code> 계열 시스템 호출에 구현되어 있지 않거나 <code>MSG_PEEK</code>이 <code>recv(2)</code> 계열 시스템 호출에 구현되어 있지 않음.</dd>
+<dd>동작을 지원하지 않음. <code>MSG_OOB</code> 플래그가 <tt>[[send(2)]]</tt> 계열 시스템 호출에 구현되어 있지 않거나 <code>MSG_PEEK</code>이 <tt>[[recv(2)]]</tt> 계열 시스템 호출에 구현되어 있지 않음.</dd>
 <dt><code>EPROTONOSUPPORT</code></dt>
 <dd>유효하지 않은 소켓 프로토콜 번호. 프로토콜이 항상 0이어야 한다.</dd>
 <dt><code>ESOCKTNOSUPPORT</code></dt>
@@ -100,7 +100,7 @@ ioctl(socket, IOCTL_VM_SOCKETS_GET_LOCAL_CID, &cid);
 
 ## SEE ALSO
 
-`bind(2)`, `connect(2)`, `listen(2)`, `recv(2)`, `send(2)`, `socket(2)`, <tt>[[capabilities(7)]]</tt>
+`bind(2)`, `connect(2)`, `listen(2)`, <tt>[[recv(2)]]</tt>, <tt>[[send(2)]]</tt>, `socket(2)`, <tt>[[capabilities(7)]]</tt>
 
 ----
 

@@ -41,7 +41,7 @@ I/O에서 블록 하지 않는다. 파이프 이어 붙이기 동작을 논블�
 
 <dt><code>SPLICE_F_MORE</code></dt>
 <dd>
-이어지는 <code>splice()</code>로 데이터가 더 올 예정이다. <code>fd_out</code>이 소켓을 가리키는 경우에 유용한 힌트이다. (<code>send(2)</code>의 <code>MSG_MORE</code> 설명과 <tt>[[tcp(7)]]</tt>의 <code>TCP_CORK</code> 설명 참고.)
+이어지는 <code>splice()</code>로 데이터가 더 올 예정이다. <code>fd_out</code>이 소켓을 가리키는 경우에 유용한 힌트이다. (<tt>[[send(2)]]</tt>의 <code>MSG_MORE</code> 설명과 <tt>[[tcp(7)]]</tt>의 <code>TCP_CORK</code> 설명 참고.)
 </dd>
 
 <dt><code>SPLICE_F_GIFT</code></dt>
