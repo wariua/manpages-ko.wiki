@@ -48,7 +48,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD (4BSD에서 `killpg()`가 처음 등장했음).
+POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD (4BSD에서 `killpg()`가 처음 등장).
 
 ## NOTES
 

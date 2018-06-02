@@ -50,7 +50,7 @@ int setpriority(int which, id_t who, int prio);
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD (4.2BSD에서 이 인터페이스들이 처음 등장했음).
+POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD (4.2BSD에서 이 인터페이스들이 처음 등장).
 
 ## NOTES
 

@@ -212,7 +212,7 @@ struct cmsghdr {
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2008, 4.4BSD (4.2BSD에서 이 인터페이스들이 처음 등장했음).
+POSIX.1-2001, POSIX.1-2008, 4.4BSD (4.2BSD에서 이 인터페이스들이 처음 등장).
 
 POSIX.1에서는 `MSG_OOB`, `MSG_PEEK`, `MSG_WAITALL` 플래그만 기술한다.
 

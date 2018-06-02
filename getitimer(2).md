@@ -85,7 +85,7 @@ struct timeval {
 
 ## CONFORMING TO
 
-POSIX.1-2001, SVr4, 4.4BSD (4.2BSD에서 이 호출이 처음 등장했음). POSIX.1-2008에서는 `getitimer()`와 `setitimer()`를 구식으로 표시하고 대신 POSIX 타이머 API(<tt>[[timer_gettime(2)]]</tt>, <tt>[[timer_settime(2)]]</tt> 등) 사용을 권장한다.
+POSIX.1-2001, SVr4, 4.4BSD (4.2BSD에서 이 호출이 처음 등장). POSIX.1-2008에서는 `getitimer()`와 `setitimer()`를 구식으로 표시하고 대신 POSIX 타이머 API(<tt>[[timer_gettime(2)]]</tt>, <tt>[[timer_settime(2)]]</tt> 등) 사용을 권장한다.
 
 ## NOTES
 

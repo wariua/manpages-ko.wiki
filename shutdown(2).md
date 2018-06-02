@@ -33,7 +33,7 @@ int shutdown(int sockfd, int how);
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2008, 4.4BSD (4.2BSD에서 `shutdown()`이 처음 등장했음).
+POSIX.1-2001, POSIX.1-2008, 4.4BSD (4.2BSD에서 `shutdown()`이 처음 등장).
 
 ## NOTES
 
