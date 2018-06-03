@@ -123,7 +123,7 @@ recvfrom(fd, buf, len, flags, NULL, 0);
 ```c
 struct iovec {                    /* 스캐터/개더 배열 항목 */
     void  *iov_base;              /* 시작 주소 */
-    size_t iov_len;               /* 전송할 바이트 수 */
+    size_t iov_len;               /* 이동할 바이트 수 */
 };
 
 struct msghdr {
