@@ -13,7 +13,7 @@ int ioprio_set(int which, int who, int ioprio);
 
 ## DESCRIPTION
 
-`ioprio_get()` 및 `ioprio_set()` 시스템 호출은 한 개 또는 그 이상 스레드의 I/O 스케줄링 클래스와 우선순위를 얻어오고 설정한다.
+`ioprio_get()` 및 `ioprio_set()` 시스템 호출은 한 개 또는 그 이상 스레드의 I/O 스케줄링 클래스와 우선순위를 얻어 오고 설정한다.
 
 `which`와 `who` 인자는 시스템 호출의 동작 대상이 되는 스레드(들)을 나타낸다. `which` 인자는 `who` 해석 방식을 결정하며 다음 값들 중 하나이다.
 
