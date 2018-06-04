@@ -165,7 +165,7 @@ glibc 2.3.4부터는 <code>M_CHECK_ACTION</code> 매개변수의 기본값이 3�
 
 이 환경 변수에 할당하는 값은 한 자리 숫자여야 하며, 그 의미는 <code>M_CHECK_ACTION</code>에서 설명하는 대로이다. 그 첫 번째 숫자 이후의 문자들은 무시된다.
 
-보안적 이유 때문에 set-user-ID 및 set-group-ID 프로그램에는 기본적으로 <code>MALLOC_CHECK_</code>의 효과가 꺼진다. 하지만 <code>/etc/suid-debug</code>라는 파일이 존재하면 (파일의 내용물은 상관 없음) set-user-ID 및 set-group-ID 프로그램에도 <code>MALLOC_CHECK_</code>가 효과가 있다.
+보안적 이유 때문에 set-user-ID 및 set-group-ID 프로그램에는 기본적으로 <code>MALLOC_CHECK_</code>의 효과가 꺼진다. 하지만 <code>/etc/suid-debug</code>라는 파일이 존재하면 (파일의 내용물은 상관없음) set-user-ID 및 set-group-ID 프로그램에도 <code>MALLOC_CHECK_</code>가 효과가 있다.
 </dd>
 
 <dt><code>MALLOC_MMAP_MAX_</code></dt>

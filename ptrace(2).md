@@ -226,7 +226,7 @@ status>>8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP<<8))
 
  <dt><code>PTRACE_O_SUSPEND_SECCOMP</code> (리눅스 4.3부터)</dt>
  <dd>
- 피추적자의 seccomp 보호를 일시 중단한다. 모드와 상관 없이 적용되며 피추적자가 아직 seccomp 필터를 설치하지 않았을 때 사용할 수 있다. 즉, 유효한 사용 방식은 피추적자가 seccomp 필터를 설치하기 전에 seccomp 보호를 일시 중단하고, 피추적자가 필터를 설치하게 하고, 이후 필터를 재개해야 할 때 이 플래그를 비우는 것이다. 이 옵션을 위해선 추적자에게 <code>CAP_SYS_ADMIN</code> 역능이 있어야 하고, 어떤 seccomp 보호도 설치되어 있지 않아야 하고, 자체에 <code>PTRACE_O_SUSPEND_SECCOMP</code>가 설정되어 있지 않아야 한다.
+ 피추적자의 seccomp 보호를 일시 중단한다. 모드와 상관없이 적용되며 피추적자가 아직 seccomp 필터를 설치하지 않았을 때 사용할 수 있다. 즉, 유효한 사용 방식은 피추적자가 seccomp 필터를 설치하기 전에 seccomp 보호를 일시 중단하고, 피추적자가 필터를 설치하게 하고, 이후 필터를 재개해야 할 때 이 플래그를 비우는 것이다. 이 옵션을 위해선 추적자에게 <code>CAP_SYS_ADMIN</code> 역능이 있어야 하고, 어떤 seccomp 보호도 설치되어 있지 않아야 하고, 자체에 <code>PTRACE_O_SUSPEND_SECCOMP</code>가 설정되어 있지 않아야 한다.
  </dd>
  </dl>
 </dd>
