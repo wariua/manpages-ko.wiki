@@ -46,7 +46,7 @@ glibc 버전 2.1부터 `addseverity()`를 제공한다.
 
 ## CONFORMING TO
 
-X/Open Portability Guide에 <tt>[[fmtmsg(3)]]</tt> 함수는 명세되어 있지만 이 함수는 명세되어 있지 않다. System V 시스템에서 사용 가능하다.
+X/Open Portability Guide에 <tt>[[fmtmsg(3)]]</tt> 함수는 명세되어 있지만 이 함수는 명세되어 있지 않다. 시스템 V 시스템에서 사용 가능하다.
 
 ## NOTES
 

@@ -124,13 +124,13 @@ glibc 2.16부터 `fmtmsg()` 함수는 락을 사용해 그 정적 변수를 보�
 
 ## CONFORMING TO
 
-함수 `fmtmsg()` 및 <tt>[[addseverity(3)]]</tt>, 그리고 환경 변수 `MSGVERB` 및 `SEV_LEVEL`은 System V에서 온 것이다.
+함수 `fmtmsg()` 및 <tt>[[addseverity(3)]]</tt>, 그리고 환경 변수 `MSGVERB` 및 `SEV_LEVEL`은 시스템 V에서 온 것이다.
 
 함수 `fmtmsg()`와 환경 변수 `MSGVERB`를 POSIX.1-2001 및 POSIX.1-2008에서 기술하고 있다.
 
 ## NOTES
 
-System V 및 UnixWare 맨페이지에서는 이 함수들이 "`pfmt` 및 `addsev()`" 내지 "`pfmt()`, `vpfmt()`, `lfmt()`, `vlfmt()`"으로 대체되었으며 나중에 제거될 것이라고 얘기한다.
+시스템 V 및 UnixWare 맨페이지에서는 이 함수들이 "`pfmt` 및 `addsev()`" 내지 "`pfmt()`, `vpfmt()`, `lfmt()`, `vlfmt()`"으로 대체되었으며 나중에 제거될 것이라고 얘기한다.
 
 ## EXAMPLE
 

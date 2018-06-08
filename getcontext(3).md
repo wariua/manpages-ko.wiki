@@ -13,7 +13,7 @@ int setcontext(const ucontext_t *ucp);
 
 ## DESCRIPTION
 
-System V 계열 환경에서는 `<ucontext.h>`에 `mcontext_t`와 `ucontext_t`라는 두 가지 타입이 있으며 네 가지 함수 `getcontext()`, `setcontext()`, <tt>[[makecontext(3)]]</tt>, <tt>[[swapcontext(3)]]</tt>를 통해 한 프로세스 내의 여러 제어 스레드들 사이에서 사용자 수준 문맥 전환이 가능하다.
+시스템 V 계열 환경에서는 `<ucontext.h>`에 `mcontext_t`와 `ucontext_t`라는 두 가지 타입이 있으며 네 가지 함수 `getcontext()`, `setcontext()`, <tt>[[makecontext(3)]]</tt>, <tt>[[swapcontext(3)]]</tt>를 통해 한 프로세스 내의 여러 제어 스레드들 사이에서 사용자 수준 문맥 전환이 가능하다.
 
 `mcontext_t` 타입은 장치 의존적이며 내용이 감춰져 있다. `ucontext_t` 타입은 최소한 다음 필드들을 가지고 있는 구조체이다.
 

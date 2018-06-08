@@ -62,7 +62,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## NOTES
 
-POSIX에서는 `setjmp()`가 시그널 마스크를 저장하게 되는지 (그리고 이후 `longjmp()` 과정에서 복원하게 되는지) 여부를 명세하고 있지 않다. System V에서는 그렇게 되지 않는다. 4.3BSD에서는 그렇게 되며, 또 그렇게 되지 않는 `_setjmp()` 함수가 있다. 리눅스에서의 동작 방식은 glibc 버전과 기능 확인 매크로 설정에 따라 달라진다. 리눅스에서 glibc 버전 2.19 전까지는 `setjmp()`가 기본적으로 System V 동작 방식을 따르되, `_BSD_SOURCE` 기능 확인 매크로가 명시적으로 정의되어 있으며 `_POSIX_SOURCE`, `_POSIX_C_SOURCE`, `_XOPEN_SOURCE`, `_GNU_SOURCE` 중 어느 것도 정의되어 있지 않으면 BSD 동작 방식을 제공한다. glibc 2.19부터는 `<setjmp.h>`에서 System V 버전의 `setjmp()`만 드러낸다. BSD 동작 방식이 필요한 프로그램에서는 `setjmp()` 호출을 `savesigs` 인자가 0이 아닌 `sigsetjmp()` 호출로 교체해야 한다.
+POSIX에서는 `setjmp()`가 시그널 마스크를 저장하게 되는지 (그리고 이후 `longjmp()` 과정에서 복원하게 되는지) 여부를 명세하고 있지 않다. 시스템 V에서는 그렇게 되지 않는다. 4.3BSD에서는 그렇게 되며, 또 그렇게 되지 않는 `_setjmp()` 함수가 있다. 리눅스에서의 동작 방식은 glibc 버전과 기능 확인 매크로 설정에 따라 달라진다. 리눅스에서 glibc 버전 2.19 전까지는 `setjmp()`가 기본적으로 시스템 V 동작 방식을 따르되, `_BSD_SOURCE` 기능 확인 매크로가 명시적으로 정의되어 있으며 `_POSIX_SOURCE`, `_POSIX_C_SOURCE`, `_XOPEN_SOURCE`, `_GNU_SOURCE` 중 어느 것도 정의되어 있지 않으면 BSD 동작 방식을 제공한다. glibc 2.19부터는 `<setjmp.h>`에서 시스템 V 버전의 `setjmp()`만 드러낸다. BSD 동작 방식이 필요한 프로그램에서는 `setjmp()` 호출을 `savesigs` 인자가 0이 아닌 `sigsetjmp()` 호출로 교체해야 한다.
 
 `setjmp()`와 `longjmp()`가 깊이 이어진 함수 호출 내의 오류를 다루는 데 유용할 수 있으며 시그널 핸들러에서 주 프로그램이 중단됐던 지점으로 돌아가는 대신 프로그램 내의 특정 위치로 제어를 전달할 수 있게 한다. 뒷쪽 경우에서 시그널 마스크를 이식성 있게 저장 및 복원하고 싶다면 `sigsetjmp()`와 `siglongjmp()`를 사용하면 된다. 아래의 프로그램 가독성에 대한 논의도 참고하라.
 

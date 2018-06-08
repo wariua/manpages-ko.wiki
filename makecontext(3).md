@@ -14,7 +14,7 @@ int swapcontext(ucontext_t *oucp, const ucontext_t *ucp);
 
 ## DESCRIPTION
 
-System V 계열 환경에서는 `<ucontext.h>`에 `ucontext_t`라는 타입이 있으며 네 가지 함수 <tt>[[getcontext(3)]]</tt>, <tt>[[setcontext(3)]]</tt>, `makecontext()`, `swapcontext()`를 통해 한 프로세스 내의 여러 제어 스레드들 사이에서 사용자 수준 문맥 전환이 가능하다.
+시스템 V 계열 환경에서는 `<ucontext.h>`에 `ucontext_t`라는 타입이 있으며 네 가지 함수 <tt>[[getcontext(3)]]</tt>, <tt>[[setcontext(3)]]</tt>, `makecontext()`, `swapcontext()`를 통해 한 프로세스 내의 여러 제어 스레드들 사이에서 사용자 수준 문맥 전환이 가능하다.
 
 그 타입과 앞쪽 두 함수에 대해선 <tt>[[getcontext(3)]]</tt>를 보라.
 
