@@ -15,7 +15,7 @@
 * [[chattr(1)]], [[lsattr(1)]]
 * [[xattr(7)]], [[getxattr(2)]], [[setxattr(2)]], [[listxattr(2)]], [[removexattr(2)]], [[ioctl_iflags(2)]]
 * [[posix_fadvise(2)]], [[readahead(2)]]
-* [[inotify(7)]], [[fanotify(7)]]
+* [[inotify(7)]], [[inotify_init(2)]], [[inotify_add_watch(2)]], [[inotify_rm_watch(2)]], [[fanotify(7)]], [[fanotify_init(2)]], [[fanotify_mark(2)]]
 * [[aio(7)]], [[aio_init(3)]], [[aio_read(3)]], [[aio_write(3)]], [[aio_fsync(3)]], [[aio_error(3)]], [[aio_return(3)]], [[aio_suspend(3)]], [[aio_cancel(3)]], [[lio_listio(3)]]
 * [[io_submit(2)]], [[io_setup(2)]], [[io_cancel(2)]], [[io_destroy(2)]], [[io_getevents(2)]]
 * [[ioprio_set(2)]]
