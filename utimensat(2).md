@@ -133,7 +133,7 @@ struct timespec {
 <dt><code>EROFS</code></dt>
 <dd>파일이 읽기 전용 파일 시스템 상에 있다.</dt>
 <dt><code>ESRCH</code></dt>
-<dd>(<code>utimensat()</code>) <code>pathname</code>의 접두 요소들 중 하나에 대해 탐색 권한이 거절되었다.</dd>
+<dd>(<code>utimensat()</code>) <code>pathname</code>의 접두 요소들 중 하나에 대해 탐색 권한이 거부되었다.</dd>
 </dl>
 
 ## VERSIONS
