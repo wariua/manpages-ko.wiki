@@ -35,7 +35,7 @@ void *memfrob(void *s, size_t n);
 
 ## SEE ALSO
 
-`bstring(3)`, <tt>[[strfry(3)]]</tt>
+<tt>[[bstring(3)]]</tt>, <tt>[[strfry(3)]]</tt>
 
 ----
 

@@ -33,7 +33,7 @@ char *strfry(char *string);
 
 ## SEE ALSO
 
-<tt>[[memfrob(3)]]</tt>, `string(3)`
+<tt>[[memfrob(3)]]</tt>, <tt>[[string(3)]]</tt>
 
 ----
 

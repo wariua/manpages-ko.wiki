@@ -136,7 +136,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`index(3)`, <tt>[[memchr(3)]]</tt>, `rindex(3)`, `strchr(3)`, `string(3)`, `strpbrk(3)`, <tt>[[strsep(3)]]</tt>, `strspn(3)`, `strstr(3)`, `wcstok(3)`
+`index(3)`, <tt>[[memchr(3)]]</tt>, `rindex(3)`, `strchr(3)`, <tt>[[string(3)]]</tt>, `strpbrk(3)`, <tt>[[strsep(3)]]</tt>, `strspn(3)`, `strstr(3)`, `wcstok(3)`
 
 ----
 

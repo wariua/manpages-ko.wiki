@@ -34,7 +34,7 @@ POSIX.1-2001, POSIX.1-2008, SVr4, 4.3BSD.
 
 ## SEE ALSO
 
-`bcopy(3)`, `bstring(3)`, `memcpy(3)`, `memmove(3)`, `strcpy(3)`, `strncpy(3)`
+`bcopy(3)`, <tt>[[bstring(3)]]</tt>, `memcpy(3)`, `memmove(3)`, `strcpy(3)`, `strncpy(3)`
 
 ----
 

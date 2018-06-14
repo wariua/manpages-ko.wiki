@@ -71,7 +71,7 @@ main(void)
 
 ## SEE ALSO
 
-`bcopy(3)`, <tt>[[memccpy(3)]]</tt>, `memcpy(3)`, `memmove(3)`, <tt>[[stpncpy(3)]]</tt>, `strcpy(3)`, `string(3)`, `wcpcpy(3)`
+`bcopy(3)`, <tt>[[memccpy(3)]]</tt>, `memcpy(3)`, `memmove(3)`, <tt>[[stpncpy(3)]]</tt>, `strcpy(3)`, <tt>[[string(3)]]</tt>, `wcpcpy(3)`
 
 ----
 

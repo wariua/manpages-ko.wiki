@@ -60,7 +60,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## SEE ALSO
 
-`index(3)`, <tt>[[memchr(3)]]</tt>, `rindex(3)`, `strchr(3)`, `string(3)`, `strpbrk(3)`, `strspn(3)`, `strstr(3)`, <tt>[[strtok(3)]]</tt>
+`index(3)`, <tt>[[memchr(3)]]</tt>, `rindex(3)`, `strchr(3)`, <tt>[[string(3)]]</tt>, `strpbrk(3)`, `strspn(3)`, `strstr(3)`, <tt>[[strtok(3)]]</tt>
 
 ----
 
