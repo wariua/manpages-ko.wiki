@@ -86,7 +86,7 @@ typedef struct {
 <dt><code>SS_DISABLE</code></dt>
 <dd>
 
-대체 시그널 스택이 현재 비활성화 되어 있다.
+대체 시그널 스택이 현재 비활성화되어 있다.
 
 또는 프로세스가 현재 <code>SS_AUTODISARM</code> 플래그로 설정한 대체 시그널 스택에서 실행 중이어도 이 값을 반환한다. 이 경우 <tt>[[swapcontext(3)]]</tt>로 시그널 핸들러에서 다른 문맥으로 전환하는 것이 안전하다. 또 <code>sigaltstack()</code>을 다시 호출해서 또 다른 대체 시그널 스택을 설정하는 것도 가능하다.
 </dd>
