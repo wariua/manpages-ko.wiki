@@ -52,7 +52,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dt><code>ENOMEM</code></dt>
 <dd>메모리 부족.</dd>
 <dt><code>ENOTDIR</code></dt>
-<dd>경로 선두부의 어느 요소가 디렉터리가 아니다.</dd>
+<dd>경로 선두부의 한 요소가 디렉터리가 아니다.</dd>
 </dl>
 
 ## ATTRIBUTES
