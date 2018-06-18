@@ -95,7 +95,7 @@ FIFO나 파이프에 원자적으로 기록할 수 있는 최대 바이트 수. 
 <dt><code>EINVAL</code></dt>
 <dd>구현에서 <code>name</code>과 지정 파일의 연계를 지원하지 않는다.</dd>
 <dt><code>ELOOP</code></dt>
-<dd>(<code>pathconf()</code>) <code>path</code>를 해석하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
+<dd>(<code>pathconf()</code>) <code>path</code>를 결정하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
 <dt><code>ENAMETOOLONG</code></dt>
 <dd>(<code>pathconf()</code>) <code>path</code>가 너무 길다.</dd>
 <dt><code>ENOENT</code></dt>

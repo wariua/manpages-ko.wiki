@@ -81,7 +81,7 @@ POSIX에서는 특정 옵션이 지원되는지, 또는 특정 구성 상수나 
 
 <dt><code>SYMLOOP_MAX</code> - <code>_SC_SYMLOOP_MAX</code></dt>
 <dd>
-해석 과정에서 <code>ELOOP</code>을 반환하기 전에 경로명에 심볼릭 링크가 나올 수 있는 최대 횟수. <code>_POSIX_SYMLOOP_MAX</code>(8)보다 작지 않아야 한다.
+결정 과정이 <code>ELOOP</code>을 반환하기 전에 경로명에 심볼릭 링크가 나올 수 있는 최대 횟수. <code>_POSIX_SYMLOOP_MAX</code>(8)보다 작지 않아야 한다.
 </dd>
 
 <dt><code>TTY_NAME_MAX</code> - <code>_SC_TTY_NAME_MAX</code></dt>
