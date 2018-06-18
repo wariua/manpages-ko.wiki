@@ -24,7 +24,7 @@ int memfd_create(const char *name, unsigned int flags);
 
 <dl>
 <dt><code>MFD_CLOEXEC</code></dt>
-<dd>새 파일 디스크립터에 'exec에서 닫기'(<code>FD_CLOEXEC</code>) 플래그를 설정한다. 이게 유용할 수 있는 이유에 대해선 <code>open(2)</code>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
+<dd>새 파일 디스크립터에 'exec에서 닫기'(<code>FD_CLOEXEC</code>) 플래그를 설정한다. 이게 유용할 수 있는 이유에 대해선 <tt>[[open(2)]]</tt>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 
 <dt><code>MFD_ALLOW_SEALING</code></dt>
 <dd>파일에 대한 봉인 동작을 허용한다. <tt>[[fcntl(2)]]</tt>의 <code>F_ADD_SEALS</code> 및 <code>F_GET_SEALS</code> 동작 논의와 아래 NOTES를 참고하라. 최초 봉인 집합은 비어 있다. 이 플래그가 설정돼 있지 않으면 최초 봉인 집합이 <code>F_SEAL_SEAL</code>이 된다. 즉 파일에 다른 봉인을 설정할 수 없다.</dd>
@@ -82,7 +82,7 @@ hugetlb 페이지 크기를 여러 가지 지원하는 시스템에서 <code>MFD
 
 `memfd_create()` 시스템 호출은 수동으로 `tmpfs(5)` 파일 시스템을 마운트 해서 거기서 파일을 여는 방식의 간단한 대안이 돼 준다. `memfd_create()`의 주된 목적은 <tt>[[fcntl(2)]]</tt>에서 제공하는 파일 봉인 API와 함께 사용할 파일 및 연계 파일 디스크립터를 만드는 것이다.
 
-파일 봉인 없이도 `memfd_create()` 시스템 호출에 쓰임새가 있다. (그래서 `MFD_ALLOW_SEALING` 플래그로 명시적으로 요청하지 않으면 파일 봉인이 꺼져 있다.) 특히 결과 파일을 파일 시스템에 실제로 연결시킬 의도가 없는 경우에 `tmp`에 파일을 생성하는 것이나 `open(2)` `O_TMPFILE`를 사용하는 것의 대안으로 쓸 수 있다.
+파일 봉인 없이도 `memfd_create()` 시스템 호출에 쓰임새가 있다. (그래서 `MFD_ALLOW_SEALING` 플래그로 명시적으로 요청하지 않으면 파일 봉인이 꺼져 있다.) 특히 결과 파일을 파일 시스템에 실제로 연결시킬 의도가 없는 경우에 `tmp`에 파일을 생성하는 것이나 <tt>[[open(2)]]</tt> `O_TMPFILE`를 사용하는 것의 대안으로 쓸 수 있다.
 
 ### 파일 봉인
 
