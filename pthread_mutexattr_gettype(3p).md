@@ -56,7 +56,7 @@ int pthread_mutexattr_settype(pthread_mutexattr_t *attr, int type);
 
 ## APPLICATION USAGE
 
-응용에서 `PTHREAD_MUTEX_RECURSIVE` 뮤텍스를 조건 변수와 함께 사용하지 않기를 권한다. `pthread_cond_timedwait()` 내지 `pthread_cond_wait()`을 위해 수행하는 묵시적 풀기에서 (뮤텍스가 여러 번 잠겨 있으면) 실제로는 뮤텍스를 놓지 않을 수도 있기 때문이다. 그렇게 되면 다른 어떤 스레드도 서술 조건을 만족시킬 수 없다.
+응용에서 `PTHREAD_MUTEX_RECURSIVE` 뮤텍스를 조건 변수와 함께 사용하지 않기를 권한다. `pthread_cond_timedwait()` 내지 `pthread_cond_wait()`을 위해 수행하는 묵시적 풀기에서 (뮤텍스가 여러 번 잠겨 있으면) 실제로는 뮤텍스를 놓지 않을 수도 있기 때문이다. 그렇게 되면 다른 어떤 스레드도 술어 조건을 충족할 수 없다.
 
 ## RATIONALE
 

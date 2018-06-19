@@ -70,7 +70,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 <dt><code>EINVAL</code></dt>
 <dd><code>alignment</code> 인자가 2의 거듭제곱이 아니거나 <code>sizeof(void *)</code>의 배수가 아니다.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>할당 요청을 만족시킬 충분한 메모리가 없다.</dd>
+<dd>할당 요청을 충족할 충분한 메모리가 없다.</dd>
 </dl>
 
 ## VERSIONS

@@ -69,7 +69,7 @@ typedef struct {
 
 <dt><code>ss.ss_size</code></dt>
 <dd>
-이 필드는 스택의 크기를 나타낸다. 대체 시그널 스택의 크기에 대한 일반적인 요구들을 만족시키는 크기가 되도록 상수 <code>SIGSTKSZ</code>가 정의되어 있다. 그리고 상수 <code>MINSIGSTKSZ</code>는 시그널 핸들러 실행에 필요한 최소 크기를 규정한다.
+이 필드는 스택의 크기를 나타낸다. 대체 시그널 스택의 크기에 대한 일반적인 요구들을 충족하는 크기가 되도록 상수 <code>SIGSTKSZ</code>가 정의되어 있다. 그리고 상수 <code>MINSIGSTKSZ</code>는 시그널 핸들러 실행에 필요한 최소 크기를 규정한다.
 </dd>
 </dl>
 
