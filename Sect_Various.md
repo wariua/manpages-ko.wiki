@@ -3,7 +3,7 @@
 * [[boot(7)]], [[bootparam(7)]], [[initrd(4)]], [[bootup(7)]]
 * [[kexec_load(2)]], [[reboot(2)]]
 * [[console(4)]], [[console_codes(4)]]
-* [[pts(4)]], [[pty(7)]], [[termios(3)]], [[tty(4)]], [[ttyS(4)]], [[ttys(4)]]
+* [[pts(4)]], [[pty(7)]], [[termios(3)]], [[tty(4)]], [[ttyS(4)]]
 * [[time(7)]], [[rtc(4)]], [[adjtime(3)]], [[adjtimex(2)]], [[tzfile(5)]], [[tzset(3)]]
 * [[clock_getcpuclockid(3)]], [[clock_getres(2)]], [[getitimer(2)]], [[timer_create(2)]], [[timer_delete(2)]], [[timer_getoverrun(2)]], [[timer_settime(2)]], [[timerfd_create(2)]], [[sigevent(7)]]
 * [[sysconf(3)]], [[fpathconf(3)]], [[confstr(3)]], [[uname(2)]], [[gnu_get_libc_version(3)]]
