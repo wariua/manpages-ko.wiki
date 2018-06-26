@@ -40,7 +40,7 @@ int io_cancel(aio_context_t ctx_id, struct iocb *iocb,
 
 ## CONFORMING TO
 
-`io_cancel()`은 리눅스 전용이며 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
+`io_cancel()`은 리눅스 전용이므로 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
 
 ## NOTES
 

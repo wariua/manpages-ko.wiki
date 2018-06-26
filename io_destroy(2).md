@@ -37,7 +37,7 @@ int io_destroy(aio_context_t ctx_id);
 
 ## CONFORMING TO
 
-`io_destroy()`는 리눅스 전용이며 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
+`io_destroy()`는 리눅스 전용이므로 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
 
 ## NOTES
 

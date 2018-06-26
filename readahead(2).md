@@ -36,7 +36,7 @@ ssize_t readahead(int fd, off64_t offset, size_t count);
 
 ## CONFORMING TO
 
-`readahead()` 시스템 호출은 리눅스 전용이며 이식성이 있어야 하는 응용에서는 사용하지 말아야 한다.
+`readahead()` 시스템 호출은 리눅스 전용이므로 이식성이 있어야 하는 응용에서는 사용하지 말아야 한다.
 
 ## NOTES
 
