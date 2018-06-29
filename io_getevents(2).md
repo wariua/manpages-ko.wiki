@@ -43,7 +43,7 @@ struct timespec {
 <dt><code>EFAULT</code></dt>
 <dd><code>events</code>나 <code>timeout</code>이 유효하지 않은 포인터이다.</dd>
 <dt><code>EINTR</code></dt>
-<dd>시그널 핸들러에 의해 중단됐다. <tt>[[signal(7)]]</tt> 참고.</dd>
+<dd>시그널 핸들러에 의해 중단되었다. <tt>[[signal(7)]]</tt> 참고.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>ctx_id</code>가 유효하지 않다. <code>min_nr</code>이 범위 밖이거나 <code>nr</code>이 범위 밖이다.</dd>
 <dt><code>ENOSYS</code></dt>
