@@ -14,7 +14,7 @@ int sendmmsg(int sockfd, struct mmsghdr *msgvec, unsigned int vlen,
 
 ## DESCRIPTION
 
-`sendmmsg()` 시스템 호출은 <tt>[[sendmsg(2)]]</tt>의 확장이다. 호출자가 시스템 호출 한 번으로 소켓에서 여러 메시지를 전송할 수 있게 해 준다. (일부 응용에서 성능상 이점이 있다.)
+`sendmmsg()` 시스템 호출은 <tt>[[sendmsg(2)]]</tt>를 확장한 것이다. 호출자가 시스템 호출 한 번으로 소켓에서 여러 메시지를 전송할 수 있게 해 준다. (일부 응용에서 성능상 이점이 있다.)
 
 `sockfd` 인자는 데이터를 송신할 소켓의 파일 디스크립터이다.
 
@@ -29,13 +29,13 @@ struct mmsghdr {
 };
 ```
 
-`msg_hdr` 필드는 <tt>[[sendmsg(2)]]</tt>에서 기술하는 `msghdr` 구조체이다. `msg_len` 필드를 이용해 `msg_hdr`의 메시지에서 보낸 바이트 수를 반환한다. (즉 단일 <tt>[[sendmsg(2)]]</tt> 호출이 반환했을 값과 같다.)
+`msg_hdr` 필드는 <tt>[[sendmsg(2)]]</tt>에서 기술하는 `msghdr` 구조체이다. `msg_len` 필드를 이용해 `msg_hdr`의 메시지에서 보낸 바이트 수를 반환한다. (즉 따로 <tt>[[sendmsg(2)]]</tt>를 호출했을 때의 반환 값과 같다.)
 
 `flags` 인자는 OR 한 플래그들을 담는다. 플래그들은 <tt>[[sendmsg(2)]]</tt>에서와 같다.
 
 블로킹 `sendmmsg()` 호출은 `vlen`개 메시지를 송신할 때까지 블록 한다. 논블로킹 호출은 가능한 많은 메시지를 (`vlen`으로 지정한 한계까지) 보내고서 즉시 반환한다.
 
-`sendmmsg()`에서 반환 시 `msgvec`의 연속된 항목들의 `msg_len` 필드가 대응하는 `msg_hdr`에서 전송한 바이트 수를 담도록 갱신되어 있다. 호출의 반환 값은 갱신된 `msgvec` 항목 개수를 나타낸다.
+`sendmmsg()`에서 반환 시 `msgvec`의 연속된 항목들의 `msg_len` 필드가 대응하는 `msg_hdr`에서의 전송 바이트 수를 담도록 갱신되어 있다. 호출의 반환 값은 갱신된 `msgvec` 항목 개수를 나타낸다.
 
 ## RETURN VALUE
 
@@ -57,7 +57,7 @@ struct mmsghdr {
 
 ## NOTES
 
-`vlen`에 지정하는 값의 한도가 `UIO_MAXIOV`(1024)이다.
+`vlen`에 지정할 수 있는 값의 한도가 `UIO_MAXIOV`(1024)이다.
 
 ## BUGS
 
@@ -65,7 +65,7 @@ struct mmsghdr {
 
 ## EXAMPLE
 
-아래 예에서는 `sendmmsg()`를 사용해 시스템 호출 한 번으로 UDP 데이터그램 두 개에 `onetwo`와 `three`를 보낸다. 첫 번째 데이터그램의 내용은 두 개 버퍼에서 온 것이다.
+아래 예에서는 `sendmmsg()`를 사용해 시스템 호출 한 번으로 UDP 데이터그램 두 개에 `onetwo`와 `three`를 보낸다. 첫 번째 데이터그램의 내용은 두 버퍼에서 온 것이다.
 
 ```c
 #define _GNU_SOURCE
