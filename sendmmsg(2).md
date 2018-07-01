@@ -128,7 +128,7 @@ main(void)
 
 ## SEE ALSO
 
-<tt>[[recvmmsg(2)]]</tt>, <tt>[[sendmsg(2)]]</tt>, `socket(2)`, <tt>[[socket(7)]]</tt>
+<tt>[[recvmmsg(2)]]</tt>, <tt>[[sendmsg(2)]]</tt>, <tt>[[socket(2)]]</tt>, <tt>[[socket(7)]]</tt>
 
 ----
 

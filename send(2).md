@@ -174,7 +174,7 @@ POSIX.1-2001에 따르면 `msghdr` 구조체의 `msg_controllen` 필드가 `sock
 
 ## SEE ALSO
 
-<tt>[[fcntl(2)]]</tt>, `getsockopt(2)`, <tt>[[recv(2)]]</tt>, <tt>[[select(2)]]</tt>, <tt>[[sendfile(2)]]</tt>, <tt>[[sendmmsg(2)]]</tt>, <tt>[[shutdown(2)]]</tt>, `socket(2)`, `write(2)`, <tt>[[cmsg(3)]]</tt>, <tt>[[ip(7)]]</tt>, <tt>[[ipv6(7)]]</tt>, <tt>[[socket(7)]]</tt>, <tt>[[tcp(7)]]</tt>, <tt>[[udp(7)]]</tt>, <tt>[[unix(7)]]</tt>
+<tt>[[fcntl(2)]]</tt>, `getsockopt(2)`, <tt>[[recv(2)]]</tt>, <tt>[[select(2)]]</tt>, <tt>[[sendfile(2)]]</tt>, <tt>[[sendmmsg(2)]]</tt>, <tt>[[shutdown(2)]]</tt>, <tt>[[socket(2)]]</tt>, `write(2)`, <tt>[[cmsg(3)]]</tt>, <tt>[[ip(7)]]</tt>, <tt>[[ipv6(7)]]</tt>, <tt>[[socket(7)]]</tt>, <tt>[[tcp(7)]]</tt>, <tt>[[udp(7)]]</tt>, <tt>[[unix(7)]]</tt>
 
 ----
 

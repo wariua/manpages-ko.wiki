@@ -161,7 +161,7 @@ main(void)
 
 ## SEE ALSO
 
-<tt>[[clock_gettime(2)]]</tt>, <tt>[[recvmsg(2)]]</tt>, <tt>[[sendmmsg(2)]]</tt>, <tt>[[sendmsg(2)]]</tt>, `socket(2)`, <tt>[[socket(7)]]</tt>
+<tt>[[clock_gettime(2)]]</tt>, <tt>[[recvmsg(2)]]</tt>, <tt>[[sendmmsg(2)]]</tt>, <tt>[[sendmsg(2)]]</tt>, <tt>[[socket(2)]]</tt>, <tt>[[socket(7)]]</tt>
 
 ----
 

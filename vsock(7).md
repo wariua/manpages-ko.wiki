@@ -91,7 +91,7 @@ ioctl(socket, IOCTL_VM_SOCKETS_GET_LOCAL_CID, &cid);
 <dt><code>EPROTONOSUPPORT</code></dt>
 <dd>유효하지 않은 소켓 프로토콜 번호. 프로토콜이 항상 0이어야 한다.</dd>
 <dt><code>ESOCKTNOSUPPORT</code></dt>
-<dd><code>socket(2)</code>에서 지원하지 않는 소켓 타입. <code>SOCK_STREAM</code>과 <code>SOCK_DGRAM</code>만 유효하다.</dd>
+<dd><tt>[[socket(2)]]</tt>에서 지원하지 않는 소켓 타입. <code>SOCK_STREAM</code>과 <code>SOCK_DGRAM</code>만 유효하다.</dd>
 </dl>
 
 ## VERSIONS
@@ -100,7 +100,7 @@ ioctl(socket, IOCTL_VM_SOCKETS_GET_LOCAL_CID, &cid);
 
 ## SEE ALSO
 
-`bind(2)`, `connect(2)`, `listen(2)`, <tt>[[recv(2)]]</tt>, <tt>[[send(2)]]</tt>, `socket(2)`, <tt>[[capabilities(7)]]</tt>
+`bind(2)`, `connect(2)`, `listen(2)`, <tt>[[recv(2)]]</tt>, <tt>[[send(2)]]</tt>, <tt>[[socket(2)]]</tt>, <tt>[[capabilities(7)]]</tt>
 
 ----
 

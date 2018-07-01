@@ -2,7 +2,7 @@
 
 * [[arp(7)]], [[ip(7)]], [[ipv6(7)]]
 * [[icmp(7)]], [[tcp(7)]], [[udp(7)]], [[udplite(7)]]
-* [[socket(7)]], [[recv(2)]], [[send(2)]], [[recvmmsg(2)]], [[sendmmsg(2)]], [[cmsg(3)]], [[sockatmark(3)]], [[shutdown(2)]]
+* [[socket(7)]], [[socket(2)]], [[recv(2)]], [[send(2)]], [[recvmmsg(2)]], [[sendmmsg(2)]], [[cmsg(3)]], [[sockatmark(3)]], [[shutdown(2)]]
 * [[getpeername(2)]], [[getsockname(2)]]
 * [[poll(2)]], [[select(2)]], [[select_tut(2)]], [[epoll(7)]]
 * [[inet(3)]], [[inet_ntop(3)]], [[inet_pton(3)]], [[inet_net_pton(3)]], [[ether_aton(3)]]

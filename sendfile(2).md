@@ -83,7 +83,7 @@ POSIX.1-2001이나 다른 표준에 명세되어 있지 않다.
 
 ## SEE ALSO
 
-<tt>[[copy_file_range(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[open(2)]]</tt>, `socket(2)`, <tt>[[splice(2)]]</tt>
+<tt>[[copy_file_range(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[socket(2)]]</tt>, <tt>[[splice(2)]]</tt>
 
 ----
 

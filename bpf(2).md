@@ -465,7 +465,7 @@ bpf_map_delete_elem(map_fd, void *key)
 
 프로그램을 적재하고 나면 이를 이벤트에 연계할 수 있다. 다양한 커널 서브시스템마다 이를 위한 각자의 방법이 있다.
 
-리눅스 3.19부터 다음과 같이 호출하면 앞서 `socket(2)` 호출로 생성한 소켓 `sockfd`에 프로그램 `prog_fd`를 붙이게 된다.
+리눅스 3.19부터 다음과 같이 호출하면 앞서 <tt>[[socket(2)]]</tt> 호출로 생성한 소켓 `sockfd`에 프로그램 `prog_fd`를 붙이게 된다.
 
 ```c
 setsockopt(sockfd, SOL_SOCKET, SO_ATTACH_BPF,

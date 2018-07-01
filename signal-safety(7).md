@@ -148,7 +148,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[sigsuspend(2)]]</tt>       |                                  |
 | `sleep(3)`                       |                                  |
 | <tt>[[sockatmark(3)]]</tt>       | POSIX.1-2004에서 추가            |
-| `socket(2)`                      |                                  |
+| <tt>[[socket(2)]]</tt>           |                                  |
 | <tt>[[socketpair(2)]]</tt>       |                                  |
 | `stat(2)`                        |                                  |
 | <tt>[[stpcpy(3)]]</tt>           | POSIX.1-2016에서 추가            |
