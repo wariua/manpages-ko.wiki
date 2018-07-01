@@ -60,7 +60,7 @@ argz 벡터는 문자 버퍼에 대한 포인터에 길이가 함께 있는 것�
 
 `argz_delete()`는 argz 벡터 (`*argz`, `*argz_len`)에서 `entry`가 가리키는 하위 문자열을 제거하고 `*argz`와 `*argz_len`을 갱신한다.
 
-`argz_extract()`는 `argz_create()`의 반대이다. argz 벡터 (`argz`, `argz_len`)을 받아서 `argv`에서 시작하는 배열을 하위 문자열 포인터들과 마지막의 NULL로 채워서 유닉스 방식 argv 벡터를 만든다. 배열 `argv`에는 포인터 `argz_count(argz, argz_len) + 1`개만큼의 공간이 있어야 한다.
+`argz_extract()`는 `argz_create()`의 반대이다. argz 벡터 (`argz`, `argz_len`)을 받아서 `argv`에서 시작하는 배열을 하위 문자열 포인터들과 마지막의 NULL로 채워서 유닉스 방식 argv 벡터를 만든다. 배열 `argv`에는 포인터 `argz_count(argz, argz_len) + 1` 개만큼의 공간이 있어야 한다.
 
 `argz_insert()`는 `argz_delete()`의 반대이다. argz 벡터 (`*argz`, `*argz_len`)의 `before` 위치에 인자 `entry`를 끼워 넣고 `*argz`와 `*argz_len`을 갱신한다. `before`가 NULL이면 끝에 `entry`를 집어넣는다.
 

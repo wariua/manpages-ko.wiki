@@ -12,13 +12,13 @@ void *memccpy(void *dest, const void *src, int c, size_t n);
 
 ## DESCRIPTION
 
-`memccpy()` 함수는 메모리 영역 `src`에서 메모리 영역 `dest`로 최대 `n`개 바이트를 복사하되, 문자 `c`를 발견하면 중단한다.
+`memccpy()` 함수는 메모리 영역 `src`에서 메모리 영역 `dest`로 최대 `n` 개 바이트를 복사하되, 문자 `c`를 발견하면 중단한다.
 
 두 메모리 영역이 겹치는 경우 결과는 규정되어 있지 않다.
 
 ## RETURN VALUE
 
-`memccpy()` 함수는 `dest`에서 `c` 다음의 문자에 대한 포인터를 반환한다. `src`의 처음 `n`개 바이트에서 `c`를 찾지 못한 경우에는 NULL을 반환한다.
+`memccpy()` 함수는 `dest`에서 `c` 다음의 문자에 대한 포인터를 반환한다. `src`의 처음 `n` 개 바이트에서 `c`를 찾지 못한 경우에는 NULL을 반환한다.
 
 ## ATTRIBUTES
 

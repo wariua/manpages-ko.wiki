@@ -12,7 +12,7 @@ ssize_t getrandom(void *buf, size_t buflen, unsigned int flags);
 
 ## DESCRIPTION
 
-`getrandom()` 시스템 호출은 `buf`가 가리키는 버퍼를 `buflen`개까지의 난수 바이트들로 채운다. 이 바이트들을 사용자 공간 난수 생성기의 시드로 사용하거나 암호학적 용도에 사용할 수 있다.
+`getrandom()` 시스템 호출은 `buf`가 가리키는 버퍼를 `buflen` 개까지의 난수 바이트들로 채운다. 이 바이트들을 사용자 공간 난수 생성기의 시드로 사용하거나 암호학적 용도에 사용할 수 있다.
 
 기본적으로 `getrandom()`은 `urandom` 원천으로부터 (즉 `/dev/urandom` 장치와 같은 원천으로부터) 엔트로피를 뽑아낸다. `flags` 인자를 통해 이 동작을 바꿀 수 있다.
 

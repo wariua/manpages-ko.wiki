@@ -26,11 +26,11 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-`strnlen()` 함수는 `s`가 가리키는 문자열에서 종료용 널 바이트(`'\0'`)를 제외한 문자 개수를 반환하되, `maxlen`을 최대로 한다. 이 과정에서 `strnlen()`은 `s`가 가리키는 문자열의 처음 `maxlen`개 문자만 살펴보며 절대 `s+maxlen`와 그 너머는 보지 않는다.
+`strnlen()` 함수는 `s`가 가리키는 문자열에서 종료용 널 바이트(`'\0'`)를 제외한 문자 개수를 반환하되, `maxlen`을 최대로 한다. 이 과정에서 `strnlen()`은 `s`가 가리키는 문자열의 처음 `maxlen` 개 문자만 살펴보며 절대 `s+maxlen`와 그 너머는 보지 않는다.
 
 ## RETURN VALUE
 
-`strnlen()` 함수는 그 값이 `maxlen`보다 작으면 `strlen(s)`을 반환한다. `s`가 가리키는 처음 `maxlen`개 문자들 중에 널 종료(`'\0'`)가 없으면 `maxlen`을 반환한다.
+`strnlen()` 함수는 그 값이 `maxlen`보다 작으면 `strlen(s)`을 반환한다. `s`가 가리키는 처음 `maxlen` 개 문자들 중에 널 종료(`'\0'`)가 없으면 `maxlen`을 반환한다.
 
 ## ATTRIBUTES
 

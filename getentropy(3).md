@@ -19,7 +19,7 @@ glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt>
 
 ## DESCRIPTION
 
-`getentropy()` 함수는 `buffer`가 가리키는 위치에서 시작하는 버퍼에 `length`개 바이트의 고품질 난수 데이터를 써넣는다. `length`에 허용되는 가장 큰 값은 256이다.
+`getentropy()` 함수는 `buffer`가 가리키는 위치에서 시작하는 버퍼에 `length` 개 바이트의 고품질 난수 데이터를 써넣는다. `length`에 허용되는 가장 큰 값은 256이다.
 
 성공적인 `getentropy()` 호출은 항상 요청한 바이트 수만큼의 엔트로피를 제공한다.
 
