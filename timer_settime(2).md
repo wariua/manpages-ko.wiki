@@ -15,7 +15,7 @@ int timer_gettime(timer_t timerid, struct itimerspec *curr_value);
 
 `-lrt`로 링크.
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>timer_settime()</code>, <code>timer_gettime()</code>:</dt>

@@ -10,7 +10,7 @@ sockatmark - 소켓이 대역외 표시에 있는지 알아보기
 int sockatmark(int sockfd);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sockatmark()</code>:</dt>

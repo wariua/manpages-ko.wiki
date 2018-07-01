@@ -11,7 +11,7 @@ realpath - 정규화 된 절대 경로명 반환
 char *realpath(const char *path, char *resolved_path);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>realpath()</code>:</dt>

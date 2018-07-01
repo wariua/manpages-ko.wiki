@@ -10,7 +10,7 @@ addseverity - 새로운 심각도 수준 도입하기
 int addseverity(int severity, const char *s);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>addseverity()</code>:</dt>

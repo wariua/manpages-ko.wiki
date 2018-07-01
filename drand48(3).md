@@ -26,7 +26,7 @@ unsigned short *seed48(unsigned short seed16v[3]);
 void lcong48(unsigned short param[7]);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt>위 함수들 모두:</dt>

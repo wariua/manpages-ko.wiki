@@ -10,7 +10,7 @@ sigaltstack - 시그널 스택 문맥 설정하고 얻기
 int sigaltstack(const stack_t *ss, stack_t *old_ss);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sigaltstack()</code></dt>

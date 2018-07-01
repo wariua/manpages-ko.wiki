@@ -10,7 +10,7 @@ on_exit - 정상적 프로세스 종료 때 호출되는 함수 등록하기
 int on_exit(void (*function)(int, void *), void *arg);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>on_exit()</code>:</dt>

@@ -13,7 +13,7 @@ unsigned long long int strtoull(const char *nptr, char **endptr,
                                 int base);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>strtoull()</code>:</dt>

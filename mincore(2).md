@@ -11,7 +11,7 @@ mincore - 페이지가 메모리에 상주하고 있는지 확인하기
 int mincore(void *addr, size_t length, unsigned char *vec);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>mincore()</code>:</dt>

@@ -16,7 +16,7 @@ int clock_settime(clockid_t clk_id, const struct timespec *tp);
 
 `-lrt`로 링크 (glibc 버전 2.17 전에서만).
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>clock_getres()</code>, <code>clock_gettime()</code>, <code>clock_settime()</code>:</dt>

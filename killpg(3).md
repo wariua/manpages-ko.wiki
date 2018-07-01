@@ -10,7 +10,7 @@ killpg - 프로세스 그룹에게 시그널 보내기
 int killpg(int pgrp, int sig);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>killpg()</code>:</dt>

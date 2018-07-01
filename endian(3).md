@@ -23,7 +23,7 @@ uint64_t be64toh(uint64_t big_endian_64bits);
 uint64_t le64toh(uint64_t little_endian_64bits);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>htobe16()</code>, <code>htole16()</code>, <code>be16toh()</code>, <code>le16toh()</code>, <code>htobe32()</code>, <code>htole32()</code>, <code>be32toh()</code>, <code>le32toh()</code>, <code>htobe64()</code>, <code>htole64()</code>, <code>be64toh()</code>, <code>le64toh()</code></dt>

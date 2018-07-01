@@ -10,7 +10,7 @@ sigpending, rt_sigpending - 미처리 시그널 조사하기
 int sigpending(sigset_t *set);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sigpending()</code>:</dt>

@@ -10,7 +10,7 @@ getloadavg - 시스템 부하 평균치 얻기
 int getloadavg(double loadavg[], int nelem);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>getloadavg()</code>:</dt>

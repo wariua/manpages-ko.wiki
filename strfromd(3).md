@@ -15,7 +15,7 @@ int strfroml(char *restrict str, size_t n,
              const char *restrict format, long double fp);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>strfromd()</code>, <code>strfromf()</code>, <code>strfroml()</code>:</dt>

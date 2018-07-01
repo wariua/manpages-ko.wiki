@@ -12,7 +12,7 @@ void *mmap(void *addr, size_t length, int prot, int flags,
 int munmap(void *addr, size_t length);
 ```
 
-기능 확인 매크로 필요 조건에 대한 정보는 NOTES를 보라.
+기능 확인 매크로 요건에 대한 정보는 NOTES를 보라.
 
 ## DESCRIPTION
 

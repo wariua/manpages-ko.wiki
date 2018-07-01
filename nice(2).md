@@ -10,7 +10,7 @@ nice - 프로세스 우선순위 바꾸기
 int nice(int inc);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>nice()</code>:</dt>

@@ -10,7 +10,7 @@ posix_madvise - 메모리 사용 패턴에 대한 조언 주기
 int posix_madvise(void *addr, size_t len, int advice);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>posix_madvise()</code>:</dt>

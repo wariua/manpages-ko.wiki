@@ -17,7 +17,7 @@ int initstate_r(unsigned int seed, char *statebuf,
 int setstate_r(char *statebuf, struct random_data *buf);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>random_r()</code>, <code>srandom_r()</code>, <code>initstate_r()</code>, <code>setstate_r()</code>:</dt>

@@ -13,7 +13,7 @@ int sigtimedwait(const sigset_t *set, siginfo_t *info,
                  const struct timespec *timeout);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sigwaitinfo()</code>, <code>sigtimedwait()</code>:</dt>

@@ -10,7 +10,7 @@ confstr - 구성에 따라 달라지는 문자열 변수 얻기
 size_t confstr(int name, char *buf, size_t len);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>confstr()</code>:</dt>

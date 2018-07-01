@@ -10,7 +10,7 @@ strsep - 문자열에서 토큰 추출하기
 char *strsep(char **stringp, const char *delim);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>strsep()</code>:</dt>

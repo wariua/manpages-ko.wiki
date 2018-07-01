@@ -15,7 +15,7 @@ int pthread_mutexattr_setrobust(pthread_mutexattr_t *attr,
 
 `-pthread`로 컴파일 및 링크.
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>pthread_mutexattr_getrobust()</code>, <code>pthread_mutexattr_setrobust()</code>:</dt>

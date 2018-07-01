@@ -10,7 +10,7 @@ sigqueue - 프로세스에게 시그널과 데이터 큐잉 하기
 int sigqueue(pid_t pid, int sig, const union sigval value);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sigqueue()</code>:</dt>

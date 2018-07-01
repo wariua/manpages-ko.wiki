@@ -10,7 +10,7 @@ sigsuspend, rt_sigsuspend - 시그널 기다리기
 int sigsuspend(const sigset_t *mask);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>sigsuspend()</code>:</dt>

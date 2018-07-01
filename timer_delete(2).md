@@ -12,7 +12,7 @@ int timer_delete(timer_t timerid);
 
 `-lrt`로 링크.
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>timer_delete()</code>:</dt>

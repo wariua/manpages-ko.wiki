@@ -10,7 +10,7 @@ posix_fadvise - 파일 데이터 접근 방식을 미리 선언하기
 int posix_fadvise(int fd, off_t offset, off_t len, int advice);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>posix_fadvise()</code>:</dt>

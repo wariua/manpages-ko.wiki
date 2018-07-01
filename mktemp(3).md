@@ -10,7 +10,7 @@ mktemp - 유일한 임시 파일명 만들기
 char *mktemp(char *template);
 ```
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>mktemp()</code>:</dt>

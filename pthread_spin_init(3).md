@@ -13,7 +13,7 @@ int pthread_spin_destroy(pthread_spinlock_t *lock);
 
 `-pthread`로 컴파일 및 링크.
 
-glibc 기능 확인 매크로 필요 조건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
 
 <dl>
 <dt><code>pthread_spin_init()</code>, <code>pthread_spin_destroy()</code>:</dt>
