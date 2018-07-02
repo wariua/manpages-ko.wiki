@@ -60,7 +60,7 @@ int pthread_mutex_consistent_np(const pthread_mutex_t *mutex);
 
 ## SEE ALSO
 
-<tt>[[pthread_mutexattr_init(3)]]</tt>, <tt>[[pthread_mutex_lock(3)|pthread_mutex_lock(3p)]]</tt>, <tt>[[pthread_mutexattr_setrobust(3)]]</tt>, <tt>[[pthread_mutexattr_getrobust(3)]]</tt>, <tt>[[pthreads(7)]]</tt>
+<tt>[[pthread_mutexattr_init(3)]]</tt>, <tt>[[pthread_mutex_lock(3)]]</tt>, <tt>[[pthread_mutexattr_setrobust(3)]]</tt>, <tt>[[pthread_mutexattr_getrobust(3)]]</tt>, <tt>[[pthreads(7)]]</tt>
 
 ----
 
