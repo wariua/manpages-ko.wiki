@@ -41,7 +41,7 @@ POSIX에서는 특정 옵션이 지원되는지, 또는 특정 구성 상수나 
 
 <dt><code>HOST_NAME_MAX</code> - <code>_SC_HOST_NAME_MAX</code></dt>
 <dd>
-<code>gethostname(2)</code>이 반환하는 호스트명의 종료용 널 바이트 제외 최대 길이. <code>_POSIX_HOST_NAME_MAX</code>(255)보다 작지 않아야 한다.
+<tt>[[gethostname(2)]]</tt>이 반환하는 호스트명의 종료용 널 바이트 제외 최대 길이. <code>_POSIX_HOST_NAME_MAX</code>(255)보다 작지 않아야 한다.
 </dd>
 
 <dt><code>LOGIN_NAME_MAX</code> - <code>_SC_LOGIN_NAME_MAX</code></dt>

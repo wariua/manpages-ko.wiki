@@ -63,7 +63,7 @@ POSIX.1-2001, POSIX.1-2008, SVr4. 4.3BSD에는 `uname()` 호출이 없다.
 
 ## SEE ALSO
 
-`uname(1)`, `getdomainname(2)`, `gethostname(2)`, <tt>[[namespaces(7)]]</tt>
+`uname(1)`, <tt>[[getdomainname(2)]]</tt>, <tt>[[gethostname(2)]]</tt>, <tt>[[namespaces(7)]]</tt>
 
 ----
 
