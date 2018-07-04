@@ -6,7 +6,7 @@
 * [[credentials(7)]], [[getuid(2)]], [[setuid(2)]], [[seteuid(2)]], [[setreuid(2)]], [[setresuid(2)]], [[getgid(2)]], [[setgid(2)]], [[getgroups(2)]], [[group_member(3)]], [[getpid(2)]], [[setpgid(2)]], [[getsid(2)]], [[setsid(2)]], [[tcgetpgrp(3)]], [[pid_namespaces(7)]], [[user_namespaces(7)]]
 * [[capabilities(7)]], [[capget(2)]]
 * [[chroot(2)]], [[pivot_root(2)]]
-* [[environ(7)]], [[clearenv(3)]], [[program_invocation_name(3)]]
+* [[environ(7)]], [[clearenv(3)]], [[getenv(3)]], [[putenv(3)]], [[setenv(3)]], [[program_invocation_name(3)]]
 * [[getopt(3)]], [[getsubopt(3)]]
 * [[getloadavg(3)]]
 * [[acct(2)]], [[acct(5)]]
