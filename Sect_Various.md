@@ -35,3 +35,4 @@
 * [[locale(7)]], [[nl_langinfo(3)]], [[setlocale(3)]]
 * [[gettext(3)]], [[ngettext(3)]], [[textdomain(3)]], [[bind_text_domain_codeset(3)]], [[bindtextdomain(3)]]
 * [[feature_test_macros(7)]], [[posixoptions(7)]], [[standards(7)]]
+* [[attributes(7)]]

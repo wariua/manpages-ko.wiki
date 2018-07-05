@@ -18,6 +18,5 @@
 * [[pthread_setconcurrency(3)]], [[pthread_setschedparam(3)]], [[pthread_setschedprio(3)]], [[pthread_setaffinity_np(3)]], [[pthread_yield(3)]]
 * [[gettid(2)]], [[tkill(2)]]
 * [[membarrier(2)]]
-* [[attributes(7)]]
 
 참고: 3p 섹션 페이지들은 기본적으로 요구 사항 문서임. 하지만 다른 페이지들과 어감을 맞추기 위해 "shall"을 "~할 것인다"/"~해야 한다"가 아니라 "~한다"로 번역함.
