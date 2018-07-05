@@ -31,6 +31,7 @@
 * [[gdbm(3)]]
 * [[endian(3)]], [[byteorder(3)]], [[bswap(3)]], [[swab(3)]]
 * [[cpuid(4)]]
+* [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[CPU_SET(3)]], [[get_nprocs(3)]], [[sched_setaffinity(2)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]]
 * [[charsets(7)]], [[iso_8859-1(7)]], [[unicode(7)]], [[utf-8(8)]]
 * [[locale(7)]], [[nl_langinfo(3)]], [[setlocale(3)]]
 * [[gettext(3)]], [[ngettext(3)]], [[textdomain(3)]], [[bind_text_domain_codeset(3)]], [[bindtextdomain(3)]]
