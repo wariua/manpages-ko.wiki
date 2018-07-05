@@ -21,7 +21,7 @@
 * [[getline(3)]], [[readline(3)]]
 * [[strtol(3)]], [[strtoul(3)]], [[strtoimax(3)]], [[strfromd(3)]], [[strtod(3)]], [[atoi(3)]], [[atof(3)]]
 * [[scanf(3)]], [[printf(3)]], [[asprintf(3)]]
-* [[regex(3)]], [[regex(7)]]
+* [[regex(7)]], [[regex(3)]]
 * [[udev(7)]]
 * [[utmp(5)]], [[getutent(3)]], [[getutmp(3)]]
 * [[PAM(7)]]
