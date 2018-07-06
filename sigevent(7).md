@@ -73,7 +73,7 @@ API에 따라서 <code>siginfo_t</code> 구조체 내의 다른 필드들까지 
 
 ## SEE ALSO
 
-<tt>[[timer_create(2)]]</tt>, <tt>[[aio_fsync(3)]]</tt>, <tt>[[aio_read(3)]]</tt>, <tt>[[aio_write(3)]]</tt>, `getaddrinfo_a(3)`, <tt>[[lio_listio(3)]]</tt>, `mq_notify(3)`, <tt>[[aio(7)]]</tt>, <tt>[[pthreads(7)]]</tt>
+<tt>[[timer_create(2)]]</tt>, <tt>[[aio_fsync(3)]]</tt>, <tt>[[aio_read(3)]]</tt>, <tt>[[aio_write(3)]]</tt>, <tt>[[getaddrinfo_a(3)]]</tt>, <tt>[[lio_listio(3)]]</tt>, `mq_notify(3)`, <tt>[[aio(7)]]</tt>, <tt>[[pthreads(7)]]</tt>
 
 ----
 
