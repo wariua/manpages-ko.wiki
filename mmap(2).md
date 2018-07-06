@@ -317,7 +317,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[ftruncate(2)]]</tt>, <tt>[[getpagesize(2)]]</tt>, <tt>[[memfd_create(2)]]</tt>, <tt>[[mincore(2)]]</tt>, <tt>[[mlock(2)]]</tt>, <tt>[[mmap2(2)]]</tt>, <tt>[[mprotect(2)]]</tt>, <tt>[[mremap(2)]]</tt>, <tt>[[msync(2)]]</tt>, <tt>[[remap_file_pages(2)]]</tt>, <tt>[[setrlimit(2)]]</tt>, `shmat(2)`, <tt>[[userfaultfd(2)]]</tt>, `shm_open(3)`, <tt>[[shm_overview(7)]]</tt>
+<tt>[[ftruncate(2)]]</tt>, <tt>[[getpagesize(2)]]</tt>, <tt>[[memfd_create(2)]]</tt>, <tt>[[mincore(2)]]</tt>, <tt>[[mlock(2)]]</tt>, <tt>[[mmap2(2)]]</tt>, <tt>[[mprotect(2)]]</tt>, <tt>[[mremap(2)]]</tt>, <tt>[[msync(2)]]</tt>, <tt>[[remap_file_pages(2)]]</tt>, <tt>[[setrlimit(2)]]</tt>, <tt>[[shmat(2)]]</tt>, <tt>[[userfaultfd(2)]]</tt>, <tt>[[shm_open(3)]]</tt>, <tt>[[shm_overview(7)]]</tt>
 
 <tt>[[proc(5)]]</tt> 내의 `/proc/[pid]/maps`, `/proc/[pid]/map_files`, `/proc/[pid]/smaps` 파일에 대한 설명.
 

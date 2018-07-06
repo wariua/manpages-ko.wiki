@@ -122,7 +122,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `renameat(2)`                    | POSIX.1-2008에서 추가            |
 | `rmdir(2)`                       |                                  |
 | <tt>[[select(2)]]</tt>           |                                  |
-| `sem_post(3)`                    |                                  |
+| <tt>[[sem_post(3)]]</tt>         |                                  |
 | <tt>[[send(2)]]</tt>             |                                  |
 | <tt>[[sendmsg(2)]]</tt>          |                                  |
 | <tt>[[sendto(2)]]</tt>           |                                  |

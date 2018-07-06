@@ -50,7 +50,7 @@ ia64에서는 `offset`의 단위가 실제로는 4096바이트가 아니라 시�
 
 ## SEE ALSO
 
-<tt>[[getpagesize(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[mremap(2)]]</tt>, <tt>[[msync(2)]]</tt>, `shm_open(3)`
+<tt>[[getpagesize(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[mremap(2)]]</tt>, <tt>[[msync(2)]]</tt>, <tt>[[shm_open(3)]]</tt>
 
 ----
 

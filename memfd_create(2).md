@@ -264,7 +264,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[fcntl(2)]]</tt>, <tt>[[ftruncate(2)]]</tt>, <tt>[[mmap(2)]]</tt>, `shmget(2)`, `shm_open(3)`
+<tt>[[fcntl(2)]]</tt>, <tt>[[ftruncate(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[shmget(2)]]</tt>, <tt>[[shm_open(3)]]</tt>
 
 ----
 

@@ -72,7 +72,7 @@ int unshare(int flags);
 
 <dt><code>CLONE_SYSVSEM</code> (리눅스 2.6.26부터)</dt>
 <dd>
-이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_SYSVSEM</code> 플래그의 효과를 뒤집는다. 시스템 V 세마포어 조정(<code>semadj</code>) 값들을 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 새로운 빈 <code>semadj</code> 목록을 가지도록 한다. 이 프로세스가 현재 <code>semadj</code> 목록에 대한 참조를 가진 마지막 프로세스이면 그 목록의 조정 사항들이 <code>semop(2)</code>에서 기술하는 대로 해당 세마포어들에 적용된다.
+이 플래그는 <tt>[[clone(2)]]</tt> <code>CLONE_SYSVSEM</code> 플래그의 효과를 뒤집는다. 시스템 V 세마포어 조정(<code>semadj</code>) 값들을 공유 해제해서 호출 프로세스가 다른 프로세스와 공유하지 않는 새로운 빈 <code>semadj</code> 목록을 가지도록 한다. 이 프로세스가 현재 <code>semadj</code> 목록에 대한 참조를 가진 마지막 프로세스이면 그 목록의 조정 사항들이 <tt>[[semop(2)]]</tt>에서 기술하는 대로 해당 세마포어들에 적용된다.
 </dd>
 </dl>
 

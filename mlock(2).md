@@ -176,7 +176,7 @@ POSIX.1-2001, POSIX.1-2008, SVr4.
 
 ## SEE ALSO
 
-<tt>[[mincore(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[setrlimit(2)]]</tt>, `shmctl(2)`, <tt>[[sysconf(3)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[capabilities(7)]]</tt>
+<tt>[[mincore(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[setrlimit(2)]]</tt>, <tt>[[shmctl(2)]]</tt>, <tt>[[sysconf(3)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[capabilities(7)]]</tt>
 
 ----
 
