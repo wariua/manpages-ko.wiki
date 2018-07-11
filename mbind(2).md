@@ -109,7 +109,7 @@ long mbind(void *addr, unsigned long len, int mode,
 
 ## SEE ALSO
 
-<tt>[[get_mempolicy(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, <tt>[[shmat(2)]]</tt>, <tt>[[shmget(2)]]</tt>, `numa(3)`, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `numactl(8)`
+<tt>[[get_mempolicy(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, <tt>[[shmat(2)]]</tt>, <tt>[[shmget(2)]]</tt>, <tt>[[numa(3)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `numactl(8)`
 
 ----
 

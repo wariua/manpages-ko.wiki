@@ -89,7 +89,7 @@ NUMA 머신에는 CPU들과 거리가 다른 여러 개의 메모리 컨트롤�
 
 ## SEE ALSO
 
-<tt>[[get_mempolicy(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[mmap(2)]]</tt>, `numa(3)`, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `numactl(8)`
+<tt>[[get_mempolicy(2)]]</tt>, <tt>[[getcpu(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[numa(3)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `numactl(8)`
 
 ----
 

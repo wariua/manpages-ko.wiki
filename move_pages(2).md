@@ -110,7 +110,7 @@ long move_pages(int pid, unsigned long count, void **pages,
 
 ## SEE ALSO
 
-<tt>[[get_mempolicy(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, `numa(3)`, <tt>[[numa_maps(5)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `migratepages(8)`, `numastat(8)`
+<tt>[[get_mempolicy(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, <tt>[[numa(3)]]</tt>, <tt>[[numa_maps(5)]]</tt>, <tt>[[cpuset(7)]]</tt>, <tt>[[numa(7)]]</tt>, `migratepages(8)`, `numastat(8)`
 
 ----
 

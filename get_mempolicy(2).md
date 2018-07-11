@@ -24,7 +24,7 @@ NUMA 머신에는 CPU들과 거리가 다른 여러 개의 메모리 컨트롤�
 
 `flags`에 `MPOL_F_MEMS_ALLOWED`를 지정하면 (리눅스 2.6.24부터 사용 가능) `mode` 인자는 무시하며 노드(메모리)들의 집합을 `nodemask`로 반환하는데, 그 노드들을 스레드에서 이후 <tt>[[mbind(2)]]</tt>나 (<em>모드 플래그</em> 없는) <tt>[[set_mempolicy(2)]]</tt> 호출에서 지정할 수 있다. `MPOL_F_MEMS_ALLOWED`를 `MPOL_F_ADDR`이나 `MPOL_F_NODE`와 함께 쓸 수 없다.
 
-`flags`에 `MPOL_F_ADDR`을 지정하면 `addr`에 준 메모리 주소에 적용되는 정책에 대한 정보를 반환한다. <tt>[[mbind(2)]]</tt>나 `numa(3)`에서 설명하는 헬퍼 함수들 중 하나를 사용해 `addr`을 포함한 메모리 범위에 정책을 설정했다면 그 정책이 스레드의 기본 정책과 다를 수 있다.
+`flags`에 `MPOL_F_ADDR`을 지정하면 `addr`에 준 메모리 주소에 적용되는 정책에 대한 정보를 반환한다. <tt>[[mbind(2)]]</tt>나 <tt>[[numa(3)]]</tt>에서 설명하는 헬퍼 함수들 중 하나를 사용해 `addr`을 포함한 메모리 범위에 정책을 설정했다면 그 정책이 스레드의 기본 정책과 다를 수 있다.
 
 `mode` 인자가 NULL이 아닌 경우 `get_mempolicy()`는 요청 받은 NUMA 정책의 정책 모드와 선택적인 <em>모드 플래그</em>를 그 인자가 가리키는 위치에 저장하게 된다. `nodemask`가 NULL이 아니면 정책에 연계된 노드 마스크를 그 인자가 가리키는 위치에 저장하게 된다. `maxnode`는 `nodemask`에 저장할 수 있는 노드 ID 수를 나타낸다. 즉 가장 큰 노드 ID 더하기 1이다. `maxnode`로 지정한 값을 항상 `sizeof(unsigned long)*8`의 배수로 올림 한다.
 
@@ -63,7 +63,7 @@ NUMA 머신에는 CPU들과 거리가 다른 여러 개의 메모리 컨트롤�
 
 ## SEE ALSO
 
-<tt>[[getcpu(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, `numa(3)`, <tt>[[numa(7)]]</tt>, `numactl(8)`
+<tt>[[getcpu(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, <tt>[[numa(3)]]</tt>, <tt>[[numa(7)]]</tt>, `numactl(8)`
 
 ----
 

@@ -74,11 +74,11 @@ NUMA 인터페이스를 관할하는 표준이 없다.
 
 시스템 호출 정의들이 필요하면 `-lnuma`로 링크 하라. `libnuma`와 필수적인 `<numaif.h>` 헤더를 `numactl` 패키지에서 얻을 수 있다.
 
-하지만 응용에서 이 시스템 호출들을 직접 사용하지 않는 게 좋다. 그보다는 `numactl` 패키지의 `numa(3)` 함수들이 제공하는 고수준 인터페이스를 권장한다. `numactl` 패키지를 (ftp://oss.sgi.com/www/projects/libnuma/download/ )에서 얻을 수 있다. 또한 일부 리눅스 배포판에도 이 패키지가 포함되어 있다. 일부 배포판에서는 별도의 `numactl-devel` 패키지에 개발용 라이브러리와 헤더가 있다.
+하지만 응용에서 이 시스템 호출들을 직접 사용하지 않는 게 좋다. 그보다는 `numactl` 패키지의 <tt>[[numa(3)]]</tt> 함수들이 제공하는 고수준 인터페이스를 권장한다. `numactl` 패키지를 (ftp://oss.sgi.com/www/projects/libnuma/download/ )에서 얻을 수 있다. 또한 일부 리눅스 배포판에도 이 패키지가 포함되어 있다. 일부 배포판에서는 별도의 `numactl-devel` 패키지에 개발용 라이브러리와 헤더가 있다.
 
 ## SEE ALSO
 
-<tt>[[get_mempolicy(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[move_pages(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, `numa(3)`, <tt>[[cpuset(7)]]</tt>, `numactl(8)`
+<tt>[[get_mempolicy(2)]]</tt>, <tt>[[mbind(2)]]</tt>, <tt>[[move_pages(2)]]</tt>, <tt>[[set_mempolicy(2)]]</tt>, <tt>[[numa(3)]]</tt>, <tt>[[cpuset(7)]]</tt>, `numactl(8)`
 
 ----
 
