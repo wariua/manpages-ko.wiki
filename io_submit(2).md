@@ -14,7 +14,7 @@ int io_submit(aio_context_t ctx_id, long nr, struct iocb **iocbpp);
 
 ## DESCRIPTION
 
-`io_submit()` 시스템 호출은 AIO 문맥 `ctx_id`에서 `nr` 개의 I/O 요청 블록을 처리 큐에 넣는다. `iocbpp` 인자는 `nr` 개 AIO 제어 블록의 배열이어야 하며 이를 문맥 `ctx_id`로 제출하게 된다.
+`io_submit()` 시스템 호출은 AIO 문맥 `ctx_id`에서 처리 큐에 `nr` 개 I/O 요청 블록을 넣는다. `iocbpp` 인자는 `nr` 개 AIO 제어 블록의 배열이어야 하며 이를 문맥 `ctx_id`로 제출하게 된다.
 
 `linux/aio_abi.h`에 정의돼 있는 `iocb`(I/O 제어 블록) 구조체에 I/O 동작을 제어하는 매개변수들이 있다.
 
@@ -55,13 +55,13 @@ struct iocb {
  <dd>높은 우선도 요청. 가능하면 폴링.</dd>
 
  <dt><code>RWF_DSYNC</code></dt>
- <dd>I/O 데이터 동기화 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_DSYNC</code> 설명 참고.</dd>
+ <dd>동기화 I/O 데이터 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_DSYNC</code> 설명 참고.</dd>
 
  <dt><code>RWF_SYNC</code></dt>
- <dd>I/O 파일 동기화 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_SYNC</code> 설명 참고.</dd>
+ <dd>동기화 I/O 파일 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_SYNC</code> 설명 참고.</dd>
 
  <dt><code>RWF_NOWAIT</code></dt>
- <dd>커널 내에서 파일 블록 할당이나 바뀐 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록되려는 경우에 대기하지 않는다. 이 조건들 중 하나라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
+ <dd>커널 내에서 파일 블록 할당이나 변경 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록되려는 경우에 대기하지 않는다. 이 조건들 중 하나라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
  </dl>
 </dd>
 
@@ -107,19 +107,19 @@ enum {
 
 ## RETURN VALUE
 
-성공 시 `io_submit()`은 제출한 `iocb`들의 수를 반환한다. (`nr`보다 작을 수도 있으며 `nr`이 0이면 0일 수도 있다.) 실패 반환에 대해선 NOTES를 보라.
+성공 시 `io_submit()`은 제출된 `iocb` 개수를 반환한다. (`nr`보다 작을 수도 있으며 `nr`이 0이면 0일 수도 있다.) 실패 반환에 대해선 NOTES를 보라.
 
 ## ERRORS
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd><code>iocb</code>를 큐에 넣기 위한 자원이 충분하지 않다.</dd>
+<dd><code>iocb</code>를 큐에 넣기 위한 자원이 충분치 않다.</dd>
 <dt><code>EBADF</code></dt>
 <dd>첫 번째 <code>iocb</code>에 지정한 파일 디스크립터가 유효하지 않다.</dd>
 <dt><code>EFAULT</code></dt>
 <dd>자료 구조들 중 하나가 유효하지 않은 데이터를 가리키고 있다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>ctx_id</code>로 지정한 AIO 문맥이 유효하지 않다. <code>nr</code>이 0보다 작다. <code>*iocbpp[0]</code>에 있는 <code>iocb</code>가 제대로 초기화 되지 않았다. 지정한 동작이 <code>iocb</code>의 파일 디스크립터에게 유효하지 않다.</dd>
+<dd><code>ctx_id</code>로 지정한 AIO 문맥이 유효하지 않다. <code>nr</code>이 0보다 작다. <code>*iocbpp[0]</code>에 있는 <code>iocb</code>가 제대로 초기화 되어 있지 않다. 지정한 동작이 <code>iocb</code>의 파일 디스크립터에 유효하지 않다.</dd>
 <dt><code>ENOSYS</code></dt>
 <dd>이 아키텍처에 <code>io_submit()</code>이 구현돼 있지 않다.</dd>
 </dl>
@@ -136,7 +136,7 @@ enum {
 
 glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 이용해 호출할 수도 있다. 하지만 아마 그보다는 `libaio`에서 제공하는 `io_submit()` 래퍼 함수를 쓰고 싶을 것이다.
 
-참고로 `libaio` 래퍼 함수에서는 `ctx_id` 인자에 다른 타입(`io_context_t`)을 쓴다. 또한 `libaio` 래퍼에서는 일반적인 C 라이브러리 오류 표시 관행을 따르지 않는다. 즉 오류 시에 음수 오류 번호를 (ERRORS에 나열된 값들 중 하나의 음수 값을) 반환한다. <tt>[[syscall(2)]]</tt>을 통해 시스템 호출을 부르는 경우에는 반환 값이 일반적인 오류 표시 관행을 따른다. 즉 -1이고 `errno`가 오류를 나타내는 (양수) 값으로 설정된다.
+참고로 `libaio` 래퍼 함수에서는 `ctx_id` 인자에 다른 타입(`io_context_t`)을 쓴다. 또한 `libaio` 래퍼에서는 일반적인 C 라이브러리 오류 표시 관행을 따르지 않는다. 즉 오류 시에 음수 오류 번호를 (ERRORS에 나열된 값들 중 하나의 음수 값을) 반환한다. <tt>[[syscall(2)]]</tt>을 통해 시스템 호출을 부르는 경우에는 반환 값이 일반적인 오류 표시 관행을 따른다. 즉 -1이고 `errno`에 오류를 나타내는 (양수) 값이 설정된다.
 
 ## SEE ALSO
 
