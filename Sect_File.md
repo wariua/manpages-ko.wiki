@@ -5,7 +5,7 @@
 * [[mount(2)]], [[mount_namespaces(7)]]
 * [[open(2)]], [[dup(2)]], [[open_by_handle_at(2)]], [[close(2)]], [[fcloseall(3)]], [[umask(2)]], [[getumask(3)]], [[access(2)]], [[euidaccess(3)]]
 * [[pread(2)]], [[readv(2)]]
-* [[sync(2)]], [[bdflush(2)]], [[fsync(2)]], [[sync_file_range(2)]]
+* [[sync(2)]], [[fsync(2)]], [[sync_file_range(2)]], [[bdflush(2)]]
 * [[fallocate(2)]], [[posix_fallocate(3)]], [[truncate(2)]], [[lseek(2)]], [[_llseek(2)]], [[lseek64(3)]]
 * [[fcntl(2)]]
 * [[glob(7)]], [[glob(3)]], [[fnmatch(3)]], [[wordexp(3)]]
