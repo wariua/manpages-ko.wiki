@@ -62,7 +62,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 `aligned_alloc()`, `memalign()`, `valloc()`, `pvalloc()`은 할당한 메모리에 대한 포인터를 반환하며, 요청이 실패하면 NULL을 반한한다.
 
-`posix_memalign()`은 성공 시 0을 반환하고 실패 시 다음 절에 나열한 오류 값들 중 하나를 반환한다. `errno` 값은 설정하지 않는다. 리눅스에서는 (그리고 다른 시스템들에서는) 실패 시 `posix_memalign()`이 `memptr`을 변경하지 않는다. 이런 동작 방식을 표준화 한 요구 사항이 POSIX.1-2016에 추가되었다.
+`posix_memalign()`은 성공 시 0을 반환하고 실패 시 다음 절에 나열한 오류 값들 중 하나를 반환한다. `errno` 값은 설정하지 않는다. 리눅스에서는 (그리고 다른 시스템들에서는) 실패 시 `posix_memalign()`이 `memptr`을 변경하지 않는다. 이런 동작 방식을 표준화한 요구 사항이 POSIX.1-2016에 추가되었다.
 
 ## ERRORS
 

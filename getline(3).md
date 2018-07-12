@@ -63,7 +63,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## CONFORMING TO
 
-`getline()`과 `getdelim()` 모두 원래는 GNU 확장이었다. POSIX.1-2008에서 표준화 되었다.
+`getline()`과 `getdelim()` 모두 원래는 GNU 확장이었다. POSIX.1-2008에서 표준화되었다.
 
 ## EXAMPLE
 
