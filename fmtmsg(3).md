@@ -104,7 +104,7 @@ SEV_LEVEL=[description[:description[:...]]]
 severity-keyword,level,printstring
 ```
 
-`severity-keyword` 부분은 `fmtmsg()`에서 사용하지 않지만 그래도 있어야 한다. `level` 부분은 숫자를 문자열로 표현한 것이다. 그 숫자 값은 4보다 커야 한다. 이 수준을 선택하려면 `fmtmsg()`의 `severity` 인자로 이 값을 사용해야 한다. 이미 정의된 수준들을 덮어 쓰는 것은 불가능하다. `printstring`은 `fmtmsg()`에서 이 수준의 메시지를 처리할 때 찍히는 문자열이다.
+`severity-keyword` 부분은 `fmtmsg()`에서 사용하지 않지만 그래도 있어야 한다. `level` 부분은 숫자를 문자열로 표현한 것이다. 그 숫자 값은 4보다 커야 한다. 이 수준을 선택하려면 `fmtmsg()`의 `severity` 인자로 이 값을 사용해야 한다. 이미 정의된 수준들을 덮어쓰는 것은 불가능하다. `printstring`은 `fmtmsg()`에서 이 수준의 메시지를 처리할 때 찍히는 문자열이다.
 
 ## VERSIONS
 

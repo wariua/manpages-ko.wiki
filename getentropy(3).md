@@ -35,7 +35,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 <dt><code>EIO</code></dt>
 <dd><code>length</code>가 256보다 크다.</dd>
 <dt><code>EIO</code></dt>
-<dd><code>buffer</code>를 난수 데이터로 덮어 쓰려는 동안 명세되어 있지 않은 오류가 발생했다.</dd>
+<dd><code>buffer</code>를 난수 데이터로 덮어쓰려는 동안 명세되어 있지 않은 오류가 발생했다.</dd>
 <dt><code>ENOSYS</code></dt>
 <dd>이 함수 구현에 필요한 <tt>[[getrandom(2)]]</tt> 시스템 호출을 이 커널 버전에서 구현하고 있지 않다.</dd>
 </dl>
