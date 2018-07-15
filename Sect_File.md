@@ -20,4 +20,3 @@
 * [[ioprio_set(2)]]
 * [[mkdtemp(3)]], [[mkstemp(3)]], [[mktemp(3)]], [[tempnam(3)]], [[tmpfile(3)]], [[tmpnam(3)]]
 * [[loop(4)]]
-* [[open_memstream(3)]], [[fmemopen(3)]], [[fopencookie(3)]]
