@@ -47,7 +47,7 @@ char *tmpnam_r(char *s);
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
 | `tmpnam()` | 스레드 안전성 | MT-Unsafe race:tmpnam/!s |
-| `tmpnam_r()` | 스레드 안전성 | MT-Safe
+| `tmpnam_r()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
