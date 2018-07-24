@@ -33,7 +33,7 @@ int pthread_attr_getguardsize(const pthread_attr_t *attr, size_t *guardsize);
 
 ## ERRORS
 
-POSIX.1에서는 `attr`이나 `guardsize`가 유효하지 않는 경우 `EINVAL` 오류를 적고 있다. 리눅스에서는 이 함수들이 항상 성공한다. (그렇기는 하지만 이식 가능하고 미래를 대비하는 응용에서는 가능한 오류 반환을 처리해야 할 것이다.)
+POSIX.1에서는 `attr`이나 `guardsize`가 유효하지 않은 경우 `EINVAL` 오류를 적고 있다. 리눅스에서는 이 함수들이 항상 성공한다. (그렇기는 하지만 이식 가능하고 미래를 대비하는 응용에서는 가능한 오류 반환을 처리해야 할 것이다.)
 
 ## VERSIONS
 
