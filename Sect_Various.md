@@ -25,6 +25,7 @@
 * [[udev(7)]]
 * [[utmp(5)]], [[getutent(3)]], [[getutmp(3)]]
 * [[PAM(7)]]
+* [[crypt(3)]], [[des_crypt(3)]], [[xcrypt(3)]], [[encrypt(3)]]
 * [[keyrings(7)]], [[keyctl(2)]], [[add_key(2)]], [[request_key(2)]]
 * [[bsearch(3)]], [[hsearch(3)]], [[lsearch(3)]], [[tsearch(3)]]
 * [[queue(3)]], [[insque(3)]]
