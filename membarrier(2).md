@@ -46,7 +46,7 @@ asm volatile ("" : : : "memory")
 </dd>
 
 <dt><code>MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED</code> (리눅스 4.16부터)</dt>
-<dd><code>MEMBARRIER_CMD_GLOBAL_EXPEDITED_SYNC_CORE</code> 메모리 배리어를 받아들이려는 프로세스의 의도를 알린다.</dd>
+<dd><code>MEMBARRIER_CMD_GLOBAL_EXPEDITED</code> 메모리 배리어를 받아들이려는 프로세스의 의도를 알린다.</dd>
 
 <dt><code>MEMBARRIER_CMD_PRIVATE_EXPEDITED</code> (리눅스 4.14부터)</dt>
 <dd>
