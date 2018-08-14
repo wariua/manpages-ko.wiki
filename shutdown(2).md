@@ -45,8 +45,8 @@ POSIX.1-2001, POSIX.1-2008, 4.4BSD (4.2BSD에서 `shutdown()`이 처음 등장).
 
 ## SEE ALSO
 
-`connect(2)`, <tt>[[socket(2)]]</tt>, <tt>[[socket(7)]]</tt>
+<tt>[[close(2)]]</tt>, `connect(2)`, <tt>[[socket(2)]]</tt>, <tt>[[socket(7)]]</tt>
 
 ----
 
-2016-03-15
+2018-04-30

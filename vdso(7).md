@@ -73,9 +73,9 @@ vDSO의 이름이 아키텍처마다 다르다. glibc의 `ldd(1)` 출력 같은 
 | x86-64     | `linux-vdso.so.1`   |
 | x86/x32    | `linux-vdso.so.1`   |
 
-### <tt>[[strace(1)]]</tt>와 vDSO
+### <tt>[[strace(1)]]</tt> 및 <tt>[[seccomp(2)]]</tt>와 vDSO
 
-<tt>[[strace(1)]]</tt>로 시스템 호출을 추적할 때 vDSO가 내보낸 심볼들(시스템 호출들)은 추적 출력에 나오지 *않는다*.
+<tt>[[strace(1)]]</tt>로 시스템 호출을 추적할 때 vDSO가 내보낸 심볼들(시스템 호출들)은 추적 출력에 나오지 *않는다*. 유사하게 그런 시스템 호출은 <tt>[[seccomp(2)]]</tt> 필터에 보이지 않는다.
 
 ## ARCHITECTURE-SPECIFIC NOTES
 
@@ -294,4 +294,4 @@ find arch/ -iname '*vdso*' -o -iname '*gate*'
 
 ----
 
-2017-09-15
+2018-04-30

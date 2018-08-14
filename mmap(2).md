@@ -18,7 +18,7 @@ int munmap(void *addr, size_t length);
 
 `mmap()`은 호출 프로세스의 가상 주소 공간 안에 새 매핑을 만든다. `addr`에는 새 매핑의 시작 주소를 지정한다. `length` 인자는 매핑의 길이(0보다 커야 함)를 나타낸다.
 
-`addr`이 NULL이면 매핑을 생성할 주소를 커널에서 선택한다. 이게 새 매핑을 만드는 가장 이식성 좋은 방식이다. `addr`이 NULL이 아니면 커널에서 이를 매핑을 둘 위치에 대한 힌트로 받아들인다. 리눅스에서는 가까운 페이지 경계에 매핑을 만들게 된다. 새 매핑의 주소를 호출 결과로 반환한다.
+`addr`이 NULL이면 매핑을 생성할 (페이지에 정렬된) 주소를 커널에서 선택한다. 이게 새 매핑을 만드는 가장 이식성 좋은 방식이다. `addr`이 NULL이 아니면 커널에서 이를 매핑을 둘 위치에 대한 힌트로 받아들인다. 리눅스에서는 가까운 페이지 경계에 매핑을 만들게 된다. 새 매핑의 주소를 호출 결과로 반환한다.
 
 파일 매핑의 내용은 (익명 매핑과 달리, 아래 `MAP_ANONYMOUS` 참고) 파일 디스크립터 `fd`가 가리키는 파일의 (또는 다른 객체의) 오프셋 `offset`의 `length` 개 바이트로 채워진다. `offset`은 `sysconf(_SC_PAGE_SIZE)`가 반환하는 페이지 크기의 배수여야 한다.
 
@@ -41,11 +41,14 @@ int munmap(void *addr, size_t length);
 <dt><code>MAP_SHARED</code></dt>
 <dd>매핑을 공유한다. 매핑에 대한 갱신 내용이 같은 영역을 맵 하고 있는 다른 프로세스에게 보이며 (파일 기반 매핑인 경우) 그 갱신 내용이 기반 파일까지 간다. (갱신 내용이 기반 파일로 가는 시점을 정확히 제어하려면 <tt>[[msync(2)]]</tt>를 사용해야 한다.)</dd>
 
+<dt><code>MAP_SHARED_VALIDATE</code> (리눅스 4.15부터)</dt>
+<dd>이 플래그의 동작 방식은 <code>MAP_SHARED</code>와 같되, <code>MAP_SHARED</code> 매핑에서는 <code>flags</code>에 모르는 플래그가 있으면 무시한다는 점이 다르다. 반면 <code>MAP_SHARED_VALIDATE</code>로 매핑을 만들 때는 전달된 플래그들이 모두 알려진 것인지 커널에서 검사해서 모르는 플래그가 있으면 <code>EOPNOTSUPP</code> 오류로 매핑이 실패한다. 또 일부 매핑 플래그(가령 <code>MAP_SYNC</code>)를 사용하기 위해선 이 매핑 유형이 필요하다.</dd>
+
 <dt><code>MAP_PRIVATE</code></dt>
 <dd>비공개 copy-on-write 매핑을 만든다. 매핑에 대한 갱신 내용이 같은 파일을 맵 하고 있는 다른 프로세스에게 보이지 않으며 기반 파일까지 가지 않는다. <code>mmap()</code> 호출 후에 파일에서 일어난 변경 내용이 맵 된 영역에 보이는지 여부는 명세되어 있지 않다.</dd>
 </dl>
 
-두 플래그 모두 POSIX.1-2001 및 POSIX.1-2008에 기술돼 있다.
+`MAP_SHARED`와 `MAP_PRIVATE` 모두 POSIX.1-2001 및 POSIX.1-2008에 기술돼 있다. `MAP_SHARED_VALIDATE`는 리눅스 확장이다.
 
 더불어 `flags`에 다음 값들을 0개 이상 OR 할 수 있다.
 
@@ -60,7 +63,7 @@ int munmap(void *addr, size_t length);
 <dd>매핑이 파일을 기반으로 하지 않으며 내용물이 0으로 채워진다. <code>fd</code> 인자를 무시한다. 하지만 일부 구현에서는 <code>MAP_ANONYMOUS</code> (또는 <code>MAP_ANON</code>) 지정 시 <code>fd</code>가 -1이기를 요구하므로 이식 가능한 응용에서는 그렇게 하는 게 좋다. <code>offset</code> 인자는 0이어야 할 것이다. <code>MAP_ANONYMOUS</code>를 <code>MAP_SHARED</code>와 결합해 쓰는 것은 리눅스 커널 2.4부터 지원한다.</dd>
 
 <dt><code>MAP_DENYWRITE</code></dt>
-<dd>이 플래그는 무시한다. (예전에는 기반 파일에 대한 쓰기가 <code>ETXTBUSY</code>로 실패해야 한다는 뜻이었다. 하지만 서비스 거부 공격의 원인이 됐다.)</dd>
+<dd>이 플래그는 무시한다. (예전에는 (리눅스 2.0 및 그 전에서는) 기반 파일에 대한 쓰기가 <code>ETXTBUSY</code>로 실패해야 한다는 뜻이었다. 하지만 서비스 거부 공격의 원인이 됐다.)</dd>
 
 <dt><code>MAP_EXECUTABLE</code></dt>
 <dd>이 플래그는 무시한다.</dd>
@@ -71,13 +74,17 @@ int munmap(void *addr, size_t length);
 <dt><code>MAP_FIXED</code></dt>
 <dd>
 
-<code>addr</code>을 힌트로 해석하지 않는다. 즉 정확히 그 주소에 매핑을 위치시킨다. <code>addr</code>이 적절히 정렬돼 있어야 한다. 대부분의 아키텍처에서는 페이지 크기의 배수이면 충분하지만 어떤 아키텍처에서는 추가 제약이 있을 수 있다. <code>addr</code>과 <code>len</code>으로 지정한 메모리 영역이 기존 매핑(들)의 페이지와 겹치는 경우에는 기존 매핑의 겹치는 부분을 버리게 된다. 지정한 주소를 사용할 수 없으면 `mmap()`이 실패하게 된다. 이식성이 있기를 바라는 소프트웨어에서는 이 옵션을 조심해서 사용해야 한다. 프로세스 메모리 매핑들의 정확한 배치가 커널 버전, C 라이브러리 버전, 운영 체제 릴리스에 따라 크게 다를 수 있다는 점에 유념해야 한다.
+<code>addr</code>을 힌트로 해석하지 않는다. 즉 정확히 그 주소에 매핑을 위치시킨다. <code>addr</code>이 적절히 정렬돼 있어야 한다. 대부분의 아키텍처에서는 페이지 크기의 배수이면 충분하지만 어떤 아키텍처에서는 추가 제약이 있을 수 있다. <code>addr</code>과 <code>len</code>으로 지정한 메모리 영역이 기존 매핑(들)의 페이지와 겹치는 경우에는 기존 매핑의 겹치는 부분을 버리게 된다. 지정한 주소를 사용할 수 없으면 `mmap()`이 실패하게 된다.
 
-또한 이 옵션은 (따로 사용하는 경우) 극히 위험한데, 기존 매핑을 강제로 없앨 수 있어서 다중 스레드 프로세스에서 주소 공간을 오염시키기 쉽기 때문이다.
+이식성이 있기를 바라는 소프트웨어에서는 <code>MAP_FIXED</code> 플래그를 조심해서 사용해야 한다. 프로세스 메모리 매핑들의 정확한 배치가 커널 버전, C 라이브러리 버전, 운영 체제 릴리스에 따라 크게 다를 수 있다는 점에 유념해야 한다. <em>NOTES에 있는 이 플래그에 대한 내용을 주의 깊게 읽어 보라!</em>
+</dd>
 
-예를 들어 스레드 A가 <code>/proc/&lt;pid&gt;/maps</code>를 살펴보고 사용할 주소 범위를 찾는 동안 스레드 B가 동시에 같은 주소 범위의 일부 내지 전체를 획득할 수 있다. 그러고서 스레드 A가 <code>mmap(MAP_FIXED)</code>를 호출하면 스레드 B가 만든 매핑을 덮어쓰게 된다.
+<dt><code>MAP_FIXED_NOREPLACE</code> (리눅스 4.17부터)</dt>
+<dd>
 
-스레드 B에서 매핑을 직접 생성하는 게 아니라도 마찬가지다. 내부적으로 <tt>[[dlopen(3)]]</tt>을 써서 어떤 다른 공유 라이브러리를 적재하는 라이브러리 호출을 하는 것으로 충분하다. 그 <tt>[[dlopen(3)]]</tt> 호출이 라이브러리를 프로세스의 주소 공간으로 맵 하게 된다. 뿐만 아니라 거의 모든 라이브러리 호출이 이 기법이나 단순 메모리 할당에 의해 주소 공간에 메모리 매핑을 추가하도록 구현되어 있을 수 있다. <tt>[[brk(2)]]</tt>, <tt>[[malloc(3)]]</tt>, <tt>[[pthread_create(3)]]</tt>, PAM 라이브러리(http://www.linux-pam.org) 등이 예이다.
+이 플래그의 동작 방식은 <code>addr</code> 강제라는 점에서 <code>MAP_FIXED</code>와 비슷한데, <code>MAP_FIXED_NOREPLACE</code>는 절대 기존 매핑 범위를 손상시키지 않는다는 점이 다르다. 요청 범위가 기존 매핑과 충돌하려는 경우에 이 호출은 <code>EEXIST</code> 오류로 실패한다. 따라서 이 플래그를 사용하면 (다른 스레드들에 대해) 원자적으로 주소 범위 매핑을 시도할 수 있다. 한 스레드만 성공하고 나머지는 모두 실패를 보고하게 된다.
+
+참고로 <code>MAP_FIXED_NOREPLACE</code> 플래그를 인식하지 못하는 구식 커널들은 (기존 매핑과의 충돌을 탐지했을 때) 보통 "비-<code>MAP_FIXED</code>" 동작 방식으로 후퇴하게 된다. 즉 요청한 주소와 다른 주소를 반환하게 된다. 따라서 하위 호환성 있는 소프트웨어에서는 반환 주소가 요청 주소와 같은지 확인할 필요가 있다.
 </dd>
 
 <dt><code>MAP_GROWSDOWN</code></dt>
@@ -116,6 +123,14 @@ int munmap(void *addr, size_t length);
 <dt><code>MAP_STACK</code> (리눅스 2.6.27부터)</dt>
 <dd>프로세스나 스레드 스택에 적합한 주소에 매핑을 할당한다. 이 플래그는 현재 no-op지만 glibc 스레딩 구현에서 사용하는데, 일부 아키텍처에서 스택 할당에 특별한 처리를 요하는 경우 나중에 투명하게 지원을 구현할 수 있기 위해서다.</dd>
 
+<dt><code>MAP_SYNC</code> (리눅스 4.15부터)</dt>
+<dd>
+
+이 플래그는 <code>MAP_SHARED_VALIDATE</code> 매핑 유형에만 사용 가능하다. <code>MAP_SHARED</code> 유형 매핑에서는 이 플래그를 조용히 무시한다. DAX(영속 메모리 직접 매핑)를 지원하는 파일에서만 이 플래그를 지원한다. 그렇지 않은 파일에서 이 플래그로 매핑을 만들려고 하면 <code>EOPNOTSUPP</code> 오류가 발생한다.
+
+이 플래그를 쓴 공유 파일 매핑에서는 프로세스 주소 공간에 어떤 메모리가 쓰기 가능하게 맵 되어 있는 동안에는 시스템이 죽거나 재부팅 된 후에도 동일 파일의 동일 오프셋에서 그 내용을 볼 수 있다고 보장된다. 적절한 CPU 인스트럭션과 함께 사용하면 더 효율적인 방식으로 데이터 변경을 영속시키는 매핑이 가능해진다.
+</dd>
+
 <dt><code>MAP_UNINITIALIZED</code> (리눅스 2.6.33부터)</dt>
 <dd>익명 페이지 내용을 비우지 않는다. 이 플래그는 임베디드 장치에서 성능을 개선하기 위한 것이다. 커널이 <code>CONFIG_MMAP_ALLOW_UNINITIALIZED</code> 옵션으로 구성된 경우에만 이 플래그를 따른다. 보안적 함의 때문에 보통 임베디드 장치에서만 (즉 사용자 메모리 내용물에 완전한 통제가 이뤄지는 장치에서만) 이 옵션을 켠다.</dd>
 </dl>
@@ -147,6 +162,8 @@ int munmap(void *addr, size_t length);
 <dd>파일이 잠겨 있거나 너무 많은 메모리가 고정돼 있다. (<tt>[[setrlimit(2)]]</tt> 참고.)</dd>
 <dt><code>EBADF</code></dt>
 <dd><code>fd</code>가 유효한 파일 디스크립터가 아니다. (그리고 <code>MAP_ANONYMOUS</code>를 설정하지 않았다.)</dd>
+<dt><code>EEXIST</code></dt>
+<dd><code>flags</code>에 <code>MAP_FIXED_NOREPLACE</code>를 지정했으며 <code>addr</code>과 <code>length</code>가 나타내는 범위가 기존 매핑과 충돌한다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>addr</code>, <code>length</code>, <code>offset</code>이 마음에 들지 않는다. (가령 너무 크거나 페이지 경계에 정렬돼 있지 않다.)</dd>
 <dt><code>EINVAL</code></dt>
@@ -207,6 +224,14 @@ POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD.
 어떤 `flags` 상수들은 적절한 기능 확인 매크로가 (때론 기본으로) 정의돼 있는 경우에만 정의돼 있다. glibc 2.19 및 이후에서는 `_DEFAULT_SOURCE`, glibc 2.19 및 이전에서는 `_BSD_SOURCE`나 `_SVID_SOURCE`이다. (`_GNU_SOURCE` 사용으로도 충분하며, 명확히 이 매크로를 요건으로 하는 게 더 논리적일 수도 있는 것이, 그 플래그들 모두 리눅스 전용이다.) 해당하는 플래그는 `MAP_32BIT`, `MAP_ANONYMOUS` (및 동의어인 `MAP_ANON`), `MAP_DENYWRITE`, `MAP_EXECUTABLE`, `MAP_FILE`, `MAP_GROWSDOWN`, `MAP_HUGETLB`, `MAP_LOCKED`, `MAP_NONBLOCK`, `MAP_NORESERVE`, `MAP_POPULATE`, `MAP_STACK`이다.
 
 응용에서 <tt>[[mincore(2)]]</tt>를 사용하면 매핑의 어떤 페이지가 현재 버퍼/페이지 캐시에 상주 중인지 알아낼 수 있다.
+
+### `MAP_FIXED` 안전하게 사용하기
+
+`MAP_FIXED`를 안전하게 쓸 수 있는 유일한 경우는 `addr`과 `length`로 지정한 주소 범위가 이미 다른 매핑을 통해 잡혀 있을 때이다. 그 외 경우에서는 `MAP_FIXED` 사용이 극히 위험한데, 기존에 있던 매핑을 강제로 없애므로 다중 스레드 프로세스에서 자기 주소 공간을 오염시키기 쉽게 되기 때문이다.
+
+예를 들어 스레드 A가 `/proc/<pid>/maps`를 살펴봐서 `MAP_FIXED`로 맵 할 수 있는 안 쓰는 주소 범위를 찾는 동안 스레드 B가 동시에 같은 주소 범위의 일부 내지 전체를 획득할 수 있다. 그러고서 스레드 A가 `mmap(MAP_FIXED)`를 사용하면 스레드 B가 만든 매핑을 실질적으로 손상시키게 된다. 이 경우에서 스레드 B가 꼭 매핑을 직접 생성해야 하는 건 아니다. 내부적으로 <tt>[[dlopen(3)]]</tt>을 써서 어떤 다른 공유 라이브러리를 적재하는 라이브러리 호출을 하는 것만으로 충분하다. 그 <tt>[[dlopen(3)]]</tt> 호출이 라이브러리를 프로세스의 주소 공간으로 맵 하게 된다. 뿐만 아니라 거의 모든 라이브러리 호출이 이 기법이나 단순 메모리 할당을 통해 주소 공간에 메모리 매핑을 추가하도록 구현되어 있을 수 있다. <tt>[[brk(2)]]</tt>, <tt>[[malloc(3)]]</tt>, <tt>[[pthread_create(3)]]</tt>, PAM 라이브러리(http://www.linux-pam.org) 등이 그 예이다.
+
+리눅스 4.17부터는 다중 스레드 프로그램에서 `MAP_FIXED_NOREPLACE` 플래그를 사용해서 기존 매핑으로 예약돼 있지 않은 고정 주소에 매핑을 만들려 할 때 위에서 설명한 위험을 피할 수 있다.
 
 ### 파일 기반 매핑에서의 타임스탬프 변경
 
@@ -325,4 +350,4 @@ B.O. Gallmeister, POSIX.4, O'Reilly, 128-129쪽 및 389-391쪽.
 
 ----
 
-2017-12-18
+2018-04-30

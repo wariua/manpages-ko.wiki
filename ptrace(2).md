@@ -341,7 +341,7 @@ ptrace에 의해 정지된 피추적자가 존재한다고 추적자가 가정�
 
 피추적자가 멈춰 있을 때의 상태가 여러 가지 있는데 ptrace 논의에서 이를 뭉뚱그려 말하는 경우가 많다. 따라서 정확한 용어를 사용하는 것이 중요하다.
 
-이 매뉴얼 페이지에서는 피추적자가 추적자로부터 ptrace 명령을 받아들일 준비가 되어 있는 모든 정지 상태를 <em>ptrace-정지(ptrace-stop)</em>라고 한다. ptrace-정지를 다시 <em>시그널-전달-정지(signal-delivery-stop)</em>, <em>그룹-정지(group-stop)</em>, <em>시스템-호출-정지(syscall-stop)</em>, <em><code>PTRACE_EVENT</code>-정지(<code>PTRACE_EVENT</code>-stop)</em> 등으로 나눌 수 있다. 이 정지 상태들을 아래에서 자세히 설명한다.
+이 매뉴얼 페이지에서는 피추적자가 추적자로부터 ptrace 명령을 받아들일 준비가 되어 있는 모든 정지 상태를 <em>ptrace-정지(ptrace-stop)</em>라고 한다. ptrace-정지를 다시 <em>시그널-전달-정지(signal-delivery-stop)</em>, <em>그룹-정지(group-stop)</em>, <em>시스템-호출-정지(syscall-stop)</em>, <em><code>PTRACE_EVENT</code> 정지(<code>PTRACE_EVENT</code> stop)</em> 등으로 나눌 수 있다. 이 정지 상태들을 아래에서 자세히 설명한다.
 
 동작 중인 피추적자가 ptrace-정지에 들어가면 <tt>[[waitpid(2)]]</tt>를 (또는 다른 "wait" 시스템 호출들 중 하나를) 하고 있는 추적자에게 알림을 보낸다. 이 매뉴얼 페이지 대부분에서는 추적자가 다음과 같이 기다린다고 가정한다.
 
@@ -651,7 +651,7 @@ ptrace API는 <tt>[[waitpid(2)]]</tt>를 통한 표준 유닉스 부모/자식 �
 
 ## RETURN VALUE
 
-성공 시 `PTRACE_PEEK*` 요청은 요청한 데이터를 반환하고 (하지만 NOTES 참고), 다른 요청은 0을 반환한다.
+성공 시 `PTRACE_PEEK*` 요청은 요청한 데이터를 반환하고 (하지만 NOTES 참고), `PTRACE_SECCOMP_GET_FILTER` 요청은 BPF 프로그램의 인스트럭션 수를 반환하며, 다른 요청은 0을 반환한다.
 
 오류 시 모든 요청이 -1을 반환하며 `errno`를 적절히 설정한다. `PTRACE_PEEK*` 요청이 성공 시 반환하는 값이 -1일 수도 있기 때문에 오류가 발생했는지 알려면 호출자가 호출 전에 `errno`를 비우고서 호출 후 검사해야 한다.
 
@@ -856,4 +856,4 @@ epoll_wait(4,_
 
 ----
 
-2017-09-15
+2018-04-30

@@ -73,6 +73,7 @@ O32 ABI의 MIPS, 32비트 ABI의 PowerPC, Xtensa에서도 비슷한 문제가 �
 | nios2        | `trap`                 | `r2`      | `r2`    | `r7`        |      |
 | parisc       | `ble 0x100(%sr2, %r0)` | `r20`     | `r28`   | -           |      |
 | powerpc      | `sc`                   | `r0`      | `r3`    | `r0`        | [1]  |
+| riscv        | `scall`                | `a7`      | `a0`    | -           |      |
 | s390         | `svc 0`                | `r1`      | `r2`    | -           | [3]  |
 | s390x        | `svc 0`                | `r1`      | `r2`    | -           | [3]  |
 | superh       | `trap #0x17`           | `r3`      | `r0`    | -           | [4]  |
@@ -114,6 +115,7 @@ O32 ABI의 MIPS, 32비트 ABI의 PowerPC, Xtensa에서도 비슷한 문제가 �
 | nios2        | `r4`   | `r5`   | `r6`   | `r7`   | `r8`   | `r9`   | -      |      |
 | parisc       | `r26`  | `r25`  | `r24`  | `r23`  | `r22`  | `r21`  | -      |      |
 | powerpc      | `r3`   | `r4`   | `r5`   | `r6`   | `r7`   | `r8`   | `r9`   |      |
+| riscv        | `a0`   | `a1`   | `a2`   | `a3`   | `a4`   | `a5`   | -      |      |
 | s390         | `r2`   | `r3`   | `r4`   | `r5`   | `r6`   | `r7`   | -      |      |
 | s390x        | `r2`   | `r3`   | `r4`   | `r5`   | `r6`   | `r7`   | -      |      |
 | superh       | `r4`   | `r5`   | `r6`   | `r7`   | `r0`   | `r1`   | `r2`   |      |
@@ -155,4 +157,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2018-04-30

@@ -89,6 +89,9 @@ struct iovec {
 
 <dt><code>RWF_NOWAIT</code> (리눅스 4.14부터)</dt>
 <dd>즉시 사용 가능하지 않은 데이터를 기다리지 않는다. 이 플래그를 지정하면 기반 저장소로부터 데이터를 읽어 와야 하거나 락을 기다려야 하는 경우에 <code>preadv2()</code> 시스템 호출이 즉시 반환하게 된다. 일부 데이터를 성공적으로 읽었으면 읽은 바이트 수를 반환한다. 읽은 바이트가 없으면 -1을 반환하고 <code>errno</code>를 <code>EAGAIN</code>으로 설정한다. 현재 이 플래그는 <code>preadv2()</code>에만 유효하다.</dd>
+
+<dt><code>RWF_APPEND</code> (리눅스 4.16부터)</dt>
+<dd>쓰기별로 지정할 수 있는 <tt>[[open(2)]]</tt> <code>O_APPEND</code> 플래그의 등가물. 이 플래그는 <code>pwritev2()</code>에만 유효하며 시스템 호출로 기록하는 데이터 범위에만 적용된다. <code>offset</code> 인자가 쓰기 동작에 영향을 주지 않으며 항상 파일 끝에 데이터를 덧붙인다. 다만 <code>offset</code> 인자가 -1이면 현재 파일 오프셋을 갱신한다.</dd>
 </dl>
 
 ## RETURN VALUE
@@ -170,4 +173,4 @@ nwritten = writev(STDOUT_FILENO, iov, 2);
 
 ----
 
-2017-09-15
+2018-04-30
