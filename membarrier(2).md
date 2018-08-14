@@ -76,7 +76,7 @@ asm volatile ("" : : : "memory")
 <dt><code>MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE</code> (리눅스 4.16부터)</dt>
 <dd><code>MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE</code>를 사용하려는 프로세스의 의도를 알린다.</dd>
 
-<dt><code>MEMBARRIER_CMD_SHARED</code></dt>
+<dt><code>MEMBARRIER_CMD_SHARED</code> (리눅스 4.3부터)</dt>
 <dd>헤더 하위 호환성을 위해 존재하는 <code>MEMBARRIER_CMD_GLOBAL</code>의 별칭이다.</dd>
 </dl>
 
