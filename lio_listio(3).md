@@ -50,7 +50,7 @@ int lio_listio(int mode, struct aiocb *const aiocb_list[],
 
 `mode`가 `LIO_WAIT`인 경우, 모든 I/O 동작이 성공적으로 완료됐을 때 `lio_listio()`가 0을 반환한다. 아니면 -1을 반환하며 오류를 나타내도록 `errno`를 설정한다.
 
-`lio_listio()`의 반환 상태는 호출 자체에 대한 정보를 제공할 뿐 개별 동작들에 대한 정보는 제공하지 않는다. 한 개 이상의 I/O 동작이 실패할 수도 있지만 그게 다른 동작들의 완료를 막지는 않는다. `aiocb_list`의 개별 I/O 동작의 상태를 <tt>[[aio_error(3)]]</tt>로 알아낼 수 있다. 그리고 동작이 완료됐을 때 그 반환 상태를 <tt>[[aio_return(3)]]</tt>으로 얻을 수 있다. 개별 I/O 동작들은 <tt>[[aio_read(3)]]</tt>와 <tt>[[aio_write(3)]]</tt>에서 기술하는 이유들로 실패할 수 있다.
+`lio_listio()`의 반환 상태는 호출 자체에 대한 정보를 제공할 뿐 개별 동작들에 대한 정보는 제공하지 않는다. 한 개 이상의 I/O 동작이 실패할 수도 있지만 그게 다른 동작들의 완료를 막지는 않는다. `aiocb_list`의 개별 I/O 동작의 상태를 <tt>[[aio_error(3)]]</tt>로 알아낼 수 있다. 그리고 동작이 완료됐을 때 그 반환 상태를 <tt>[[aio_return(3)]]</tt>으로 얻을 수 있다. <tt>[[aio_read(3)]]</tt>와 <tt>[[aio_write(3)]]</tt>에서 기술하는 이유들로 개별 I/O 동작이 실패할 수 있다.
 
 ## ERRORS
 
@@ -60,7 +60,7 @@ int lio_listio(int mode, struct aiocb *const aiocb_list[],
 <dt><code>EAGAIN</code></dt>
 <dd>자원 부족.</dd>
 <dt><code>EAGAIN</code></dt>
-<dd><code>nitems</code>로 지정한 I/O 동작 개수 때문에 제한치 <code>AIO_MAX</code>를 초과하려 했다.</dd>
+<dd><code>nitems</code>로 지정한 I/O 동작 개수 때문에 제한치 <code>AIO_MAX</code>를 초과하게 된다.</dd>
 <dt><code>EINTR</code></dt>
 <dd><code>mode</code>가 <code>LIO_WAIT</code>이며 I/O 동작이 모두 완료되기 전에 시그널을 잡았다. <tt>[[signal(7)]]</tt> 참고. (비동기 I/O 완료 알림에 쓰는 시그널들 중 하나일 수도 있다.)</dd>
 <dt><code>EINVAL</code></dt>
@@ -89,7 +89,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 ## NOTES
 
-제어 블록들을 사용하기 전에 0으로 채우는 게 좋다. I/O 동작이 진행 중인 동안 제어 블록이 변경되어선 안 된다. 읽어 넣거나 기록하려는 버퍼 영역에 동작 중에 접근해서는 안 되며, 접근 시 규정돼 있지 않은 결과가 발생할 수 있다. 관련 메모리 영역들이 유효한 상태로 유지돼야 한다.
+제어 블록들을 사용하기 전에 0으로 채우는 게 좋다. I/O 동작이 진행 중인 동안 제어 블록이 변경되어선 안 된다. 읽어서 채우거나 기록하려는 버퍼 영역에 동작 중에 접근해서는 안 되며, 접근 시 규정돼 있지 않은 결과가 발생할 수 있다. 관련 메모리 영역들이 유효한 상태로 유지돼야 한다.
 
 동시에 이뤄지는 I/O 동작들에 같은 `aiocb` 구조체를 지정하는 결과는 규정돼 있지 않다.
 
