@@ -37,7 +37,7 @@ struct aiocb {
 
     int             aio_fildes;     /* 파일 디스크립터 */
     off_t           aio_offset;     /* 파일 오프셋 */
-    volatile void  *aoi_buf;        /* 버퍼 위치 */
+    volatile void  *aio_buf;        /* 버퍼 위치 */
     size_t          aio_nbytes;     /* 이동할 길이 */
     int             aio_reqprio;    /* 요청 우선순위 */
     struct sigevent aio_sigevent;   /* 알림 방법 */
@@ -47,7 +47,7 @@ struct aiocb {
     /* 여러 구현 내부용 필드들 생략 */
 };
 
-/* `aio_lio_opcode`의 동작 코드 */
+/* 'aio_lio_opcode'의 동작 코드 */
 
 enum { LIO_READ, LIO_WRITE, LIO_NOP };
 ```

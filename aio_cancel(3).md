@@ -36,7 +36,7 @@ int aio_cancel(int fd, struct aiocb *aiocbp);
 <dd>지정한 요청들 중 적어도 한 개가 진행 중이어서 취소되지 않았다. 이 경우 <tt>[[aio_error(3)]]</tt>를 이용해 개별 요청의 상태를 확인할 수 있다.</dd>
 
 <dt><code>AIO_ALLDONE</code></dt>
-<dd>모든 요청들이 호출 전이 이미 완료되었다.</dd>
+<dd>모든 요청들이 호출 전에 이미 완료되었다.</dd>
 
 <dt><code>-1</code></dt>
 <dd>오류가 발생했다. <code>errno</code>를 확인해서 오류 원인을 알 수 있다.</dd>
