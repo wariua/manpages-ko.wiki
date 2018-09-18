@@ -34,7 +34,7 @@ read(fd, buf, count)
 
 ## RETURN VALUE
 
-성공 시 0을 반환한다. 오류 시 요청이 큐에 들어가지 않고, -1을 반환하며 `errno`를 적절히 설정한다. 오류를 나중에 탐지한 경우 <tt>[[aio_return(3)]]</tt>(상태 -1 반환)이나 <tt>[[aio_error(3)]](`errno`로 받았을 `EBADF` 같은 오류 상태)를 통해 보고된다.
+성공 시 0을 반환한다. 오류 시 요청이 큐에 들어가지 않고, -1을 반환하며 `errno`를 적절히 설정한다. 오류를 나중에 탐지한 경우 <tt>[[aio_return(3)]]</tt>(상태 -1 반환)이나 <tt>[[aio_error(3)]]</tt>(`errno`로 받았을 `EBADF` 같은 오류 상태)를 통해 보고된다.
 
 ## ERRORS
 
