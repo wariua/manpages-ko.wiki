@@ -43,7 +43,7 @@ size_t strcspn(const char *s, const char *reject);
     // 부분의 길이를 계산한다.
 
 char *strdup(const char *s);
-    // malloc(3)으로 할당한 메모리에 들어간 문자열 s의 사본을 반환한다.
+    // malloc(3)으로 할당한 메모리에 문자열 s의 사본을 넣어 반환한다.
 
 char *strfry(char *string);
     // string 내의 문자들을 무작위로 섞는다.
