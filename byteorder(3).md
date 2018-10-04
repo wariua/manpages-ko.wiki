@@ -34,7 +34,7 @@ i386의 호스트 바이트 순서는 최하위 바이트 우선이다. 반면 �
 
 | 인터페이스 | 속성 | 값 |
 | --- | --- | --- |
-| `ntohl()`, `htons()`, `ntohl()`, `ntohs()` | 스레드 안전성 | MT-Safe |
+| `htonl()`, `htons()`, `ntohl()`, `ntohs()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
