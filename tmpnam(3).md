@@ -11,6 +11,8 @@ char *tmpnam(char *s);
 char *tmpnam_r(char *s);
 ```
 
+glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고):
+
 <dl>
 <dt><code>tmpnam_r()</code>:</dt>
 <dd>
