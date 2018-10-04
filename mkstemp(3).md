@@ -38,15 +38,15 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## DESCRIPTION
 
-`mkstemp()` 함수는 `template`으로부터 유일한 임시 파일명을 만들어 내고, 그 파일을 생성해서 열고, 그 파일에 대한 열린 파일 디스크립터를 반환한다.
+`mkstemp()` 함수는 `template`을 가지고 유일한 임시 파일명을 만들어 내고, 그 파일을 생성해서 열고, 그 파일에 대한 열린 파일 디스크립터를 반환한다.
 
 `template`의 마지막 여섯 글자가 "XXXXXX"여야 하며 그 글자들을 바꿔서 파일명을 유일하게 만든다. 변경이 이뤄지므로 `template`이 문자열 상수여서는 안 되며 문자 배열로 선언하는 게 좋다.
 
-0600 권한으로 파일을 생성한다. 즉 소유자에게만 읽기 및 쓰기 권한이 있다. 반환되는 파일 디스크립터는 파일에 대해 읽기 및 쓰기 접근을 제공한다. <tt>[[open(2)]]</tt>의 `O_EXCL` 플래그를 써서 파일을 열기 때문에 호출자가 파일을 생성한 프로세스라는 게 보장된다.
+0600 권한으로 파일을 생성한다. 즉 소유자에게만 읽기 및 쓰기 권한이 있다. 반환되는 파일 디스크립터를 통해 파일에 읽기 및 쓰기 접근을 할 수 있다. <tt>[[open(2)]]</tt>의 `O_EXCL` 플래그를 써서 파일을 열기 때문에 호출자가 파일을 생성한 프로세스라는 게 보장된다.
 
-`mkostemp()` 함수는 `mkstemp()`와 비슷하되, `flags`에 (<tt>[[open(2)]]</tt>에서와 의미가 같은) 비트 `O_APPEND`, `O_CLOEXEC`, `O_SYNC`를 지정할 수 있다는 점이 다르다. 참고로 파일을 만들 때 `mkostemp()`에서 `flags` 인자에 `O_RDWR`, `O_CREAT`, `O_EXCL` 값을 포함시켜서 <tt>[[open(2)]]</tt>으로 준다. 따라서 `mkostemp()`의 `flags` 인자에 그 값들을 포함시키는 것은 불필요하며 어떤 시스템에서는 오류가 발생한다.
+`mkostemp()` 함수는 `mkstemp()`와 비슷하되 `flags`에 (<tt>[[open(2)]]</tt>에서와 의미가 같은) 비트 `O_APPEND`, `O_CLOEXEC`, `O_SYNC`를 지정할 수 있다는 점이 다르다. 참고로 `mkostemp()`에서 파일을 만들 때 `flags` 인자에 `O_RDWR`, `O_CREAT`, `O_EXCL` 값을 포함시켜서 <tt>[[open(2)]]</tt>에 준다. 따라서 `mkostemp()`의 `flags` 인자에 그 값들을 포함시키는 것은 불필요하며 어떤 시스템에서는 오류가 발생한다.
 
-`mkstemps()` 함수는 `mkstemp()`와 비슷하되, `template`의 문자열에 `suffixlen` 개 문자의 접미부가 있다는 점이 다르다. 즉 `template`이 `prefixXXXXXXsuffix` 형태이며 `mkstemp()`에서처럼 문자열 XXXXXX가 변경된다.
+`mkstemps()` 함수는 `mkstemp()`와 비슷하되 `template`의 문자열에 `suffixlen` 개 문자만큼의 접미부가 있다는 점이 다르다. 즉 `template`이 `prefixXXXXXXsuffix` 형태이며 `mkstemp()`에서처럼 문자열 XXXXXX가 변경된다.
 
 `mkostemps()` 함수와 `mkstemps()`의 관계는 `mkostemp()`와 `mkstemp()`의 관계와 같다.
 
@@ -58,7 +58,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 <dl>
 <dt><code>EEXIST</code></dt>
-<dd>유일한 임시 파일명을 만들 수 없었다. 이때 <code>template</code>의 내용은 규정돼 있지 않다.</dd>
+<dd>유일한 임시 파일명을 만들 수 없다. 이때 <code>template</code>의 내용은 규정돼 있지 않다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>
 
@@ -92,9 +92,9 @@ glibc 2.7부터 `mkostemp()`가 사용 가능하다. glibc 2.11부터 `mkstemps(
 
 ## NOTES
 
-glibc 버전 2.06 및 이전에서는 0666 권한, 즉 모든 사용자 읽기 및 쓰기로 파일을 생성한다. 이 구식 동작 방식이 보안 위험 요소일 수도 있다. 다른 유닉스 계열에서는 0600을 사용하므로 프로그램을 포팅 할 때 이 세부 사항을 놓칠 수도 있기 때문이다. 0600 모드로 파일을 생성해야 한다는 요구사항이 POSIX.1-2008에 추가됐다.
+glibc 버전 2.06 및 이전에서는 0666 권한, 즉 모든 사용자 읽기 및 쓰기로 파일을 생성한다. 이 구식 동작 방식이 보안 위험 요소일 수도 있다. 다른 유닉스 계열에서는 0600을 사용하는데 프로그램을 포팅 할 때 이 세부 사항을 간과할 수도 있기 때문이다. 0600 모드로 파일을 생성해야 한다는 요구사항이 POSIX.1-2008에 추가됐다.
 
-더 일반적으로 `mkstemp()`의 POSIX 명세에서는 파일 모드에 대해 아무것도 언급하지 않으므로 응용에서 `mkstemp()`(및 `mkostemp()`)를 호출하기 전에 파일 모드 생성 마스크(<tt>[[umask(2)]]</tt> 참고)가 적절히 설정돼 있도록 해야 할 것이다.
+더 일반적으로 `mkstemp()`의 POSIX 명세에서는 파일 모드에 대해 아무것도 언급하지 않으므로 응용에서 `mkstemp()`를 (또는 `mkostemp()`를) 호출하기 전에 파일 모드 생성 마스크(<tt>[[umask(2)]]</tt> 참고)가 적절히 설정돼 있도록 해야 할 것이다.
 
 ## SEE ALSO
 
