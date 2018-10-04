@@ -72,7 +72,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## VERSIONS
 
-glibc 2.7부터 `mklostemp()`가 사용 가능하다. glibc 2.11부터 `mkstemps()`와 `mkostemps()`가 사용 가능하다.
+glibc 2.7부터 `mkostemp()`가 사용 가능하다. glibc 2.11부터 `mkstemps()`와 `mkostemps()`가 사용 가능하다.
 
 ## ATTRIBUTES
 
