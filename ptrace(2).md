@@ -243,7 +243,7 @@ status>>8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP<<8))
 
 <dt><code>PTRACE_SYSCALL</code>, <code>PTRACE_SINGLESTEP</code></dt>
 <dd>
-<code>PTRACE_CONT</code>처럼 정지된 피추적 프로세스를 재시작하되, 다음 번 시스템 호출 진입이나 퇴장에서 또는 한 인스트럭션 실행 후에 피추적자가 멈추도록 해 놓는다. (평상시와 마찬가지로 시그널 수신 시에도 피추적자가 멈추게 된다.) 추적자 관점에서는 피추적자가 <code>SIGTRAP</code>을 수신해서 멈춘 것으로 보이게 된다. 그래서 예를 들어 <code>PTRACE_SYSCALL</code>의 경우 첫 번째 정지 때 시스템 호출의 인자를 검사하고서 다시 <code>PTRACE_SYSCALL</code>을 해서 두 번째 정지 때 그 시스템 호출의 반환 값을 검사할 수 있다. <code>data</code> 인자는 <code>PTRACE_CONT</code>에서처럼 처리한다.
+<code>PTRACE_CONT</code>처럼 정지된 피추적 프로세스를 재시작하되 다음 번 시스템 호출 진입이나 퇴장에서 또는 한 인스트럭션 실행 후에 피추적자가 멈추도록 해 놓는다. (평상시와 마찬가지로 시그널 수신 시에도 피추적자가 멈추게 된다.) 추적자 관점에서는 피추적자가 <code>SIGTRAP</code>을 수신해서 멈춘 것으로 보이게 된다. 그래서 예를 들어 <code>PTRACE_SYSCALL</code>의 경우 첫 번째 정지 때 시스템 호출의 인자를 검사하고서 다시 <code>PTRACE_SYSCALL</code>을 해서 두 번째 정지 때 그 시스템 호출의 반환 값을 검사할 수 있다. <code>data</code> 인자는 <code>PTRACE_CONT</code>에서처럼 처리한다.
 </dd>
 
 <dt><code>PTRACE_SYSEMU</code>, <code>PTRACE_SYSEMU_SINGLESTEP</code> (리눅스 2.6.14부터)</dt>
@@ -303,7 +303,7 @@ status>>8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP<<8))
 
 <dt><code>PTRACE_DETACH</code></dt>
 <dd>
-<code>PTRACE_CONT</code>처럼 정지된 피추적자를 재시작하되, 먼저 그 프로세스에서 떨어진다. 리눅스에서는 어떤 방법으로 추적을 개시했던지 간에 이 방식으로 피추적자에서 떨어질 수 있다. (<code>addr</code>은 무시한다.)
+<code>PTRACE_CONT</code>처럼 정지된 피추적자를 재시작하되 먼저 그 프로세스에서 떨어진다. 리눅스에서는 어떤 방법으로 추적을 개시했던지 간에 이 방식으로 피추적자에서 떨어질 수 있다. (<code>addr</code>은 무시한다.)
 </dd>
 
 <dt><code>PTRACE_GET_THREAD_AREA</code> (리눅스 2.6.0부터)</dt>

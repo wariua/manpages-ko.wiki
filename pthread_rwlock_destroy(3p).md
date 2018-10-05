@@ -27,7 +27,7 @@ pthread_rwlock_t rwlock = PTHREAD_RWLOCK_INITIALIZER;
 
 `rwlock`이 가리키는 객체만을 동기화 수행에 사용할 수 있다. 그 객체의 사본을 `pthread_rwlock_destroy()`, `pthread_rwlock_rdlock()`, `pthread_rwlock_timedrdlock()`, `pthread_rwlock_timedwrlock()`, `pthread_rwlock_tryrdlock()`, `pthread_rwlock_trywrlock()`, `pthread_rwlock_unlock()`, `pthread_rwlock_wrlock()` 호출에서 참조할 때의 결과는 규정되어 있지 않다.
 
-기본 읽기-쓰기 락 속성들이 적합한 경우에는 매크로 `PTHREAD_RWLOCK_INITIALIZER`를 써서 읽기-쓰기 락을 초기화 할 수 있다. 매개변수 `attr`을 NULL로 지정해 `pthread_rwlock_init()`을 호출하는 동적 초기화와 효과가 동등하되, 오류 검사를 수행하지 않는다는 점이 다르다.
+기본 읽기-쓰기 락 속성들이 적합한 경우에는 매크로 `PTHREAD_RWLOCK_INITIALIZER`를 써서 읽기-쓰기 락을 초기화 할 수 있다. 매개변수 `attr`을 NULL로 지정해 `pthread_rwlock_init()`을 호출하는 동적 초기화와 효과가 동등하되 오류 검사를 수행하지 않는다는 점이 다르다.
 
 `pthread_rwlock_init()`의 `attr` 인자로 지정한 값이 초기화 된 읽기-쓰기 락 속성 객체를 가리키고 있지 않은 경우의 동작 방식은 규정되어 있지 않다.
 

@@ -26,7 +26,7 @@ int rt_tgsigqueueinfo(pid_t tgid, pid_t tid, int sig,
 <dl>
 <dt><code>si_code</code></dt>
 <dd>
-리눅스 커널 소스 파일 <code>include/asm-generic/siginfo.h</code>에 있는 <code>SI_*</code> 코드들 중 하나여야 하되, 코드가 음수여야 하며 (즉 커널에서 <tt>[[kill(2)]]</tt>로 보낸 시그널을 나타내는 데 쓰는 <code>SI_USER</code>일 수 없으며) (리눅스 2.6.39부터) (커널에서 <tt>[[tgkill(2)]]</tt>로 보낸 시그널을 나타내는 데 쓰는) <code>SI_TKILL</code>일 수 없다는 제약이 있다.
+리눅스 커널 소스 파일 <code>include/asm-generic/siginfo.h</code>에 있는 <code>SI_*</code> 코드들 중 하나여야 하되 코드가 음수여야 하며 (즉 커널에서 <tt>[[kill(2)]]</tt>로 보낸 시그널을 나타내는 데 쓰는 <code>SI_USER</code>일 수 없으며) (리눅스 2.6.39부터) (커널에서 <tt>[[tgkill(2)]]</tt>로 보낸 시그널을 나타내는 데 쓰는) <code>SI_TKILL</code>일 수 없다는 제약이 있다.
 </dd>
 
 <dt><code>si_pid</code></dt>
@@ -47,7 +47,7 @@ int rt_tgsigqueueinfo(pid_t tgid, pid_t tid, int sig,
 
 커널에서 내부적으로 `si_signo` 필드를 `sig`에 지정된 값으로 설정해서 시그널 수신자가 그 필드를 통해서도 시그널 번호를 얻을 수 있도록 한다.
 
-`rt_tgsigqueueinfo()` 시스템 호출은 `rt_sigqueueinfo()`와 비슷하되, 스레드 그룹 ID `tgid`와 스레드 그룹 내 스레드 `tid`의 조합으로 지정한 한 스레드에게 시그널과 데이터를 보낸다.
+`rt_tgsigqueueinfo()` 시스템 호출은 `rt_sigqueueinfo()`와 비슷하되 스레드 그룹 ID `tgid`와 스레드 그룹 내 스레드 `tid`의 조합으로 지정한 한 스레드에게 시그널과 데이터를 보낸다.
 
 ## RETURN VALUE
 

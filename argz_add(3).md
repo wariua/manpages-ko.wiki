@@ -48,7 +48,7 @@ argz 벡터는 문자 버퍼에 대한 포인터에 길이가 함께 있는 것�
 
 `argz_add()`는 배열 `*argz` 끝에 문자열 `str`을 추가하고 `*argz`와 `*argz_len`을 갱신한다.
 
-`argz_add_sep()`도 비슷하되, 문자열 `str`을 구분자 `delim`으로 나눠지는 하위 문자열들로 쪼갠다. 예를 들어 유닉스 검색 경로에 구분자 ':'로 이 함수를 쓸 수 있을 것이다.
+`argz_add_sep()`도 비슷하되 문자열 `str`을 구분자 `delim`으로 나눠지는 하위 문자열들로 쪼갠다. 예를 들어 유닉스 검색 경로에 구분자 ':'로 이 함수를 쓸 수 있을 것이다.
 
 `argz_append()`는 argz 벡터 (`*argz`, `*argz_len`) 뒤에 (`buf`, `buf_len`)을 덧붙이고 `*argz`와 `*argz_len`을 갱신한다. (그래서 `*argz_len`이 `buf_len`만큼 커지게 된다.)
 

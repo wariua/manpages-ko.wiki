@@ -32,7 +32,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 생성되는 경로명에는 디렉터리 선두부 `P_tmpdir`이 있다. (`L_tmpnam`과 `P_tmpdir` 모두 `<stdio.h>`에 정의돼 있다. 아래서 언급하는 `TMP_MAX`도 마찬가지.)
 
-`tmpnam_r()` 함수는 `tmpnam()`과 같은 일을 수행하되, `s`가 NULL이면 (오류를 나타내는) NULL을 반환한다.
+`tmpnam_r()` 함수는 `tmpnam()`과 같은 일을 수행하되 `s`가 NULL이면 (오류를 나타내는) NULL을 반환한다.
 
 ## RETURN VALUE
 

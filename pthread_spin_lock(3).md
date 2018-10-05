@@ -27,7 +27,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 호출자가 이미 잡고 있는 락이나 <tt>[[pthread_spin_init(3)]]</tt>으로 초기화 하지 않은 락에 `pthread_spin_lock()`을 호출하는 결과는 규정되어 있지 않다.
 
-`pthread_spin_trylock()` 함수는 `pthread_spin_lock()`과 비슷하되, `lock`이 가리키는 스핀락이 현재 잠겨 있으면 맴돌기를 하지 않고 호출이 즉시 `EBUSY` 오류로 반환한다.
+`pthread_spin_trylock()` 함수는 `pthread_spin_lock()`과 비슷하되 `lock`이 가리키는 스핀락이 현재 잠겨 있으면 맴돌기를 하지 않고 호출이 즉시 `EBUSY` 오류로 반환한다.
 
 `pthread_spin_unlock()` 함수는 `lock`이 가리키는 스핀락을 푼다. 그 락에 맴돌고 있는 스레드가 있으면 그 스레드들 중 하나가 락을 획득하게 된다.
 

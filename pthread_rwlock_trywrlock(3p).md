@@ -17,7 +17,7 @@ int pthread_rwlock_wrlock(pthread_rwlock_t *rwlock);
 
 ## DESCRIPTION
 
-`pthread_rwlock_trywrlock()` 함수는 `pthread_rwlock_wrlock()` 함수처럼 쓰기 락을 적용하되, 현재 `rwlock`을 (읽기용이나 쓰기용으로) 잡고 있는 스레드가 있으면 함수가 실패한다.
+`pthread_rwlock_trywrlock()` 함수는 `pthread_rwlock_wrlock()` 함수처럼 쓰기 락을 적용하되 현재 `rwlock`을 (읽기용이나 쓰기용으로) 잡고 있는 스레드가 있으면 함수가 실패한다.
 
 `pthread_rwlock_wrlock()` 함수는 `rwlock`이 가리키는 읽기-쓰기 락에 쓰기 락을 적용한다. 읽기-쓰기 락 `rwlock`을 잡고 있는 다른 (읽기 또는 쓰기) 스레드가 없으면 호출 스레드가 쓰기 락을 획득한다. 호출이 이뤄지는 시점에 호출 스레드가 읽기-쓰기 락을 (읽기 락이든 쓰기 락이든) 잡고 있다면 교착이 일어날 수도 있다.
 

@@ -50,11 +50,11 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 구식 함수 `memalign()`은 `size` 바이트를 할당하여 할당된 메모리에 대한 포인터를 반환한다. 메모리 주소가 `alignment`의 배수가 된다. `alignment`는 2의 거듭제곱이어야 한다.
 
-`aligned_alloc()` 함수는 `memalign()`과 동일하되, `size`가 `alignment`의 배수여야 한다는 제약이 추가된다.
+`aligned_alloc()` 함수는 `memalign()`과 동일하되 `size`가 `alignment`의 배수여야 한다는 제약이 추가된다.
 
 구식 함수 `valloc()`은 `size` 바이트를 할당하여 할당된 메모리에 대한 포인터를 반환한다. 메모리 주소가 페이지 크기의 배수가 된다. `memalign(sysconf(_SC_PAGESIZE),size)`와 동등하다.
 
-구식 함수 `pvalloc()`은 `valloc()`과 유사하되, 할당 크기를 시스템 페이지 크기의 배수로 올림 한다.
+구식 함수 `pvalloc()`은 `valloc()`과 유사하되 할당 크기를 시스템 페이지 크기의 배수로 올림 한다.
 
 이 함수들 모두 메모리를 0으로 채우지 않는다.
 

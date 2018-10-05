@@ -21,7 +21,7 @@ int pthread_mutex_setprioceiling(pthread_mutex_t *restrict mutex,
 
 `pthread_mutex_getprioceiling()` 함수는 뮤텍스의 현재 우선순위 상한을 반환한다.
 
-`pthread_mutex_setprioceiling()` 함수는 `pthread_mutex_lock()` 호출에 의한 것처럼 뮤텍스를 잠그려고 하되, 뮤텍스를 잠그는 과정에서 우선순위 보호 프로토콜을 준수할 필요가 없다. 뮤텍스를 획득하고 나면 뮤텍스의 우선순위 상한을 바꾸고서 `pthread_mutex_unlock()` 호출에 의한 것처럼 뮤텍스를 놓는다. 변경에 성공한 경우 이전 우선순위 상한 값을 `old_ceiling`으로 반환한다.
+`pthread_mutex_setprioceiling()` 함수는 `pthread_mutex_lock()` 호출에 의한 것처럼 뮤텍스를 잠그려고 하되 뮤텍스를 잠그는 과정에서 우선순위 보호 프로토콜을 준수할 필요가 없다. 뮤텍스를 획득하고 나면 뮤텍스의 우선순위 상한을 바꾸고서 `pthread_mutex_unlock()` 호출에 의한 것처럼 뮤텍스를 놓는다. 변경에 성공한 경우 이전 우선순위 상한 값을 `old_ceiling`으로 반환한다.
 
 `pthread_mutex_setprioceiling()` 함수가 실패하는 경우 뮤텍스 우선순위 상한이 바뀌지 않는다.
 

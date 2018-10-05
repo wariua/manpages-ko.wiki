@@ -36,7 +36,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 어느 경우에든 호출 성공 시에 `*lineptr`과 `*n`이 각각 버퍼 주소와 할당 크기를 나타내도록 갱신된다.
 
-`getdelim()`은 `getline()`처럼 동작하되, `delimiter` 인자로 개행 외의 행 구분자를 지정할 수 있다. `getline()`에서처럼 입력에 구분자 문자 없이 파일 끝에 도달했으면 구분자 문자가 버퍼에 추가되지 않는다.
+`getdelim()`은 `getline()`처럼 동작하되 `delimiter` 인자로 개행 외의 행 구분자를 지정할 수 있다. `getline()`에서처럼 입력에 구분자 문자 없이 파일 끝에 도달했으면 구분자 문자가 버퍼에 추가되지 않는다.
 
 ## RETURN VALUE
 

@@ -21,7 +21,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## DESCRIPTION
 
-`pthread_sigmask()` 함수는 <tt>[[sigprocmask(2)]]</tt>와 비슷하되, 다중 스레드 프로그램에서의 사용을 POSIX.1에서 명시적으로 명세하고 있다는 차이가 있다. 다른 차이점들을 이 페이지에서 언급한다.
+`pthread_sigmask()` 함수는 <tt>[[sigprocmask(2)]]</tt>와 비슷하되 다중 스레드 프로그램에서의 사용을 POSIX.1에서 명시적으로 명세하고 있다는 차이가 있다. 다른 차이점들을 이 페이지에서 언급한다.
 
 이 함수의 인자와 동작에 대한 설명은 <tt>[[sigprocmask(2)]]</tt>를 보라.
 

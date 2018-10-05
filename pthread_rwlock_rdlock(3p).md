@@ -29,7 +29,7 @@ Thread Execution Scheduling 옵션을 지원하지 않는 경우, 쓰기 쪽이 
 
 구현에서 읽기-쓰기 락에 적용 가능하다고 보장하는 동시 읽기 락 최대 수는 구현에서 규정한다. 그 최댓값을 초과하게 되는 경우 `pthread_rwlock_rdlock()` 함수가 실패할 수도 있다.
 
-`pthread_rwlock_tryrdlock()` 함수는 `pthread_rwlock_rdlock()` 함수처럼 읽기 락을 적용하되, 동등한 `pthread_rwlock_rdlock()` 호출이 호출 스레드를 블록 시키게 될 경우에 함수가 실패하게 된다. 어떤 경우에도 `pthread_rwlock_tryrdlock()` 함수는 절대 블록 하지 않는다. 락을 획득하거나 실패하고 즉시 반환한다.
+`pthread_rwlock_tryrdlock()` 함수는 `pthread_rwlock_rdlock()` 함수처럼 읽기 락을 적용하되 동등한 `pthread_rwlock_rdlock()` 호출이 호출 스레드를 블록 시키게 될 경우에 함수가 실패하게 된다. 어떤 경우에도 `pthread_rwlock_tryrdlock()` 함수는 절대 블록 하지 않는다. 락을 획득하거나 실패하고 즉시 반환한다.
 
 초기화 안 된 읽기-쓰기 락으로 이 함수들을 호출하는 경우의 결과는 규정되어 있지 않다.
 

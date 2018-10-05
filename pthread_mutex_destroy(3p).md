@@ -31,7 +31,7 @@ pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 
 이미 초기화 된 뮤텍스를 초기화 하려는 시도의 결과는 규정되어 있지 않다.
 
-기본 뮤텍스 속성들이 적합한 경우에는 매크로 `PTHREAD_MUTEX_INITIALIZER`를 써서 뮤텍스를 초기화 할 수 있다. 매개변수 `attr`을 NULL로 지정해 `pthread_mutex_init()`을 호출하는 동적 초기화와 효과가 동등하되, 오류 검사를 수행하지 않는다는 점이 다르다.
+기본 뮤텍스 속성들이 적합한 경우에는 매크로 `PTHREAD_MUTEX_INITIALIZER`를 써서 뮤텍스를 초기화 할 수 있다. 매개변수 `attr`을 NULL로 지정해 `pthread_mutex_init()`을 호출하는 동적 초기화와 효과가 동등하되 오류 검사를 수행하지 않는다는 점이 다르다.
 
 `pthread_mutex_destroy()`의 `mutex` 인자로 지정한 값이 초기화 된 뮤텍스를 가리키고 있지 않은 경우의 동작 방식은 규정되어 있지 않다.
 

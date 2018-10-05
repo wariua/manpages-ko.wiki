@@ -33,7 +33,7 @@ int pthread_mutex_unlock(pthread_mutex_t *mutex);
 
 표에 재귀적 동작이라고 된 경우에는 뮤텍스에 락 카운트 개념을 유지한다. 스레드에서 성공적으로 뮤텍스를 처음 획득할 때 락 카운트를 1로 설정한다. 스레드에서 그 뮤텍스를 다시 잠글 때마다 락 카운트가 1씩 올라간다. 스레드에서 뮤텍스를 풀 때마다 락 카운트가 1씩 내려간다. 락 카운트가 0에 도달하면 다른 스레드에서 그 뮤텍스를 획득할 수 있게 된다.
 
-`pthread_mutex_trylock()` 함수는 `pthread_mutex_lock()`과 동등하되, `mutex`가 가리키는 뮤텍스 객체가 현재 (현 스레드 포함 어느 스레드에 의해서든) 잠겨 있으면 호출이 즉시 반환한다. 뮤텍스 유형이 `PTHREAD_MUTEX_RECURSIVE`이고 뮤텍스를 현재 호출 스레드가 소유하고 있으면 뮤텍스 카운트가 1만큼 올라가고 `pthread_mutex_trylock()` 함수가 즉시 성공을 반환한다.
+`pthread_mutex_trylock()` 함수는 `pthread_mutex_lock()`과 동등하되 `mutex`가 가리키는 뮤텍스 객체가 현재 (현 스레드 포함 어느 스레드에 의해서든) 잠겨 있으면 호출이 즉시 반환한다. 뮤텍스 유형이 `PTHREAD_MUTEX_RECURSIVE`이고 뮤텍스를 현재 호출 스레드가 소유하고 있으면 뮤텍스 카운트가 1만큼 올라가고 `pthread_mutex_trylock()` 함수가 즉시 성공을 반환한다.
 
 `pthread_mutex_unlock()` 함수는 `mutex`가 가리키는 뮤텍스 객체를 놓는다. 뮤텍스를 놓는 방식은 뮤텍스 유형 속성에 따라 다르다. `pthread_mutex_unlock()`가 호출되어 뮤텍스가 사용 가능해질 때 `mutex`가 가리키는 뮤텍스 객체에 블록 된 스레드들이 있으면 스케줄링 정책에 따라 그 뮤텍스를 획득할 스레드가 정해진다.
 

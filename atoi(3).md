@@ -30,7 +30,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 strtol(nptr, NULL, 10);
 ```
 
-`atol()`과 `atoll()` 함수는 `atoi()`와 동일하게 동작하되, 문자열의 처음 부분을 반환 타입인 `long`이나 `long long`으로 변환한다.
+`atol()`과 `atoll()` 함수는 `atoi()`와 동일하게 동작하되 문자열의 처음 부분을 반환 타입인 `long`이나 `long long`으로 변환한다.
 
 ## RETURN VALUE
 

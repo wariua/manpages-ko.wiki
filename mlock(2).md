@@ -61,7 +61,7 @@ int munlockall(void);
 
 <dt><code>MCL_ONFAULT</code> (리눅스 4.4부터)</dt>
 <dd>
-<code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 사용한다. 현재(<code>MCL_CURRENT</code>) 내지 향후(<code>MCL_FUTURE</code>) 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시한다. <code>MCL_CURRENT</code>와 사용하면 현재 페이지들을 모두 고정하되, <code>mlockall()</code>이 부재 페이지를 폴트로 들이지는 않는다. <code>MCL_FUTURE</code>와 사용하면 향후 매핑 모두에 페이지가 폴트로 들어올 때 고정하게 표시하되, 매핑 생성 시 고정으로 인해 페이지들이 채워지지는 않는다. <code>MCL_ONFAULT</code>는 <code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 써야 한다.
+<code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 사용한다. 현재(<code>MCL_CURRENT</code>) 내지 향후(<code>MCL_FUTURE</code>) 매핑 모두에 폴트로 들어온 페이지를 고정하게 표시한다. <code>MCL_CURRENT</code>와 사용하면 현재 페이지들을 모두 고정하되 <code>mlockall()</code>이 부재 페이지를 폴트로 들이지는 않는다. <code>MCL_FUTURE</code>와 사용하면 향후 매핑 모두에 페이지가 폴트로 들어올 때 고정하게 표시하되 매핑 생성 시 고정으로 인해 페이지들이 채워지지는 않는다. <code>MCL_ONFAULT</code>는 <code>MCL_CURRENT</code>나 <code>MCL_FUTURE</code>, 또는 둘 모두와 함께 써야 한다.
 </dd>
 </dl>
 
