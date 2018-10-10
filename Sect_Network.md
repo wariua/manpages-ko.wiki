@@ -4,7 +4,7 @@
 * [[icmp(7)]], [[tcp(7)]], [[udp(7)]], [[udplite(7)]]
 * [[socket(7)]], [[socket(2)]], [[recv(2)]], [[send(2)]], [[recvmmsg(2)]], [[sendmmsg(2)]], [[cmsg(3)]], [[sockatmark(3)]], [[shutdown(2)]]
 * [[getpeername(2)]], [[getsockname(2)]]
-* [[poll(2)]], [[select(2)]], [[select_tut(2)]], [[epoll(7)]]
+* [[poll(2)]], [[select(2)]], [[select_tut(2)]], [[epoll(7)]], [[epoll_create(2)]], [[epoll_ctl(2)]], [[epoll_wait(2)]]
 * [[inet(3)]], [[inet_ntop(3)]], [[inet_pton(3)]], [[inet_net_pton(3)]], [[ether_aton(3)]]
 * [[getaddrinfo(3)]], [[getaddrinfo_a(3)]], [[gethostbyname(3)]], [[getnameinfo(3)]], [[getservent(3)]], [[hosts(5)]], [[nsswitch.conf(5)]], [[protocols(5)]], [[resolv.conf(5)]], [[resolver(3)]], [[services(5)]]
 * [[netdevice(7)]], [[getifaddrs(3)]], [[if_nameindex(3)]], [[if_nametoindex(3)]]
