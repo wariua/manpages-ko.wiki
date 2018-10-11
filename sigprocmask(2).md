@@ -76,7 +76,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 <tt>[[fork(2)]]</tt>를 통해 생성된 자식은 부모의 시그널 마스크 사본을 물려받는다. <tt>[[execve(2)]]</tt>를 거치면서 시그널 마스크가 보존된다.
 
-`SIGBUG`, `SIGFPE`, `SIGILL`, `SIGSEGV`가 블록된 상태에서 생성되는 경우 <tt>[[kill(2)]]</tt>이나 <tt>[[sigqueue(3)]]</tt>, <tt>[[raise(3)]]</tt>로 시그널이 생성된 게 아니면 결과가 규정되어 있지 않다.
+`SIGBUG`, `SIGFPE`, `SIGILL`, `SIGSEGV`가 블록 된 상태에서 생성되는 경우 <tt>[[kill(2)]]</tt>이나 <tt>[[sigqueue(3)]]</tt>, <tt>[[raise(3)]]</tt>로 시그널이 생성된 게 아니면 결과가 규정되어 있지 않다.
 
 시그널 집합 조작에 대한 자세한 내용은 <tt>[[sigsetops(3)]]</tt>를 보라.
 

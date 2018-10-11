@@ -23,7 +23,7 @@ int pthread_cond_signal(pthread_cond_t *cond);
 
 `pthread_cond_signal()` 함수는 지정한 조건 변수 `cond`에 블록 되어 있는 스레드들 중 최소 하나를 (그런 스레드가 있다면) 풀어 준다.
 
-조건 변수에 여러 스레드가 블록되어 있으면 스케줄링 정책에 따라 스레드의 블록이 풀리는 순서가 정해진다. `pthread_cond_broadcast()` 내지 `pthread_cond_signal()`로 인해 블록이 풀리는 각 스레드가 `pthread_cond_wait()` 내지 `pthread_cond_timedwait()` 호출에서 반환할 때 그 스레드가 `pthread_cond_wait()` 내지 `pthread_cond_timedwait()` 호출 시 사용했던 뮤텍스를 소유하게 된다. 블록에서 풀리는 스레드(들)은 (적용 가능하다면) 스케줄링 정책에 따라서 마치 각각이 `pthread_mutex_lock()`을 호출한 것처럼 뮤텍스를 두고 경쟁한다.
+조건 변수에 여러 스레드가 블록 되어 있으면 스케줄링 정책에 따라 스레드의 블록이 풀리는 순서가 정해진다. `pthread_cond_broadcast()` 내지 `pthread_cond_signal()`로 인해 블록이 풀리는 각 스레드가 `pthread_cond_wait()` 내지 `pthread_cond_timedwait()` 호출에서 반환할 때 그 스레드가 `pthread_cond_wait()` 내지 `pthread_cond_timedwait()` 호출 시 사용했던 뮤텍스를 소유하게 된다. 블록에서 풀리는 스레드(들)은 (적용 가능하다면) 스케줄링 정책에 따라서 마치 각각이 `pthread_mutex_lock()`을 호출한 것처럼 뮤텍스를 두고 경쟁한다.
 
 `pthread_cond_wait()`이나 `pthread_cond_timedwait()`을 호출한 스레드가 대기 동안 조건 변수에 연계시켜 둔 뮤텍스를 현재 소유하고 있는지와 상관없이 스레드에서 `pthread_cond_broadcast()`나 `pthread_cond_signal()` 함수를 호출할 수 있다. 하지만 예측 가능한 스케줄링 동작이 필요한 경우에는 `pthread_cond_broadcast()`나 `pthread_cond_signal()`을 호출하는 스레드에서 그 뮤텍스를 잠그게 된다.
 

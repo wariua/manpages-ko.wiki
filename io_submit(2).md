@@ -61,7 +61,7 @@ struct iocb {
  <dd>높은 우선도 요청. 가능하면 폴링.</dd>
 
  <dt><code>RWF_NOWAIT</code> (리눅스 4.14부터)</dt>
- <dd>커널 내에서 파일 블록 할당이나 변경 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록되려는 경우에 대기하지 않는다. 이 조건들 중 하나라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
+ <dd>커널 내에서 파일 블록 할당이나 변경 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록 되려는 경우에 대기하지 않는다. 이 조건들 중 하나라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
 
  <dt><code>RWF_SYNC</code> (리눅스 4.7부터)</dt>
  <dd>동기화 I/O 파일 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_SYNC</code> 설명 참고.</dd>
