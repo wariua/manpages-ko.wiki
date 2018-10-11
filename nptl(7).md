@@ -14,13 +14,13 @@ NPTL에서는 앞쪽 두 개의 실시간 시그널(시그널 번호 32번과 33
 
 * `SIGRTMIN`이 (32가 아니라) 34 값으로 정의돼 있다.
 
-* <tt>[[sigwaitinfo(2)]]</tt>, <tt>[[sigtimedwait(2)]]</tt>, <tt>[[sigwait(3)]]</tt> 인터페이스에서 시그널 세트 인자에 이 두 시그널을 지정하는 경우 그 시그널들에 대한 대기 요청은 조용히 무시한다.
+* <tt>[[sigwaitinfo(2)]]</tt>, <tt>[[sigtimedwait(2)]]</tt>, <tt>[[sigwait(3)]]</tt> 인터페이스에서 시그널 집합 인자에 이 두 시그널을 지정하는 경우 그 시그널들에 대한 대기 요청은 조용히 무시한다.
 
 * <tt>[[sigprocmask(2)]]</tt> 및 <tt>[[pthread_sigmask(3)]]</tt> 인터페이스에서 이 두 시그널을 차단하려는 시도를 조용히 무시한다.
 
 * <tt>[[sigaction(2)]]</tt>, <tt>[[pthread_kill(3)]]</tt>, <tt>[[pthread_sigqueue(3)]]</tt> 인터페이스에 이 시그널들을 지정하면 (유효하지 않은 시그널 번호를 나타내는) `EINVAL` 오류로 실패한다.
 
-* <tt>[[sigfillset(3)]]</tt>에서 가득 찬 시그널 세트를 만들 때 이 두 시그널을 포함시키지 않는다.
+* <tt>[[sigfillset(3)]]</tt>에서 가득 찬 시그널 집합을 만들 때 이 두 시그널을 포함시키지 않는다.
 
 ### NPTL과 프로세스 크리덴셜 변경
 

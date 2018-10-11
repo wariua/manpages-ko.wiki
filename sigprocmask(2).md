@@ -47,7 +47,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 `set`이 NULL이면 시그널 마스크가 바뀌지 않는다. (즉, `how`를 무시한다.) 그렇다고 해도 현재 시그널 마스크 값을 `oldset`으로 (NULL이 아니라면) 반환한다.
 
-`sigset_t`("시그널 세트") 타입 변수를 변경하고 검사하는 함수들을 <tt>[[sigsetops(3)]]</tt>에서 설명한다.
+`sigset_t`("시그널 집합") 타입 변수를 변경하고 검사하는 함수들을 <tt>[[sigsetops(3)]]</tt>에서 설명한다.
 
 다중 스레드 프로세스에서의 `sigprocmask()` 사용은 명세되어 있지 않다. <tt>[[pthread_sigmask(3)]]</tt>를 보라.
 
@@ -78,7 +78,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 `SIGBUG`, `SIGFPE`, `SIGILL`, `SIGSEGV`가 블록된 상태에서 생성되는 경우 <tt>[[kill(2)]]</tt>이나 <tt>[[sigqueue(3)]]</tt>, <tt>[[raise(3)]]</tt>로 시그널이 생성된 게 아니면 결과가 규정되어 있지 않다.
 
-시그널 세트 조작에 대한 자세한 내용은 <tt>[[sigsetops(3)]]</tt>를 보라.
+시그널 집합 조작에 대한 자세한 내용은 <tt>[[sigsetops(3)]]</tt>를 보라.
 
 참고로 `set`과 `oldset`을 모두 NULL로 지정하는 것도 (아주 유용하지는 않지만) 허용된다.
 
@@ -88,7 +88,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 glibc의 `sigprocmask()` 래퍼 함수에서는 NPTL 스레딩 구현 내부에서 쓰는 두 가지 실시간 시그널을 막으려는 시도를 조용히 무시한다. 자세한 내용은 <tt>[[nptl(7)]]</tt>을 보라.
 
-원래 리눅스 시스템 호출의 이름은 `sigprocmask()`였다. 하지만 리눅스 2.2에 실시간 시그널이 추가되면서 그 시스템 호출이 지원하던 고정 크기 32비트 `sigset_t` 타입(이 매뉴얼 페이지에서 `old_kernel_sigset_t`)이 더는 용도에 맞지 않게 되었다. 그에 따라 확장된 `sigset_t` 타입(이 매뉴얼 페이지에서 `kernel_sigset_t`)을 지원하기 위해 새로운 시스템 호출 `rt_sigprocmask()`가 추가되었다. 새 시스템 호출에서 네 번째 인자로 `size_t sigsetsize`를 받는데, 이는 `set`과 `oldset`의 시그널 세트의 바이트 단위 크기를 나타낸다. 현재는 이 인자가 고정된 아키텍처별 값(`sizeof(kernel_sigset_t)`)을 가져야 한다.
+원래 리눅스 시스템 호출의 이름은 `sigprocmask()`였다. 하지만 리눅스 2.2에 실시간 시그널이 추가되면서 그 시스템 호출이 지원하던 고정 크기 32비트 `sigset_t` 타입(이 매뉴얼 페이지에서 `old_kernel_sigset_t`)이 더는 용도에 맞지 않게 되었다. 그에 따라 확장된 `sigset_t` 타입(이 매뉴얼 페이지에서 `kernel_sigset_t`)을 지원하기 위해 새로운 시스템 호출 `rt_sigprocmask()`가 추가되었다. 새 시스템 호출에서 네 번째 인자로 `size_t sigsetsize`를 받는데, 이는 `set`과 `oldset`의 시그널 집합의 바이트 단위 크기를 나타낸다. 현재는 이 인자가 고정된 아키텍처별 값(`sizeof(kernel_sigset_t)`)을 가져야 한다.
 
 glibc의 `sigprocmask()` 래퍼 함수에서 이런 세부 사항을 감추고 커널이 제공할 때 투명하게 `rt_sigprocmask()`를 호출한다.
 
