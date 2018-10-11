@@ -29,7 +29,7 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
 
 <dt><code>KCMP_FILES</code></dt>
 <dd>
-프로세스들이 동일한 열린 파일 디스크립터 세트를 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FILES</code> 플래그 논의 참고.
+프로세스들이 동일한 열린 파일 디스크립터 집합을 공유하는지 확인한다. <code>idx1</code> 및 <code>idx2</code> 인자는 무시한다. <tt>[[clone(2)]]</tt>의 <code>CLONE_FILES</code> 플래그 논의 참고.
 </dd>
 
 <dt><code>KCMP_FS</code></dt>
