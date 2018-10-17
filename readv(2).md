@@ -135,7 +135,7 @@ POSIX.1에서는 `iov`에 전달할 수 있는 항목 개수에 대한 제한을
 
 ### C 라이브러리/커널 차이
 
-실제 `preadv()` 및 `pwritev()` 시스템 호출의 호출 시그너처는 SYNOPSIS에 있는 대응하는 GNU C 라이브러리 래퍼 함수와 살짝 다르다. 래퍼 함수의 마지막 인자 `offset`을 시스템 호출에서는 두 개 인자로 나눈다.
+진짜 `preadv()` 및 `pwritev()` 시스템 호출의 호출 시그너처는 SYNOPSIS에 있는 대응하는 GNU C 라이브러리 래퍼 함수와 살짝 다르다. 래퍼 함수의 마지막 인자 `offset`을 시스템 호출에서는 두 개 인자로 나눈다.
 
 ```c
 unsigned long pos_l, unsigned long pos
