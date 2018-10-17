@@ -70,7 +70,7 @@ struct kcmp_epoll_slot {
 };
 ```
 
-이 구조체에서 <code>efd</code>는 <code>epoll_create(2)</code>가 반환한 epoll 파일 디스크립터이고, <code>tfd</code>는 대상 파일 디스크립터 번호이고, <code>toff</code>는 0부터 세는 대상 파일 오프셋이다. 같은 파일 디스크립터 번호로 서로 다른 여러 대상을 등록할 수 있기 때문에 오프셋 지정이 각각을 조사하는 데 도움이 된다.
+이 구조체에서 <code>efd</code>는 <tt>[[epoll_create(2)]]</tt>가 반환한 epoll 파일 디스크립터이고, <code>tfd</code>는 대상 파일 디스크립터 번호이고, <code>toff</code>는 0부터 세는 대상 파일 오프셋이다. 같은 파일 디스크립터 번호로 서로 다른 여러 대상을 등록할 수 있기 때문에 오프셋 지정이 각각을 조사하는 데 도움이 된다.
 </dd>
 </dl>
 
