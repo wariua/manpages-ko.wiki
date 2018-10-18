@@ -142,7 +142,7 @@ POSIX.1 표준이 승인된 연도와 월을 <code>YYYYMML</code> 형식으로 �
 
 <dt><code>RE_DUP_MAX</code> - <code>_SC_RE_DUP_MAX</code></dt>
 <dd>
-구간 표기 <code>\{m,n\}</code> 사용 시 정규표현식의 최대 반복 횟수.
+구간 표기 <code>\{m,n\}</code> 사용 시 정규 표현식의 최대 반복 횟수.
 </dd>
 
 <dt><code>POSIX2_VERSION</code> - <code>_SC_2_VERSION</code></dt>
