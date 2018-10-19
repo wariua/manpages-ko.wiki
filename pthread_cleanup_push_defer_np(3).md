@@ -1,6 +1,6 @@
 ## NAME
 
-pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np - ....
+pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np - 스레드 취소 정리 핸들러 집어넣고 꺼내면서 취소 가능성 유형도 저장하기
 
 ## SYNOPSIS
 

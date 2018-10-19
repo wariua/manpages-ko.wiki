@@ -30,7 +30,7 @@ int pthread_setattr_default_np(pthread_attr_t *attr);
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd>(<code>pthread_setattr_default_np()</code>) ....</dd>
+<dd>(<code>pthread_setattr_default_np()</code>) <code>attr</code>의 한 속성 설정이 유효하지 않거나, <code>attr</code>에 스택 주소 속성이 설정돼 있다.</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>(<code>pthread_setattr_default_np()</code>) 메모리 부족.</dd>
 </dl>
