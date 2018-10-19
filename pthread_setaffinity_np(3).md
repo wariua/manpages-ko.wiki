@@ -18,7 +18,7 @@ int pthread_getaffinity_np(pthread_t thread, size_t cpusetsize,
 
 ## DESCRIPTION
 
-`pthread_setaffinity_np()` 함수는 스레드 `thread`의 CPU 친화성 마스크를 `cpuset`이 가리키는 CPU 세트로 설정한다. 호출이 성공하고 스레드가 현재 `cpuset`의 CPU들 중 하나에서 돌고 있지 않으면 그 CPU들 중 하나로 스레드를 옮긴다.
+`pthread_setaffinity_np()` 함수는 스레드 `thread`의 CPU 친화성 마스크를 `cpuset`이 가리키는 CPU 세트로 설정한다. 호출이 성공하고 스레드가 현재 `cpuset`의 한 CPU에서 돌고 있지 않으면 그 CPU들 중 하나로 스레드를 옮긴다.
 
 `pthread_getaffinity_np()` 함수는 스레드 `thread`의 CPU 친화성 마스크를 `cpuset`이 가리키는 버퍼로 반환한다.
 

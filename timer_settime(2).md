@@ -40,7 +40,7 @@ struct itimerspec {
 
 `itimerspec` 구조체의 하위 구조 각각은 `timespec` 구조체여서 시간 값을 초와 나노초로 지정할 수 있다. <tt>[[timer_create(2)]]</tt>로 타이머를 만들 때 지정한 클럭에 따라 이 시간 값들을 측정한다.
 
-`new_value->it_value`가 0 아닌 값이면 (즉 하위 필드 중 하나라도 0이 아니면) `timer_settime()`은 그 시간에 최초 만료되도록 설정하여 타이머를 장전(시작)한다. (타이머가 이미 장전되어 있으면 이전 설정을 덮어 쓴다.) `new_value->it_value`가 0 값이면 (즉 두 하위 필드 모두 0이면) 타이머를 해제한다.
+`new_value->it_value`가 0 아닌 값이면 (즉 한 하위 필드라도 0이 아니면) `timer_settime()`은 그 시간에 최초 만료되도록 설정하여 타이머를 장전(시작)한다. (타이머가 이미 장전되어 있으면 이전 설정을 덮어 쓴다.) `new_value->it_value`가 0 값이면 (즉 두 하위 필드 모두 0이면) 타이머를 해제한다.
 
 `new_value->it_interval` 필드는 초와 나노초로 타이머의 주기를 나타낸다. 이 필드가 0이 아니면 장전된 타이머가 만료될 때마다 `new_value->it_interval`에 지정한 값으로 타이머를 재장전한다. `new_value->it_interval`이 0 값이면 `it_value`로 지정한 시간에 한 번만 타이머가 만료된다.
 

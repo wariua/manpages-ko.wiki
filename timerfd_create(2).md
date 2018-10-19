@@ -75,7 +75,7 @@ struct itimerspec {
 };
 ```
 
-`new_value.it_value`는 타이머의 최초 만료 시간을 초와 나노초로 지정한다. `new_value.it_value`의 필드 중 하나라도 0 아닌 값으로 설정하면 타이머가 장전된다. `new_value.it_value`의 두 필드를 모두 0으로 설정하면 타이머를 해제한다.
+`new_value.it_value`는 타이머의 최초 만료 시간을 초와 나노초로 지정한다. `new_value.it_value`의 한 필드라도 0 아닌 값으로 설정하면 타이머가 장전된다. `new_value.it_value`의 두 필드를 모두 0으로 설정하면 타이머를 해제한다.
 
 `new_value.it_interval`의 필드 한 개나 두 개를 0 아닌 값으로 설정하면 최초 만료 후 타이머의 반복 만료 주기를 초와 나노초로 지정한다. `new_value.it_interval`의 두 필드가 모두 0이면 `new_value.it_value`로 지정한 시간에 한 번만 타이머가 만료된다.
 
@@ -191,7 +191,7 @@ struct itimerspec {
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>new_value</code>가 올바로 초기화 되어 있지 않다. (<code>tv_nsec</code> 중 하나가 0에서 999,999,999까지 범위 밖에 있다.)</dd>
+<dd><code>new_value</code>가 올바로 초기화 되어 있지 않다. (한 <code>tv_nsec</code> 필드가 0에서 999,999,999까지 범위 밖에 있다.)</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>flags</code>가 유효하지 않다.</dd>
 </dl>

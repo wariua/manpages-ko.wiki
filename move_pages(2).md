@@ -75,13 +75,13 @@ long move_pages(int pid, unsigned long count, void **pages,
 <dt><code>E2BIG</code></dt>
 <dd>옮길 페이지가 너무 많다.</dd>
 <dt><code>EACCES</code></dt>
-<dd>대상 노드들 중 하나를 현재 cpuset에서 허용하지 않는다.</dd>
+<dd>한 대상 노드를 현재 cpuset에서 허용하지 않는다.</dd>
 <dt><code>EFAULT</code></dt>
 <dd>매개변수 배열에 접근할 수 없다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>MPOL_MF_MOVE</code> 및 <code>MPOL_MF_MOVE_ALL</code> 외의 플래그를 지정했거나 커널 스레드의 페이지를 이동하려는 시도가 이뤄졌다.</dd>
 <dt><code>ENODEV</code></dt>
-<dd>대상 노드들 중 하나가 온라인이 아니다.</dd>
+<dd>한 대상 노드가 온라인이 아니다.</dd>
 <dt><code>ENOENT</code></dt>
 <dd>이동이 필요한 페이지를 찾지 못했다. 모든 페이지가 이미 대상 노드에 있거나, 존재하지 않거나, 주소가 유효하지 않거나, 여러 프로세스가 맵 하고 있어서 옮길 수 없다.</dd>
 <dt><code>EPERM</code></dt>

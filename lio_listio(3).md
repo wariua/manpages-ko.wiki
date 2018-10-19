@@ -66,7 +66,7 @@ int lio_listio(int mode, struct aiocb *const aiocb_list[],
 <dt><code>EINVAL</code></dt>
 <dd><code>mode</code>가 유효하지 않거나, <code>nitems</code>가 제한치 <code>AIO_LISTIO_MAX</code>를 초과한다.</dd>
 <dt><code>EIO</code></dt>
-<dd><code>aiocb_list</code>로 지정한 동작들 중 하나 이상이 실패했다. 응용에서 <tt>[[aio_return(3)]]</tt>을 사용해 각 동작의 상태를 확인할 수 있다.</dd>
+<dd><code>aiocb_list</code>로 지정한 동작이 하나 이상 실패했다. 응용에서 <tt>[[aio_return(3)]]</tt>을 사용해 각 동작의 상태를 확인할 수 있다.</dd>
 </dl>
 
 `lio_listio()`가 `EAGAIN`이나 `EINTR`, `EIO`로 실패하는 경우에는 `aiocb_list`의 동작들 중 일부가 개시되었을 수 있다. `lio_listio()`가 다른 이유로 실패하는 경우에는 어떤 I/O 동작도 개시되지 않은 것이다.

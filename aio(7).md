@@ -20,7 +20,7 @@ POSIX AIO 인터페이스는 다음 함수들로 이뤄져 있다.
 <dt><tt>[[aio_return(3)]]</tt></dt>
 <dd>완료된 I/O 요청의 반환 상태를 얻는다.</dd>
 <dt><tt>[[aio_suspend(3)]]</tt></dt>
-<dd>지정한 I/O 요청들 중 하나 이상이 완료될 때까지 호출자를 멈춘다.</dd>
+<dd>지정한 I/O 요청이 하나 이상 완료될 때까지 호출자를 멈춘다.</dd>
 <dt><tt>[[aio_cancel(3)]]</tt></dt>
 <dd>지정한 파일 디스크립터 상의 미처리 I/O 요청들을 취소 시도한다.</dd>
 <dt><tt>[[lio_listio(3)]]</tt></dt>

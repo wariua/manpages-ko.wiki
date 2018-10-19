@@ -80,7 +80,7 @@ struct timeval {
 <dt><code>EFAULT</code></dt>
 <dd><code>new_value</code>나 <code>old_value</code>, <code>curr_value</code>가 유효한 포인터가 아니다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>which</code>가 <code>ITIMER_REAL</code>, <code>ITIMER_VIRTUAL</code>, <code>ITIMER_PROF</code> 중 하나가 아니다. 또는 (리눅스 2.6.22부터) <code>new_value</code>가 가리키는 구조체 내의 <code>tv_usec</code> 필드 중 하나가 0에서 999999까지 범위 밖의 값을 담고 있다.</dd>
+<dd><code>which</code>가 <code>ITIMER_REAL</code>, <code>ITIMER_VIRTUAL</code>, <code>ITIMER_PROF</code> 중 하나가 아니다. 또는 (리눅스 2.6.22부터) <code>new_value</code>가 가리키는 구조체 내의 한 <code>tv_usec</code> 필드가 0에서 999999까지 범위 밖의 값을 담고 있다.</dd>
 </dl>
 
 ## CONFORMING TO

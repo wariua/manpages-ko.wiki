@@ -17,7 +17,7 @@ int aio_suspend(const struct aiocb * const aiocb_list[],
 
 `aio_suspend()` 함수는 다음 중 한 경우가 발생할 때까지 호출 스레드를 중지한다.
 
-* 목록 `aiocb_list`의 비동기 I/O 요청들 중 하나 이상이 완료되었다.
+* 목록 `aiocb_list`의 비동기 I/O 요청이 하나 이상 완료되었다.
 
 * 시그널이 전달된다.
 
@@ -35,7 +35,7 @@ int aio_suspend(const struct aiocb * const aiocb_list[],
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd>지정한 동작들 중 하나라도 완료되기 전에 호출이 타임아웃 되었다.</dd>
+<dd>지정한 동작 하나라도 완료되기 전에 호출이 타임아웃 되었다.</dd>
 <dt><code>EINTR</code></dt>
 <dd>시그널로 호출이 끝났다. (기다리던 동작들 중 하나의 완료 알림일 수도 있다.) <tt>[[signal(7)]]</tt> 참고.</dd>
 <dt><code>ENOSYS</code></dt>
@@ -62,7 +62,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 NULL 아닌 `timeout`에 시간을 0으로 지정하면 폴링이 가능하다.
 
-`aio_suspend()` 호출 시점에 `aiocb_list`에 지정한 비동기 I/O 동작들 중 하나 이상이 이미 완료되어 있었던 경우에는 호출이 즉시 반환한다.
+`aio_suspend()` 호출 시점에 `aiocb_list`에 지정한 비동기 I/O 동작이 하나 이상 이미 완료되어 있었던 경우에는 호출이 즉시 반환한다.
 
 `aio_suspend()`가 성공적으로 반환한 다음에 어느 I/O 동작이 완료됐는지 알려면 `aiocb_list`가 가리키는 `aiocb` 구조체 목록을 <tt>[[aio_error(3)]]</tt>로 탐색하면 된다.
 

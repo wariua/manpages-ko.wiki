@@ -27,7 +27,7 @@ int pthread_mutexattr_settype(pthread_mutexattr_t *attr, int type);
 * `PTHREAD_MUTEX_RECURSIVE`
 * `PTHREAD_MUTEX_DEFAULT`
 
-뮤텍스 유형은 뮤텍스를 잠그고 푸는 호출의 동작 방식에 영향을 준다. 자세한 내용은 `pthread_mutex_lock()`을 보라. 구현에서 `PTHREAD_MUTEX_DEFAULT`를 다른 뮤텍스 유형들 중 하나로 사상할 수도 있다.
+뮤텍스 유형은 뮤텍스를 잠그고 푸는 호출의 동작 방식에 영향을 준다. 자세한 내용은 `pthread_mutex_lock()`을 보라. 구현에서 `PTHREAD_MUTEX_DEFAULT`를 다른 한 뮤텍스 유형으로 사상할 수도 있다.
 
 `pthread_mutexattr_gettype()` 내지 `pthread_mutexattr_settype()`의 `attr` 인자로 지정한 값이 초기화 된 뮤텍스 속성 객체를 가리키고 있지 않은 경우의 동작 방식은 규정되어 있지 않다.
 

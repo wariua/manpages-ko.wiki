@@ -19,7 +19,7 @@ int ppoll(struct pollfd *fds, nfds_t nfds,
 
 ## DESCRIPTION
 
-`poll()`은 <tt>[[select(2)]]</tt>와 비슷한 작업을 한다. 즉 파일 디스크립터들 중 하나가 I/O를 수행할 수 있는 상태가 되기를 기다린다.
+`poll()`은 <tt>[[select(2)]]</tt>와 비슷한 작업을 한다. 즉 한 파일 디스크립터라도 I/O를 수행할 수 있는 상태가 되기를 기다린다.
 
 감시할 파일 디스크립터들의 집합을 `fds` 인자에서 지정하는데, 다음과 같은 구조체의 배열이다.
 

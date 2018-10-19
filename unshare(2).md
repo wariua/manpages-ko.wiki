@@ -103,7 +103,7 @@ int unshare(int flags);
 리눅스 3.11부터 리눅스 4.8까지에서는 이 경우 진단 오류가 <code>EUSERS</code>였다.
 </dd>
 <dt><code>ENOSPC</code> (리눅스 4.9부터)</dt>
-<dd><code>flags</code>의 값들 중 하나가 새 사용자 네임스페이스 생성을 나타내지만 그렇게 하면 <code>/proc/sys/user</code> 안의 대응 파일에 규정된 제한을 초과하게 된다. 자세한 내용은 <tt>[[namespaces(7)]]</tt> 참고.</dd>
+<dd><code>flags</code>의 한 값이 새 사용자 네임스페이스 생성을 나타내지만 그렇게 하면 <code>/proc/sys/user</code> 안의 대응 파일에 규정된 제한을 초과하게 된다. 자세한 내용은 <tt>[[namespaces(7)]]</tt> 참고.</dd>
 <dt><code>EPERM</code></dt>
 <dd>호출 프로세스가 이 동작에 필요한 특권을 가지고 있지 않다.</dd>
 <dt><code>EPERM</code></dt>

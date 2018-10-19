@@ -61,7 +61,7 @@ struct iocb {
  <dd>높은 우선도 요청. 가능하면 폴링.</dd>
 
  <dt><code>RWF_NOWAIT</code> (리눅스 4.14부터)</dt>
- <dd>커널 내에서 파일 블록 할당이나 변경 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록 되려는 경우에 대기하지 않는다. 이 조건들 중 하나라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
+ <dd>커널 내에서 파일 블록 할당이나 변경 페이지 플러싱, 뮤텍스 락 같은 동작이나 혼잡한 블록 장치 때문에 I/O가 블록 되려는 경우에 대기하지 않는다. 이 중 한 조건이라도 해당하면 <code>io_event</code> 구조체의 <code>res</code> 필드에 반환 값 <code>-EAGAIN</code>을 담아서 제어 블록을 즉시 반환한다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
 
  <dt><code>RWF_SYNC</code> (리눅스 4.7부터)</dt>
  <dd>동기화 I/O 파일 무결성 요건에 따라 쓰기 동작이 완료됨. <tt>[[pwritev2(2)]]</tt>에 있는 같은 이름의 플래그 설명과 <tt>[[open(2)]]</tt>의 <code>O_SYNC</code> 설명 참고.</dd>
@@ -120,7 +120,7 @@ enum {
 <dt><code>EBADF</code></dt>
 <dd>첫 번째 <code>iocb</code>에 지정한 파일 디스크립터가 유효하지 않다.</dd>
 <dt><code>EFAULT</code></dt>
-<dd>자료 구조들 중 하나가 유효하지 않은 데이터를 가리키고 있다.</dd>
+<dd>한 자료 구조가 유효하지 않은 데이터를 가리키고 있다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>ctx_id</code>로 지정한 AIO 문맥이 유효하지 않다. <code>nr</code>이 0보다 작다. <code>*iocbpp[0]</code>에 있는 <code>iocb</code>가 제대로 초기화 되어 있지 않다. 지정한 동작이 <code>iocb</code>의 파일 디스크립터에 유효하지 않다.</dd>
 <dt><code>ENOSYS</code></dt>
