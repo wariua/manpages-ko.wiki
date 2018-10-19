@@ -87,7 +87,7 @@ struct kexec_segment {
 <dt><code>EADDRNOTAVAIL</code></dt>
 <dd><code>KEXEC_ON_CRASH</code> 플래그를 지정했는데 <code>segments</code> 항목들 중 하나의 <code>mem</code> 및 <code>memsz</code> 필드로 지정한 영역이 크래시 커널을 위해 예약된 메모리 영역 밖에 있다.</dd>
 <dt><code>EADDRNOTAVAIL</code></dt>
-<dd><code>segments</code> 항목들 중 하나의 <code>mem</code>이나 <code>memsz</code> 필드 값이 시스템 페이지 크기의 배수가 아니다.</dd>
+<dd><code>segments</code> 항목들 중 하나에서 <code>mem</code>이나 <code>memsz</code> 필드 값이 시스템 페이지 크기의 배수가 아니다.</dd>
 <dt><code>EBADF</code></dt>
 <dd><code>kernel_fd</code>나 <code>initrd_fd</code>가 유효한 파일 디스크립터가 아니다.</dd>
 <dt><code>EBUSY</code></dt>
