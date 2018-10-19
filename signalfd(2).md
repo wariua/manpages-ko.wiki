@@ -40,7 +40,7 @@ int signalfd(int fd, const sigset_t *mask, int flags);
 
 <code>read(2)</code>의 결과로 시그널이 소비되며, 그래서 더 이상 그 프로세스에 미처리인 시그널이 아니게 된다. (즉, 시그널 핸들러에 잡히지 않으며 <tt>[[sigwaitinfo(2)]]</tt>로 받을 수 없다.)
 
-<code>mask</code> 내의 시그널 어느 것도 프로세스에 미처리 상태가 아니면 <code>mask</code> 내의 시그널 중 하나가 프로세스에게 생성될 때까지 <code>read(2)</code>가 블록 한다. 파일 디스크립터를 논블록으로 만들었으면 <code>EAGAIN</code> 오류로 실패한다.
+<code>mask</code> 내의 시그널 어느 것도 프로세스에 미처리 상태가 아니면 <code>mask</code> 내의 시그널들 중 하나가 프로세스에게 생성될 때까지 <code>read(2)</code>가 블록 한다. 파일 디스크립터를 논블록으로 만들었으면 <code>EAGAIN</code> 오류로 실패한다.
 </dd>
 
 <dt><tt>[[poll(2)]]</tt>, <tt>[[select(2)]]</tt> (기타 유사 함수)</dt>
