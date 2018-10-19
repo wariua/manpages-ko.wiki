@@ -120,7 +120,7 @@ struct timespec {
 <dt><code>ENOENT</code></dt>
 <dd>(<code>utimensat()</code>) <code>pathname</code>의 한 요소가 존재하는 디렉터리나 파일을 가리키지 않거나, <code>pathname</code>이 빈 문자열이다.</dd>
 <dt><code>ENOTDIR</code></dt>
-<dd>(<code>utimensat()</code>) <code>pathname</code>이 상대 경로인데 <code>dirfd</code>가 <code>AT_FDCWD</code>도 아니고 디렉터리를 가리키는 파일 디스크립터도 아니다. 또는 <code>pathname</code>의 한 접두 요소가 디렉터리가 아니다.</dd>
+<dd>(<code>utimensat()</code>) <code>pathname</code>이 상대 경로인데 <code>dirfd</code>가 <code>AT_FDCWD</code>도 아니고 디렉터리를 가리키는 파일 디스크립터도 아니다. 또는 <code>pathname</code>의 한 선두 요소가 디렉터리가 아니다.</dd>
 <dt><code>EPERM</code></dt>
 <dd>
 
@@ -133,7 +133,7 @@ struct timespec {
 <dt><code>EROFS</code></dt>
 <dd>파일이 읽기 전용 파일 시스템 상에 있다.</dt>
 <dt><code>ESRCH</code></dt>
-<dd>(<code>utimensat()</code>) <code>pathname</code>의 한 접두 요소에 대해 탐색 권한이 거부되었다.</dd>
+<dd>(<code>utimensat()</code>) <code>pathname</code>의 한 선두 요소에 대해 탐색 권한이 거부되었다.</dd>
 </dl>
 
 ## VERSIONS
@@ -176,7 +176,7 @@ utimensat(fd, NULL, times, 0);
 
 2.6.26 전의 커널들에는 `utimensat()`과 `futimens()`에 여러 버그들이 있다. 이 버그들은 POSIX.1 초안 명세와의 불일치이거나 리눅스의 역사적 동작 방식과의 불일치이다.
 
-* POSIX.1에서는 한 `tv_nsec` 필드의 값이 `UTIME_NOW`나 `UTIME_OMIT`이면 대응하는 `tv_sec` 필드를 무시해야 한다고 명세한다. 대신 `tv_sec` 필드의 값이 0이기를 요구한다. (아니면 `EINVAL` 오류 발생.)
+* POSIX.1에서는 한 `tv_nsec` 필드의 값이 `UTIME_NOW`나 `UTIME_OMIT`이면 대응하는 `tv_sec` 필드를 무시해야 한다고 명세한다. 그런데 `tv_sec` 필드의 값이 0이기를 요구한다. (아니면 `EINVAL` 오류 발생.)
 
 * 다양한 버그들이 의미하는 바는 권한 검사에 있어서 두 `tv_nsec` 필드가 모두 `UTIME_NOW`로 설정된 경우를 항상 `times`를 NULL로 지정한 것과 같게 다루지는 않는다는 것, 그리고 한 `tv_nsec` 값이 `UTIME_NOW`이고 다른 값이 `UTIME_OMIT`인 경우를 `times`를 임의 시간 값들을 담은 구조체 배열에 대한 포인터로 지정한 것과 같게 다루지 않는다는 것이다. 버그들 때문에 일부 경우에서 a) 갱신을 수행할 권한이 없어야 하는 프로세스가 파일 타임스탬프를 갱신할 수 있고, b) 갱신을 수행할 권한이 있어야 하는 프로세스가 파일 타임스탬프를 갱신할 수 없고, c) 오류 경우에 틀린 `errno` 값을 반환한다.
 
