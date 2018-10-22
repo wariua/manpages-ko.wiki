@@ -145,7 +145,7 @@ inotify 감시는 아이노드를 기준으로 한다. 어떤 파일을 감시�
 <dd>감시 대상이 명시적으로(<tt>[[inotify_rm_watch(2)]]</tt>) 또는 자동으로(파일이 삭제되거나 파일 시스템이 마운트 해제됐음) 제거되었다. BUGS도 참고.</dd>
 
 <dt><code>IN_ISDIR</code></dt>
-<dd>이 이벤트의 대상이 디렉터리이다.</dd>
+<dd>이 이벤트의 대상이 디렉터리다.</dd>
 
 <dt><code>IN_Q_OVERFLOW</code></dt>
 <dd>이벤트 큐가 넘쳤다. (이 이벤트에선 <code>wd</code>가 -1임.)</dd>
