@@ -17,7 +17,7 @@ inotify API에 대한 소개는 <tt>[[inotify(7)]]</tt>를 보라.
 
 `inotify_init()`은 새 inotify 인스턴스를 초기화 하고 그 새 inotify 이벤트 큐에 연계된 파일 디스크립터를 반환한다.
 
-`flags`가 0이면 `inotify_init1()`은 `inotify_init()`과 동일하다. `flags`에 다음 값들을 비트 OR 해서 다른 동작 방식을 얻을 수 있다.
+`inotify_init1()`은 `flags`가 0이면 `inotify_init()`과 동일하다. `flags`에 다음 값들을 비트 OR 해서 다른 동작 방식을 얻을 수 있다.
 
 <dl>
 <dt><code>IN_NONBLOCK</code></dt>
@@ -48,7 +48,7 @@ inotify API에 대한 소개는 <tt>[[inotify(7)]]</tt>를 보라.
 
 ## VERSIONS
 
-리눅스 2.6.13에서 `inotify_init()`이 처음 등장했다. glibc 버전 2.4에서 라이브러리 지원이 추가되었다. 리눅스 2.6.27에서 `inotify_init1()`이 추가되었다. glibc 2.9에서 라이브러리 지원이 추가되었다.
+리눅스 2.6.13에서 `inotify_init()`이 처음 등장했다. glibc 버전 2.4에서 라이브러리 지원이 추가되었다. 리눅스 2.6.27에서 `inotify_init1()`이 추가되었다. glibc 버전 2.9에서 라이브러리 지원이 추가되었다.
 
 ## CONFORMING TO
 
