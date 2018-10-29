@@ -1,6 +1,6 @@
 ## NAME
 
-inotify_init, inotify_ini1 - inotify 인스턴스 초기화 하기
+inotify_init, inotify_init1 - inotify 인스턴스 초기화 하기
 
 ## SYNOPSIS
 
