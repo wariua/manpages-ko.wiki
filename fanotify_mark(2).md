@@ -23,13 +23,13 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 <dl>
 <dt><code>FAN_MARK_ADD</code></dt>
-<dd>mark 마스크에 (또는 ignore 마스크에) <code>mask</code>의 이벤트들을 추가한다. <code>mask</code>가 비어 있지 않아야 하며, 아니면 <code>EINVAL</code> 오류가 발생한다.</dd>
+<dd>표시 마스크에 (또는 무시 마스크에) <code>mask</code>의 이벤트들을 추가한다. <code>mask</code>가 비어 있지 않아야 하며, 안 그러면 <code>EINVAL</code> 오류가 발생한다.</dd>
 
 <dt><code>FAN_MARK_REMOVE</code></dt>
-<dd>mark 마스크에서 (또는 ignore 마스크에서) <code>mask</code> 인자의 이벤트들을 제거한다. <code>mask</code>가 비어 있지 않아야 하며, 아니면 <code>EINVAL</code> 오류가 발생한다.</dd>
+<dd>표시 마스크에서 (또는 무시 마스크에서) <code>mask</code> 인자의 이벤트들을 제거한다. <code>mask</code>가 비어 있지 않아야 하며, 안 그러면 <code>EINVAL</code> 오류가 발생한다.</dd>
 
 <dt><code>FAN_MARK_FLUSH</code></dt>
-<dd>fanotify 그룹에서 모든 마운트 표시들이나 모든 비-마운트 표시들을 제거한다. <code>flags</code>에 <code>FAN_MARK_MOUNT</code>가 있으면 그룹에서 마운트에 대한 표시들을 모두 제거한다. 아니면 디렉터리 및 파일에 대한 표시들을 모두 제거한다. <code>FAN_MARK_MOUNT</code> 외의 다른 플래그를 <code>FAN_MARK_FLUSH</code>와 함께 사용할 수 없다. <code>mask</code>는 무시한다.</dd>
+<dd>fanotify 그룹에서 모든 마운트 표시들이나 모든 비-마운트 표시들을 제거한다. <code>flags</code>에 <code>FAN_MARK_MOUNT</code>가 있으면 그룹에서 마운트에 대한 표시들을 모두 제거한다. 그렇지 않으면 디렉터리 및 파일에 대한 표시들을 모두 제거한다. <code>FAN_MARK_MOUNT</code> 외의 다른 플래그를 <code>FAN_MARK_FLUSH</code>와 함께 사용할 수 없다. <code>mask</code>는 무시한다.</dd>
 </dl>
 
 위 값들 중 아무것도 지정하지 않거나 여러 가지를 지정하면 호출이 `EINVAL` 오류로 실패한다.
@@ -47,13 +47,13 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd><code>pathname</code>으로 지정한 마운트 지점에 표시를 한다. <code>pathname</code> 자체가 마운트 지점이 아니면 <code>pathname</code>을 담은 마운트 지점에 표시를 한다. 마운트 지점의 모든 디렉터리와 서브디렉터리, 그리고 거기 담긴 파일들을 감시한다.</dd>
 
 <dt><code>FAN_MARK_IGNORED_MASK</code></dt>
-<dd><code>mask</code>의 이벤트들을 ignore 마스크에서 추가하거나 제거한다.</dd>
+<dd>무시 마스크에서 <code>mask</code>의 이벤트들을 추가하거나 제거한다.</dd>
 
 <dt><code>FAN_MARK_IGNORED_SURV_MODIFY</code></dt>
-<dd>ignore 마스크가 변경 이벤트를 거치며 유지된다. 이 플래그가 설정돼 있지 않으면 무시하는 파일이나 디렉터리에 변경 이벤트가 생겼을 때 ignore 마스크를 비운다.</dd>
+<dd>무시 마스크가 변경 이벤트를 거치며 유지된다. 이 플래그가 설정돼 있지 않으면 무시하는 파일이나 디렉터리에 변경 이벤트가 발생할 때 그 무시 마스크를 없앤다.</dd>
 </dl>
 
-`mask`는 어떤 이벤트를 들을지 (또는 무시할지) 지정한다. 다음 값들로 이뤄진 비트 마스크이다.
+`mask`는 어떤 이벤트를 청취할지 (또는 무시할지) 지정한다. 다음 값들로 이뤄진 비트 마스크이다.
 
 <dl>
 <dt><code>FAN_ACCESS</code></dt>
@@ -87,20 +87,20 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd>표시한 디렉터리의 직접 자식들에 대한 이벤트를 생성한다. 마운트에 표시할 때는 이 플래그에 아무 효과가 없다. 참고로 표시한 디렉터리의 서브디렉터리의 자식들에 대해선 이벤트가 생성되지 않는다. 디렉터리 트리 전체를 감시하려면 적절한 마운트에 표시를 해야 한다.</dd>
 </dl>
 
-다음 값이 정의돼 있다.
+다음 조합 값이 정의돼 있다.
 
 <dl>
 <dt><code>FAN_CLOSE</code></dt>
 <dd>파일이 닫혔다. (<code>FAN_CLOSE_WRITE|FAN_CLOSE_NOWRITE</code>)</dd>
 </dl>
 
-파일 디스크립터 `dirfd`와 `pathname`에 지정한 경로명으로 표시할 파일 시스템 객체를 결정한다.
+파일 디스크립터 `dirfd`와 `pathname`에 지정한 경로명을 써서 표시를 할 파일 시스템 객체를 결정한다.
 
-* `pathname`이 NULL이면 `dirfd`가 표시할 파일 시스템 객체를 규정한다.
+* `pathname`이 NULL이면 `dirfd`가 표시할 파일 시스템 객체를 결정한다.
 
 * `pathname`이 NULL이고 `dirfd`가 특수 값 `AT_FDCWD`이면 현재 작업 디렉터리에 표시를 한다.
 
-* `pathname`이 절대 경로이면 표시할 파일 시스템 객체를 규정하며, `dirfd`는 무시된다.
+* `pathname`이 절대 경로이면 표시할 파일 시스템 객체를 결정하며, `dirfd`는 무시된다.
 
 * `pathname`이 상대 경로이고 `dirfd`의 값이 `AT_FDCWD`가 아니면 `dirfd`가 가리키는 디렉터리를 기준으로 `pathname`을 해석해서 표시할 파일 시스템 객체를 결정한다.
 
@@ -120,7 +120,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dt><code>EINVAL</code></dt>
 <dd>fanotify 파일 디스크립터를 <code>FAN_CLASS_NOTIF</code>로 열였는데 <code>mask</code>에 허가 이벤트를 위한 플래그(<code>FAN_OPEN_PERM</code>이나 <code>FAN_ACCESS_PERM</code>)가 있다.</dd>
 <dt><code>ENOENT</code></dt>
-<dd><code>dirfd</code>와 <code>pathname</code>으로 나타낸 파일 시스템 객체가 존재하지 않는다. 표시되지 않은 객체에서 표시를 제거하려 할 때에도 이 오류가 생긴다.</dd>
+<dd><code>dirfd</code>와 <code>pathname</code>으로 나타낸 파일 시스템 객체가 존재하지 않는다. 표시 안 된 객체에서 표시를 제거하려 할 때도 이 오류가 생긴다.</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>필요한 메모리를 할당할 수 없다.</dd>
 <dt><code>ENOSPC</code></dt>
@@ -128,12 +128,12 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dt><code>ENOSYS</code></dt>
 <dd>커널에서 <code>fanotify_mark()</code>를 구현하고 있지 않다. 커널을 <code>CONFIG_FANOTIFY</code>로 구성한 경우에만 fanotify API를 쓸 수 있다.</dd>
 <dt><code>ENOTDIR</code></dt>
-<dd><code>flags</code>에 <code>FAN_MARK_ONLYDIR</code>이 있는데 <code>dirfd</code>와 <code>pathname</code>이 디렉터리를 지정하고 있지 않다.</dd>
+<dd><code>flags</code>에 <code>FAN_MARK_ONLYDIR</code>이 있는데 <code>dirfd</code>와 <code>pathname</code>이 디렉터리를 나타내지 않는다.</dd>
 </dl>
 
 ## VERSIONS
 
-리눅스 커널 버전 2.6.36에서 `fanotify_mark()`이 도입되었고 버전 2.6.37에서 활성화되었다.
+리눅스 커널 버전 2.6.36에서 `fanotify_mark()`가 도입되었고 버전 2.6.37에서 활성화되었다.
 
 ## CONFORMING TO
 

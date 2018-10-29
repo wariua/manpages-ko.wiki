@@ -17,7 +17,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 `fanotify_init()`은 새 fanotify 그룹을 초기화 하고 그룹에 연계된 이벤트 큐에 대한 파일 디스크립터를 반환한다.
 
-그 파일 디스크립터를 <tt>[[fanotify_mark(2)]]</tt> 호출에 사용해서 fanotify 이벤트가 생성되게 할 파일, 디렉터리, 마운트를 지정한다. 그리고 파일 디스크립터에 읽기를 해서 그 이벤트를 읽는다. 어떤 이벤트는 정보를 주기만 하며 파일에 접근이 이뤄졌음을 나타낸다. 다른 이벤트는 다른 응용이 파일이나 디렉터리에 접근할 수 있는지 결정하는 데 쓸 수 있다. 파일 디스크립터에 쓰기를 해서 파일 시스템 객체에 대한 접근을 인가한다.
+그 파일 디스크립터를 <tt>[[fanotify_mark(2)]]</tt> 호출에 사용해서 fanotify 이벤트가 생성될 파일, 디렉터리, 마운트를 지정한다. 그리고 파일 디스크립터에 읽기를 해서 그 이벤트를 읽는다. 어떤 이벤트는 정보를 주기만 하며 파일에 접근이 이뤄졌음을 나타낸다. 다른 이벤트는 다른 응용이 파일이나 디렉터리에 접근할 수 있는지 결정하는 데 쓸 수 있다. 파일 디스크립터에 쓰기를 해서 그 파일 시스템 객체에 대한 접근을 인가한다.
 
 여러 프로그램이 fanotify 인터페이스로 같은 파일을 동시에 감시할 수도 있다.
 
@@ -25,24 +25,24 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 `fanotify_init()` 호출을 위해선 `CAP_SYS_ADMIN` 역능이 필요하다. API 향후 버전에서는 이 제약이 완화될 수도 있다. 그래서 아래에서 보이는 것처럼 어떤 역능 검사들이 추가로 구현돼 있다.
 
-`flags` 인자는 듣는 응용의 알림 등급을 지정하는 비트 필드와 파일 디스크립터의 동작 방식을 지정하는 비트 필드들을 담고 있다.
+`flags` 인자는 청취 응용의 알림 등급을 지정하는 비트 필드와 파일 디스크립터의 동작 방식을 지정하는 비트 필드들을 담고 있다.
 
-허가 이벤트를 듣는 응용이 여럿 존재하는 경우 알림 등급을 이용해 이벤트를 수신하는 순서를 정한다.
+허가 이벤트를 듣는 청취자가 여럿 존재하는 경우 알림 등급을 이용해 이벤트를 수신하는 순서를 정한다.
 
 `flags`에 다음 알림 등급들 중 하나를 지정할 수 있다.
 
 <dl>
 <dt><code>FAN_CLASS_PRE_CONTENT</code></dt>
-<dd>이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트와 파일에 접근할 수 있냐는 허가 결정 이벤트를 수신하도록 한다. 파일에 최종 내용물이 담기기 전에 접근해야 하는 응용을 위한 것이다. 예를 들면 계층 저장소 관리자에서 이 알림 등급을 사용할 수 있을 것이다.</dd>
+<dd>이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트와 파일에 접근할 수 있냐는 허가 결정 이벤트를 수신하도록 한다. 파일에 최종 내용물이 담기기 전에 접근해야 하는 청취자를 위한 것이다. 예를 들면 계층 저장소 관리자에서 이 알림 등급을 사용할 수 있을 것이다.</dd>
 
 <dt><code>FAN_CLASS_CONTENT</code></dt>
-<dd>이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트와 파일에 접근할 수 있냐는 허가 결정 이벤트를 수신하도록 한다. 파일에 최종 내용물이 이미 담겨 있을 때 접근해야 하는 응용을 위한 것이다. 예를 들어 멀웨어 탐지 프로그램에서 이 알림 등급을 사용할 수 있을 것이다.</dd>
+<dd>이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트와 파일에 접근할 수 있냐는 허가 결정 이벤트를 수신하도록 한다. 파일에 최종 내용물이 이미 담겨 있을 때 접근해야 하는 청취자를 위한 것이다. 예를 들어 멀웨어 탐지 프로그램에서 이 알림 등급을 사용할 수 있을 것이다.</dd>
 
 <dt><code>FAN_CLASS_NOTIF</code></dt>
 <dd>기본값이다. 따로 지정하지 않아도 된다. 이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트만 수신하도록 한다. 파일 접근 전의 허가 결정은 불가능하다.</dd>
 </dl>
 
-알림 등급이 다른 프로그램들은 `FAN_CLASS_PRE_CONTENT`, `FAN_CLASS_CONTENT`, `FAN_CLASS_NOTIF` 순서로 이벤트를 받게 된다. 같은 알림 등급 내에서의 알림 순서는 규정돼 있지 않다.
+알림 등급이 다른 청취자들은 `FAN_CLASS_PRE_CONTENT`, `FAN_CLASS_CONTENT`, `FAN_CLASS_NOTIF` 순서로 이벤트를 받게 된다. 알림 등급이 같은 청취자들에 대한 알림 순서는 규정돼 있지 않다.
 
 `flags`에 추가로 다음 비트들을 설정할 수 있다.
 
@@ -51,7 +51,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd>새 파일 디스크립터에 'exec에서 닫기' 플래그(<code>FD_CLOEXEC</code>)를 설정한다. <tt>[[open(2)]]</tt>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 
 <dt><code>FAN_NONBLOCK</code></dt>
-<dd>파일 디스크립터에 논블로킹 플래그(<code>O_NONBLOCK</code>)를 켠다. 파일 디스크립터에서 읽기가 블록 하지 않게 된다. 대신 읽을 수 있는 데이터가 없으면 <code>read(2)</code>가 <code>EAGAIN</code> 오류로 실패한다.</dd>
+<dd>파일 디스크립터에 논블로킹 플래그(<code>O_NONBLOCK</code>)를 켠다. 파일 디스크립터에서 읽기가 블록 하지 않게 된다. 읽을 수 있는 데이터가 없으면 대신 <code>read(2)</code>가 <code>EAGAIN</code> 오류로 실패한다.</dd>
 
 <dt><code>FAN_UNLIMITED_QUEUE</code></dt>
 <dd>이벤트 큐에서 16384개 이벤트 제한을 없앤다. 이 플래그를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다.</dd>
@@ -60,7 +60,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd>8192개 표시 제한을 없앤다. 이 플래그를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다.</dd>
 </dl>
 
-`event_f_flags` 인자는 fanotify 이벤트에 대해 생성되는 열린 파일 기술 항목에 설정할 파일 상태 플래그를 지정한다. 이 플래그를에 대한 자세한 내용은 <tt>[[open(2)]]</tt>의 `flags` 값 설명을 보라. `event_f_flags`에는 접근 모드를 위한 비트 필드가 포함된다. 그 필드에 다음 값이 들어갈 수 있다.
+`event_f_flags` 인자는 fanotify 이벤트에 대해 생성되는 열린 파일 기술 항목에 설정할 파일 상태 플래그를 지정한다. 이 플래그들에 대한 자세한 내용은 <tt>[[open(2)]]</tt>의 `flags` 값 설명을 보라. `event_f_flags`에는 접근 모드를 위한 비트 필드가 포함된다. 그 필드에 다음 값이 들어갈 수 있다.
 
 <dl>
 <dt><code>O_RDONLY</code></dt>
@@ -83,7 +83,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd>파일 디스크립터에 'exec에서 닫기' 플래그를 켠다. 이게 유용할 수 있는 이유에 대해선 <tt>[[open(2)]]</tt>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 </dl>
 
-`O_APPEND`, `O_DSYNC`, `O_NOATIME`, `O_NONBLOCK`, `O_SYNC`도 사용 가능하다. `event_f_flags`에 그 외 다른 플래그를 지정하면 `EINVAL` 오류를 낳는다. (하지만 BUGS 참고.)
+`O_APPEND`, `O_DSYNC`, `O_NOATIME`, `O_NONBLOCK`, `O_SYNC`도 사용 가능하다. `event_f_flags`에 그 외 다른 플래그를 지정하면 `EINVAL` 오류가 생긴다. (하지만 BUGS 참고.)
 
 ## RETURN VALUE
 
@@ -93,7 +93,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>flags</code>나 <code>event_f_flags</code>에 유효하지 않은 값을 줬다. <code>FAN_ALL_INIT_FLAGS</code>는 <code>flags</code>에 가능한 모든 비트들이다.</dd>
+<dd><code>flags</code>나 <code>event_f_flags</code>에 유효하지 않은 값을 줬다. <code>FAN_ALL_INIT_FLAGS</code>가 <code>flags</code>에 가능한 모든 비트들이다.</dd>
 <dt><code>EMFILE</code></dt>
 <dd>이 사용자의 알림 그룹 수가 128개를 초과한다.</dd>
 <dt><code>EMFILE</code></dt>
