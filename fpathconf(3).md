@@ -124,7 +124,7 @@ POSIX.1-2001, POSIX.1-2008.
 
 ## SEE ALSO
 
-`getconf(1)`, <tt>[[open(2)]]</tt>, `statfs(2)`, <tt>[[confstr(3)]]</tt>, <tt>[[sysconf(3)]]</tt>
+`getconf(1)`, <tt>[[open(2)]]</tt>, <tt>[[statfs(2)]]</tt>, <tt>[[confstr(3)]]</tt>, <tt>[[sysconf(3)]]</tt>
 
 ----
 
