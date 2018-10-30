@@ -87,7 +87,7 @@ FIFO나 파이프에 원자적으로 기록할 수 있는 최대 바이트 수. 
 
 <dl>
 <dt><code>EACCES</code></dt>
-<dd>(<code>pathconf()</code>) <code>path</code>의 경로 프리픽스 내의 한 디렉터리에 대해 탐색 권한이 거부되었다.</dd>
+<dd>(<code>pathconf()</code>) <code>path</code>의 경로 선두부 내의 한 디렉터리에 대해 탐색 권한이 거부되었다.</dd>
 <dt><code>EBADF</code></dt>
 <dd>(<code>fpathconf()</code>) <code>fd</code>가 유효한 파일 디스크립터가 아니다.</dd>
 <dt><code>EINVAL</code></dt>
