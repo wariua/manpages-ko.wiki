@@ -45,7 +45,7 @@ int munmap(void *addr, size_t length);
 <dd>이 플래그의 동작 방식은 <code>MAP_SHARED</code>와 같되, <code>MAP_SHARED</code> 매핑에서는 <code>flags</code>에 모르는 플래그가 있으면 무시한다는 점이 다르다. 반면 <code>MAP_SHARED_VALIDATE</code>로 매핑을 만들 때는 전달된 플래그들이 모두 알려진 것인지 커널에서 검사해서 모르는 플래그가 있으면 <code>EOPNOTSUPP</code> 오류로 매핑이 실패한다. 또 일부 매핑 플래그(가령 <code>MAP_SYNC</code>)를 사용하려면 이 매핑 유형이 필요하다.</dd>
 
 <dt><code>MAP_PRIVATE</code></dt>
-<dd>비공개 copy-on-write 매핑을 만든다. 매핑에 대한 갱신 내용이 같은 파일을 맵 하고 있는 다른 프로세스에게 보이지 않으며 기반 파일까지 가지 않는다. <code>mmap()</code> 호출 후에 파일에서 일어난 변경 내용이 맵 된 영역에 보이는지 여부는 명세되어 있지 않다.</dd>
+<dd>비공유 copy-on-write 매핑을 만든다. 매핑에 대한 갱신 내용이 같은 파일을 맵 하고 있는 다른 프로세스에게 보이지 않으며 기반 파일까지 가지 않는다. <code>mmap()</code> 호출 후에 파일에서 일어난 변경 내용이 맵 된 영역에 보이는지 여부는 명세되어 있지 않다.</dd>
 </dl>
 
 `MAP_SHARED`와 `MAP_PRIVATE` 모두 POSIX.1-2001 및 POSIX.1-2008에 기술돼 있다. `MAP_SHARED_VALIDATE`는 리눅스 확장이다.
@@ -115,10 +115,10 @@ int munmap(void *addr, size_t length);
 <dd>이 플래그는 <code>MAP_POPULATE</code>와 함께 쓸 때만 의미가 있다. 미리 읽기를 수행하지 않는다. 즉 이미 램 내에 있는 페이지에만 페이지 테이블 항목을 만든다. 리눅스 2.6.23부터는 이 플래그를 쓰면 <code>MAP_POPULATE</code>가 아무것도 하지 않게 된다. 언젠가 <code>MAP_POPULATE</code>와 <code>MAP_NONBLOCK</code>의 조합이 재구현될 수도 있다.</dd>
 
 <dt><code>MAP_NORESERVE</code></dt>
-<dd>이 매핑을 위한 스왑 공간을 예비해 두지 않는다. 스왑 공간이 예비돼 있을 때는 매핑을 변경하는 게 가능하다고 보장된다. 스왑 공간이 예비돼 있지 않을 때는 사용 가능한 물리적 메모리가 없으면 쓰기 시 <code>SIGSEGV</code>를 받을 수도 있다. <tt>[[proc(5)]]</tt>의 <code>/proc/sys/vm/overcommit_memory</code> 파일 논의도 참고하라. 2.6 전의 커널에서는 비공개 쓰기 가능 매핑에만 이 플래그가 효과가 있었다.</dd>
+<dd>이 매핑을 위한 스왑 공간을 예비해 두지 않는다. 스왑 공간이 예비돼 있을 때는 매핑을 변경하는 게 가능하다고 보장된다. 스왑 공간이 예비돼 있지 않을 때는 사용 가능한 물리적 메모리가 없으면 쓰기 시 <code>SIGSEGV</code>를 받을 수도 있다. <tt>[[proc(5)]]</tt>의 <code>/proc/sys/vm/overcommit_memory</code> 파일 논의도 참고하라. 2.6 전의 커널에서는 비공유 쓰기 가능 매핑에만 이 플래그가 효과가 있었다.</dd>
 
 <dt><code>MAP_POPULATE</code> (리눅스 2.5.46부터)</dt>
-<dd>매핑에 대한 페이지 테이블을 채운다 (미리 폴트). 파일 매핑인 경우 파일에서 미리 읽기를 하게 한다. 이후 페이지 폴트에서 막히는 걸 줄이는 데 도움이 될 것이다. 비공개 매핑에는 리눅스 2.6.23부터 <code>MAP_POPULATE</code>를 지원한다.</dd>
+<dd>매핑에 대한 페이지 테이블을 채운다 (미리 폴트). 파일 매핑인 경우 파일에서 미리 읽기를 하게 한다. 이후 페이지 폴트에서 막히는 걸 줄이는 데 도움이 될 것이다. 비공유 매핑에는 리눅스 2.6.23부터 <code>MAP_POPULATE</code>를 지원한다.</dd>
 
 <dt><code>MAP_STACK</code> (리눅스 2.6.27부터)</dt>
 <dd>프로세스나 스레드 스택에 적합한 주소에 매핑을 할당한다. 이 플래그는 현재 no-op지만 glibc 스레딩 구현에서 사용하는데, 일부 아키텍처에서 스택 할당에 특별한 처리를 요하는 경우 나중에 투명하게 지원을 구현할 수 있기 위해서다.</dd>
