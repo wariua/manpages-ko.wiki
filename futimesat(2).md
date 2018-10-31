@@ -64,7 +64,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## SEE ALSO
 
-`stat(2)`, <tt>[[utimensat(2)]]</tt>, <tt>[[utimes(2)]]</tt>, <tt>[[futimes(3)]]</tt>, <tt>[[path_resolution(7)]]</tt>
+<tt>[[stat(2)]]</tt>, <tt>[[utimensat(2)]]</tt>, <tt>[[utimes(2)]]</tt>, <tt>[[futimes(3)]]</tt>, <tt>[[path_resolution(7)]]</tt>
 
 ----
 

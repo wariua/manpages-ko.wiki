@@ -496,7 +496,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`inotifywait(1)`, `inotifywatch(1)`, <tt>[[inotify_add_watch(2)]]</tt>, <tt>[[inotify_init(2)]]</tt>, <tt>[[inotify_init1(2)]]</tt>, <tt>[[inotify_rm_watch(2)]]</tt>, `read(2)`, `stat(2)`, <tt>[[fanotify(7)]]</tt>
+`inotifywait(1)`, `inotifywatch(1)`, <tt>[[inotify_add_watch(2)]]</tt>, <tt>[[inotify_init(2)]]</tt>, <tt>[[inotify_init1(2)]]</tt>, <tt>[[inotify_rm_watch(2)]]</tt>, `read(2)`, <tt>[[stat(2)]]</tt>, <tt>[[fanotify(7)]]</tt>
 
 리눅스 커널 소스 트리의 `Documentation/filesystems/inotify.txt`
 

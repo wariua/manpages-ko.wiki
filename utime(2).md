@@ -78,7 +78,7 @@ struct timeval {
 
 ## SEE ALSO
 
-<tt>[[chattr(1)]]</tt>, `touch(1)`, <tt>[[futimesat(2)]]</tt>, `stat(2)`, <tt>[[utimensat(2)]]</tt>, <tt>[[futimens(3)]]</tt>, <tt>[[futimes(3)]]</tt>, `inode(7)`
+<tt>[[chattr(1)]]</tt>, `touch(1)`, <tt>[[futimesat(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[utimensat(2)]]</tt>, <tt>[[futimens(3)]]</tt>, <tt>[[futimes(3)]]</tt>, `inode(7)`
 
 ----
 

@@ -62,8 +62,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[fexecve(3)]]</tt>          | POSIX.1-2008에서 추가            |
 | <tt>[[ffs(3)]]</tt>              | POSIX.1-2016에서 추가            |
 | <tt>[[fork(2)]]</tt>             | 아래 참고                        |
-| `fstat(2)`                       |                                  |
-| `fstatat(2)`                     | POSIX.1-2008에서 추가            |
+| <tt>[[fstat(2)]]</tt>            |                                  |
+| <tt>[[fstatat(2)]]</tt>          | POSIX.1-2008에서 추가            |
 | <tt>[[fsync(2)]]</tt>            |                                  |
 | <tt>[[ftruncate(2)]]</tt>        |                                  |
 | <tt>[[futimens(3)]]</tt>         | POSIX.1-2008에서 추가            |
@@ -86,7 +86,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `listen(2)`                      |                                  |
 | <tt>[[longjmp(3)]]</tt>          | POSIX.1-2016에서 추가, 아래 참고 |
 | <tt>[[lseek(2)]]</tt>            |                                  |
-| `lstat(2)`                       |                                  |
+| <tt>[[lstat(2)]]</tt>            |                                  |
 | <tt>[[memccpy(3)]]</tt>          | POSIX.1-2016에서 추가            |
 | <tt>[[memchr(3)]]</tt>           | POSIX.1-2016에서 추가            |
 | `memcmp(3)`                      | POSIX.1-2016에서 추가            |
@@ -150,7 +150,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[sockatmark(3)]]</tt>       | POSIX.1-2004에서 추가            |
 | <tt>[[socket(2)]]</tt>           |                                  |
 | <tt>[[socketpair(2)]]</tt>       |                                  |
-| `stat(2)`                        |                                  |
+| <tt>[[stat(2)]]</tt>             |                                  |
 | <tt>[[stpcpy(3)]]</tt>           | POSIX.1-2016에서 추가            |
 | <tt>[[stpncpy(3)]]</tt>          | POSIX.1-2016에서 추가            |
 | `strcat(3)`                      | POSIX.1-2016에서 추가            |

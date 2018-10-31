@@ -44,7 +44,7 @@ int pivot_root(const char *new_root, const char *put_old);
 
 ## ERRORS
 
-`stat(2)`이 반환하는 오류들을 `pivot_root()`가 (`errno`로) 반환할 수 있다. 더불어 다음을 반환할 수 있다.
+<tt>[[stat(2)]]</tt>이 반환하는 오류들을 `pivot_root()`가 (`errno`로) 반환할 수 있다. 더불어 다음을 반환할 수 있다.
 
 <dl>
 <dt><code>EBUSY</code></dt>
@@ -77,7 +77,7 @@ glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[sysc
 
 ## SEE ALSO
 
-`chdir(2)`, <tt>[[chroot(2)]]</tt>, `stat(2)`, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
+`chdir(2)`, <tt>[[chroot(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
 
 ----
 

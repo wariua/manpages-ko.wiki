@@ -184,7 +184,7 @@ utimensat(fd, NULL, times, 0);
 
 ## SEE ALSO
 
-<tt>[[chattr(1)]]</tt>, `touch(1)`, <tt>[[futimesat(2)]]</tt>, <tt>[[openat(2)]]</tt>, `stat(2)`, <tt>[[utimes(2)]]</tt>, `futimes(3)`, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+<tt>[[chattr(1)]]</tt>, `touch(1)`, <tt>[[futimesat(2)]]</tt>, <tt>[[openat(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[utimes(2)]]</tt>, `futimes(3)`, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 
