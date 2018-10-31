@@ -8,6 +8,7 @@
 * [[pread(2)]], [[readv(2)]]
 * [[sync(2)]], [[fsync(2)]], [[sync_file_range(2)]], [[bdflush(2)]]
 * [[fallocate(2)]], [[posix_fallocate(3)]], [[truncate(2)]], [[lseek(2)]], [[_llseek(2)]], [[lseek64(3)]]
+* [[stat(2)]], [[statx(2)]]
 * [[ioctl_ficlonerange(2)]], [[ioctl_fideduperange(2)]]
 * [[fcntl(2)]]
 * [[glob(7)]], [[glob(3)]], [[fnmatch(3)]], [[wordexp(3)]]
