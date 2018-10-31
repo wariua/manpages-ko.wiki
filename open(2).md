@@ -335,7 +335,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 <dt><code>ENOSPC</code></dt>
 <dd><code>pathname</code>을 생성해야 하는데 <code>pathname</code>을 담은 장치에 새 파일을 위한 공간이 없다.</dd>
 <dt><code>ENOTDIR</code></dt>
-<dd><code>pathname</code>에서 디렉터리로 쓰인 요소가 실제 디렉터리가 아니거나, <code>O_DIRECTORY</code>를 지정했는데 <code>pathname</code>이 디렉터리가 아니다.</dd>
+<dd><code>pathname</code>에서 디렉터리로 쓰인 요소가 실제로는 디렉터리가 아니거나, <code>O_DIRECTORY</code>를 지정했는데 <code>pathname</code>이 디렉터리가 아니다.</dd>
 <dt><code>ENXIO</code></dt>
 <dd><code>O_NONBLOCK | O_WRONLY</code>를 설정했고 지명한 파일이 FIFO인데 그 FIFO를 읽기용으로 열고 있는 프로세스가 없다.</dd>
 <dt><code>ENXIO</code></dt>
