@@ -95,8 +95,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `memset(3)`                      | POSIX.1-2016에서 추가            |
 | `mkdir(2)`                       |                                  |
 | `mkdirat(2)`                     | POSIX.1-2008에서 추가            |
-| `mkfifo(3)`                      |                                  |
-| `mkfifoat(3)`                    | POSIX.1-2008에서 추가            |
+| <tt>[[mkfifo(3)]]</tt>           |                                  |
+| <tt>[[mkfifoat(3)]]</tt>         | POSIX.1-2008에서 추가            |
 | `mknod(2)`                       | POSIX.1-2008에서 추가            |
 | `mknodat(2)`                     | POSIX.1-2008에서 추가            |
 | <tt>[[ntohl(3)]]</tt>            | POSIX.1-2016에서 추가            |
