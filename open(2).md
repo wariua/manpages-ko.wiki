@@ -275,7 +275,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 
 `pathname`에 준 경로명이 상대 경로이면 (상대 경로명에 대해 `open()`에서 하듯 호출 프로세스의 현재 작업 디렉터리를 기준으로 하는 게 아니라) 파일 디스크립터 `dirfd`가 가리키는 디렉터리를 기준으로 경로명을 해석한다.
 
-`pathname`이 상대 경로이고 `dirfd`가 특수 값 `AT_FDCWD`이면 (`open()`처럼) ㅗㅎ출 프로세스의 현재 작업 디렉터리를 기준으로 `pathname`을 해석한다.
+`pathname`이 상대 경로이고 `dirfd`가 특수 값 `AT_FDCWD`이면 (`open()`처럼) 호출 프로세스의 현재 작업 디렉터리를 기준으로 `pathname`을 해석한다.
 
 `pathname`이 절대 경로이면 `dirfd`를 무시한다.
 
