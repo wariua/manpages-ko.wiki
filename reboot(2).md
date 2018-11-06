@@ -27,7 +27,7 @@ int reboot(int cmd);
 
 `reboot()` 호출은 시스템을 재부팅 하거나, 재부팅 키 입력(기본적으로 Ctrl-Alt-Delete이므로 CAD로 줄임. `loadkeys(1)`로 바꿀 수 있음)을 켜거나 끈다.
 
-`magic`이 `LINUX_REBOOT_MAGIC1`(즉 0xfee1dead)과 같고 `magic2`가 `LINUX_REBOOT_MAGIC2`(즉 672274793)와 같아야 한다. 아니면 이 시스템 호출이 (`EINVAL` 오류로) 실패한다. 하지만 `magic2`의 값으로 2.1.17부터 `LINUX_REBOOT_MAGIC2A`(즉 85072278)도, 2.1.97부터는 `LINUX_REBOOT_MAGIC_2B`(즉 369367448)도, 2.5.71부터는 `LINUX_REBOOT_MAGIC2C`(즉 537993216)도 허용한다. (이 상수들의 16진수 값에는 의미가 있다.)
+`magic`이 `LINUX_REBOOT_MAGIC1`(즉 0xfee1dead)과 같고 `magic2`가 `LINUX_REBOOT_MAGIC2`(즉 672274793)와 같아야 한다. 아니면 이 시스템 호출이 (`EINVAL` 오류로) 실패한다. 하지만 `magic2`의 값으로 2.1.17부터 `LINUX_REBOOT_MAGIC2A`(즉 85072278)도, 2.1.97부터 `LINUX_REBOOT_MAGIC_2B`(즉 369367448)도, 2.5.71부터 `LINUX_REBOOT_MAGIC2C`(즉 537993216)도 허용한다. (이 상수들의 16진수 값에는 의미가 있다.)
 
 `cmd` 인자는 다음 값을 가질 수 있다.
 
