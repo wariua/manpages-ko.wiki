@@ -313,7 +313,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 <dt><code>EISDIR</code></dt>
 <dd><code>pathname</code>이 기존 디렉터리를 가리키며 <code>flags</code>에 <code>O_TMPFILE</code>을 <code>O_WRONLY</code>나 <code>O_RDWR</code>와 함께 지정했는데 이 커널 버전에서 <code>O_TMPFILE</code> 기능을 제공하지 않는다.</dd>
 <dt><code>ELOOP</code></dt>
-<dd><code>pathname</code>을 결정하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
+<dd><code>pathname</code>을 해석하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
 <dt><code>ELOOP</code></dt>
 <dd><code>pathname</code>이 심볼릭 링크인데 <code>flags</code>에 <code>O_NOFOLLOW</code>를 지정하고 <code>O_PATH</code>는 지정하지 않았다.</dd>
 <dt><code>EMFILE</code></dt>

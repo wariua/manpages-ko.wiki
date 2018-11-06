@@ -114,7 +114,7 @@ struct timespec {
 <dt><code>EINVAL</code></dt>
 <dd><code>pathname</code>이 NULL이고, <code>dirfd</code>가 <code>AT_FDCWD</code>가 아니고, <code>flags</code>가 <code>AT_SYMLINK_NOFOLLOW</code>를 담고 있다.</dd>
 <dt><code>ELOOP</code></dt>
-<dd>(<code>utimensat()</code>) <code>pathname</code>을 결정하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
+<dd>(<code>utimensat()</code>) <code>pathname</code>을 해석하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
 <dt><code>ENAMETOOLONG</code></dt>
 <dd>(<code>utimensat()</code>) <code>pathname</code>이 너무 길다.</dd>
 <dt><code>ENOENT</code></dt>

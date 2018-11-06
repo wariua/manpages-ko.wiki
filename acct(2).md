@@ -46,7 +46,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 <dt><code>EISDIR</code></dt>
 <dd><code>filename</code>이 디렉터리다.</dd>
 <dt><code>ELOOP</code></dt>
-<dd><code>filename</code>을 결정하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
+<dd><code>filename</code>을 해석하는 동안 너무 많은 심볼릭 링크를 만났다.</dd>
 <dt><code>ENAMETOOLONG</code></dt>
 <dd><code>filename</code>이 너무 길다.</dd>
 <dt><code>ENFILE</code></dt>
