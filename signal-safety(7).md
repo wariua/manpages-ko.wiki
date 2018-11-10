@@ -30,7 +30,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[aio_error(3)]]</tt>        |                                  |
 | <tt>[[aio_return(3)]]</tt>       |                                  |
 | <tt>[[aio_suspend(3)]]</tt>      | 아래 참고                        |
-| `alarm(2)`                       |                                  |
+| <tt>[[alarm(2)]]</tt>            |                                  |
 | `bind(2)`                        |                                  |
 | <tt>[[cfgetispeed(3)]]</tt>      |                                  |
 | <tt>[[cfgetospeed(3)]]</tt>      |                                  |
@@ -146,7 +146,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[sigqueue(2)]]</tt>         |                                  |
 | <tt>[[sigset(3)]]</tt>           |                                  |
 | <tt>[[sigsuspend(2)]]</tt>       |                                  |
-| `sleep(3)`                       |                                  |
+| <tt>[[sleep(3)]]</tt>            |                                  |
 | <tt>[[sockatmark(3)]]</tt>       | POSIX.1-2004에서 추가            |
 | <tt>[[socket(2)]]</tt>           |                                  |
 | <tt>[[socketpair(2)]]</tt>       |                                  |
@@ -178,7 +178,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[tcsendbreak(3)]]</tt>      |                                  |
 | <tt>[[tcsetattr(3)]]</tt>        |                                  |
 | <tt>[[tcsetpgrp(3)]]</tt>        |                                  |
-| `time(2)`                        |                                  |
+| <tt>[[time(2)]]</tt>             |                                  |
 | <tt>[[timer_getoverrun(2)]]</tt> |                                  |
 | <tt>[[timer_gettime(2)]]</tt>    |                                  |
 | <tt>[[timer_settime(2)]]</tt>    |                                  |

@@ -63,7 +63,7 @@ struct timespec {
 <dd><code>CLOCK_MONOTONIC</code>과 유사하되 NTP 조정이나 <tt>[[adjtime(3)]]</tt>이 수행하는 점진적 조정의 영향을 받지 않는 하드웨어 기반 시간에 대한 접근을 제공한다.</dd>
 
 <dt><code>CLOCK_BOOTTIME</code> (리눅스 2.6.39부터. 리눅스 전용.)</dt>
-<dd><code>CLOCK_MONOTONIC</code>과 동일하되 시스템이 절전 대기 상태인 시간도 포함한다. <code>settimeofday(2)</code> 등을 이용해 시간을 바꾸면 불연속적일 수도 있는 <code>CLOCK_REALTIME</code>의 복잡함을 응용에서 다룰 필요 없이 절전 대기를 인식하는 단조 증가 클럭을 얻을 수 있다.</dd>
+<dd><code>CLOCK_MONOTONIC</code>과 동일하되 시스템이 절전 대기 상태인 시간도 포함한다. <tt>[[settimeofday(2)]]</tt> 등을 이용해 시간을 바꾸면 불연속적일 수도 있는 <code>CLOCK_REALTIME</code>의 복잡함을 응용에서 다룰 필요 없이 절전 대기를 인식하는 단조 증가 클럭을 얻을 수 있다.</dd>
 
 <dt><code>CLOCK_PROCESS_CPUTIME_ID</code> (리눅스 2.6.12부터.)</dt>
 <dd>프로세스별 CPU 시간 클럭. (프로세스 내 모든 스레드들이 소모한 CPU 시간을 측정함.)</dd>
@@ -133,7 +133,7 @@ POSIX.1-2001에 따르면 "적절한 특권"을 가진 프로세스가 `clock_se
 
 ## SEE ALSO
 
-`date(1)`, `gettimeofday(2)`, `settimeofday(2)`, `time(2)`, <tt>[[adjtime(3)]]</tt>, <tt>[[clock_getcpuclockid(3)]]</tt>, `ctime(3)`, `ftime(3)`, <tt>[[pthread_getcpuclockid(3)]]</tt>, <tt>[[sysconf(3)]]</tt>, <tt>[[time(7)]]</tt>, <tt>[[vdso(7)]]</tt>, <tt>[[hwclock(8)]]</tt>
+`date(1)`, <tt>[[gettimeofday(2)]]</tt>, <tt>[[settimeofday(2)]]</tt>, <tt>[[time(2)]]</tt>, <tt>[[adjtime(3)]]</tt>, <tt>[[clock_getcpuclockid(3)]]</tt>, <tt>[[ctime(3)]]</tt>, <tt>[[ftime(3)]]</tt>, <tt>[[pthread_getcpuclockid(3)]]</tt>, <tt>[[sysconf(3)]]</tt>, <tt>[[time(7)]]</tt>, <tt>[[vdso(7)]]</tt>, <tt>[[hwclock(8)]]</tt>
 
 ----
 

@@ -22,7 +22,7 @@ int pthread_timedjoin_np(pthread_t thread, void **retval,
 
 `pthread_tryjoin_np()` 함수는 스레드 `thread`와 논블로킹 합류를 수행하여 그 스레드의 종료 상태를 `*retval`에 반환한다. `thread`가 아직 종료하지 않았으면 <tt>[[pthread_join(3)]]</tt>처럼 블록 하지 않고 호출이 오류를 반환한다.
 
-`pthread_timedjoin_np()` 함수는 타임아웃 있는 합류를 수행한다. `thread`가 아직 종료하지 않았으면 `abstime`에 지정한 최대 시간까지 호출이 블록 한다. `thread`가 종료하기 전에 타임아웃이 만료하면 호출이 오류를 반환한다. `abstime` 인자는 다음 형태의 구조체이며 에포크 기준으로 측정한 절대 시간을 나타낸다. (`time(2)` 참고.)
+`pthread_timedjoin_np()` 함수는 타임아웃 있는 합류를 수행한다. `thread`가 아직 종료하지 않았으면 `abstime`에 지정한 최대 시간까지 호출이 블록 한다. `thread`가 종료하기 전에 타임아웃이 만료하면 호출이 오류를 반환한다. `abstime` 인자는 다음 형태의 구조체이며 에포크 기준으로 측정한 절대 시간을 나타낸다. (<tt>[[time(2)]]</tt> 참고.)
 
 ```c
 struct timespec {

@@ -21,7 +21,7 @@ int aio_suspend(const struct aiocb * const aiocb_list[],
 
 * 시그널이 전달된다.
 
-* `timeout`이 NULL이 아니고 거기 지정한 시간이 지났다. (`timespec` 구조체에 대한 자세한 내용은 `nanosleep(2)` 참고.)
+* `timeout`이 NULL이 아니고 거기 지정한 시간이 지났다. (`timespec` 구조체에 대한 자세한 내용은 <tt>[[nanosleep(2)]]</tt> 참고.)
 
 `nitems` 인자는 `aiocb_list` 내 항목 개수를 나타낸다. `aiocb_list`가 가리키는 목록의 각 항목은 NULL이거나 (그러면 무시함) <tt>[[aio_read(3)]]</tt>, <tt>[[aio_write(3)]]</tt>, <tt>[[lio_listio(3)]]</tt>로 개시한 I/O의 제어 블록에 대한 포인터여야 한다. (`aiocb` 구조체에 대한 설명은 <tt>[[aio(7)]]</tt> 참고.)
 

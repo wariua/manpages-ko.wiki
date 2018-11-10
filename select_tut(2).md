@@ -178,7 +178,7 @@ main(int argc, char *argv[])
 
 ### usleep 에뮬레이션
 
-`usleep(3)` 함수가 없는 시스템에서는 다음처럼 파일 디스크립터 없이 정해진 타임아웃으로 `select()`를 호출할 수 있다.
+<tt>[[usleep(3)]]</tt> 함수가 없는 시스템에서는 다음처럼 파일 디스크립터 없이 정해진 타임아웃으로 `select()`를 호출할 수 있다.
 
 ```c
 struct timeval tv;

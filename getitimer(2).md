@@ -93,7 +93,7 @@ POSIX.1-2001, SVr4, 4.4BSD (4.2BSD에서 이 호출이 처음 등장). POSIX.1-2
 
 <tt>[[fork(2)]]</tt>로 생성한 자식이 부모의 간격 타이머들을 물려받지 않는다. <tt>[[execve(2)]]</tt>를 거칠 때 간격 타이머들이 유지된다.
 
-POSIX.1에서는 `setitimer()`와 세 가지 인터페이스 `alarm(2)`, `sleep(3)`, `usleep(3)`과의 상호작용을 명세하지 않고 남겨두었다.
+POSIX.1에서는 `setitimer()`와 세 가지 인터페이스 <tt>[[alarm(2)]]</tt>, <tt>[[sleep(3)]]</tt>, <tt>[[usleep(3)]]</tt>과의 상호작용을 명세하지 않고 남겨두었다.
 
 표준들에서 다음 호출의 의미에 대해 언급하지 않고 있다.
 
@@ -121,7 +121,7 @@ POSIX.1-2001에서는 `tv_usec` 값을 0에서 999999까지 범위를 벗어나�
 
 ## SEE ALSO
 
-`gettimeofday(2)`, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[timer_create(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, <tt>[[time(7)]]</tt>
+<tt>[[gettimeofday(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[signal(2)]]</tt>, <tt>[[timer_create(2)]]</tt>, <tt>[[timerfd_create(2)]]</tt>, <tt>[[time(7)]]</tt>
 
 ----
 
