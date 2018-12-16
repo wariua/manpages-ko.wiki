@@ -55,23 +55,23 @@ int setns(int fd, int nstype);
 ## ERRORS
 
 <dl>
-<dt>EBADF</dt>
+<dt><code>EBADF</code></dt>
 <dd><code>fd</code>가 유효한 파일 디스크립터가 아니다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd><code>fd</code>가 가리키는 네임스페이스의 종류가 <code>nstype</code>에 지정한 것과 일치하지 않는다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd>지정한 네임스페이스로 스레드를 재연계하는 데 문제가 있다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd>호출자가 선조(부모, 조부모, 등) PID 네임스페이스에 참여하려고 했다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd>호출자가 이미 참여해 있는 사용자 네임스페이스에 참여하려고 시도했다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd>호출자가 다른 프로세스와 파일 시스템(<code>CLONE_FS</code>) 상태를 (특히 루트 디렉터리를) 공유하면서 새 사용자 네임스페이스에 참여하려고 했다.</dd>
-<dt>EINVAL</dt>
+<dt><code>EINVAL</code></dt>
 <dd>호출자가 다중 스레드인데 새 사용자 네임스페이스에 참여하려고 했다.</dd>
-<dt>ENOMEM</dt>
+<dt><code>ENOMEM</code></dt>
 <dd>지정한 네임스페이스를 바꾸는 데 필요한 메모리를 할당할 수 없다.</dd>
-<dt>EPERM</dt>
+<dt><code>EPERM</code></dt>
 <dd>호출 스레드가 이 동작에 필요한 역능을 가지고 있지 않다.</dd>
 </dl>
 
