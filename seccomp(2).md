@@ -504,7 +504,7 @@ main(int argc, char **argv)
 
 <tt>[[strace(1)]]</tt>, <tt>[[bpf(2)]]</tt>, <tt>[[prctl(2)]]</tt>, <tt>[[ptrace(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[signal(7)]]</tt>, <tt>[[socket(7)]]</tt>
 
-`libseccomp` 라이브러리에서 온 여러 페이지들: `scmp_sys_resolver(1)`, `seccomp_init(3)`, `seccomp_load(3)`, `seccomp_rule_add(3)`, `seccomp_export_bpf(3)`
+`libseccomp` 라이브러리에서 온 여러 페이지들: `scmp_sys_resolver(1)`, <tt>[[seccomp_init(3)]]</tt>, <tt>[[seccomp_load(3)]]</tt>, <tt>[[seccomp_rule_add(3)]]</tt>, <tt>[[seccomp_export_bpf(3)]]</tt>
 
 커널 소스 파일 `Documentation/networking/filter.txt`와 `Documentation/userspace-api/seccomp_filter.rst` (리눅스 4.13 전에선 `Documentation/prctl/seccomp_filter.txt`).
 
