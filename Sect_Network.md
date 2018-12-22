@@ -14,6 +14,7 @@
 * [[vsock(7)]]
 * [[network_namespaces(7)]], [[ip-netns(8)]], [[veth(4)]]
 * [[bpf(2)]], [[pcap-filter(7)]], [[tc-bpf(8)]]
+[[tc-netem(8)]]
 * [[uri(7)]]
 * [[ntop(1)]]
 * [[bio(7)]], [[evp(7)]], [[ASYNC_start_job(3)]], [[ASYNC_WAIT_CTX_new(3)]], [[SSL_get_all_async_fds(3)]], [[SSL_CTX_set_mode(3)]]
