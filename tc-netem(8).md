@@ -119,7 +119,7 @@ eth0 장치로 나가는 모든 패킷을 패킷당 오버헤드 20바이트, �
 
 ## AUTHOR
 
-Netem은 리눅스 재단의 Stephen Hemminger가 작성했으며 NISTnet을 기반으로 한다. 이 맨페이지는 Favio Ludovici <favio.ludovici at yahoo dot it>와 Hagen Paul Pfeifer <hagen@jauu.net>가 만들었다.
+Netem은 리눅스 재단의 Stephen Hemminger가 작성했으며 NISTnet을 기반으로 한다. 이 맨 페이지는 Favio Ludovici <favio.ludovici at yahoo dot it>와 Hagen Paul Pfeifer <hagen@jauu.net>가 만들었다.
 
 ----
 

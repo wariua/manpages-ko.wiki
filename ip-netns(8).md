@@ -126,7 +126,7 @@ $ ip netns del net0
 
 ## AUTHOR
 
-Eric W. Biederman이 맨페이지 작성함.
+Eric W. Biederman이 맨 페이지 작성함.
 
 ----
 
