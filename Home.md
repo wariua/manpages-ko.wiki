@@ -1,4 +1,4 @@
-주로 [리눅스 맨페이지 프로젝트](https://www.kernel.org/doc/man-pages/) 페이지들.
+주로 [리눅스 맨 페이지 프로젝트](https://www.kernel.org/doc/man-pages/) 페이지들.
 
 * [[잡다|Sect_Various]]
 * [[프로세스|Sect_Process]]
