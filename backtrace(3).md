@@ -107,7 +107,7 @@ myfunc3(void)
     free(strings);
 }
 
-static void   /* "static"이므로 심볼 내보내지 않음... */
+static void   /* "static"이므로 심볼 내보이지 않음... */
 myfunc2(void)
 {
     myfunc3();
