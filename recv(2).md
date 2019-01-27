@@ -228,7 +228,7 @@ POSIX.1에 따르면 `msghdr` 구조체의 `msg_controllen` 필드가 `socklen_t
 
 ## EXAMPLE
 
-<tt>[[getaddrinfo(3)]]</tt>에서 `recvfrom()` 사용 예를 볼 수 있다.
+<tt>[[getaddrinfo(3)]]</tt>에서 `recvfrom()` 사용례를 볼 수 있다.
 
 ## SEE ALSO
 

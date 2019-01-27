@@ -47,7 +47,7 @@ void (*__malloc_initialize_hook)(void) = my_init_hook;
 
 ## EXAMPLE
 
-다음은 간단한 사용 예이다.
+다음은 간단한 사용 예시이다.
 
 ```c
 #include <stdio.h>

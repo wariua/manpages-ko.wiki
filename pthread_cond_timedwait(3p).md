@@ -147,7 +147,7 @@ cond_relative_timed_wait(c, m, &reltime);
 
 ### 시한 조건 대기
 
-`pthread_cond_timedwait()` 함수를 사용하면 응용에서 일정 시간 후에 특정 조건에 대기하는 것을 포기할 수 있다. 사용 예는 다음과 같다.
+`pthread_cond_timedwait()` 함수를 사용하면 응용에서 일정 시간 후에 특정 조건에 대기하는 것을 포기할 수 있다. 사용 예시는 다음과 같다.
 
 ```c
 (void) pthread_mutex_lock(&t.mn);

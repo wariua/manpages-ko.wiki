@@ -32,7 +32,7 @@ int pivot_root(const char *new_root, const char *put_old);
 
 * `put_old`에 다른 파일 시스템이 마운트 돼 있어선 안 된다.
 
-더 많은 사용 예는 `pivot_root(8)`를 보라.
+더 많은 사용례는 `pivot_root(8)`를 보라.
 
 현재 루트가 (가령 <tt>[[chroot(2)]]</tt>나 `pivot_root()`를 호출한 후에, 아래 참고) 마운트 지점이 아니면 이전 루트 디렉터리가 아니라 그 파일 시스템의 마운트 지점이 `put_old`에 마운트 된다.
 

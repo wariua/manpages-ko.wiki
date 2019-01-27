@@ -169,7 +169,7 @@ $ coredumpctl dump 2955 -o core
 
 ## EXAMPLE
 
-아래 프로그램을 통해 `/proc/sys/kernel/core_pattern` 파일의 파이프 문법 사용 방식을 볼 수 있다. 다음 셸 세션은 이 프로그램 사용 예를 보여 준다. (`core_pattern_pipe_test`라는 실행 파일로 컴파일 함.)
+아래 프로그램을 통해 `/proc/sys/kernel/core_pattern` 파일의 파이프 문법 사용 방식을 볼 수 있다. 다음 셸 세션은 이 프로그램 사용례를 보여 준다. (`core_pattern_pipe_test`라는 실행 파일로 컴파일 함.)
 
 ```
 $ cc -o core_pattern_pipe_test core_pattern_pipe_test.c

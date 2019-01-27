@@ -49,7 +49,7 @@ int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 <dd>아래로 자라는 매핑의 시작점까지 보호 모드를 적용한다. (스택 세그먼트이거나 <code>MMAP_GROWSDOWN</code> 플래그를 설정해 맵 한 세그먼트일 것이다.)</dd>
 </dl>
 
-`mprotect()`처럼 `pkey_mprotect()`는 `addr`과 `len`으로 지정한 페이지들의 보호를 변경한다. `pkey` 인자는 그 메모리에 할당한 보호 키(<tt>[[pkeys(7)]]</tt> 참고)를 나타낸다. 보호 키는 <tt>[[pkey_alloc(2)]]</tt>으로 할당해서 `pkey_mprotect()`에게 전달해야 한다. 이 시스템 호출의 사용 예는 <tt>[[pkeys(7)]]</tt>를 보라.
+`mprotect()`처럼 `pkey_mprotect()`는 `addr`과 `len`으로 지정한 페이지들의 보호를 변경한다. `pkey` 인자는 그 메모리에 할당한 보호 키(<tt>[[pkeys(7)]]</tt> 참고)를 나타낸다. 보호 키는 <tt>[[pkey_alloc(2)]]</tt>으로 할당해서 `pkey_mprotect()`에게 전달해야 한다. 이 시스템 호출의 사용례는 <tt>[[pkeys(7)]]</tt>를 보라.
 
 ## RETURN VALUE
 
