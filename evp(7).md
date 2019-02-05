@@ -26,7 +26,7 @@ EVP_PKEY 함수들은 비대칭 알고리즘 연산 전체를 지원한다.
 
 * 서명과 검증은 `EVP_PKEY_sign(3)`, `EVP_PKEY_verify(3)`, `EVP_PKEY_verify_recover(3)`를 보라. 단 이 함수들은 서명하는 데이터에 다이제스트를 수행하지 않는다. 따라서 보통은 `EVP_DigestSignInit(3)` 함수들을 쓰게 될 것이다.
 
-* 암호화와 복호화는 `EVP_PKEY_encrypt(3)`와 `EVP_PKEY_decrypt(3)`를 보라. 단 이 함수들은 암호화와 복호화만 수행한다. 공개키 연산은 비싼 연산이므로 보통은 암호화 되는 메시지를 `EVP_SealInit(3)` 및 `EVP_OpenInit(3)` 함수를 이용해 "전자 봉투"에 넣게 될 것이다.
+* 암호화와 복호화는 `EVP_PKEY_encrypt(3)`와 `EVP_PKEY_decrypt(3)`를 보라. 단 이 함수들은 암호화와 복호화만 수행한다. 공개키 연산은 비싼 연산이므로 보통은 암호화되는 메시지를 `EVP_SealInit(3)` 및 `EVP_OpenInit(3)` 함수를 이용해 "전자 봉투"에 넣게 될 것이다.
 
 `EVP_BytesToKey(3)` 함수는 좀 제한된 패스워드 기반 암호화를 지원한다. 매개변수들을 조심스럽게 선정하면 PKCS#5 PBKDF1 호환 구현이 가능하다. 하지만 새로 만드는 응용에서는 보통 이를 쓰지 않는 게 좋다. (대신 PKCS#5의 PBKDF2 등을 쓰는 게 좋다.)
 
