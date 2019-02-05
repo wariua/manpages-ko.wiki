@@ -20,7 +20,7 @@
 * [[offsetof(3)]]
 * [[random(7)]], [[getrandom(2)]], [[random(4)]], [[getentropy(3)]], [[rand(3)]], [[random(3)]], [[random_r(3)]], [[drand48(3)]], [[drand48_r(3)]]
 * [[complex(7)]], [[fenv(3)]], [[math_error(7)]]
-* [[getline(3)]], [[readline(3)]]
+* [[getline(3)]], [[readline(3)]], [[getpass(3)]]
 * [[strtol(3)]], [[strtoul(3)]], [[strtoimax(3)]], [[strfromd(3)]], [[strtod(3)]], [[atoi(3)]], [[atof(3)]]
 * [[scanf(3)]], [[printf(3)]], [[asprintf(3)]]
 * [[regex(7)]], [[regex(3)]]
