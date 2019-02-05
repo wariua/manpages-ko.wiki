@@ -13,7 +13,7 @@
 * [[acct(2)]], [[acct(5)]]
 * [[sched(7)]], [[sched_setattr(2)]], [[sched_setscheduler(2)]], [[sched_setparam(2)]], [[nice(2)]], [[sched_get_priority_max(2)]], [[sched_rr_get_interval(2)]], [[getpriority(2)]], [[sched_yield(2)]]
 * [[getcontext(3)]], [[makecontext(3)]], [[setjmp(3)]]
-* [[getrlimit(2)]], [[getrusage(2)]], [[times(2)]], [[clock(3)]]
+* [[getrlimit(2)]], [[ulimit(3)]], [[getrusage(2)]], [[times(2)]], [[clock(3)]]
 * [[cgroups(7)]], [[cgroup_namespaces(7)]]
 * [[numa(7)]], [[cpuset(7)]], [[getcpu(2)]], [[sched_getcpu(3)]], [[CPU_SET(3)]], [[get_nprocs(3)]], [[sched_setaffinity(2)]], [[get_mempolicy(2)]], [[set_mempolicy(2)]], [[mbind(2)]], [[move_pages(2)]], [[migrate_pages(2)]], [[numa(3)]]
 * [[seccomp(2)]], [[seccomp_init(3)]], [[seccomp_release(3)]], [[seccomp_load(3)]], [[seccomp_merge(3)]], [[seccomp_export_bpf(3)]], [[seccomp_attr_set(3)]], [[seccomp_arch_add(3)]], [[seccomp_rule_add(3)]], [[seccomp_syscall_priority(3)]], [[seccomp_syscall_resolve_name(3)]], [[seccomp_version(3)]]
