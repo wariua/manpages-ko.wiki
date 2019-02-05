@@ -22,4 +22,5 @@
 * [[io_submit(2)]], [[io_setup(2)]], [[io_cancel(2)]], [[io_destroy(2)]], [[io_getevents(2)]]
 * [[ioprio_set(2)]]
 * [[mkdtemp(3)]], [[mkstemp(3)]], [[mktemp(3)]], [[tempnam(3)]], [[tmpfile(3)]], [[tmpnam(3)]]
+* [[quotactl(2)]]
 * [[loop(4)]]
