@@ -104,7 +104,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`read(2)`, `fgets(3)`, `fopen(3)`, `fread(3)`, <tt>[[scanf(3)]]</tt>
+`read(2)`, `fgets(3)`, <tt>[[fopen(3)]]</tt>, `fread(3)`, <tt>[[scanf(3)]]</tt>
 
 ----
 

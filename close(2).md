@@ -67,7 +67,7 @@ I/O 오류에 대해 알고 싶은 세심한 프로그래머라면 `close()` 전
 
 ## SEE ALSO
 
-<tt>[[fcntl(2)]]</tt>, <tt>[[fsync(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[shutdown(2)]]</tt>, `unlink(2)`, `fclose(3)`
+<tt>[[fcntl(2)]]</tt>, <tt>[[fsync(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[shutdown(2)]]</tt>, `unlink(2)`, <tt>[[fclose(3)]]</tt>
 
 ----
 

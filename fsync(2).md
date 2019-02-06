@@ -80,7 +80,7 @@ POSIX.1-2001, POSIX.1-2008, 4.3BSD.
 
 ## SEE ALSO
 
-`sync(1)`, <tt>[[bdflush(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[posix_fadvise(2)]]</tt>, <tt>[[pwritev(2)]]</tt>, <tt>[[sync(2)]]</tt>, <tt>[[sync_file_range(2)]]</tt>, `fflush(3)`, `fileno(3)`, `hdparm(8)`, <tt>[[mount(8)]]</tt>
+`sync(1)`, <tt>[[bdflush(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[posix_fadvise(2)]]</tt>, <tt>[[pwritev(2)]]</tt>, <tt>[[sync(2)]]</tt>, <tt>[[sync_file_range(2)]]</tt>, <tt>[[fflush(3)]]</tt>, <tt>[[fileno(3)]]</tt>, `hdparm(8)`, <tt>[[mount(8)]]</tt>
 
 ----
 

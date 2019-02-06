@@ -14,7 +14,7 @@
 * [[syscall(2)]], [[_syscall(2)]], [[syscalls(2)]], [[vdso(7)]]
 * [[ld.so(8)]], [[libc(7)]], [[dlopen(3)]], [[dlsym(3)]], [[dladdr(3)]], [[dlinfo(3)]], [[dlerror(3)]], [[dl_iterate_phdr(3)]], [[rtld-audit(7)]], [[getauxval(3)]]
 * [[elf(5)]], [[nm(1)]], [[objdump(1)]], [[objcopy(1)]], [[readelf(1)]], [[elfedit(1)]]
-* [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[flockfile(3)]], [[fpurge(3)]], [[setbuf(3)]], [[fcloseall(3)]]
+* [[stdio(3)]], [[stdio_ext(3)]], [[unlocked_stdio(3)]], [[stdin(3)]], [[fopen(3)]], [[fclose(3)]], [[fcloseall(3)]], [[ferror(3)]], [[fflush(3)]], [[setbuf(3)]], [[flockfile(3)]], [[fpurge(3)]]
 * [[stdarg(3)]]
 * [[namespaces(7)]], [[ioctl_ns(2)]], [[setns(2)]], [[unshare(2)]], [[kcmp(2)]]
 * [[offsetof(3)]]

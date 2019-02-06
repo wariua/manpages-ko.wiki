@@ -487,7 +487,7 @@ NFS에서 `O_DIRECT`의 동작 방식은 로컬 파일 시스템에서와 다르
 
 ## SEE ALSO
 
-`chmod(2)`, `chown(2)`, <tt>[[close(2)]]</tt>, <tt>[[dup(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, `link(2)`, <tt>[[lseek(2)]]</tt>, `mknod(2)`, <tt>[[mmap(2)]]</tt>, <tt>[[mount(2)]]</tt>, <tt>[[open_by_handle_at(2)]]</tt>, `read(2)`, <tt>[[socket(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[umask(2)]]</tt>, `unlink(2)`, `write(2)`, `fopen(3)`, `acl(5)`, <tt>[[fifo(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+`chmod(2)`, `chown(2)`, <tt>[[close(2)]]</tt>, <tt>[[dup(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, `link(2)`, <tt>[[lseek(2)]]</tt>, `mknod(2)`, <tt>[[mmap(2)]]</tt>, <tt>[[mount(2)]]</tt>, <tt>[[open_by_handle_at(2)]]</tt>, `read(2)`, <tt>[[socket(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[umask(2)]]</tt>, `unlink(2)`, `write(2)`, <tt>[[fopen(3)]]</tt>, `acl(5)`, <tt>[[fifo(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 

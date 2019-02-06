@@ -13,7 +13,7 @@ int fcloseall(void);
 
 ## DESCRIPTION
 
-`fcloseall()` 함수는 호출 프로세스의 열린 스트림들을 모두 닫는다. 각 스트림의 버퍼에 있는 출력을 (`fflush(3)`처럼) 기록한 다음 스트림을 닫는다. 버퍼에 있는 입력은 버린다.
+`fcloseall()` 함수는 호출 프로세스의 열린 스트림들을 모두 닫는다. 각 스트림의 버퍼에 있는 출력을 (<tt>[[fflush(3)]]</tt>처럼) 기록한 다음 스트림을 닫는다. 버퍼에 있는 입력은 버린다.
 
 표준 스트림 `stdin`, `stdout`, `stderr`도 닫는다.
 
@@ -37,7 +37,7 @@ int fcloseall(void);
 
 ## SEE ALSO
 
-<tt>[[close(2)]]</tt>, `fclose(3)`, `fflush(3)`, `fopen(3)`, <tt>[[setbuf(3)]]</tt>
+<tt>[[close(2)]]</tt>, <tt>[[fclose(3)]]</tt>, <tt>[[fflush(3)]]</tt>, <tt>[[fopen(3)]]</tt>, <tt>[[setbuf(3)]]</tt>
 
 ----
 

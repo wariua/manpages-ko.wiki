@@ -24,11 +24,11 @@ FILE *fopencookie(void *cookie, const char *mode,
 
 * `fopencookie()`를 호출해 새 스트림을 열고 스트림에 쿠키와 훅 함수를 연계한다.
 
-`fopencookie()` 함수는 `fopen(3)`과 비슷한 역할을 한다. 즉 새 스트림을 열고 그 스트림 조작 시 사용할 `FILE` 객체에 대한 포인터를 반환한다.
+`fopencookie()` 함수는 <tt>[[fopen(3)]]</tt>과 비슷한 역할을 한다. 즉 새 스트림을 열고 그 스트림 조작 시 사용할 `FILE` 객체에 대한 포인터를 반환한다.
 
 `cookie` 인자는 호출자의 쿠키 자료 구조에 대한 포인터이며 새 스트림에 연계된다. 표준 I/O 라이브러리에서 아래 기술하는 훅 함수들을 호출할 때 이 포인터를 첫 번째 인자로 제공한다.
 
-`mode` 인자는 `fopen(3)`에서와 같은 역할을 한다. 지원하는 모드는 `r`, `w`, `a`, `r+`, `w+`, `a+`이다. 자세한 내용은 `fopen(3)`을 보라.
+`mode` 인자는 <tt>[[fopen(3)]]</tt>에서와 같은 역할을 한다. 지원하는 모드는 `r`, `w`, `a`, `r+`, `w+`, `a+`이다. 자세한 내용은 <tt>[[fopen(3)]]</tt>을 보라.
 
 `io_funcs` 인자는 스트림 구현을 위해 프로그래머가 정의한 훅 함수들을 가리키는 필드 네 개가 담긴 구조체이다. 이 구조체는 다음과 같이 정의돼 있다.
 
@@ -316,7 +316,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`fclose(3)`, <tt>[[fmemopen(3)]]</tt>, `fopen(3)`, `fseek(3)`
+<tt>[[fclose(3)]]</tt>, <tt>[[fmemopen(3)]]</tt>, <tt>[[fopen(3)]]</tt>, `fseek(3)`
 
 ----
 
