@@ -23,4 +23,4 @@
 * [[ioprio_set(2)]]
 * [[mkdtemp(3)]], [[mkstemp(3)]], [[mktemp(3)]], [[tempnam(3)]], [[tmpfile(3)]], [[tmpnam(3)]]
 * [[quotactl(2)]]
-* [[loop(4)]]
+* [[loop(4)]], [[losetup(8)]]

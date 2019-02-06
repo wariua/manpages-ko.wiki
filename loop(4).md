@@ -20,7 +20,7 @@ $ sudo mkdir /myloopdev
 $ sudo mount /dev/loop4 /myloopdev
 ```
 
-`losetup(8)`의 또 다른 예 참고.
+<tt>[[losetup(8)]]</tt>의 또 다른 예 참고.
 
 루프 장치별로 암복호화를 위한 변환 기능을 지정할 수 있다.
 
@@ -198,7 +198,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`losetup(8)`, `mount(8)`
+<tt>[[losetup(8)]]</tt>, `mount(8)`
 
 ----
 
