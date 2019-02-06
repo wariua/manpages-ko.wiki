@@ -10,7 +10,7 @@ loop, loop-control - 루프 장치
 
 ## DESCRIPTION
 
-루프 장치란 데이터 블록들을 하드 디스크나 광학 디스크 드라이브 같은 물리적 장치가 아니라 파일 시스템 내 정규 파일의 블록들이나 다른 블록 장치로 매핑 하는 블록 장치이다. 예를 들어 파일에 저장된 파일 시스템 이미지를 위한 블록 장치를 제공할 수 있는데, 그러면 `mount(8)` 명령으로 그 이미지를 마운트 할 수 있다. 즉 다음과 같이 할 수 있다.
+루프 장치란 데이터 블록을 하드 디스크나 광학 디스크 드라이브 같은 물리적 장치가 아니라 파일 시스템 내 정규 파일의 블록이나 다른 블록 장치로 매핑 하는 블록 장치이다. 예를 들어 파일로 저장된 파일 시스템 이미지에 대한 블록 장치를 만들 수 있을 텐데, 그러면 `mount(8)` 명령으로 그 이미지를 마운트 할 수 있다. 즉 다음과 같이 할 수 있다.
 
 ```
 $ dd if=/dev/zero of=file.img bs=1MiB count=10
@@ -20,7 +20,7 @@ $ sudo mkdir /myloopdev
 $ sudo mount /dev/loop4 /myloopdev
 ```
 
-다른 예는 `losetup(8)`을 보라.
+`losetup(8)`의 또 다른 예 참고.
 
 루프 장치별로 암복호화를 위한 변환 기능을 지정할 수 있다.
 
@@ -28,7 +28,7 @@ $ sudo mount /dev/loop4 /myloopdev
 
 <dl>
 <dt><code>LOOP_SET_FD</code></dt>
-<dd>(세 번째) <code>ioctl(2)</code> 인자로 파일 디스크립터를 전달한 열린 파일에 루프 장치를 연계한다.</dd>
+<dd><code>ioctl(2)</code> (세 번째) 인자로 파일 디스크립터를 준 열린 파일에 루프 장치를 연계한다.</dd>
 
 <dt><code>LOOP_CLR_FD</code></dt>
 <dd>루프 장치와 파일 디스크립터의 연계를 없앤다.</dd>
@@ -36,7 +36,7 @@ $ sudo mount /dev/loop4 /myloopdev
 <dt><code>LOOP_SET_STATUS</code></dt>
 <dd>
 
-(세 번째) <code>ioctl(2)</code> 인자를 이용해 루프 장치의 상태를 설정한다. 그 인자는 <code>loop_info</code> 구조체에 대한 포인터인데 그 구조체는 <code>&lt;linux/loop.h&gt;</code>에 다음처럼 정의돼 있다.
+<code>ioctl(2)</code> (세 번째) 인자를 이용해 루프 장치의 상태를 설정한다. 그 인자는 <code>loop_info</code> 구조체에 대한 포인터인데 <code>&lt;linux/loop.h&gt;</code>에 다음처럼 구조체가 정의돼 있다.
 
 ```c
 struct loop_info {
@@ -73,13 +73,13 @@ struct loop_info {
 </dd>
 
 <dt><code>LOOP_GET_STATUS</code></dt>
-<dd>루프 장치의 상태를 얻는다. (세 번째) <code>ioctl(2)</code> 인자가 <code>struct loop_info</code>에 대한 포인터여야 한다.</dd>
+<dd>루프 장치의 상태를 얻는다. <code>ioctl(2)</code> (세 번째) 인자가 <code>struct loop_info</code>에 대한 포인터여야 한다.</dd>
 
 <dt><code>LOOP_CHANGE_FD</code> (리눅스 2.6.5부터)</dt>
-<dd>루프 장치의 기반 저장소를 정수인 (세 번째) <code>ioctl(2)</code> 인자에 지정한 파일 디스크립터가 나타내는 새 파일로 바꾼다. 루프 장치가 읽기 전용이고 새로운 기반 저장소가 이전 기반 저장소와 크기 및 종류가 같은 경우에만 이 동작이 가능하다.</dd>
+<dd>루프 장치의 기반 저장소를 정수인 <code>ioctl(2)</code> (세 번째) 인자에 지정한 파일 디스크립터가 나타내는 새 파일로 바꾼다. 루프 장치가 읽기 전용이고 새 기반 저장소가 이전 기반 저장소와 크기 및 종류가 같은 경우에만 이 동작이 가능하다.</dd>
 
 <dt><code>LOOP_SET_CAPACITY</code> (리눅스 2.6.30부터)</dt>
-<dd>동작 중인 루프 장치의 크기를 바꾼다. 기반 저장소의 크기를 바꾼 다음에 이 동작을 사용해서 루프 드라이버가 새 크기를 알아내도록 할 수 있다. 이 동작에는 인자가 없다.</dd>
+<dd>동작 중인 루프 장치의 크기를 바꾼다. 기반 저장소의 크기를 바꾼 다음에 이 동작을 써서 루프 드라이버가 새 크기를 알아내도록 할 수 있다. 이 동작에는 인자가 없다.</dd>
 </dl>
 
 리눅스 2.6부터 두 가지 새로운 `ioctl(2)` 동작이 있다.
@@ -88,7 +88,7 @@ struct loop_info {
 <dt><code>LOOP_SET_STATUS64</code>, <code>LOOP_GET_STATUS64</code></dt>
 <dd>
 
-위에서 설명한 <code>LOOP_SET_STATUS</code> 및 <code>LOOP_GET_STATUS</code>와 유사하되 필드가 몇 가지 더 있고 일부 필드의 범위가 더 큰 <code>loop_info64</code> 구조체를 사용한다.
+위에서 설명한 <code>LOOP_SET_STATUS</code> 및 <code>LOOP_GET_STATUS</code>와 유사하되 필드가 몇 개 더 있고 일부 필드가 더 큰 <code>loop_info64</code> 구조체를 사용한다.
 
 ```c
 struct loop_info64 {
@@ -112,7 +112,7 @@ struct loop_info64 {
 
 ### `/dev/loop-control`
 
-리눅스 3.1부터 커널에서 `/dev/loop-control` 장치를 제공하는데, 이를 통해 응용에서 동적으로 유휴 장치를 찾아내고 시스템에 루프 장치를 추가 및 제거할 수 있다. 그런 동작들을 수행하려면 먼저 `/dev/loop-control`을 연 다음 다음 `ioctl(2)` 동작들 중 하나를 이용하면 된다.
+리눅스 3.1부터 커널에서 `/dev/loop-control` 장치를 제공하는데, 이를 통해 응용에서 동적으로 유휴 장치를 찾아내고 시스템에 루프 장치를 추가 및 제거할 수 있다. 그런 동작들을 수행하려면 먼저 `/dev/loop-control`을 연 다음 다음 `ioctl(2)` 동작들 중 하나를 쓰면 된다.
 
 <dl>
 <dt><code>LOOP_CTL_GET_FREE</code></dt>
