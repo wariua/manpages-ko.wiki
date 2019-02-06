@@ -390,7 +390,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[open(2)]]</tt>, `libblkid(3)`, `blkid(8)`, `findfs(8)`, `mount(8)`
+<tt>[[open(2)]]</tt>, `libblkid(3)`, `blkid(8)`, `findfs(8)`, <tt>[[mount(8)]]</tt>
 
 `util-linux` 최신 릴리스의 `libblkid` 및 `libmount` 문서 (https://www.kernel.org/pub/linux/utils/util-linux/)
 

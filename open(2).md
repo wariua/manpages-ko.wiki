@@ -75,7 +75,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 새 파일의 소유자(사용자 ID)는 프로세스의 실효 사용자 ID로 설정한다.
 
-새 파일의 그룹 소유(그룹 ID)는 프로세스의 실효 그룹 ID(시스템 V 방식)나 부모 디렉터리의 그룹 ID(BSD 방식) 중 하나로 설정한다. 리눅스에서는 부모 디렉터리에 set-group-ID 모드 비트가 설정돼 있는지 여부에 따라 동작이 다르다. 그 비트가 설정돼 있으면 BSD 방식을 따르고, 아니면 시스템 V 방식을 적용한다. 일부 파일 시스템에서는 (<code>mount(8)</code>에서 설명하는) 마운트 옵션 <code>bsdgroups</code> 및 <code>sysvgroups</code>에 따라서도 동작이 달라진다.
+새 파일의 그룹 소유(그룹 ID)는 프로세스의 실효 그룹 ID(시스템 V 방식)나 부모 디렉터리의 그룹 ID(BSD 방식) 중 하나로 설정한다. 리눅스에서는 부모 디렉터리에 set-group-ID 모드 비트가 설정돼 있는지 여부에 따라 동작이 다르다. 그 비트가 설정돼 있으면 BSD 방식을 따르고, 아니면 시스템 V 방식을 적용한다. 일부 파일 시스템에서는 (<tt>[[mount(8)]]</tt>에서 설명하는) 마운트 옵션 <code>bsdgroups</code> 및 <code>sysvgroups</code>에 따라서도 동작이 달라진다.
 
 <code>mode</code> 인자는 새 파일 생성 시 적용할 파일 모드 비트를 나타낸다. <code>flags</code>에 <code>O_CREAT</code>이나 <code>O_TMPFILE</code>를 지정할 때는 이 인자를 제공해야 한다. <code>O_CREAT</code>과 <code>O_TMPFILE</code> 어느 쪽도 지정하지 않은 경우에는 <code>mode</code>가 무시된다. 실효 모드는 프로세스의 <code>umask</code>를 일반적 방식으로 사용해 변경한 값이다. 즉 기본 ACL이 없는 경우 생성 파일의 모드는 <code>(mode &amp; ~umask)</code>이다. 참고로 이 모드는 새로 생성되는 파일의 향후 접근에만 적용된다. 즉 읽기 전용 파일을 생성하게 돼 있는 <code>open()</code> 호출이 읽기/쓰기 가능한 파일 디스크립터를 반환하는 것도 충분히 가능하다.
 
