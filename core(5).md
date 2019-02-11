@@ -18,7 +18,7 @@ core - 코어 덤프 파일
 
 * 코어 덤프 파일을 생성할 디렉터리가 존재하지 않는다.
 
-* 프로세스의 `RLIMIT_CORE`(코어 파일 크기) 또는 `RLIMIT_FSIZE`(파일 크기) 자원 제한 값이 0으로 설정돼 있다. <tt>[[getrlimit(2)]]</tt> 및 셸의 `ulimit` 명령 (`csh(1)`에서는 `limit`) 설명 참고.
+* 프로세스의 `RLIMIT_CORE`(코어 파일 크기) 또는 `RLIMIT_FSIZE`(파일 크기) 자원 제한값이 0으로 설정돼 있다. <tt>[[getrlimit(2)]]</tt> 및 셸의 `ulimit` 명령 (`csh(1)`에서는 `limit`) 설명 참고.
 
 * 프로세스가 실행 중인 바이너리에 읽기 권한이 켜져 있지 않다.
 

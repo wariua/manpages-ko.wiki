@@ -124,7 +124,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dt><code>ENOMEM</code></dt>
 <dd>필요한 메모리를 할당할 수 없다.</dd>
 <dt><code>ENOSPC</code></dt>
-<dd>표시 개수가 제한 값인 8192개를 초과했으며 <tt>[[fanotify_init(2)]]</tt>으로 fanotify 파일 디스크립터를 생성할 때 <code>FAN_UNLIMITED_MARKS</code> 플래그를 지정하지 않았다.</dd>
+<dd>표시 개수가 제한값인 8192개를 초과했으며 <tt>[[fanotify_init(2)]]</tt>으로 fanotify 파일 디스크립터를 생성할 때 <code>FAN_UNLIMITED_MARKS</code> 플래그를 지정하지 않았다.</dd>
 <dt><code>ENOSYS</code></dt>
 <dd>커널에서 <code>fanotify_mark()</code>를 구현하고 있지 않다. 커널을 <code>CONFIG_FANOTIFY</code>로 구성한 경우에만 fanotify API를 쓸 수 있다.</dd>
 <dt><code>ENOTDIR</code></dt>

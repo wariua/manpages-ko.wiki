@@ -126,7 +126,7 @@ struct timespec {
 <dt><code>EINTR</code></dt>
 <dd>시그널을 잡았다. <tt>[[signal(7)]]</tt> 참고.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>nfds</code>가 음수이거나 <code>RLIMIT_NOFILE</code> 자원 제한 값(<tt>[[getrlimit(2)]]</tt> 참고)을 초과한다.</dd>
+<dd><code>nfds</code>가 음수이거나 <code>RLIMIT_NOFILE</code> 자원 제한값(<tt>[[getrlimit(2)]]</tt> 참고)을 초과한다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>timeout</code>에 담긴 값이 유효하지 않다.</dd>
 <dt><code>ENOMEM</code></dt>
