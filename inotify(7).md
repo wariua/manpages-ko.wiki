@@ -284,7 +284,7 @@ inotify 파일 디스크립터에서 이벤트 스트림을 읽어 들일 때 �
 
 ## EXAMPLE
 
-다음 프로그램은 inotify API 사용법을 보여 준다. 명령행 인자로 받은 디렉터리들에 표시를 하고 `IN_OPEN`, `IN_CLOSE_NOWRITE`, `IN_CLOSE_WRITE` 이벤트를 기다린다.
+다음 프로그램은 inotify API 사용 방식을 보여 준다. 명령행 인자로 받은 디렉터리들에 표시를 하고 `IN_OPEN`, `IN_CLOSE_NOWRITE`, `IN_CLOSE_WRITE` 이벤트를 기다린다.
 
 다음 출력은 파일 `/home/user/temp/foo`를 편집하고 디렉터리 `/tmp`를 나열하면서 기록한 것이다. 파일과 디렉터리를 열기 전에 `IN_OPEN` 이벤트가 일어난다. 파일을 닫은 후에 `IN_CLOSE_WRITE` 이벤트가 일어난다. 디렉터리를 닫은 후에 `IN_CLOSE_NOWRITE` 이벤트가 일어난다. 사용자가 엔터 키를 누르면 프로그램 실행이 끝난다.
 

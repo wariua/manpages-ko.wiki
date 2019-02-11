@@ -242,7 +242,7 @@ fanotify에서의 디렉터리 감시는 재귀적이지 않다. 디렉터리 �
 
 ## EXAMPLE
 
-다음 프로그램은 fanotify API 사용법을 보여 준다. 명령행 인자로 받은 마운트 지점에 표시를 하고 `FAN_OPEN_PERM`, `FAN_CLOSE_WRITE` 이벤트를 기다린다. 권한 이벤트가 발생할 때 `FAN_ALLOW` 응답을 준다.
+다음 프로그램은 fanotify API 사용 방식을 보여 준다. 명령행 인자로 받은 마운트 지점에 표시를 하고 `FAN_OPEN_PERM`, `FAN_CLOSE_WRITE` 이벤트를 기다린다. 권한 이벤트가 발생할 때 `FAN_ALLOW` 응답을 준다.
 
 다음 출력은 파일 `/home/user/temp/notes`를 편집하면서 기록한 것이다. 파일을 열기 전에 `FAN_OPEN_PERM` 이벤트가 일어난다. 파일을 닫은 후에 `FAN_CLOSE_WRITE` 이벤트가 일어난다. 사용자가 엔터 키를 누르면 프로그램 실행이 끝난다.
 
