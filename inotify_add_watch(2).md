@@ -30,7 +30,7 @@ int inotify_add_watch(int fd, const char *pathname, uint32_t mask);
 <dt><code>EBADF</code></dt>
 <dd>지정한 파일 디스크립터가 유효하지 않다.</dd>
 <dt><code>EFAULT</code></dt>
-<dd><code>pathname</code>이 프로세스의 접근 가능 주소 공간 밖을 가리키고 있다.</dd>
+<dd><code>pathname</code>이 프로세스의 접근 가능한 주소 공간 밖을 가리키고 있다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>지정한 이벤트 마스크가 유효한 이벤트를 담고 있지 않다. 또는 <code>fd</code>가 inotify 파일 디스크립터가 아니다.</dd>
 <dt><code>ENAMETOOLONG</code></dt>
