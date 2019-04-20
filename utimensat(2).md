@@ -156,7 +156,7 @@ glibc 2.6에서 `futimens()` 지원이 처음 등장했다.
 
 ## NOTES
 
-`utimensat()`은 <tt>[[futimesat(2)]]</tt>을 구식화 한다.
+`utimensat()`은 <tt>[[futimesat(2)]]</tt>을 구식화한다.
 
 리눅스에서는 불변(immutable)으로 표시된 파일의 타임스탬프를 바꿀 수 없으며 덧붙임 전용(append-only)으로 표시된 파일에 유일하게 허용되는 변경은 타임스탬프를 현재 시간으로 설정하는 것이다. (이는 리눅스에서 <tt>[[utime(2)]]</tt>과 <tt>[[utimes(2)]]</tt>의 역사적 동작 방식과 일치한다.)
 
