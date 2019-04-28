@@ -73,7 +73,7 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`rename(1)`, `strcasecmp(3)`, `strcmp(3)`, `strcoll(3)`
+`rename(1)`, `strcasecmp(3)`, `strcmp(3)`, <tt>[[strcoll(3)]]</tt>
 
 ----
 

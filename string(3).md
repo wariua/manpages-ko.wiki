@@ -95,7 +95,7 @@ size_t strxfrm(char *dest, const char *src, size_t n);
 
 ## SEE ALSO
 
-`index(3)`, `rindex(3)`, <tt>[[stpcpy(3)]]</tt>, `strcasecmp(3)`, `strcat(3)`, `strchr(3)`, `strcmp(3)`, `strcoll(3)`, `strcpy(3)`, `strcspn(3)`, `strdup(3)`, <tt>[[strfry(3)]]</tt>, `strlen(3)`, `strncasecmp(3)`, `strncat(3)`, `strncmp(3)`, `strncpy(3)`, `strpbrk(3)`, `strrchr(3)`, <tt>[[strsep(3)]]</tt>, `strspn(3)`, `strstr(3)`, <tt>[[strtok(3)]]</tt>, `strxfrm(3)`
+`index(3)`, `rindex(3)`, <tt>[[stpcpy(3)]]</tt>, `strcasecmp(3)`, `strcat(3)`, `strchr(3)`, `strcmp(3)`, <tt>[[strcoll(3)]]</tt>, `strcpy(3)`, `strcspn(3)`, `strdup(3)`, <tt>[[strfry(3)]]</tt>, `strlen(3)`, `strncasecmp(3)`, `strncat(3)`, `strncmp(3)`, `strncpy(3)`, `strpbrk(3)`, `strrchr(3)`, <tt>[[strsep(3)]]</tt>, `strspn(3)`, `strstr(3)`, <tt>[[strtok(3)]]</tt>, <tt>[[strxfrm(3)]]</tt>
 
 ----
 
