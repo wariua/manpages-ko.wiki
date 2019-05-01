@@ -175,7 +175,7 @@ struct rand_pool_info {
 
 `mknod(1)`, <tt>[[getrandom(2)]]</tt>, <tt>[[random(7)]]</tt>
 
-RFC 1750, "보안을 위한 난수성 요구사항"
+RFC 1750, "보안을 위한 난수성 요구 사항"
 
 ----
 

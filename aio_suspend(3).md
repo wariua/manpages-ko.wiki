@@ -68,7 +68,7 @@ NULL 아닌 `timeout`에 시간을 0으로 지정하면 폴링이 가능하다.
 
 ## BUGS
 
-glibc의 `aio_suspend()` 구현은 비동기 시그널 안전이 아니며, 이는 POSIX.1의 요구사항 위반이다.
+glibc의 `aio_suspend()` 구현은 비동기 시그널 안전이 아니며, 이는 POSIX.1의 요구 사항 위반이다.
 
 ## SEE ALSO
 
