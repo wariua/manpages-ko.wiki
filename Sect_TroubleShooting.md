@@ -6,6 +6,6 @@
 * [[core(5)]]
 * [[gdb(1)]]
 * [[memusage(1)]], [[mtrace(1)]], [[gprof(1)]], [[sprof(1)]], [[profil(3)]]
-* [[ltrace(1)]], [[ptrace(2)]], [[strace(1)]]
+* [[ltrace(1)]], [[strace(1)]], [[ptrace(2)]]
 * [[perf_event_open(2)]]
 * [[valgrind(1)]]
