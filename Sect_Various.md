@@ -26,7 +26,7 @@
 * [[regex(7)]], [[regex(3)]]
 * [[udev(7)]]
 * [[utmp(5)]], [[getutent(3)]], [[getutmp(3)]]
-* [[PAM(7)]]
+* [[pam(7)]]
 * [[crypt(3)]], [[encrypt(3)]], [[des_crypt(3)]], [[xcrypt(3)]]
 * [[keyrings(7)]], [[keyctl(2)]], [[add_key(2)]], [[request_key(2)]]
 * [[bsearch(3)]], [[hsearch(3)]], [[lsearch(3)]], [[tsearch(3)]]
