@@ -185,7 +185,7 @@ int munmap(void *addr, size_t length);
 <dt><code>EPERM</code></dt>
 <dd><code>prot</code> 인자에서 <code>PROT_EXEC</code>를 요청하는데 맵 영역이 실행 불가능하게 마운트 된 파일 시스템 상의 파일에 속해 있다.</dd>
 <dt><code>EPERM</code></dt>
-<dd>파일 봉인으로 동작이 막혀 있다. <tt>[[fcntl(2)]]</tt> 참고.</dd>
+<dd>파일 봉인 때문에 동작이 막혔다. <tt>[[fcntl(2)]]</tt> 참고.</dd>
 <dt><code>ETXTBSY</code></dt>
 <dd><code>MAP_DENYWRITE</code>가 설정돼 있지만 <code>fd</code>로 지정한 객체가 쓰기 가능하게 열려 있다.</dd>
 </dl>
