@@ -299,7 +299,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 <dt><code>EFBIG</code></dt>
 <dd><code>EOVERFLOW</code>를 보라.</dd>
 <dt><code>EINTR</code></dt>
-<dd>느린 장치(가령 FIFO. <tt>[[fifo(7)]]</tt> 참고) 열기가 끝나기를 기다리며 블록돼 있을 때 호출이 시그널 인터럽트에 의해 중단되었다. <tt>[[signal(7)]]</tt> 참고.</dd>
+<dd>느린 장치(가령 FIFO. <tt>[[fifo(7)]]</tt> 참고) 열기가 끝나기를 기다리며 블록돼 있는 동안 호출이 시그널 인터럽트에 의해 중단되었다. <tt>[[signal(7)]]</tt> 참고.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>파일 시스템에서 <code>O_DIRECT</code> 플래그를 지원하지 않는다. 추가 정보는 <strong>NOTES</strong> 참고.</dd>
 <dt><code>EINVAL</code></dt>
