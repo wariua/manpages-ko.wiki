@@ -108,7 +108,7 @@ struct fanotify_event_metadata {
 <dd>이벤트 큐가 제한치인 16384개 항목을 초과했다. <tt>[[fanotify_init(2)]]</tt>을 호출할 때 <code>FAN_UNLIMITED_QUEUE</code> 플래그를 지정하면 그 제한을 무시할 수 있다.</dd>
 
 <dt><code>FAN_ACCESS_PERM</code></dt>
-<dd>어떤 응용에서 가령 <code>read(2)</code>나 <code>readdir(2)</code>을 이용해 파일이나 디렉터리를 읽고 싶어 한다. 그 파일 시스템 객체 접근을 인가해야 할지 결정하는 응답을 (아래 설명하는 대로) 써 주어야 한다.</dd>
+<dd>어떤 응용에서 가령 <code>read(2)</code>나 <tt>[[readdir(2)]]</tt>을 이용해 파일이나 디렉터리를 읽고 싶어 한다. 그 파일 시스템 객체 접근을 인가해야 할지 결정하는 응답을 (아래 설명하는 대로) 써 주어야 한다.</dd>
 
 <dt><code>FAN_OPEN_PERM</code></dt>
 <dd>어떤 응용에서 파일이나 디렉터리를 열고 싶어 한다. 그 파일 시스템 객체 열기를 인가해야 할지 결정하는 응답을 써 주어야 한다.</dd>

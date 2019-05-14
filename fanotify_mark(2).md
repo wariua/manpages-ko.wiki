@@ -81,7 +81,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 <dd>파일이나 디렉터리 읽기 요청이 있으면 이벤트 생성. <code>FAN_CLASS_PRE_CONTENT</code>나 <code>FAN_CLASS_CONTENT</code>로 생성한 fanotify 파일 디스크립터가 필요하다.</dd>
 
 <dt><code>FAN_ONDIR</code></dt>
-<dd>디렉터리에 대해 (가령 <code>opendir(3)</code>, <code>readdir(3)</code> (단 BUGS 참고), <code>closedir(3)</code>이 호출될 때) 이벤트 생성. 이 플래그가 없으면 파일에 대한 이벤트만 생긴다.</dd>
+<dd>디렉터리에 대해 (가령 <tt>[[opendir(3)]]</tt>, <tt>[[readdir(3)]]</tt> (단 BUGS 참고), <tt>[[closedir(3)]]</tt>이 호출될 때) 이벤트 생성. 이 플래그가 없으면 파일에 대한 이벤트만 생긴다.</dd>
 
 <dt><code>FAN_EVENT_ON_CHILD</code></dt>
 <dd>표시한 디렉터리의 직접 자식들에 대한 이벤트를 생성한다. 마운트에 표시할 때는 이 플래그에 아무 효과가 없다. 참고로 표시한 디렉터리의 서브디렉터리의 자식들에 대해선 이벤트가 생성되지 않는다. 디렉터리 트리 전체를 감시하려면 적절한 마운트에 표시를 해야 한다.</dd>
@@ -145,7 +145,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 * `flags`에 `FAN_MARK_FLUSH`가 있는 경우 쓰지도 않는데 `dirfd`와 `pathname`이 유효한 파일 시스템 객체를 나타내야 한다.
 
-* `readdir(2)`이 `FAN_ACCESS` 이벤트를 생성하지 않는다.
+* <tt>[[readdir(2)]]</tt>이 `FAN_ACCESS` 이벤트를 생성하지 않는다.
 
 * `fanotify_mark()`를 `FAN_MARK_FLUSH`로 호출하는 경우 `flags` 값이 유효한지 확인하지 않는다.
 

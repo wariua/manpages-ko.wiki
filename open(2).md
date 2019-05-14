@@ -114,7 +114,7 @@ POSIX에 따르면 <code>mode</code>에 설정된 다른 비트들의 효과는 
 </dd>
 
 <dt><code>O_DIRECTORY</code></dt>
-<dd><code>pathname</code>이 디렉터리가 아니면 열기가 실패하도록 한다. 이 플래그는 커널 버전 2.1.126에서 추가된 것인데, FIFO 내지 테이프 장치에서 <code>opendir(3)</code>을 호출할 때의 서비스 거부 문제를 피하기 위해서였다.</dd>
+<dd><code>pathname</code>이 디렉터리가 아니면 열기가 실패하도록 한다. 이 플래그는 커널 버전 2.1.126에서 추가된 것인데, FIFO 내지 테이프 장치에서 <tt>[[opendir(3)]]</tt>을 호출할 때의 서비스 거부 문제를 피하기 위해서였다.</dd>
 
 <dt><code>O_DSYNC</code></dt>
 <dd>
