@@ -118,7 +118,7 @@ struct timespec {
 <dt><code>ENAMETOOLONG</code></dt>
 <dd>(<code>utimensat()</code>) <code>pathname</code>이 너무 길다.</dd>
 <dt><code>ENOENT</code></dt>
-<dd>(<code>utimensat()</code>) <code>pathname</code>의 한 요소가 존재하는 디렉터리나 파일을 가리키지 않거나, <code>pathname</code>이 빈 문자열이다.</dd>
+<dd>(<code>utimensat()</code>) <code>pathname</code>의 어느 요소가 존재하는 디렉터리나 파일을 가리키지 않거나, <code>pathname</code>이 빈 문자열이다.</dd>
 <dt><code>ENOTDIR</code></dt>
 <dd>(<code>utimensat()</code>) <code>pathname</code>이 상대 경로인데 <code>dirfd</code>가 <code>AT_FDCWD</code>도 아니고 디렉터리를 가리키는 파일 디스크립터도 아니다. 또는 <code>pathname</code>의 한 선두 요소가 디렉터리가 아니다.</dd>
 <dt><code>EPERM</code></dt>

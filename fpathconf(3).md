@@ -99,9 +99,9 @@ FIFO나 파이프에 원자적으로 기록할 수 있는 최대 바이트 수. 
 <dt><code>ENAMETOOLONG</code></dt>
 <dd>(<code>pathconf()</code>) <code>path</code>가 너무 길다.</dd>
 <dt><code>ENOENT</code></dt>
-<dd>(<code>pathconf()</code>) <code>path</code>의 구성 요소가 존재하지 않거나 <code>path</code>가 빈 문자열이다.</dd>
+<dd>(<code>pathconf()</code>) <code>path</code>의 어느 요소가 존재하지 않거나 <code>path</code>가 빈 문자열이다.</dd>
 <dt><code>ENOTDIR</code></dt>
-<dd>(<code>pathconf()</code>) <code>path</code>에서 디렉터리로 사용한 구성 요소가 실제로는 디렉터리가 아니다.</dd>
+<dd>(<code>pathconf()</code>) <code>path</code>에 디렉터리로 쓰인 어느 요소가 실제로는 디렉터리가 아니다.</dd>
 </dl>
 
 ## ATTRIBUTES
