@@ -13,7 +13,7 @@ int strverscmp(const char *s1, const char *s2);
 
 ## DESCRIPTION
 
-`jan1`, `jan2`, ..., `jan9`, `jan10`, ... 이런 파일들이 있는데 `ls(1)` 하면 순서가 `jan1`, `jan10`, ..., `jan2`, ..., `jan9` 식으로 나오는 게 이상해 보일 때가 종종 있다. 이걸 바로잡기 위해 GNU에서 `ls(1)`에 `-v` 옵션을 도입했는데, 그 구현에서 `versionsort(3)`를 사용하며 다시 거기서 `strverscmp()`를 사용한다.
+`jan1`, `jan2`, ..., `jan9`, `jan10`, ... 이런 파일들이 있는데 `ls(1)` 하면 순서가 `jan1`, `jan10`, ..., `jan2`, ..., `jan9` 식으로 나오는 게 이상해 보일 때가 종종 있다. 이걸 바로잡기 위해 GNU에서 `ls(1)`에 `-v` 옵션을 도입했는데, 그 구현에서 <tt>[[versionsort(3)]]</tt>를 사용하며 다시 거기서 `strverscmp()`를 사용한다.
 
 인즉 `strcmp(3)`가 사전적 순서만 찾는 반면 `strverscmp()`가 하는 일은 두 문자열을 비교하여 "올바른" 순서를 찾는 것이다. 이 함수는 로캘 범주 `LC_COLLATE`를 사용하지 않는다. 따라서 기본적으로 문자열이 ASCII일 것으로 예상되는 상황들을 위한 것이다.
 

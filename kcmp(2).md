@@ -24,7 +24,7 @@ int kcmp(pid_t pid1, pid_t pid2, int type,
 <dl>
 <dt><code>KCMP_FILE</code></dt>
 <dd>
-프로세스 <code>pid1</code> 내의 파일 디스크립터 <code>idx1</code>이 프로세스 <code>pid2</code> 내의 파일 디스크립터 <code>idx2</code>와 같은 열린 파일 기술 항목(<tt>[[open(2)]]</tt> 참고)을 가리키는지 확인한다. <code>dup(2)</code> (및 유사 함수), <tt>[[fork(2)]]</tt>, 도메인 소켓을 통한 파일 디스크립터 전달(<tt>[[unix(7)]]</tt> 참고)의 결과로 같은 열린 파일 기술 항목을 가리키는 두 개의 파일 디스크립터가 존재할 수 있다.
+프로세스 <code>pid1</code> 내의 파일 디스크립터 <code>idx1</code>이 프로세스 <code>pid2</code> 내의 파일 디스크립터 <code>idx2</code>와 같은 열린 파일 기술 항목(<tt>[[open(2)]]</tt> 참고)을 가리키는지 확인한다. <tt>[[dup(2)]]</tt> (및 유사 함수), <tt>[[fork(2)]]</tt>, 도메인 소켓을 통한 파일 디스크립터 전달(<tt>[[unix(7)]]</tt> 참고)의 결과로 같은 열린 파일 기술 항목을 가리키는 두 개의 파일 디스크립터가 존재할 수 있다.
 </dd>
 
 <dt><code>KCMP_FILES</code></dt>

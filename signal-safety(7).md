@@ -26,7 +26,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | -------------------------------- | -------------------------------- |
 | <tt>[[abort(3)]]</tt>            | POSIX.1-2003에서 추가            |
 | `accept(2)`                      |                                  |
-| `access(2)`                      |                                  |
+| <tt>[[access(2)]]</tt>           |                                  |
 | <tt>[[aio_error(3)]]</tt>        |                                  |
 | <tt>[[aio_return(3)]]</tt>       |                                  |
 | <tt>[[aio_suspend(3)]]</tt>      | 아래 참고                        |
@@ -43,15 +43,15 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[close(2)]]</tt>            |                                  |
 | `connect(2)`                     |                                  |
 | <tt>[[creat(2)]]</tt>            |                                  |
-| `dup(2)`                         |                                  |
-| `dup2(2)`                        |                                  |
+| <tt>[[dup(2)]]</tt>              |                                  |
+| <tt>[[dup2(2)]]</tt>             |                                  |
 | <tt>[[execl(3)]]</tt>            | POSIX.1-2008에서 추가. 아래 참고 |
 | <tt>[[execle(3)]]</tt>           | 아래 참고                        |
 | <tt>[[execv(3)]]</tt>            | POSIX.1-2008에서 추가            |
 | <tt>[[execve(2)]]</tt>           |                                  |
 | <tt>[[_exit(2)]]</tt>            |                                  |
 | <tt>[[_Exit(2)]]</tt>            |                                  |
-| `faccessat(2)`                   | POSIX.1-2008에서 추가            |
+| <tt>[[faccessat(2)]]</tt>        | POSIX.1-2008에서 추가            |
 | `fchdir(2)`                      | POSIX.1-2013에서 추가            |
 | <tt>[[fchmod(2)]]</tt>           |                                  |
 | <tt>[[fchmodat(2)]]</tt>         | POSIX.1-2008에서 추가            |
