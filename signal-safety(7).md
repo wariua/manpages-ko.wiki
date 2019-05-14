@@ -36,7 +36,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[cfgetospeed(3)]]</tt>      |                                  |
 | <tt>[[cfsetispeed(3)]]</tt>      |                                  |
 | <tt>[[cfsetospeed(3)]]</tt>      |                                  |
-| `chdir(2)`                       |                                  |
+| <tt>[[chdir(2)]]</tt>            |                                  |
 | <tt>[[chmod(2)]]</tt>            |                                  |
 | <tt>[[chown(2)]]</tt>            |                                  |
 | <tt>[[clock_gettime(2)]]</tt>    |                                  |
@@ -52,7 +52,7 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[_exit(2)]]</tt>            |                                  |
 | <tt>[[_Exit(2)]]</tt>            |                                  |
 | <tt>[[faccessat(2)]]</tt>        | POSIX.1-2008에서 추가            |
-| `fchdir(2)`                      | POSIX.1-2013에서 추가            |
+| <tt>[[fchdir(2)]]</tt>           | POSIX.1-2013에서 추가            |
 | <tt>[[fchmod(2)]]</tt>           |                                  |
 | <tt>[[fchmodat(2)]]</tt>         | POSIX.1-2008에서 추가            |
 | <tt>[[fchown(2)]]</tt>           |                                  |

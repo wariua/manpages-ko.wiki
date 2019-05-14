@@ -26,7 +26,7 @@ POSIX.1에서는 스레드들이 다양한 다른 속성들을 공유하기를 �
 
 - 파일 모드 생성 마스크 (<tt>[[umask(2)]]</tt>)
 
-- 현재 디렉터리 (`chdir(2)`) 및 루트 디렉터리 (<tt>[[chroot(2)]]</tt>)
+- 현재 디렉터리 (<tt>[[chdir(2)]]</tt>) 및 루트 디렉터리 (<tt>[[chroot(2)]]</tt>)
 
 - 간격 타이머 (<tt>[[setitimer(2)]]</tt>) 및 POSIX 타이머 (<tt>[[timer_create(2)]]</tt>)
 

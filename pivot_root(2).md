@@ -77,7 +77,7 @@ glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[sysc
 
 ## SEE ALSO
 
-`chdir(2)`, <tt>[[chroot(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
+<tt>[[chdir(2)]]</tt>, <tt>[[chroot(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
 
 ----
 

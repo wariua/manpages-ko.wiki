@@ -95,7 +95,7 @@ POSIX.1-2001에서는 `resolved_path`가 NULL일 때의 동작을 구현에서 �
 
 ## SEE ALSO
 
-`realpath(1)`, <tt>[[readlink(2)]]</tt>, <tt>[[canonicalize_file_name(3)]]</tt>, `getcwd(3)`, <tt>[[pathconf(3)]]</tt>, <tt>[[sysconf(3)]]</tt>
+`realpath(1)`, <tt>[[readlink(2)]]</tt>, <tt>[[canonicalize_file_name(3)]]</tt>, <tt>[[getcwd(3)]]</tt>, <tt>[[pathconf(3)]]</tt>, <tt>[[sysconf(3)]]</tt>
 
 ----
 
