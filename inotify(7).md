@@ -62,7 +62,7 @@ sizeof(struct inotify_event) + NAME_MAX + 1
 <dd>파일에 접근했음. (가령 <code>read(2)</code>, <tt>[[execve(2)]]</tt>.)</dd>
 
 <dt><code>IN_ATTRIB</code> (*)</dt>
-<dd>메타데이터 변경됐음. 예를 들어 권한(<code>chmod(2)</code>), 타임스탬프(<tt>[[utimensat(2)]]</tt>), 확장 속성(<tt>[[setxattr(2)]]</tt>), 링크 카운트(리눅스 2.6.25부터, <code>link(2)</code> 및 <code>unlink(2)</code> 대상에 대해), 사용자/그룹 ID(<code>chown(2)</code>).</dd>
+<dd>메타데이터 변경됐음. 예를 들어 권한(<tt>[[chmod(2)]]</tt>), 타임스탬프(<tt>[[utimensat(2)]]</tt>), 확장 속성(<tt>[[setxattr(2)]]</tt>), 링크 카운트(리눅스 2.6.25부터, <tt>[[link(2)]]</tt> 및 <tt>[[unlink(2)]]</tt> 대상에 대해), 사용자/그룹 ID(<tt>[[chown(2)]]</tt>).</dd>
 
 <dt><code>IN_CLOSE_WRITE</code> (+)</dt>
 <dd>쓰기용으로 열린 파일이 닫혔음.</dd>
@@ -71,7 +71,7 @@ sizeof(struct inotify_event) + NAME_MAX + 1
 <dd>쓰기용으로 열리지 않은 파일 내지 디렉터리가 닫혔음.</dd>
 
 <dt><code>IN_CREATE</code> (+)</dt>
-<dd>감시 대상 디렉터리 내에 파일/디렉터리 생성됐음. (가령 <tt>[[open(2)]]</tt> <code>O_CREAT</code>, <code>mkdir(2)</code>, <code>link(2)</code>, <code>symlink(2)</code>, 유닉스 도메인 소켓 <code>bind(2)</code>.)</dd>
+<dd>감시 대상 디렉터리 내에 파일/디렉터리 생성됐음. (가령 <tt>[[open(2)]]</tt> <code>O_CREAT</code>, <code>mkdir(2)</code>, <tt>[[link(2)]]</tt>, <tt>[[symlink(2)]]</tt>, 유닉스 도메인 소켓 <code>bind(2)</code>.)</dd>
 
 <dt><code>IN_DELETE</code> (+)</dt>
 <dd>감시 대상 디렉터리에서 파일/디렉터리가 삭제됐음.</dd>
@@ -262,11 +262,11 @@ inotify에서의 디렉터리 감시는 재귀적이지 않다. 디렉터리 아
 
 ### `rename()` 이벤트 다루기
 
-위에서 언급한 것처럼 `rename(2)`이 생성하는 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트를 공유 쿠키 값을 통해 짝을 맞출 수 있다. 하지만 짝을 맞추는 작업에 몇 가지 어려운 점이 있다.
+위에서 언급한 것처럼 <tt>[[rename(2)]]</tt>이 생성하는 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트를 공유 쿠키 값을 통해 짝을 맞출 수 있다. 하지만 짝을 맞추는 작업에 몇 가지 어려운 점이 있다.
 
 inotify 파일 디스크립터에서 이벤트 스트림을 읽어 들일 때 이 두 이벤트는 일반적으로 연속으로 나온다. 하지만 그게 보장돼 있는 건 아니다. 어떤 감시 대상 객체에 여러 프로세스가 이벤트를 유발하는 경우에는 (드물지만) `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트 사이에 임의의 다른 이벤트들이 등장할 수 있다. 또한 그 이벤트 쌍이 큐에 원자적으로 삽입된다고 보장되지 않는다. 즉 `IN_MOVED_FROM`은 등장했지만 `IN_MOVED_TO`는 없는 짧은 기간이 있을 수 있다.
 
-그래서 `rename(2)`으로 생성되는 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트의 짝을 맞추는 데는 기본적으로 경쟁 요소가 있다. (게다가 객체의 이름이 감시 대상 디렉터리 밖으로 바뀌면 `IN_MOVED_TO` 이벤트가 없을 수도 있다.) 경험적 접근 방식(가령 이벤트가 항상 연속돼 있다고 가정하기)을 쓰면 대부분 경우에서 짝을 맞출 수 있지만 불가피하게 일부 경우를 놓치게 되어 응용에서 어떤 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트 쌍이 서로 무관하다고 인식하게 된다. 그래서 감시 디스크립터를 파기하고 다시 만들면 그 감시 디스크립터가 미처리 이벤트의 감시 디스크립터와 일치하지 않게 된다. (이런 경우에는 inotify 파일 디스크립터를 다시 만들고 캐시를 재구축하는 게 도움이 될 수 있다.)
+그래서 <tt>[[rename(2)]]</tt>으로 생성되는 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트의 짝을 맞추는 데는 기본적으로 경쟁 요소가 있다. (게다가 객체의 이름이 감시 대상 디렉터리 밖으로 바뀌면 `IN_MOVED_TO` 이벤트가 없을 수도 있다.) 경험적 접근 방식(가령 이벤트가 항상 연속돼 있다고 가정하기)을 쓰면 대부분 경우에서 짝을 맞출 수 있지만 불가피하게 일부 경우를 놓치게 되어 응용에서 어떤 `IN_MOVED_FROM` 및 `IN_MOVED_TO` 이벤트 쌍이 서로 무관하다고 인식하게 된다. 그래서 감시 디스크립터를 파기하고 다시 만들면 그 감시 디스크립터가 미처리 이벤트의 감시 디스크립터와 일치하지 않게 된다. (이런 경우에는 inotify 파일 디스크립터를 다시 만들고 캐시를 재구축하는 게 도움이 될 수 있다.)
 
 또한 응용에서는 이번 `read(2)` 호출이 반환하는 버퍼에 `IN_MOVED_FROM` 이벤트까지만 들어갈 수 있어서 딸린 `IN_MOVED_TO` 이벤트를 다음 `read(2)`로만 읽을 수 있을 가능성을 감안해야 한다. 이때 (작은) 타임아웃을 주는 게 좋은데, `IN_MOVED_FROM`-`IN_MOVED_TO` 이벤트 쌍 삽입이 원자적이지 않으며 `IN_MOVED_TO` 이벤트가 없을 가능성도 있기 때문이다.
 

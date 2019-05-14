@@ -37,8 +37,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[cfsetispeed(3)]]</tt>      |                                  |
 | <tt>[[cfsetospeed(3)]]</tt>      |                                  |
 | `chdir(2)`                       |                                  |
-| `chmod(2)`                       |                                  |
-| `chown(2)`                       |                                  |
+| <tt>[[chmod(2)]]</tt>            |                                  |
+| <tt>[[chown(2)]]</tt>            |                                  |
 | <tt>[[clock_gettime(2)]]</tt>    |                                  |
 | <tt>[[close(2)]]</tt>            |                                  |
 | `connect(2)`                     |                                  |
@@ -53,10 +53,10 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[_Exit(2)]]</tt>            |                                  |
 | `faccessat(2)`                   | POSIX.1-2008에서 추가            |
 | `fchdir(2)`                      | POSIX.1-2013에서 추가            |
-| `fchmod(2)`                      |                                  |
-| `fchmodat(2)`                    | POSIX.1-2008에서 추가            |
-| `fchown(2)`                      |                                  |
-| `fchownat(2)`                    | POSIX.1-2008에서 추가            |
+| <tt>[[fchmod(2)]]</tt>           |                                  |
+| <tt>[[fchmodat(2)]]</tt>         | POSIX.1-2008에서 추가            |
+| <tt>[[fchown(2)]]</tt>           |                                  |
+| <tt>[[fchownat(2)]]</tt>         | POSIX.1-2008에서 추가            |
 | <tt>[[fcntl(2)]]</tt>            |                                  |
 | <tt>[[fdatasync(2)]]</tt>        |                                  |
 | <tt>[[fexecve(3)]]</tt>          | POSIX.1-2008에서 추가            |
@@ -81,8 +81,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[htonl(3)]]</tt>            | POSIX.1-2016에서 추가            |
 | <tt>[[htons(3)]]</tt>            | POSIX.1-2016에서 추가            |
 | <tt>[[kill(2)]]</tt>             |                                  |
-| `link(2)`                        |                                  |
-| `linkat(2)`                      | POSIX.1-2008에서 추가            |
+| <tt>[[link(2)]]</tt>             |                                  |
+| <tt>[[linkat(2)]]</tt>           | POSIX.1-2008에서 추가            |
 | `listen(2)`                      |                                  |
 | <tt>[[longjmp(3)]]</tt>          | POSIX.1-2016에서 추가, 아래 참고 |
 | <tt>[[lseek(2)]]</tt>            |                                  |
@@ -93,12 +93,12 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `memcpy(3)`                      | POSIX.1-2016에서 추가            |
 | `memmove(3)`                     | POSIX.1-2016에서 추가            |
 | `memset(3)`                      | POSIX.1-2016에서 추가            |
-| `mkdir(2)`                       |                                  |
-| `mkdirat(2)`                     | POSIX.1-2008에서 추가            |
+| <tt>[[mkdir(2)]]</tt>            |                                  |
+| <tt>[[mkdirat(2)]]</tt>          | POSIX.1-2008에서 추가            |
 | <tt>[[mkfifo(3)]]</tt>           |                                  |
 | <tt>[[mkfifoat(3)]]</tt>         | POSIX.1-2008에서 추가            |
-| `mknod(2)`                       | POSIX.1-2008에서 추가            |
-| `mknodat(2)`                     | POSIX.1-2008에서 추가            |
+| <tt>[[mknod(2)]]</tt>            | POSIX.1-2008에서 추가            |
+| <tt>[[mknodat(2)]]</tt>          | POSIX.1-2008에서 추가            |
 | <tt>[[ntohl(3)]]</tt>            | POSIX.1-2016에서 추가            |
 | <tt>[[ntohs(3)]]</tt>            | POSIX.1-2016에서 추가            |
 | <tt>[[open(2)]]</tt>             |                                  |
@@ -113,14 +113,14 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[pthread_sigmask(3)]]</tt>  | POSIX.1-2013에서 추가            |
 | <tt>[[raise(3)]]</tt>            |                                  |
 | `read(2)`                        |                                  |
-| `readlink(2)`                    |                                  |
-| `readlinkat(2)`                  | POSIX.1-2008에서 추가            |
+| <tt>[[readlink(2)]]</tt>         |                                  |
+| <tt>[[readlinkat(2)]]</tt>       | POSIX.1-2008에서 추가            |
 | <tt>[[recv(2)]]</tt>             |                                  |
 | <tt>[[recvfrom(2)]]</tt>         |                                  |
 | <tt>[[recvmsg(2)]]</tt>          |                                  |
-| `rename(2)`                      |                                  |
-| `renameat(2)`                    | POSIX.1-2008에서 추가            |
-| `rmdir(2)`                       |                                  |
+| <tt>[[rename(2)]]</tt>           |                                  |
+| <tt>[[renameat(2)]]</tt>         | POSIX.1-2008에서 추가            |
+| <tt>[[rmdir(2)]]</tt>            |                                  |
 | <tt>[[select(2)]]</tt>           |                                  |
 | <tt>[[sem_post(3)]]</tt>         |                                  |
 | <tt>[[send(2)]]</tt>             |                                  |
@@ -168,8 +168,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | `strspn(3)`                      | POSIX.1-2016에서 추가            |
 | `strstr(3)`                      | POSIX.1-2016에서 추가            |
 | <tt>[[strtok_r(3)]]</tt>         | POSIX.1-2016에서 추가            |
-| `symlink(2)`                     |                                  |
-| `symlinkat(2)`                   | POSIX.1-2008에서 추가            |
+| <tt>[[symlink(2)]]</tt>          |                                  |
+| <tt>[[symlinkat(2)]]</tt>        | POSIX.1-2008에서 추가            |
 | <tt>[[tcdrain(3)]]</tt>          |                                  |
 | <tt>[[tcflow(3)]]</tt>           |                                  |
 | <tt>[[tcflush(3)]]</tt>          |                                  |
@@ -185,8 +185,8 @@ POSIX.1에서 비동기 시그널 안전이기를 요구하는 함수들이 아�
 | <tt>[[times(2)]]</tt>            |                                  |
 | <tt>[[umask(2)]]</tt>            |                                  |
 | <tt>[[uname(2)]]</tt>            |                                  |
-| `unlink(2)`                      |                                  |
-| `unlinkat(2)`                    | POSIX.1-2008에서 추가            |
+| <tt>[[unlink(2)]]</tt>           |                                  |
+| <tt>[[unlinkat(2)]]</tt>         | POSIX.1-2008에서 추가            |
 | <tt>[[utime(2)]]</tt>            |                                  |
 | <tt>[[utimensat(2)]]</tt>        | POSIX.1-2008에서 추가            |
 | <tt>[[utimes(2)]]</tt>           | POSIX.1-2008에서 추가            |

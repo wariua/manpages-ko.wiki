@@ -52,7 +52,7 @@ glibc 버전 2.4에서 `eaccess()` 함수가 추가되었다.
 
 ## SEE ALSO
 
-<tt>[[access(2)]]</tt>, `chmod(2)`, `chown(2)`, <tt>[[faccessat(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[setgid(2)]]</tt>, <tt>[[setuid(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>
+<tt>[[access(2)]]</tt>, <tt>[[chmod(2)]]</tt>, <tt>[[chown(2)]]</tt>, <tt>[[faccessat(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[setgid(2)]]</tt>, <tt>[[setuid(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>
 
 ----
 

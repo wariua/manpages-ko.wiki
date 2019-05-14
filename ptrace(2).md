@@ -698,7 +698,7 @@ SVr4, 4.3BSD.
 
 <dl>
 <dt><code>PTRACE_MODE_READ</code></dt>
-<dd>"읽기" 동작이나 덜 위험한 동작들: <tt>[[get_robust_list(2)]]</tt>, <tt>[[kcmp(2)]]</tt>, <code>/proc/[pid]/auxv</code>이나 <code>/proc/[pid]/environ</code>, <code>/proc/[pid]/stat</code> 읽기, <code>/proc/[pid]/ns/*</code> 파일 <code>readlink(2)</code></dd>
+<dd>"읽기" 동작이나 덜 위험한 동작들: <tt>[[get_robust_list(2)]]</tt>, <tt>[[kcmp(2)]]</tt>, <code>/proc/[pid]/auxv</code>이나 <code>/proc/[pid]/environ</code>, <code>/proc/[pid]/stat</code> 읽기, <code>/proc/[pid]/ns/*</code> 파일 <tt>[[readlink(2)]]</tt></dd>
 <dt><code>PTRACE_MODE_ATTACH</code></dt>
 <dd>"쓰기" 동작이나 더 위험한 동작들: 다른 프로세스에 ptrace 붙기 (<code>PTRACE_ATTACH</code>)나 <tt>[[process_vm_writev(2)]]</tt> 호출. (리눅스 2.6.27 전에서는 <code>PTRACE_MODE_ATTACH</code>가 기본인 것과 같았다.)</dd>
 </dl>

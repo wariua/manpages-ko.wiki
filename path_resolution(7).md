@@ -88,7 +88,7 @@ path_resolution - 경로명으로 파일을 정하는 방식
 
 ## SEE ALSO
 
-`readlink(2)`, <tt>[[capabilities(7)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+<tt>[[readlink(2)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 

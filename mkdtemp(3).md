@@ -36,7 +36,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 <dd><code>template</code>의 마지막 여섯 글자가 XXXXXX가 아니다. 이때 <code>template</code>은 바뀌지 않는다.</dd>
 </dl>
 
-`errno`에 가능한 다른 값들은 `mkdir(2)`을 보라.
+`errno`에 가능한 다른 값들은 <tt>[[mkdir(2)]]</tt>을 보라.
 
 ## VERSIONS
 
@@ -56,7 +56,7 @@ POSIX.1-2008. BSD 계열에 이 함수가 있다.
 
 ## SEE ALSO
 
-`mktemp(1)`, `mkdir(2)`, <tt>[[mkstemp(3)]]</tt>, <tt>[[mktemp(3)]]</tt>, <tt>[[tempnam(3)]]</tt>, <tt>[[tmpfile(3)]]</tt>, <tt>[[tmpnam(3)]]</tt>
+`mktemp(1)`, <tt>[[mkdir(2)]]</tt>, <tt>[[mkstemp(3)]]</tt>, <tt>[[mktemp(3)]]</tt>, <tt>[[tempnam(3)]]</tt>, <tt>[[tmpfile(3)]]</tt>, <tt>[[tmpnam(3)]]</tt>
 
 ----
 

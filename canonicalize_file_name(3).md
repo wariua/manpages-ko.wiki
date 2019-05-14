@@ -45,7 +45,7 @@ realpath(path, NULL);
 
 ## SEE ALSO
 
-`readlink(2)`, <tt>[[realpath(3)]]</tt>
+<tt>[[readlink(2)]]</tt>, <tt>[[realpath(3)]]</tt>
 
 ----
 

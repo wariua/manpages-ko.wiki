@@ -133,7 +133,7 @@ POSIX에 따르면 <code>mode</code>에 설정된 다른 비트들의 효과는 
 
 일반적으로 <code>O_CREAT</code> 없이 사용 시 <code>O_EXCL</code>의 동작 방식은 규정돼 있지 않다. 여기에 한 가지 예외가 있는데, 리눅스 2.6 및 이후에서는 <code>pathname</code>이 블록 장치를 가리키는 경우 <code>O_EXCL</code>을 <code>O_CREAT</code> 없이 쓸 수 있다. 그 블록 장치를 시스템에서 사용 중이면 (가령 마운트 돼 있으면) <code>open()</code>이 <code>EBUSY</code> 오류로 실패한다.
 
-NFS인 경우, 커널 2.6 내지 이후에서 NFSv3 내지 이후 버전을 쓸 때만 <code>O_EXCL</code>을 지원한다. 락킹 작업 수행에 있어 이에 의존하는 프로그램이 있다면 <code>O_EXCL</code>을 지원하지 않는 NFS 환경에서 경쟁 조건이 있게 된다. 락 파일을 이용해 원자적 파일 락킹을 수행하고 싶은데 NFS의 <code>O_EXCL</code> 지원에 의지하는 건 피하고 싶은 이식 가능한 프로그램에서는 같은 파일 시스템 상에 (가령 호스트명과 PID를 합쳐서) 유일한 파일을 만들고 <code>link(2)</code>를 사용해 그 락 파일에 대한 링크를 만들 수 있다. <code>link(2)</code>가 0을 반환한다면 락이 성공한 것이다. 그렇지 않은 경우 그 유일한 파일에 <tt>[[stat(2)]]</tt>을 해서 링크 카운트가 2로 올라갔는지 확인한다. 그렇다면 그 경우 역시 락이 성공한 것이다.
+NFS인 경우, 커널 2.6 내지 이후에서 NFSv3 내지 이후 버전을 쓸 때만 <code>O_EXCL</code>을 지원한다. 락킹 작업 수행에 있어 이에 의존하는 프로그램이 있다면 <code>O_EXCL</code>을 지원하지 않는 NFS 환경에서 경쟁 조건이 있게 된다. 락 파일을 이용해 원자적 파일 락킹을 수행하고 싶은데 NFS의 <code>O_EXCL</code> 지원에 의지하는 건 피하고 싶은 이식 가능한 프로그램에서는 같은 파일 시스템 상에 (가령 호스트명과 PID를 합쳐서) 유일한 파일을 만들고 <tt>[[link(2)]]</tt>를 사용해 그 락 파일에 대한 링크를 만들 수 있다. <tt>[[link(2)]]</tt>가 0을 반환한다면 락이 성공한 것이다. 그렇지 않은 경우 그 유일한 파일에 <tt>[[stat(2)]]</tt>을 해서 링크 카운트가 2로 올라갔는지 확인한다. 그렇다면 그 경우 역시 락이 성공한 것이다.
 </dd>
 
 <dt><code>O_LARGEFILE</code></dt>
@@ -179,7 +179,7 @@ FIFO(이름 있는 파이프) 처리에 대해선 <tt>[[fifo(7)]]</tt>를 보라
 <dt><code>O_PATH</code> (리눅스 2.6.39부터)</dt>
 <dd>
 
-파일 시스템 트리 내 위치를 나타내는 것과 순수하게 파일 디스크립터 수준에서만 이뤄지는 동작을 수행하는 두 용도에 쓸 수 있는 파일 디스크립터를 얻는다. 파일 자체를 열지 않으며 다른 파일 동작들(가령 <code>read(2)</code>, <code>write(2)</code>, <code>fchmod(2)</code>, <code>fchown(2)</code>, <tt>[[fgetxattr(2)]]</tt>, <code>ioctl(2)</code>, <tt>[[mmap(2)]]</tt>)은 <code>EBADF</code> 오류로 실패한다.
+파일 시스템 트리 내 위치를 나타내는 것과 순수하게 파일 디스크립터 수준에서만 이뤄지는 동작을 수행하는 두 용도에 쓸 수 있는 파일 디스크립터를 얻는다. 파일 자체를 열지 않으며 다른 파일 동작들(가령 <code>read(2)</code>, <code>write(2)</code>, <tt>[[fchmod(2)]]</tt>, <tt>[[fchown(2)]]</tt>, <tt>[[fgetxattr(2)]]</tt>, <code>ioctl(2)</code>, <tt>[[mmap(2)]]</tt>)은 <code>EBADF</code> 오류로 실패한다.
 
 결과 파일 디스크립터에 다음 동작을 수행할 <em>수 있다</em>.
 
@@ -197,7 +197,7 @@ FIFO(이름 있는 파이프) 처리에 대해선 <tt>[[fifo(7)]]</tt>를 보라
 
 * <tt>[[fcntl(2)]]</tt> <code>F_GETFL</code> 동작으로 열린 파일 상태 플래그 얻기. 반환되는 플래그에 <code>O_PATH</code> 비트가 포함돼 있게 된다.
 
-* 파일 디스크립터를 <code>openat()</code> 및 기타 "*at()" 시스템 호출의 <code>dirfd</code> 인자로 전달하기. 파일이 디렉터리가 아닌 경우에도 <code>AT_EMPTY_PATH</code>로 (또는 <code>AT_SYMLINK_FOLLOW</code>로 procfs를 통해) <code>linkat(2)</code> 하는 것도 포함된다.
+* 파일 디스크립터를 <code>openat()</code> 및 기타 "*at()" 시스템 호출의 <code>dirfd</code> 인자로 전달하기. 파일이 디렉터리가 아닌 경우에도 <code>AT_EMPTY_PATH</code>로 (또는 <code>AT_SYMLINK_FOLLOW</code>로 procfs를 통해) <tt>[[linkat(2)]]</tt> 하는 것도 포함된다.
 
 * 파일 디스크립터를 유닉스 도메인 소켓을 통해 다른 프로세스로 보내기. (<tt>[[unix(7)]]</tt>의 <code>SCM_RIGHTS</code> 참고)
 
@@ -205,7 +205,7 @@ FIFO(이름 있는 파이프) 처리에 대해선 <tt>[[fifo(7)]]</tt>를 보라
 
 <code>O_PATH</code> 플래그로 파일이나 디렉터리를 열 때는 객체 자체에 대한 어떤 권한도 필요치 않다. (하지만 경로 선두부 디렉터리들에 대한 실행 권한은 필요하다.) 이후의 동작에 따라 적절한 파일 권한 검사가 이뤄질 수 있다. (가령 <code>fchdir(2)</code>에서는 파일 디스크립터 인자가 가리키는 디렉터리에 대한 실행 권한이 필요하다.) 반면 파일 시스템 객체를 <code>O_RDONLY</code>로 열어서 참조를 얻으려면 그 객체에 대한 읽기 권한이 호출자에게 있어야 한다. 이후의 동작(가령 <code>fchdir(2)</code>, <tt>[[fstat(2)]]</tt>)에서 그 객체에 대한 읽기 권한이 필요하지 않더라도 그렇다.
 
-<code>pathname</code>이 심볼릭 링크이고 <code>O_NOFOLLOW</code> 플래그가 함께 지정돼 있는 경우에는 그 심볼릭 링크를 가리키는 파일 디스크립터를 반환한다. 이 파일 디스크립터를 <code>fchownat(2)</code>, <tt>[[fstatat(2)]]</tt>, <code>linkat(2)</code>, <code>readlinkat(2)</code>의 <code>dirfd</code> 인자에 빈 경로명과 함께 쓸 수 있으며, 그러면 호출이 그 심볼릭 링크에 대해서 동작한다.
+<code>pathname</code>이 심볼릭 링크이고 <code>O_NOFOLLOW</code> 플래그가 함께 지정돼 있는 경우에는 그 심볼릭 링크를 가리키는 파일 디스크립터를 반환한다. 이 파일 디스크립터를 <tt>[[fchownat(2)]]</tt>, <tt>[[fstatat(2)]]</tt>, <tt>[[linkat(2)]]</tt>, <tt>[[readlinkat(2)]]</tt>의 <code>dirfd</code> 인자에 빈 경로명과 함께 쓸 수 있으며, 그러면 호출이 그 심볼릭 링크에 대해서 동작한다.
 
 <code>pathname</code>이 automount 지점을 가리키는데 아직 작동을 안 해서 거기 다른 파일 시스템이 마운트 돼 있지 않은 경우에는 마운트를 작동시키지 않으면서 그 automount 디렉터리를 가리키는 파일 디스크립터를 반환한다. 그러면 <tt>[[fstatfs(2)]]</tt>를 사용해 그게 실제로 작동 안 한 automount 지점인지 (<code>.f_type == AUTOFS_SUPER_MAGIC</code>) 알아낼 수 있다.
 
@@ -234,7 +234,7 @@ execl(buf, "some_prog", (char *) NULL);
 
 이름 없는 임시 정규 파일을 만든다. <code>pathname</code> 인자가 디렉터리를 지정하며 그 디렉터리의 파일 시스템 내에 이름 없는 아이노드가 생기게 된다. 그렇게 생긴 파일에 써넣은 내용은 그 파일에 이름을 주지 않는 한 마지막 파일 디스크립터가 닫힐 때 사라지게 된다.
 
-`O_TMPFILE`은 `O_RDWR`나 `O_WRONLY`와 함께 지정해야 하며, 선택적으로 <code>O_EXCL</code>과 함께 지정할 수 있다. <code>O_EXCL</code>을 지정하지 않은 경우에는 다음 코드처럼 <code>linkat(2)</code>으로 그 임시 파일을 파일 시스템 내로 링크 해서 영속 파일로 만들 수 있다.
+`O_TMPFILE`은 `O_RDWR`나 `O_WRONLY`와 함께 지정해야 하며, 선택적으로 <code>O_EXCL</code>과 함께 지정할 수 있다. <code>O_EXCL</code>을 지정하지 않은 경우에는 다음 코드처럼 <tt>[[linkat(2)]]</tt>으로 그 임시 파일을 파일 시스템 내로 링크 해서 영속 파일로 만들 수 있다.
 
 ```c
 char path[PATH_MAX];
@@ -256,7 +256,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 
 * 향상된 <tt>[[tmpfile(3)]]</tt> 기능성: (1) 닫힐 때 자동으로 삭제되고 (2) 어떤 경로명을 통해서도 절대 도달할 수 없으며 (3) 심볼릭 링크 공격 대상이 아니며 (4) 호출자가 유일한 이름을 만들어 낼 필요가 없는 임시 파일을 경쟁 없는 방식으로 생성한다.
 
-* 처음에는 안 보이는 파일을 만들고서 데이터를 채우고 적절한 파일 시스템 속성을 갖도록 조정(<code>fchown(2)</code>, <code>fchmod(2)</code>, <tt>[[fsetxattr(2)]]</tt> 등)한 다음에 (위에 설명한 것처럼 <code>linkat(2)</code>을 써서) 완전한 상태로 파일 시스템 내로 원자적으로 링크 하기.
+* 처음에는 안 보이는 파일을 만들고서 데이터를 채우고 적절한 파일 시스템 속성을 갖도록 조정(<tt>[[fchown(2)]]</tt>, <tt>[[fchmod(2)]]</tt>, <tt>[[fsetxattr(2)]]</tt> 등)한 다음에 (위에 설명한 것처럼 <tt>[[linkat(2)]]</tt>을 써서) 완전한 상태로 파일 시스템 내로 원자적으로 링크 하기.
 
 <code>O_TMPFILE</code>에는 기반 파일 시스템의 지원이 필요하다. 리눅스 파일 시스템들 중 일부만 지원을 제공한다. 최초 구현에서는 ext2, ext3, ext4, UDF, Minix, shmem 파일 시스템에서 지원을 제공했다. 이어서 XFS (리눅스 3.15), Btrfs (리눅스 3.16), F2FS (리눅스 3.16), ubifs (리눅스 4.9) 파일 시스템 지원이 추가되었다.
 </dd>
@@ -391,7 +391,7 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
 
 `O_RDONLY | O_TRUNC`의 (규정돼 있지 않은) 효과는 구현에 따라 다르다. 많은 시스템에서는 파일이 실제 잘린다.
 
-참고로 `open()`으로 장치 특수 파일을 열 수는 있지만 `creat()`으로 만들 수는 없다. `mknod(2)`를 써야 한다.
+참고로 `open()`으로 장치 특수 파일을 열 수는 있지만 `creat()`으로 만들 수는 없다. <tt>[[mknod(2)]]</tt>를 써야 한다.
 
 파일이 새로 생성되는 경우 그 `st_atime`, `st_ctime`, `st_mtime` 필드(각기 최근 접근 시간, 최근 상태 변경, 최근 수정 시간. <tt>[[stat(2)]]</tt> 참고)가 현재 시간으로 설정되고 부모 디렉터리의 `st_ctime` 및 `st_mtime` 필드도 그렇게 설정된다. 그렇지 않은 경우에 `O_TRUNC` 플래그 때문에 파일이 수정되면 그 `st_ctime` 및 `st_mtime` 필드가 현재 시간으로 설정된다.
 
@@ -443,7 +443,7 @@ FIFO의 읽기 쪽 내지 쓰기 쪽을 여는 동작은 (다른 프로세스나
 
 ### `openat()` 및 기타 디렉터리 파일 디스크립터 API의 배경
 
-`openat()`과 디렉터리 파일 디스크립터 인자를 받는 여타 시스템 호출 및 라이브러리 함수들(즉 <tt>[[fexecveat(2)]]</tt>, <tt>[[faccessat(2)]]</tt>, <tt>[[fanotify_mark(2)]]</tt>, `fchmodat(2)`, `fchownat(2)`, <tt>[[fstatat(2)]]</tt>, <tt>[[futimesat(2)]]</tt>, `linkat(2)`, `mkdirat(2)`, `mknodat(2)`, <tt>[[name_to_handle_at(2)]]</tt>, `readlinkat(2)`, `renameat(2)`, <tt>[[statx(2)]]</tt>, `symlinkat(2)`, `unlinkat(2)`, <tt>[[utimensat(2)]]</tt>, <tt>[[mkfifoat(3)]]</tt>, `scandirat(3)`)은 선행 인터페이스에 있는 두 가지 문제를 다룬다. 여기선 `openat()` 호출을 가지고 설명하지만 다른 인터페이스들의 근거도 비슷하다.
+`openat()`과 디렉터리 파일 디스크립터 인자를 받는 여타 시스템 호출 및 라이브러리 함수들(즉 <tt>[[fexecveat(2)]]</tt>, <tt>[[faccessat(2)]]</tt>, <tt>[[fanotify_mark(2)]]</tt>, <tt>[[fchmodat(2)]]</tt>, <tt>[[fchownat(2)]]</tt>, <tt>[[fstatat(2)]]</tt>, <tt>[[futimesat(2)]]</tt>, <tt>[[linkat(2)]]</tt>, <tt>[[mkdirat(2)]]</tt>, <tt>[[mknodat(2)]]</tt>, <tt>[[name_to_handle_at(2)]]</tt>, <tt>[[readlinkat(2)]]</tt>, <tt>[[renameat(2)]]</tt>, <tt>[[statx(2)]]</tt>, <tt>[[symlinkat(2)]]</tt>, <tt>[[unlinkat(2)]]</tt>, <tt>[[utimensat(2)]]</tt>, <tt>[[mkfifoat(3)]]</tt>, `scandirat(3)`)은 선행 인터페이스에 있는 두 가지 문제를 다룬다. 여기선 `openat()` 호출을 가지고 설명하지만 다른 인터페이스들의 근거도 비슷하다.
 
 첫째로, 응용에서 `openat()`을 쓰면 현재 작업 디렉터리 아닌 디렉터리의 파일을 `open()`으로 열 때 발생할 수 있는 경쟁 조건을 피할 수 있다. 그 경쟁 조건은 `open()`에 준 디렉터리 선두부의 어느 구성 요소가 `open()` 호출과 동시에 바뀔 수도 있다는 사실에서 온다. 예를 들어 `dir1/dir2/xxx`라는 파일이 존재하면 `dir1/dir2/xxx.dep`라는 파일을 만들고 싶다고 해 보자. 문제는 존재 여부 검사 단계와 파일 생성 단계 사이에 (심볼릭 링크일 수도 있을) `dir1`이나 `dir2`가 다른 위치를 가리키게 변경될 수도 있다는 것이다. 대상 디렉터리에 대한 파일 디스크립터를 연 다음 그 파일 디스크립터를 (가령) <tt>[[fstatat(2)]]</tt>과 `openat()`의 `dirfd` 인자로 지정한다면 그런 경쟁을 피할 수 있다. `dirfd` 파일 디스크립터 사용에는 다른 이득도 있다.
 
@@ -487,7 +487,7 @@ NFS에서 `O_DIRECT`의 동작 방식은 로컬 파일 시스템에서와 다르
 
 ## SEE ALSO
 
-`chmod(2)`, `chown(2)`, <tt>[[close(2)]]</tt>, <tt>[[dup(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, `link(2)`, <tt>[[lseek(2)]]</tt>, `mknod(2)`, <tt>[[mmap(2)]]</tt>, <tt>[[mount(2)]]</tt>, <tt>[[open_by_handle_at(2)]]</tt>, `read(2)`, <tt>[[socket(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[umask(2)]]</tt>, `unlink(2)`, `write(2)`, <tt>[[fopen(3)]]</tt>, `acl(5)`, <tt>[[fifo(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+<tt>[[chmod(2)]]</tt>, <tt>[[chown(2)]]</tt>, <tt>[[close(2)]]</tt>, <tt>[[dup(2)]]</tt>, <tt>[[fcntl(2)]]</tt>, <tt>[[link(2)]]</tt>, <tt>[[lseek(2)]]</tt>, <tt>[[mknod(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[mount(2)]]</tt>, <tt>[[open_by_handle_at(2)]]</tt>, `read(2)`, <tt>[[socket(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[umask(2)]]</tt>, <tt>[[unlink(2)]]</tt>, `write(2)`, <tt>[[fopen(3)]]</tt>, `acl(5)`, <tt>[[fifo(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 

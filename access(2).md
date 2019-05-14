@@ -154,7 +154,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ## SEE ALSO
 
-`chmod(2)`, `chown(2)`, <tt>[[open(2)]]</tt>, <tt>[[setgid(2)]]</tt>, <tt>[[setuid(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[euidaccess(3)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+<tt>[[chmod(2)]]</tt>, <tt>[[chown(2)]]</tt>, <tt>[[open(2)]]</tt>, <tt>[[setgid(2)]]</tt>, <tt>[[setuid(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[euidaccess(3)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[path_resolution(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 
