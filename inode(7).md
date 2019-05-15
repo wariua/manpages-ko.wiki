@@ -111,12 +111,12 @@ POSIX.1 표준에서는 <code>stat</code> 구조체의 <code>st_blocks</code> �
 btime 타임스탬프는 역사적으로 유닉스 시스템에 존재하지 않았으며 현재 대부분의 리눅스 파일 시스템들에서 지원하지 않는다.
 </dd>
 
-<dt>최근 변경 타임스탬프 (mtime)</dt>
+<dt>최근 수정 타임스탬프 (mtime)</dt>
 <dd>
 
 <code>stat.st_mtime</code>. <code>statx.stx_mtime</code>.
 
-파일의 최근 변경 타임스탬프다. <tt>[[mknod(2)]]</tt>, <tt>[[truncate(2)]]</tt>, <tt>[[utime(2)]]</tt>, (0 바이트보다 큰) <tt>[[write(2)]]</tt> 등의 파일 변경에 의해 바뀐다. 또한 디렉터리의 mtime 타임스탬프는 그 디렉터리 내의 파일 생성 및 삭제에 의해 바뀐다. 소유자, 그룹, 하드 링크 수, 모드의 변경에 의해선 mtime 타임스탬프가 바뀌지 *않는다*.
+파일의 최근 수정 타임스탬프다. <tt>[[mknod(2)]]</tt>, <tt>[[truncate(2)]]</tt>, <tt>[[utime(2)]]</tt>, (0 바이트보다 큰) <tt>[[write(2)]]</tt> 등의 파일 변경에 의해 바뀐다. 또한 디렉터리의 mtime 타임스탬프는 그 디렉터리 내의 파일 생성 및 삭제에 의해 바뀐다. 소유자, 그룹, 하드 링크 수, 모드의 변경에 의해선 mtime 타임스탬프가 바뀌지 *않는다*.
 </dd>
 
 <dt>최근 상태 변경 타임스탬프 (ctime)</dt>

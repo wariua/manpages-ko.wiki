@@ -37,7 +37,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 파일 오프셋은 바뀌지 않는다.
 
-크기가 바뀌었으면 파일의 `st_ctime` 및 `st_mtime` 필드(각각 최근 상태 변경 시간 및 최근 변경 시간. <tt>[[inode(7)]]</tt> 참고)가 갱신되며, 모드 비트 set-user-ID 및 set-group-ID가 지워질 수 있다.
+크기가 바뀌었으면 파일의 `st_ctime` 및 `st_mtime` 필드(각각 최근 상태 변경 시간 및 최근 수정 시간. <tt>[[inode(7)]]</tt> 참고)가 갱신되며, 모드 비트 set-user-ID 및 set-group-ID가 지워질 수 있다.
 
 `ftruncate()`에서는 파일이 쓰기 가능하게 열려 있어야 한다. `truncate()`에서는 파일이 쓰기 가능해야 한다.
 
