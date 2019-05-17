@@ -180,11 +180,11 @@ if (S_ISREG(sb.st_mode)) {
 }
 ```
 
-위 파일 종류 검사 매크로 대다수는 기능 검사 매크로 `_BSD_SOURCE` (glibc 2.19 및 이전), `_SVID_SOURCE` (glibc 2.19 및 이전), `_DEFAULT_SOURCE` (glibc 2.20 및 이후) 중 하나라도 정의돼 있으면 그 정의가 제공된다. 추가로 `_XOPEN_SOURCE`가 정의돼 있으면 `S_IFSOCK` 및 `S_ISSOCK()`을 빼고 위의 매크로 전체의 정의가 제공된다.
+위 파일 종류 검사 매크로 대다수는 기능 확인 매크로 `_BSD_SOURCE` (glibc 2.19 및 이전), `_SVID_SOURCE` (glibc 2.19 및 이전), `_DEFAULT_SOURCE` (glibc 2.20 및 이후) 중 하나라도 정의돼 있으면 그 정의가 제공된다. 추가로 `_XOPEN_SOURCE`가 정의돼 있으면 `S_IFSOCK` 및 `S_ISSOCK()`을 빼고 위의 매크로 전체의 정의가 제공된다.
 
 `S_IFSOCK` 정의는 `_XOPEN_SOURCE`를 500 이상의 값으로 정의하거나 (glibc 2.24부터), `_XOPEN_SOURCE`와 `_XOPEN_SOURCE_EXTENDED` 모두를 정의해서 드러낼 수 있다.
 
-`S_ISSOCK()` 정의는 기능 검사 매크로 `_BSD_SOURCE` (glibc 2.19 및 이전), `DEFAULT_SOURCE` (glibc 2.20 및 이후), 500 이상 값으로 `_XOPEN_SOURCE`, 200112L 이상 값으로 `_POSIX_C_SOURCE` 중 하나라도 정의돼 있거나 `_XOPEN_SOURCE`와 `_XOPEN_SOURCE_EXTENDED` 모두가 정의돼 있으면 드러난다.
+`S_ISSOCK()` 정의는 기능 확인 매크로 `_BSD_SOURCE` (glibc 2.19 및 이전), `DEFAULT_SOURCE` (glibc 2.20 및 이후), 500 이상 값으로 `_XOPEN_SOURCE`, 200112L 이상 값으로 `_POSIX_C_SOURCE` 중 하나라도 정의돼 있거나 `_XOPEN_SOURCE`와 `_XOPEN_SOURCE_EXTENDED` 모두가 정의돼 있으면 드러난다.
 
 `st_mode` 필드의 파일 모드 부분을 위해 다음 마스크 값들이 정의돼 있다.
 

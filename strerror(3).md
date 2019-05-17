@@ -35,7 +35,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 ### `strerror_r()`
 
-`strerror_r()` 함수는 `strerror()`와 비슷하되 스레드에 안전하다. 이 함수는 두 가지 버전이 있다. POSIX.1-2001에 명세된 XSI 준수 버전(glibc 2.3.4부터 사용 가능하지만 glibc 2.13까지는 XSI 준수 아님)과 GNU 전용 버전(glibc 2.0부터 사용 가능)이다. SYNOPSIS에 있는 기능 확인 매크로 구성으로는 XSI 준수 버전이 제공되고, 아니면 GNU 전용 버전이 제공된다. 명시적으로 어떤 기능 검사 매크로도 정의하지 않으면 (glibc 2.4부터) 기본적으로 `_POSIX_C_SOURCE`가 200112L 값으로 정의되고, 그래서 `strerror_r()`의 XSI 준수 버전이 기본적으로 제공된다.
+`strerror_r()` 함수는 `strerror()`와 비슷하되 스레드에 안전하다. 이 함수는 두 가지 버전이 있다. POSIX.1-2001에 명세된 XSI 준수 버전(glibc 2.3.4부터 사용 가능하지만 glibc 2.13까지는 XSI 준수 아님)과 GNU 전용 버전(glibc 2.0부터 사용 가능)이다. SYNOPSIS에 있는 기능 확인 매크로 구성으로는 XSI 준수 버전이 제공되고, 아니면 GNU 전용 버전이 제공된다. 명시적으로 어떤 기능 확인 매크로도 정의하지 않으면 (glibc 2.4부터) 기본적으로 `_POSIX_C_SOURCE`가 200112L 값으로 정의되고, 그래서 `strerror_r()`의 XSI 준수 버전이 기본적으로 제공된다.
 
 이식 가능한 응용에서는 XSI 준수 `strerror_r()`가 바람직하다. 사용자가 제공하는 `buflen` 길이의 버퍼 `buf`로 오류 문자열을 반환한다.
 
