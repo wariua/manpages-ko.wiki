@@ -22,7 +22,7 @@ ssize_t sendfile(int out_fd, int in_fd, off_t *offset, size_t count);
 
 `count`는 파일 디스크립터들 간에 복사할 바이트 수이다.
 
-`in_fd` 인자는 <tt>[[mmap(2)]]</tt>류 동작을 지원하는 파일에 대응해야 한다. (즉 소켓일 수 없다.)
+`in_fd` 인자는 <tt>[[mmap(2)]]</tt> 방식 동작을 지원하는 파일에 대응해야 한다. (즉 소켓일 수 없다.)
 
 리눅스 커널 2.6.33 전에서는 `out_fd`가 소켓을 가리켜야 한다. 리눅스 2.6.33부터는 아무 파일이나 가능하다. 정규 파일이면 `sendfile()`에서 파일 오프셋을 적절히 바꾼다.
 
@@ -42,7 +42,7 @@ ssize_t sendfile(int out_fd, int in_fd, off_t *offset, size_t count);
 <dt><code>EFAULT</code></dt>
 <dd>잘못된 주소.</dd>
 <dt><code>EINVAL</code></dt>
-<dd>디스크립터가 유효하지 않거나 잠겨 있다. 또는 <code>in_fd</code>에서 <tt>[[mmap(2)]]</tt>류 동작이 가능하지 않다. 또는 <code>count</code>가 음수이다.</dd>
+<dd>디스크립터가 유효하지 않거나 잠겨 있다. 또는 <code>in_fd</code>에서 <tt>[[mmap(2)]]</tt> 방식 동작이 가능하지 않다. 또는 <code>count</code>가 음수이다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>out_fd</code>에 <code>O_APPEND</code> 플래그가 설정되어 있다. <code>sendfile()</code>에서 현재 지원하지 않는다.</dd>
 <dt><code>EIO</code></dt>
