@@ -74,7 +74,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 지정한 주소 범위가 공유 맵이고 쓰기 가능해야 한다. 고정된 페이지, 거대 TLB 페이지, <code>VM_PFNMAP</code> 페이지에 이 플래그를 적용할 수 없다.
 
-초기 구현에서는 <code>tmpfs(5)</code>만 <code>MADV_REMOVE</code>를 지원했다. 리눅스 3.5부터는 <tt>[[fallocate(2)]]</tt> <code>FALLOC_FL_PUNCH_HOLE</code> 모드를 지원하는 파일 시스템이면 <code>MADV_REMOVE</code>도 지원한다. hugetlbfs는 <code>EINVAL</code>로 실패하며 다른 파일 시스템들은 <code>EOPNOTSUPP</code> 오류로 실패한다.
+초기 구현에서는 <tt>[[tmpfs(5)]]</tt>만 <code>MADV_REMOVE</code>를 지원했다. 리눅스 3.5부터는 <tt>[[fallocate(2)]]</tt> <code>FALLOC_FL_PUNCH_HOLE</code> 모드를 지원하는 파일 시스템이면 <code>MADV_REMOVE</code>도 지원한다. hugetlbfs는 <code>EINVAL</code>로 실패하며 다른 파일 시스템들은 <code>EOPNOTSUPP</code> 오류로 실패한다.
 </dd>
 
 <dt><code>MADV_DONTFORK</code> (리눅스 2.6.16부터)</dt>

@@ -57,7 +57,7 @@ int remap_file_pages(void *addr, size_t size, int prot,
 
 ## NOTES
 
-리눅스 2.6.23부터는 `tmpfs(5)`, hugetlbfs, ramfs 같은 메모리 내 파일 시스템에서만 `remap_file_pages()`가 비선형 매핑을 만든다. 기반 저장소가 있는 파일 시스템에서는 파일의 어느 부분을 어느 주소로 맵 할지 조정하는 데 있어서 `remap_file_pages()`가 <tt>[[mmap(2)]]</tt>보다 크게 효율적이지 않다.
+리눅스 2.6.23부터는 <tt>[[tmpfs(5)]]</tt>, hugetlbfs, ramfs 같은 메모리 내 파일 시스템에서만 `remap_file_pages()`가 비선형 매핑을 만든다. 기반 저장소가 있는 파일 시스템에서는 파일의 어느 부분을 어느 주소로 맵 할지 조정하는 데 있어서 `remap_file_pages()`가 <tt>[[mmap(2)]]</tt>보다 크게 효율적이지 않다.
 
 ## SEE ALSO
 

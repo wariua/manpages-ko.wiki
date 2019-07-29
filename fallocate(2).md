@@ -45,7 +45,7 @@ int fallocate(int fd, int mode, off_t offset, off_t len);
 
 * Btrfs (리눅스 3.7부터)
 
-* `tmpfs(5)` (리눅스 3.5부터)
+* <tt>[[tmpfs(5)]]</tt> (리눅스 3.5부터)
 
 ### 파일 공간 압착하기
 
