@@ -46,7 +46,7 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 <dt><code>w+</code></dt>
 <dd>스트림을 읽기 및 쓰기용으로 연다. 버퍼 내용물을 잘라낸다. (즉 버퍼의 첫 바이트에 '\0'을 둔다.)</dd>
 
-<dt><code>r+</code></dt>
+<dt><code>a+</code></dt>
 <dd>덧붙이기. 스트림을 읽기 및 쓰기용으로 열고 초기 버퍼 위치를 첫 널 바이트로 설정한다.</dd>
 </dl>
 
