@@ -14,6 +14,7 @@
 * [[vsock(7)]]
 * [[network_namespaces(7)]], [[ip-netns(8)]], [[veth(4)]]
 * [[bpf(2)]], [[bpf-helpers(7)]], [[pcap-filter(7)]], [[tc-bpf(8)]], [[bpfc(8)]]
+* [[nft(8)]]
 * [[tc-netem(8)]]
 * [[uri(7)]]
 * [[ntop(1)]]
