@@ -75,7 +75,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
 한 스레드라도 같은 필터 트리로 동기화할 수 없으면 호출이 새 seccomp 필터를 붙이지 않고 실패하며 동기화할 수 없는 첫 번째 스레드의 ID를 반환한다. 동일 프로세스의 다른 스레드가 <code>SECCOMP_MODE_STRICT</code> 모드이거나 자체적으로 새 seccomp 필터를 붙여서 호출 스레드의 필터 트리에서 벗어나 있는 경우에 동기화가 실패하게 된다.
  </dd>
 
- <dt><code>SECCOMP_FILTER_FLAG_LOG</code> (리눅스 4.14부터)</code></dt>
+ <dt><code>SECCOMP_FILTER_FLAG_LOG</code> (리눅스 4.14부터)</dt>
  <dd>
 <code>SECCOMP_RET_ALLOW</code>를 제외한 모든 필터 반환 행위들을 기록해야 한다. 관리자가 <code>/proc/sys/kernel/seccomp/actions_logged</code> 파일을 통해 개별 행위의 로그 기록을 막아서 이 플래그를 무시하게 할 수도 있다.
  </dd>
