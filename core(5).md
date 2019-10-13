@@ -113,7 +113,7 @@ core - 코어 덤프 파일
 
 이 파일의 값은 16진수로 표시된다. (따라서 기본 값은 33으로 표시된다.)
 
-`coredump_filter` 값이 어떻든지 프레임 버퍼 같은 메모리 맵 I/O 페이지들은 절대 덤프 하지 않으며 가상 DSO 페이지들은 항상 덤프 한다.
+`coredump_filter` 값이 어떻든지 프레임 버퍼 같은 메모리 맵 I/O 페이지들은 절대 덤프 하지 않으며 가상 DSO(<tt>[[vdso(7)]]</tt>) 페이지들은 항상 덤프 한다.
 
 <tt>[[fork(2)]]</tt>를 통해 생성된 자식 프로세스는 부모의 `coredump_filter` 값을 물려받는다. <tt>[[execve(2)]]</tt>를 거치면서 `coredump_filter` 값이 보존된다.
 
@@ -128,7 +128,7 @@ $ ./some_program
 
 ### 코어 덤프와 systemd
 
-`systemd(1)` `init` 프레임워크를 쓰는 시스템에서는 코어 덤프가 저장되는 위치를 `systemd(1)`에서 결정할 수 있다. 이를 위해 `systemd(1)`에서는 파이프로 코어 덤프를 프로그램으로 보낼 수 있는 `core_pattern` 기능을 이용한다. 코어 덤프가 파이프를 통해 `systemd-core-dump(8)` 프로그램으로 가고 있는지 다음과 같이 확인해 볼 수 있다.
+`systemd(1)` `init` 프레임워크를 쓰는 시스템에서는 코어 덤프가 저장되는 위치를 `systemd(1)`에서 결정할 수 있다. 이를 위해 `systemd(1)`에서는 파이프로 코어 덤프를 프로그램으로 보낼 수 있는 `core_pattern` 기능을 이용한다. 코어 덤프가 파이프를 통해 `systemd-coredump(8)` 프로그램으로 가고 있는지 다음과 같이 확인해 볼 수 있다.
 
 ```
 $ cat /proc/sys/kernel/core_pattern
@@ -250,4 +250,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

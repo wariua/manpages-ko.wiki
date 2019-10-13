@@ -70,7 +70,9 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 ### C 라이브러리/커널 차이
 
-이 매뉴얼 페이지에서 기술하는 것은 CPU 친화성 호출의 glibc 인터페이스이다. 실제 시스템 호출 인터페이스는 살짝 다른데, CPU 세트의 기반 구현이 단순한 비트 마스크라는 사실을 반영하여 `mask`의 타입이 `unsigned long *`이다. 성공 시 진짜 `sched_getaffinity()` 시스템 호출은 커널 내부적으로 CPU 세트 비트 마스크 표현에 사용하는 `cpumask_t` 데이터 타입의 (바이트 단위) 크기를 반환한다.
+이 매뉴얼 페이지에서 기술하는 것은 CPU 친화성 호출의 glibc 인터페이스이다. 실제 시스템 호출 인터페이스는 살짝 다른데, CPU 세트의 기반 구현이 단순한 비트 마스크라는 사실을 반영하여 `mask`의 타입이 `unsigned long *`이다.
+
+성공 시 진짜 `sched_getaffinity()` 시스템 호출은 `mask` 버퍼로 복사된 바이트 수를 반환한다. 이는 `cpusetsize`와 커널 내부에서 CPU 집합 표현에 쓰는 `cpumask_t` 데이터 타입의 (바이트 단위) 크기 중 작은 쪽이다.
 
 ### CPU 친화성 마스크가 큰 시스템 다루기
 
@@ -95,7 +97,7 @@ sched_getaffinity(pid, sizeof(cpu_set_t), &mask);
 먼저 `lscpu(1)`를 이용해 이 (x86) 시스템에 두 코어가 있고 각각에 두 CPU가 있다는 것을 알아낸다.
 
 ```
-$ lscpu | grep -i 'core.*:|socket'
+$ lscpu | egrep -i 'core.*:|socket'
 Thread(s) per core:    2
 Core(s) per socket:    2
 Socket(s):             1
@@ -186,4 +188,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

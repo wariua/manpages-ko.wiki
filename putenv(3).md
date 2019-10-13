@@ -58,10 +58,16 @@ POSIX.1-2001, POSIX.1-2008, SVr4, 4.3BSD.
 
 SUSv2에서 원형의 `const`를 없앴고 glibc 2.1.3에서 그렇게 됐다.
 
+GNU C 라이브러리 구현에서는 비표준 확장을 제공한다. 다음처럼 `string`에 등호가 포함돼 있지 않으면 지정한 변수를 호출자의 환경에서 제거한다.
+
+```c
+putenv("NAME");
+```
+
 ## SEE ALSO
 
 <tt>[[clearenv(3)]]</tt>, <tt>[[getenv(3)]]</tt>, <tt>[[setenv(3)]]</tt>, <tt>[[unsetenv(3)]]</tt>, <tt>[[environ(7)]]</tt>
 
 ----
 
-2016-03-15
+2019-03-06

@@ -12,7 +12,11 @@ struct mallinfo mallinfo(void);
 
 ## DESCRIPTION
 
-`mallinfo()` 함수는 <tt>[[malloc(3)]]</tt> 및 관련 함수들이 수행하는 메모리 할당에 대한 정보를 담은 구조체 사본을 반환한다. 그 구조체는 다음과 같이 정의되어 있다.
+`mallinfo()` 함수는 <tt>[[malloc(3)]]</tt> 및 관련 함수들이 수행하는 메모리 할당에 대한 정보를 담은 구조체 사본을 반환한다.
+
+참고로 `mallinfo()`에 모든 할당이 보이는 건 아니다. BUGS를 참고하고 <tt>[[malloc_info(3)]]</tt> 사용을 검토할 수 있다.
+
+반환되는 구조체는 다음과 같이 정의되어 있다.
 
 ```c
 struct mallinfo {
@@ -213,4 +217,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

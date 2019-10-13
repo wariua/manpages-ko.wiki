@@ -36,6 +36,10 @@ int pivot_root(const char *new_root, const char *put_old);
 
 현재 루트가 (가령 <tt>[[chroot(2)]]</tt>나 `pivot_root()`를 호출한 후에, 아래 참고) 마운트 지점이 아니면 이전 루트 디렉터리가 아니라 그 파일 시스템의 마운트 지점이 `put_old`에 마운트 된다.
 
+`new_root`가 마운트 지점이어야 한다. (아니라면 `new_root`에 스스로를 바인드 바운트 해 주면 된다.)
+
+`new_root`와 그 부모 마운트의 전파 유형이 `MS_SHARED`여선 안 된다. 마찬가지로 `put_old`가 기존 마운트 지점인 경우 그 전파 유형이 `MS_SHARED`여선 안 된다.
+
 `new_root`가 꼭 마운트 지점일 필요는 없다. 그 경우에는 `/proc/mounts`에서 `new_root`를 담은 파일 시스템의 마운트 지점을 루트(`/`)로 보여 주게 된다.
 
 ## RETURN VALUE
@@ -50,7 +54,15 @@ int pivot_root(const char *new_root, const char *put_old);
 <dt><code>EBUSY</code></dt>
 <dd>현재 루트 파일 시스템 상에 <code>new_root</code>나 <code>put_old</code>가 있거나 <code>put_old</code>에 이미 파일 시스템이 마운트 돼 있다.</dd>
 <dt><code>EINVAL</code></dt>
+<dd><code>new_root</code>가 마운트 지점이 아니다.</dd>
+<dt><code>EINVAL</code></dt>
 <dd><code>put_old</code>가 <code>new_root</code> 아래에 있지 않다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd>현재 루트가 rootfs(초기 ramfs) 파일 시스템 파일 시스템 상에 있다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>new_root</code>의 마운트 지점이나 그 마운트 지점의 부모 마운트가 전파 유형이 <code>MS_SHARED</code>다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>put_old</code>가 아문트 지점이고 전파 유형이 <code>MS_SHARED</code>다.</dd>
 <dt><code>ENOTDIR</code></dt>
 <dd><code>new_root</code>나 <code>put_old</code>가 디렉터리가 아니다.</dd>
 <dt><code>EPERM</code></dt>
@@ -69,6 +81,8 @@ int pivot_root(const char *new_root, const char *put_old);
 
 glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 이용해 호출해야 한다.
 
+rootfs(초기 ramfs)를 `pivot_root()` 할 수 없다. 이 경우 루트 파일 시스템을 바꾸는 권장하는 방법은 rootfs에서 모든 걸 지우고, 새 root로 rootfs를 덮어서 마운트 하고, 새 `/dev/console`에 `stdin`/`stdout`/`stderr`를 붙이고, 새 `init(1)`을 exec 하는 것이다. 이 과정을 위한 헬퍼 프로그램들이 존재한다. `switch_root(8)` 참고.
+
 ## BUGS
 
 `pivot_root()`가 시스템 내 다른 모든 프로세스들의 루트 및 현재 작업 디렉터리를 바꿔야 해서는 안 된다.
@@ -77,8 +91,8 @@ glibc에서 이 시스템 호출의 래퍼를 제공하지 않는다. <tt>[[sysc
 
 ## SEE ALSO
 
-<tt>[[chdir(2)]]</tt>, <tt>[[chroot(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
+<tt>[[chdir(2)]]</tt>, <tt>[[chroot(2)]]</tt>, <tt>[[mount(2)]]</tt>, <tt>[[stat(2)]]</tt>, <tt>[[initrd(4)]]</tt>, `pivot_root(8)`, `switch_root(8)`
 
 ----
 
-2017-09-15
+2019-08-02

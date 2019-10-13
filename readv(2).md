@@ -111,7 +111,7 @@ struct iovec {
 <dd><code>iov_len</code> 값들의 합이 <code>ssize_t</code> 값을 넘치게 한다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>벡터 카운트 <code>iovcnt</code>가 0보다 작거나 허용 최대치보다 크다.</dd>
-<dt><code>EINVAL</code></dt>
+<dt><code>EOPNOTSUPP</code></dt>
 <dd><code>flags</code>에 알 수 없는 플래그를 지정했다.</dd>
 </dl>
 

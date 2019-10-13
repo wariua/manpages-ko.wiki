@@ -14,6 +14,8 @@ int eventfd(unsigned int initval, int flags);
 
 `eventfd()`는 "eventfd 객체"를 생성하며, 이를 사용자 공간 응용에서 이벤트 대기/알림 메커니즘으로 사용하거나 커널에서 사용자 공간 응용에게 이벤트를 알리는 데 쓸 수 있다. 그 객체에는 커널에서 관리하는 부호 없는 64비트 정수 (`uint64_t`) 카운터가 있다. 인자 `initval`에 지정한 값으로 그 카운터를 초기화 한다.
 
+반환 값으로 `eventfd()`는 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 참조할 수 있다.
+
 `flags`에 다음 값들을 비트 OR 해서 `eventfd()`의 동작 방식을 바꿀 수 있다.
 
 <dl>
@@ -21,7 +23,7 @@ int eventfd(unsigned int initval, int flags);
 <dd>새 파일 디스크립터에 'exec에서 닫기'(<code>FD_CLOEXEC</code>) 플래그를 설정한다. 이게 유용할 수 있는 이유에 대해선 <tt>[[open(2)]]</tt>의 <code>O_CLOEXEC</code> 플래그 설명을 보라.</dd>
 
 <dt><code>EFD_NONBLOCK</code> (리눅스 2.6.27부터)</dt>
-<dd>새 열린 파일 기술 항목에 <code>O_NONBLOCK</code> 파일 상태 플래그를 설정한다. 이 플래그를 사용하면 같은 결과를 얻기 위해 <tt>[[fcntl(2)]]</tt>을 추가로 호출하지 않아도 된다.</dd>
+<dd>새 파일 디스크립터가 가리키는 열린 파일 기술 항목(<tt>[[open(2)]]</tt> 참고)에 <code>O_NONBLOCK</code> 파일 상태 플래그를 설정한다. 이 플래그를 사용하면 같은 결과를 얻기 위해 <tt>[[fcntl(2)]]</tt>을 추가로 호출하지 않아도 된다.</dd>
 
 <dt><code>EFD_SEMAPHORE</code> (리눅스 2.6.30부터)</dt>
 <dd>새 파일 디스크립터 읽기에 세마포어 같은 동작 방식을 제공한다. 아래 참고.</dd>
@@ -29,7 +31,7 @@ int eventfd(unsigned int initval, int flags);
 
 리눅스 버전 2.6.26까지는 `flags` 인자를 사용하지 않으며 0으로 지정해야 한다.
 
-`eventfd()`는 반환 값으로 새 파일 디스크립터를 반환하며 이를 이용해 eventfd 객체를 참조할 수 있다. 그 파일 디스크립터에 다음 작업을 수행할 수 있다.
+`eventfd()`가 반환한 파일 디스크립터에 다음 작업을 수행할 수 있다.
 
 <dl>
 <dt><code>read(2)</code></dt>
@@ -223,4 +225,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

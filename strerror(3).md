@@ -87,7 +87,7 @@ POSIX.1-2001에서는 `strerror()` 호출에서 오류를 만난 경우 `errno`�
 
 ## NOTES
 
-GNU C 라이브러리에서는 `strerror()`에 1024개 문자로 된 버퍼를 쓴다. 이 크기면 `strerror_r()` 및 `strerror_l()` 호출 시 `ERANGE` 오류를 피하기에 충분할 것이다.
+GNU C 라이브러리에서는 `strerror()`에 1024개 문자로 된 버퍼를 쓴다. 이 크기면 `strerror_r()` 호출 시 `ERANGE` 오류를 피하기에 충분할 것이다.
 
 ## SEE ALSO
 
@@ -95,4 +95,4 @@ GNU C 라이브러리에서는 `strerror()`에 1024개 문자로 된 버퍼를 �
 
 ----
 
-2017-09-15
+2019-03-06

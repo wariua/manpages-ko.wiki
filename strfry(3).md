@@ -13,7 +13,7 @@ char *strfry(char *string);
 
 ## DESCRIPTION
 
-`strfry()` 함수는 `rand(3)`를 이용해 문자열 안의 글자들을 임의로 교환하여 `string`의 내용물을 난수화 한다. 결과는 `string`의 애너그램이다.
+`strfry()` 함수는 문자열 안의 글자들을 임의로 교환하여 `string`의 내용물을 난수화 한다. 결과는 `string`의 애너그램이다.
 
 ## RETURN VALUE
 
@@ -37,4 +37,4 @@ char *strfry(char *string);
 
 ----
 
-2015-03-02
+2019-03-06

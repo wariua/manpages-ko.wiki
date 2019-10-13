@@ -16,7 +16,7 @@ ld.so, ld-linux.so - 동적 링커/로더
 
 리눅스 바이너리들은 컴파일 때 `ld(1)`에 `-static` 옵션을 준 경우가 아니라면 동적 링크(런타임 링크)가 필요하다.
 
-`ld.so` 프로그램은 예전에 쓰던 형식인 a.out 바이너리를 다룬다. `ld-linux.so*`(libc5에선 `/lib/ld-linux.so.1`, glibc2에선 `/lib/ld-linux.so.2`)는 오랫동안 모두가 쓰고 있는 ELF를 다룬다. 그 외에는 두 프로그램의 동작 방식이 동일하며 `ldd(1)`, `ldconfig(8)`, `/etc/ld.so.conf` 같은 지원 파일과 프로그램도 동일하게 이용한다.
+`ld.so` 프로그램은 예전에 쓰던 바이너리 형식인 a.out 바이너리를 다룬다. `ld-linux.so*`(libc5에선 `/lib/ld-linux.so.1`, glibc2에선 `/lib/ld-linux.so.2`) 프로그램은 더 최신인 ELF 형식으로 된 바이너리를 다룬다. 두 프로그램은 동작 방식이 동일하며 같은 지원 파일 및 프로그램(`ldd(1)`, `ldconfig(8)`, `/etc/ld.so.conf`)을 사용한다.
 
 공유 오브젝트 의존성을 해결할 때 동적 링커에서는 먼저 각 의존성 문자열에 슬래시가 있는지 확인한다. (링크 때 슬래시가 포함된 공유 오브젝트 경로명을 지정했으면 그럴 수 있다.) 슬래시가 있으면 그 의존성 문자열을 (상대 또는 절대) 경로명으로 해석하여 그 경로명으로 공유 오브젝트를 적재한다.
 
@@ -59,11 +59,8 @@ gcc -Wl,-rpath,'$ORIGIN/../lib'
 ## OPTIONS
 
 <dl>
-<dt><code>--list</code></dt>
-<dd>모든 의존 관계과 각각이 어떻게 해결되었는지를 나열한다.</dd>
-
-<dt><code>--verify</code></dt>
-<dd>프로그램이 동적으로 링크 되어 있고 이 동적 링커에서 다룰 수 있는지 확인한다.</dd>
+<dt><code>--audit list</code></dt>
+<dd><code>list</code>에 지정한 오브젝트들을 감사자로 쓴다. <code>list</code>의 오브젝트들은 콜론으로 구분한다.</dd>
 
 <dt><code>--inhibit-cache</code></dt>
 <dd><code>/etc/ld.so.cache</code>를 쓰지 않는다.</dd>
@@ -72,10 +69,21 @@ gcc -Wl,-rpath,'$ORIGIN/../lib'
 <dd>환경 변수 <code>LD_LIBRARY_PATH</code> 대신 <code>path</code>를 사용한다. (아래 참고.) 이름 <code>ORIGIN</code>, <code>LIB</code>, <code>PLATFORM</code>을 <code>LD_LIBRARY_PATH</code> 환경 변수에서처럼 해석한다.</dd>
 
 <dt><code>--inhibit-rpath list</code></dt>
-<dd>RPATH 및 RUNPATH 정보가 <code>list</code>의 오브젝트 이름들 중 하나이면 무시한다.</dd>
+<dd>RPATH 및 RUNPATH 정보가 <code>list</code>의 오브젝트 이름들 중 하나이면 무시한다. 안전 실행 모드(아래 참고)에서 돌고 있을 때는 이 옵션을 무시한다. <code>list</code>의 오브젝트들은 콜론이나 공백으로 구분한다.</dd>
 
-<dt><code>--audit list</code></dt>
-<dd><code>list</code>에 지정한 오브젝트들을 감사자로 쓴다.</dd>
+<dt><code>--list</code></dt>
+<dd>모든 의존 관계과 각각이 어떻게 해결되었는지를 나열한다.</dd>
+
+<dt><code>--preload list</code> (glibc 2.30부터)</dt>
+<dd>
+
+<code>list</code>에 지정한 오브젝트들을 사전 적재한다. <code>list</code>의 오브젝트들은 콜론이나 공백으로 구분한다. 아래의 <code>LD_PRELOAD</code> 환경 변수 설명처럼 오브젝트들이 사전 적재된다.
+
+<code>LD_PRELOAD</code>와 달리 <code>--preload</code> 옵션에서는 새 프로그램을 실행하는 자식 프로세스에서 수행되는 사전 적재에 영향을 끼치지 않고 실행 파일 하나에만 사전 적재를 수행할 수 있다.
+</dd>
+
+<dt><code>--verify</code></dt>
+<dd>프로그램이 동적으로 링크 되어 있고 이 동적 링커에서 다룰 수 있는지 확인한다.</dd>
 </dl>
 
 ## ENVIRONMENT
@@ -84,7 +92,9 @@ gcc -Wl,-rpath,'$ORIGIN/../lib'
 
 ### 안전 실행 모드
 
-보안상 이유 때문에 동적 링커에서 바이너리를 안전 실행(secure-execution) 모드로 돌려야 한다고 판단한 경우 일부 환경 변수의 효과가 무효화되거나 바뀐다. (자세한 내용은 아래 개별 환경 변수 설명을 보라.) 보조 벡터(<tt>[[getauxval(3)]]</tt> 참고)의 `AT_SECURE` 항목이 0 아닌 값을 가지고 있으면 바이너리를 안전 실행 모드로 실행한다. 여러 이유로 그 항목이 0 아닌 값을 가질 수 있다.
+보안상 이유 때문에 동적 링커에서 바이너리를 안전 실행(secure-execution) 모드로 돌려야 한다고 판단한 경우에는 일부 환경 변수의 효과가 무효화되거나 바뀌고 환경에서 그 환경 변수들이 제거돼서 프로그램에서는 그 정의조차 볼 수 없게 된다. 동적 링커 자체의 동작에 영향을 끼치는 몇 가지 환경 변수를 아래에서 설명한다. 이런 식으로 처리되는 다른 환경 변수로 `GCONV_PATH`, `GETCONF_DIR`, `HOSTALIASES`, `LOCALDOMAIN`, `LOCPATH`, `MALLOC_TRACE`, `NIS_PATH`, `NLSPATH`, `RESOLV_HOST_CONF`, `RES_OPTIONS`, `TMPDIR`, `TZDIR` 등이 있다.
+
+보조 벡터(<tt>[[getauxval(3)]]</tt> 참고)의 `AT_SECURE` 항목이 0 아닌 값을 가지고 있으면 바이너리를 안전 실행 모드로 실행한다. 여러 이유로 그 항목이 0 아닌 값을 가질 수 있다.
 
 * 프로세스의 실제 사용자 ID와 실효 사용자 ID가, 또는 실제 그룹 ID와 실효 그룹 ID가 다르다. 보통 set-user-ID 내지 set-group-ID 프로그램 실행 결과로 그렇게 된다.
 
@@ -138,11 +148,21 @@ $ LD_LIBRARY_PATH='$ORIGIN/$LIB' prog
 <dt><code>LD_PRELOAD</code></dt>
 <dd>
 
-다른 어떤 오브젝트보다 먼저 추가로 적재할 사용자 지정 ELF 공유 오브젝트들의 목록. 공백이나 콜론으로 목록 내 항목들을 구분하는데 어느 쪽 구분자에도 이스케이핑 지원은 없다. 이 변수를 사용해 다른 공유 오브젝트의 함수를 선택적으로 오버라이드 할 수 있다. 오브젝트 탐색은 DESCRIPTION에 기술된 규칙에 따라 이뤄진다.
+다른 어떤 오브젝트보다 먼저 추가로 적재할 사용자 지정 ELF 공유 오브젝트들의 목록. 이 기능을 이용해 다른 공유 오브젝트의 함수들을 선택적으로 오버라이드 할 수 있다.
+
+공백이나 콜론으로 목록 내 항목들을 구분하는데 어느 쪽 구분자에도 이스케이핑 지원은 없다. 오브젝트 탐색은 DESCRIPTION에 기술된 규칙에 따라 이뤄진다. 목록에 지정한 좌에서 우로의 순서에 따라 오브젝트를 탐색해서 링크 맵에 추가한다.
 
 안전 실행 모드에서는 슬래시가 포함된 사전 적재 경로명을 무시한다. 또한 표준 탐색 디렉터리에 있는 것만, 그리고 set-user-ID 모드 비트가 켜져 있는 (흔치 않은) 경우에만 공유 오브젝트를 미리 적재한다.
 
 동적 링커는 <code>LD_PRELOAD</code> 목록에 지정된 이름에서 토큰 <code>$ORIGIN</code>, <code>$LIB</code>, <code>$PLATFORM</code>을 (또는 이름에 중괄호를 두른 버전을) 위의 <em>rpath 토큰 확장</em>에서 설명한 것처럼 처리한다. (<code>LD_LIBRARY_PATH</code> 설명의 따옴표 처리 내용도 참고.)
+
+사전 적재할 라이브러리를 지정하는 방법이 여러 가지 있으며, 다음 순서로 처리된다.
+
+(1) <code>LD_PRELOAD</code> 환경 변수.
+
+(2) 동적 링커 직접 호출 시의 명령행 옵션 <code>--preload</code>.
+
+(3) <code>/etc/ld.so.preload</code> 파일. (아래에서 설명함.)
 </dd>
 
 <dt><code>LD_TRACE_LOADED_OBJECTS</code></dt>
@@ -158,7 +178,7 @@ $ LD_LIBRARY_PATH='$ORIGIN/$LIB' prog
 <dt><code>LD_AUDIT</code> (glibc 2.4부터)</dt>
 <dd>
 
-다른 어떤 오브젝트보다 먼저 별도의 링커 네임스페이스에 적재할 (즉 프로세스에서 이뤄질 정상적 심볼 결속을 침해하지 않는다) 사용자 지정 ELF 공유 오브젝트들의 콜론 구분 목록이며 구분자 이스케이핑 지원이 없다. 이 오브젝트들을 이용해 동적 링커의 동작을 감사할 수 있다.
+다른 어떤 오브젝트보다 먼저 별도의 링커 네임스페이스에 적재할 (즉 프로세스에서 이뤄질 정상적 심볼 결속을 침해하지 않는다) 사용자 지정 ELF 공유 오브젝트들의 목록이다. 이 오브젝트들을 이용해 동적 링커의 동작을 감사할 수 있다. 리스트의 항목들을 콜론으로 구분하며 구분자 이스케이핑 지원이 없다.
 
 안전 실행 모드에서는 <code>LD_AUDIT</code>을 무시한다.
 
@@ -370,4 +390,4 @@ glibc 2.3.3부터 안전 실행 모드에서는 이 변수를 무시한다.
 
 ----
 
-2018-04-30
+2019-08-02

@@ -279,7 +279,7 @@ connect_socket(int connect_port, char *address)
     addr.sin_family = AF_INET;
 
     if (!inet_aton(address, (struct in_addr *) &addr.sin_addr.s_addr)) {
-        perror("bad IP address format");
+        fprintf(stderr, "inet_aton(): bad IP address format\n");
         close(cfd);
         return -1;
     }
@@ -486,4 +486,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

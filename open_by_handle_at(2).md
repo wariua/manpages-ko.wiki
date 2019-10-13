@@ -57,7 +57,7 @@ struct file_handle {
 
 기본적으로 `name_to_handle_at()`에서는 `pathname`이 심볼릭 링크인 경우 역참조를 하지 않고 그 링크 자체에 대한 핸들을 반환한다. `flags`에 `AT_SYMLINK_FOLLOW`를 지정하면 `pathname`이 심볼릭 링크인 경우 역참조를 한다. (그래서 그 링크가 가리키는 파일에 대한 핸들을 반환한다.)
 
-경로의 마지막 구성 요소가 automount 지점일 때는 `name_to_handle_at()`이 마운트를 유발하지 않는다. 파일 시스템에서 파일 핸들과 automount 지점 모두를 지원할 때 automount 지점에 대한 `name_to_handle_at()` 호출은 `handle_bytes`를 올리지 않은 채 `EOVERFLOW` 오류를 반환하게 된다. 리눅스 4.13 이상에서 NFS를 쓸 때 서버 상의 별도 파일 시스템에 있는 디렉터리에 접근 시 이런 상황이 생길 수 있다. 이 경우에 경로 끝에 "/"를 덧붙이면 automount를 일으킬 수 있다.
+경로명의 마지막 구성 요소가 automount 지점일 때는 `name_to_handle_at()`이 마운트를 유발하지 않는다. 파일 시스템에서 파일 핸들과 automount 지점 모두를 지원할 때 automount 지점에 대한 `name_to_handle_at()` 호출은 `handle_bytes`를 올리지 않은 채 `EOVERFLOW` 오류를 반환하게 된다. 리눅스 4.13 이상에서 NFS를 쓸 때 서버 상의 별도 파일 시스템에 있는 디렉터리에 접근 시 이런 상황이 생길 수 있다. 이 경우에 경로명 끝에 "/"를 덧붙이면 automount를 일으킬 수 있다.
 
 ### `open_by_handle_at()`
 
@@ -396,4 +396,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

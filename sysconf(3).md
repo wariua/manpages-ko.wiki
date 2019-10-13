@@ -66,7 +66,12 @@ POSIX에서는 특정 옵션이 지원되는지, 또는 특정 구성 상수나 
 
 <dt><code>PAGESIZE</code> - <code>_SC_PAGESIZE</code></dt>
 <dd>
-페이지의 바이트 단위 크기. 1보다 작지 않아야 한다. (일부 시스템에서는 대신 <code>PAGE_SIZE</code>를 쓴다.)
+페이지의 바이트 단위 크기. 1보다 작지 않아야 한다.
+</dd>
+
+<dt><code>PAGE_SIZE</code> - <code>_SC_PAGE_SIZE</code></dt>
+<dd>
+<code>PAGESIZE</code>/<code>_SC_PAGESIZE</code>과 같은 의미. (POSIX에는 <code>PAGESIZE</code>와 <code>PAGE_SIZE</code> 둘 다 정의돼 있다.)
 </dd>
 
 <dt><code>RE_DUP_MAX</code> - <code>_SC_RE_DUP_MAX</code></dt>
@@ -243,4 +248,4 @@ POSIX.1-2001, POSIX.1-2008.
 
 ----
 
-2017-11-26
+2019-05-09

@@ -38,7 +38,7 @@ ssize_t tee(int fd_in, int fd_out, size_t len, unsigned int flags);
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd><code>flags</code>에 <code>SPLICE_F_NONBLOCK</code>이 지정되었으며 동작이 블록 되려 한다.</dd>
+<dd><code>flags</code>에 <code>SPLICE_F_NONBLOCK</code>이 지정되었거나 파일 디스크립터들 중 하나에 논블로킹 표시(<code>O_NONBLOCK</code>)가 돼 있는데 동작이 블록 되려 한다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>fd_in</code>이나 <code>fd_out</code>이 파이프를 가리키고 있지 않다. 또는 <code>fd_in</code>과 <code>fd_out</code>이 같은 파이프를 가리키고 있다.</dd>
 <dt><code>ENOMEM</code></dt>
@@ -137,4 +137,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

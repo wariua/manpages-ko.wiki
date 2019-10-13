@@ -35,7 +35,7 @@ ssize_t copy_file_range(int fd_in, loff_t *off_in,
 
 <dl>
 <dt><code>EBADF</code></dt>
-<dd>한 개 이상의 파일 디스크립터가 유효하지 않다. 또는 <code>fd_in</code>이 읽기 가능하게 열려 있지 않다. 또는 <code>fd_out</code>이 쓰기 가능하게 열려 있지 않다. 또는 <code>fd_out</code>이 가리키는 열린 파일 기술 항목에 <code>O_APPEND</code> 플래그가 설정되어 있다.</dd>
+<dd>한 개 이상의 파일 디스크립터가 유효하지 않다. 또는 <code>fd_in</code>이 읽기 가능하게 열려 있지 않다. 또는 <code>fd_out</code>이 쓰기 가능하게 열려 있지 않다. 또는 <code>fd_out</code>이 가리키는 열린 파일 기술 항목(<tt>[[open(2)]]</tt> 참고)에 <code>O_APPEND</code> 플래그가 설정되어 있다.</dd>
 <dt><code>EFBIG</code></dt>
 <dd>구현에서 정의하는 파일 최대 크기나 프로세스의 파일 크기 제한을 초과하도록 파일 쓰기 시도가 이뤄졌거나, 가능한 최대 오프셋을 넘는 위치에서 쓰기 시도가 이뤄졌다.</dd>
 <dt><code>EINVAL</code></dt>
@@ -141,4 +141,4 @@ main(int argc, char **argv)
 
 ----
 
-2018-02-02
+2019-03-06

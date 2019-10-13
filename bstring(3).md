@@ -23,8 +23,8 @@ void *memcpy(void *dest, const void *src, size_t n);
 
 void *memfrob(void *s, size_t n);
 
-void *memmem(const void *needle, size_t needlelen,
-             const void *haystack, size_t haystacklen);
+void *memmem(const void *haystack, size_t haystacklen,
+             const void *needle, size_t needlelen);
 
 void *memmove(void *dest, const void *src, size_t n);
 
@@ -45,4 +45,4 @@ void *memset(void *s, int c, size_t n);
 
 ----
 
-2014-05-28
+2019-03-06

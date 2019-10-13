@@ -113,7 +113,7 @@ struct pollfd {
 ready = ppoll(&fds, nfds, tmo_p, &sigmask);
 ```
 
-다음 호출들을 *원자적으로* 실행하는 것과 동등하다.
+다음 호출들을 *원자적으로* 실행하는 것과 거의 동등하다.
 
 ```c
 sigset_t origmask;
@@ -125,6 +125,8 @@ pthread_sigmask(SIG_SETMASK, &sigmask, &origmask);
 ready = poll(&fds, nfds, timeout);
 pthread_sigmask(SIG_SETMASK, &origmask, NULL);
 ```
+
+위 코드가 *거의* 동등하다고 한 이유는 `poll()`에선 음수 `timeout` 값을 무한대 타임아웃으로 해석하지만 `ppoll()`에선 `*tmo_p`의 값이 음수이면 오류가 나기 때문이다.
 
 `ppoll()`이 필요한 이유는 <tt>[[pselect(2)]]</tt>의 설명을 보라.
 
@@ -154,6 +156,8 @@ struct timespec {
 <dd>요청한 이벤트들에 앞서 시그널이 발생했다. <tt>[[signal(7)]]</tt> 참고.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>nfds</code> 값이 <code>RLIMIT_NOFILE</code> 값을 초과한다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd>(<code>ppoll()</code>) <code>*ip</code>에 있는 타임아웃 값이 유효하지 않다 (음수다).</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>파일 디스크립터 테이블을 할당할 공간이 없다.</dd>
 </dl>
@@ -169,6 +173,8 @@ struct timespec {
 `poll()`은 POSIX.1-2001 및 POSIX.1-2008을 준수한다. `ppoll()`은 리눅스 전용이다.
 
 ## NOTES
+
+`poll()` 및 `ppoll()`의 동작은 `O_NONBLOCK` 플래그에 영향을 받지 않는다.
 
 일부 다른 유닉스 시스템에서는 커널 내부 자원을 할당하지 못했을 때 리눅스의 `ENOMEM`이 아니라 `EAGAIN` 오류로 실패할 수 있다. POSIX에서 그런 동작을 허용한다. 이식 가능한 프로그램에서는 `EAGAIN`을 확인해서 `EINTR` 경우처럼 루프를 계속 도는 게 좋을 수 있다.
 
@@ -192,4 +198,4 @@ struct timespec {
 
 ----
 
-2017-09-15
+2019-08-02

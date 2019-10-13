@@ -12,19 +12,19 @@ int epoll_ctl(int epfd, int op, int fd, struct epoll_event *event);
 
 ## DESCRIPTION
 
-이 시스템 호출은 파일 디스크립터 `epfd`가 가리키는 <tt>[[epoll(7)]]</tt> 인스턴스에서 제어 동작을 수행한다. 대상 파일 디스크립터 `fd`에 대해 동작 `op`를 수행하기를 요청한다.
+이 시스템 호출을 사용해 파일 디스크립터 `epfd`가 가리키는 <tt>[[epoll(7)]]</tt> 인스턴스의 관심 목록에서 항목을 추가, 변경, 제거한다. 대상 파일 디스크립터 `fd`에 대해 동작 `op`를 수행하기를 요청한다.
 
 `op` 인자에 유효한 값은 다음과 같다.
 
 <dl>
 <dt><code>EPOLL_CTL_ADD</code></dt>
-<dd>파일 디스크립터 <code>epfd</code>가 가리키는 <strong>epoll</strong> 인스턴스에 대상 파일 디스크립터 <code>fd</code>를 등록하고 <code>fd</code>에 연결된 내부 파일에 이벤트 <code>event</code>를 연계한다.</dd>
+<dd>관심 목록에 <code>fd</code>를 추가하고 <code>fd</code>에 연결된 내부 파일에 <code>event</code>의 설정을 연계한다.</dd>
 
 <dt><code>EPOLL_CTL_MOD</code></dt>
-<dd>대상 파일 디스크립터 <code>fd</code>에 연계된 이벤트 <code>event</code>를 바꾼다.</dd>
+<dd>관심 목록에서 <code>fd</code>에 연계된 설정을 <code>event</code>의 새 설정으로 바꾼다.</dd>
 
 <dt><code>EPOLL_CTL_DEL</code></dt>
-<dd><code>epfd</code>가 가리키는 <strong>epoll</strong> 인스턴스에서 대상 파일 디스크립터 <code>fd</code>를 제거(등록 해제)한다. <code>event</code>는 무시되며 NULL일 수 있다. (하지만 아래 BUGS 참고.)</dd>
+<dd>관심 목록에서 대상 파일 디스크립터 <code>fd</code>를 제거(등록 해제)한다. <code>event</code>는 무시되며 NULL일 수 있다. (하지만 아래 BUGS 참고.)</dd>
 </dl>
 
 `event` 인자는 파일 디스크립터 `fd`에 연결할 객체를 기술한다. `struct epoll_event`는 다음처럼 정의돼 있다.
@@ -85,7 +85,9 @@ struct epoll_event {
 
 여러 epoll 인스턴스에 같은 파일 디스크립터가 있는데 일부에는 <code>EPOLLEXCLUSIVE</code> 플래그를 썼고 나머지에는 그러지 않았다면 <code>EPOLLEXCLUSIVE</code>를 지정하지 않은 epoll 인스턴스는 모두에 이벤트가 제공되고 <code>EPOLLEXCLUSIVE</code>를 지정한 epoll 인스턴스는 그 중 최소 하나에 이벤트가 제공된다.
 
-<code>EPOLLEXCLUSIVE</code>와 함께 지정할 수 있는 값들은 <code>EPOLLIN</code>, <code>EPOLLOUT</code>, <code>EPOLLWAKEUP</code>, <code>EPOLLET</code>이다. <code>EPOLLHUP</code>과 <code>EPOLLERR</code>도 지정할 수는 있지만 그럴 필요가 없다. 언제나처럼 그 이벤트들은 <code>events</code>에 지정했는지 여부와 상관없이 발생하면 항상 보고된다. <code>events</code>에 그 외의 값을 지정하려고 하면 오류가 난다. 그리고 <code>EPOLLEXCLUSIVE</code>는 <code>EPOLL_CTL_ADD</code> 동작에만 쓸 수 있다. <code>EPOLL_CTL_MOD</code>에 쓰려고 하면 오류가 난다. <code>epoll_ctl()</code>로 <code>EPOLLEXCLUSIVE</code>를 설정해 뒀으면 이후 같은 <code>epfd</code>, <code>fd</code> 짝에 <code>EPOLL_CTL_MOD</code>를 하면 오류가 난다. <code>events</code>에 <code>EPOLLEXCLUSIVE</code>를 지정하고 대상 파일 디스크립터 <code>fd</code>에 epoll 인스턴스를 지정해서 <code>epoll_ctl()</code>을 호출하는 것 역시 실패하게 된다. 이 경우 모두에서의 오류는 <code>EINVAL</code>이다.
+<code>EPOLLEXCLUSIVE</code>와 함께 지정할 수 있는 값들은 <code>EPOLLIN</code>, <code>EPOLLOUT</code>, <code>EPOLLWAKEUP</code>, <code>EPOLLET</code>이다. <code>EPOLLHUP</code>과 <code>EPOLLERR</code>도 지정할 수는 있지만 그럴 필요가 없다. 언제나처럼 그 이벤트들은 <code>events</code>에 지정했는지 여부와 상관없이 발생하면 항상 보고된다. <code>events</code>에 그 외의 값을 지정하려고 하면 <code>EINVAL</code> 오류가 난다.
+
+<code>EPOLLEXCLUSIVE</code>는 <code>EPOLL_CTL_ADD</code> 동작에만 쓸 수 있다. <code>EPOLL_CTL_MOD</code>에 쓰려고 하면 오류가 난다. <code>epoll_ctl()</code>로 <code>EPOLLEXCLUSIVE</code>를 설정해 뒀으면 이후 같은 <code>epfd</code>, <code>fd</code> 짝에 <code>EPOLL_CTL_MOD</code>를 하면 오류가 난다. <code>events</code>에 <code>EPOLLEXCLUSIVE</code>를 지정하고 대상 파일 디스크립터 <code>fd</code>에 epoll 인스턴스를 지정해서 <code>epoll_ctl()</code>을 호출하는 것 역시 실패하게 된다. 이 경우 모두에서의 오류는 <code>EINVAL</code>이다.
 </dd>
 </dl>
 
@@ -146,4 +148,4 @@ struct epoll_event {
 
 ----
 
-2017-09-15
+2019-03-16

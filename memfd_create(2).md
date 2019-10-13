@@ -5,12 +5,11 @@ memfd_create - 익명 파일 만들기
 ## SYNOPSIS
 
 ```c
-#include <sys/memfd.h>
+#define _GNU_SOURCE         /* feature_test_macros(7) 참고 */
+#include <sys/mman.h>
 
 int memfd_create(const char *name, unsigned int flags);
 ```
-
-*주의*: 이 시스템 호출에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 
@@ -30,12 +29,12 @@ int memfd_create(const char *name, unsigned int flags);
 <dd>파일에 대한 봉인 동작을 허용한다. <tt>[[fcntl(2)]]</tt>의 <code>F_ADD_SEALS</code> 및 <code>F_GET_SEALS</code> 동작 논의와 아래 NOTES를 참고하라. 최초 봉인 집합은 비어 있다. 이 플래그가 설정돼 있지 않으면 최초 봉인 집합이 <code>F_SEAL_SEAL</code>이 된다. 즉 파일에 다른 봉인을 설정할 수 없다.</dd>
 
 <dt><code>MFD_HUGETLB</code> (리눅스 4.14부터)</dt>
-<dd>익명 파일이 거대 페이지를 이용해 hugetlbfs 파일 시스템 안에 만들어지게 된다. hugetlbfs에 대한 자세한 내용은 리눅스 커널 소스 파일 <code>Documentation/vm/hugetlbpage.txt</code>를 보라. hugetlbfs 파일 시스템은 파일 봉인 동작을 지원하지 않는다. 따라서 <code>flags</code>에 <code>MFD_HUGETLB</code>와 <code>MFD_ALLOW_SEALING</code>을 함께 지정하는 것은 허용 안 된다.</dd>
+<dd>익명 파일이 거대 페이지를 이용해 hugetlbfs 파일 시스템 안에 만들어지게 된다. hugetlbfs에 대한 자세한 내용은 리눅스 커널 소스 파일 <code>Documentation/admin-guide/mm/hugetlbpage.rst</code>를 보라. <code>flags</code>에 <code>MFD_HUGETLB</code>와 <code>MFD_ALLOW_SEALING</code>을 함께 지정하는 것은 리눅스 4.16부터 지원한다.</dd>
 
 <dt><code>MFD_HUGE_2MB</code>, <code>MFD_HUGE_1GB</code>, ...</dt>
 <dd>
 
-hugetlb 페이지 크기를 여러 가지 지원하는 시스템에서 <code>MFD_HUGETLB</code>와 조합해 사용해서 다른 hugetlb 페이지 크기(각각 2MB, 1GB, ...)를 선택한다. 알려진 거대 페이지 크기들의 정의가 헤더 파일 <code>&lt;sys/memfd.h&gt;</code>에 포함돼 있다.
+hugetlb 페이지 크기를 여러 가지 지원하는 시스템에서 <code>MFD_HUGETLB</code>와 조합해 사용해서 다른 hugetlb 페이지 크기(각각 2MB, 1GB, ...)를 선택한다. 알려진 거대 페이지 크기들의 정의가 헤더 파일 <code>&lt;linux/memfd.h&gt;</code>에 포함돼 있다.
 
 헤더 파일에 포함돼 있지 않은 거대 페이지 크기를 인코딩 하는 자세한 방법에 대해선 <tt>[[mmap(2)]]</tt>의 비슷한 이름의 상수에 대한 설명을 보라.
 </dd>
@@ -136,7 +135,8 @@ Existing seals: WRITE SHRINK
 ### 프로그램 소스: `t_memfd_create.c`
 
 ```c
-#include <sys/memfd.h>
+#define _GNU_SOURCE
+#include <sys/mman.h>
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -216,7 +216,8 @@ main(int argc, char *argv[])
 ### 프로그램 소스: `t_get_seals.c`
 
 ```c
-#include <sys/memfd.h>
+#define _GNU_SOURCE
+#include <sys/mman.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -268,4 +269,4 @@ main(int argc, char *argv[])
 
 ----
 
-2018-02-02
+2019-03-06

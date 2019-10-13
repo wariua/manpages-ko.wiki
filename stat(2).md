@@ -174,7 +174,9 @@ struct stat {
 <dt><code>ENAMETOOLONG</code></dt>
 <dd><code>pathname</code>이 너무 길다.</dd>
 <dt><code>ENOENT</code></dt>
-<dd><code>pathname</code>의 어느 요소가 존재하지 않거나, <code>pathname</code>이 빈 문자열인데 <code>flags</code>에 <code>AT_EMPTY_PATH</code>를 지정하지 않았다.</dd>
+<dd><code>pathname</code>의 어느 요소가 존재하지 않거나 깨진 심볼릭 링크이다.</dd>
+<dt><code>ENOENT</code></dt>
+<dd><code>pathname</code>이 빈 문자열인데 <code>flags</code>에 <code>AT_EMPTY_PATH</code>를 지정하지 않았다.</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>메모리 (즉 커널 메모리) 부족.</dd>
 <dt><code>ENOTDIR</code></dt>
@@ -308,8 +310,8 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-`ls(1)`, `stat(1)`, <tt>[[access(2)]]</tt>, <tt>[[chmod(2)]]</tt>, <tt>[[chown(2)]]</tt>, <tt>[[readlink(2)]]</tt>, <tt>[[utime(2)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[symlink(7)]]</tt>
+`ls(1)`, `stat(1)`, <tt>[[access(2)]]</tt>, <tt>[[chmod(2)]]</tt>, <tt>[[chown(2)]]</tt>, <tt>[[readlink(2)]]</tt>, <tt>[[statx(2)]]</tt>, <tt>[[utime(2)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[inode(7)]]</tt>, <tt>[[symlink(7)]]</tt>
 
 ----
 
-2017-09-15
+2019-03-06

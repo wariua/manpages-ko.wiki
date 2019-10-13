@@ -54,13 +54,18 @@ struct timespec {
 <dd><code>CLOCK_REALTIME</code>의 더 빠르지만 덜 정확한 버전. 아주 빠르되 정밀하지는 않은 타임스탬프가 필요할 때 쓰면 된다. 아키텍처별 지원이 필요하며, <tt>[[vdso(7)]]</tt> 내에서 이 플래그에 대한 아키텍처 지원도 필요할 것이다.</dd>
 
 <dt><code>CLOCK_MONOTONIC</code></dt>
-<dd>어떤 규정돼 있지 않은 시작점부터 단조 증가하는 시간을 나타내며 설정할 수 없는 클럭. 이 클럭은 시스템 시간의 불연속적 도약(가령 시스템 관리자가 수동으로 클럭을 변경하는 경우)에는 영향을 받지 않지만 <tt>[[adjtime(3)]]</tt> 및 NTP가 수행하는 점진적 조정에는 영향을 받는다.</dd>
+<dd>
+
+"어떤 규정돼 있지 않은 시점"(POSIX의 서술)부터 단조 증가하는 시간을 나타내며 설정할 수 없는 클럭. 리눅스에서는 시스템이 부팅 하고 동작한 초 수에 해당한다.
+
+<code>CLOCK_MONOTONIC</code> 클럭은 시스템 시간의 불연속적 도약(가령 시스템 관리자가 수동으로 클럭을 변경하는 경우)에는 영향을 받지 않지만 <tt>[[adjtime(3)]]</tt> 및 NTP가 수행하는 점진적 조정에는 영향을 받는다. 시스템이 절전 대기 상태인 시간은 포함하지 않는다.
+</dd>
 
 <dt><code>CLOCK_MONOTONIC_COARSE</code> (리눅스 2.6.32부터. 리눅스 전용.)</dt>
 <dd><code>CLOCK_MONOTONIC</code>의 더 빠르지만 덜 정확한 버전. 아주 빠르되 정밀하지는 않은 타임스탬프가 필요할 때 쓰면 된다. 아키텍처별 지원이 필요하며, <tt>[[vdso(7)]]</tt> 내에서 이 플래그에 대한 아키텍처 지원도 필요할 것이다.</dd>
 
 <dt><code>CLOCK_MONOTONIC_RAW</code> (리눅스 2.6.28부터. 리눅스 전용.)</dt>
-<dd><code>CLOCK_MONOTONIC</code>과 유사하되 NTP 조정이나 <tt>[[adjtime(3)]]</tt>이 수행하는 점진적 조정의 영향을 받지 않는 하드웨어 기반 시간에 대한 접근을 제공한다.</dd>
+<dd><code>CLOCK_MONOTONIC</code>과 유사하되 NTP 조정이나 <tt>[[adjtime(3)]]</tt>이 수행하는 점진적 조정의 영향을 받지 않는 하드웨어 기반 시간에 대한 접근을 제공한다. 시스템이 절전 대기 상태인 시간은 포함하지 않는다.</dd>
 
 <dt><code>CLOCK_BOOTTIME</code> (리눅스 2.6.39부터. 리눅스 전용.)</dt>
 <dd><code>CLOCK_MONOTONIC</code>과 동일하되 시스템이 절전 대기 상태인 시간도 포함한다. <tt>[[settimeofday(2)]]</tt> 등을 이용해 시간을 바꾸면 불연속적일 수도 있는 <code>CLOCK_REALTIME</code>의 복잡함을 응용에서 다룰 필요 없이 절전 대기를 인식하는 단조 증가 클럭을 얻을 수 있다.</dd>
@@ -83,6 +88,8 @@ struct timespec {
 <dd><code>tp</code>가 접근 가능한 주소 공간 밖을 가리키고 있다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd>지정한 <code>clk_id</code>를 이 시스템에서 지원하지 않는다.</dd>
+<dt><code>EINVAL</code> (리눅스 4.3부터)</dt>
+<dd><code>clk_id</code>를 <code>CLOCK_REALTIME</code>으로 한 <code>clock_settime()</code> 호출에서 시간을 <code>CLOCK_MONOTINIC</code> 클럭 현재 값보다 작은 값으로 설정하려 했다.</dd>
 <dt><code>EPERM</code></dt>
 <dd><code>clock_settime()</code>에서 표시 클럭을 설정할 권한을 가지고 있지 않다.</dd>
 </dl>
@@ -137,4 +144,4 @@ POSIX.1-2001에 따르면 "적절한 특권"을 가진 프로세스가 `clock_se
 
 ----
 
-2017-09-15
+2019-03-06

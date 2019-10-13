@@ -145,6 +145,8 @@ sched_runtime <= sched_deadline <= sched_period
 
 고정 우선순위 0의 목록에서 거기서만 정하는 *동적* 우선순위에 따라 실행할 스레드를 고른다. 동적 우선순위는 나이스 값(아래 참고)을 기반으로 하며 스레드가 실행 준비 상태인데 스케줄러에 의해 실행이 거절되는 시간 단위마다 증가한다. 이렇게 하면 `SCHED_OTHER` 스레드 전체 사이에 공정한 진행이 보장된다.
 
+리눅스 커널 소스 코드에서는 `SCHED_OTHER` 정책을 `SCHED_NORMAL`이라고 쓴다.
+
 ### 나이스 값
 
 나이스(nice) 값은 스케줄링 판단 때 CPU 스케줄러가 프로세스를 선호하거나 불호하도록 영향을 줄 수 있는 속성이다. `SCHED_OTHER` 및 `SCHED_BATCH`(아래 참고) 프로세스의 스케줄링에 영향을 준다. <tt>[[nice(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[sched_setattr(2)]]</tt>을 이용해 나이스 값을 변경할 수 있다.
@@ -308,7 +310,7 @@ $ echo 10 > /proc/self/autogroup
 
 ## SEE ALSO
 
-`chrt(1)`, `taskset(1)`, <tt>[[getpriority(2)]]</tt>, <tt>[[mlock(2)]]</tt>, <tt>[[mlockall(2)]]</tt>, <tt>[[munlock(2)]]</tt>, <tt>[[munlockall(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getaffinity(2)]]</tt>, <tt>[[sched_getparam(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_rr_get_interval(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_yield(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[pthread_getaffinity_np(3)]]</tt>, <tt>[[pthread_setaffinity_np(3)]]</tt>, <tt>[[sched_getcpu(3)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cpuset(7)]]</tt>
+`chcpu(1)`, `chrt(1)`, `lscpu(1)`, `ps(1)`, `taskset(1)`, `top(1)`, <tt>[[getpriority(2)]]</tt>, <tt>[[mlock(2)]]</tt>, <tt>[[mlockall(2)]]</tt>, <tt>[[munlock(2)]]</tt>, <tt>[[munlockall(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getaffinity(2)]]</tt>, <tt>[[sched_getparam(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_rr_get_interval(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setparam(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[sched_yield(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[pthread_getschedparam(3)]]</tt>, <tt>[[pthread_getaffinity_np(3)]]</tt>, <tt>[[pthread_setaffinity_np(3)]]</tt>, <tt>[[sched_getcpu(3)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cpuset(7)]]</tt>
 
 *Programming for the real world - POSIX.4* by Bill O. Gallmeister, O'Reilly & Associates, Inc., ISBN 1-56592-074-0.
 
@@ -316,4 +318,4 @@ $ echo 10 > /proc/self/autogroup
 
 ----
 
-2018-02-02
+2019-08-02

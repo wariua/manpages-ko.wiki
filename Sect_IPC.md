@@ -8,4 +8,4 @@
 * [[mq_overview(7)]], [[mq_close(3)]], [[mq_getattr(3)]], [[mq_notify(3)]], [[mq_open(3)]], [[mq_receive(3)]], [[mq_send(3)]], [[mq_unlink(3)]]
 * [[sem_overview(7)]], [[sem_close(3)]], [[sem_getvalue(3)]], [[sem_init(3)]], [[sem_open(3)]], [[sem_post(3)]], [[sem_unlink(3)]], [[sem_wait(3)]]
 * [[shm_overview(7)]], [[shm_open(3)]], [[shm_unlink(3)]]
-* [[svipc(7)]], [[ipc(2)]], [[msgctl(2)]], [[msgget(2)]], [[msgrcv(2)]], [[msgsnd(2)]], [[semctl(2)]], [[semop(2)]], [[shmat(2)]], [[shmctl(2)]], [[shmdt(2)]], [[shmget(2)]], [[ftok(3)]]
+* [[sysvipc(7)]], [[ipc(2)]], [[msgctl(2)]], [[msgget(2)]], [[msgrcv(2)]], [[msgsnd(2)]], [[semctl(2)]], [[semop(2)]], [[shmat(2)]], [[shmctl(2)]], [[shmdt(2)]], [[shmget(2)]], [[ftok(3)]]

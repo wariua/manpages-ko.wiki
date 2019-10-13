@@ -82,36 +82,9 @@ va_end(aq);
 
 매크로 `va_start()`, `var_arg()`, `va_end()`는 C89를 따른다. C99에서 `va_copy()` 매크로를 정의한다.
 
-## NOTES
-
-이 매크로들은 대체 대상인 구식 매크로들과 호환되지 *않는다*. 하위 호환 버전을 포함 파일 `<varargs.h>`에서 찾을 수 있다.
-
-구식 방식은 다음과 같다.
-
-```c
-#include <varargs.h>
-
-void
-foo(va_alist)
-    va_dcl
-{
-    va_list ap;
-
-    va_start(ap);
-    while (...) {
-        ...
-        x = va_arg(ap, type);
-        ...
-    }
-    va_end(ap);
-}
-```
-
-일부 시스템에서는 `va_end`에 닫는 '}'가 포함돼 있어서 `va_start`의 '{'와 짝을 이룬다. 따라서 두 매크로가 같은 함수 내에, 그리고 괄호 짝이 맞도록 위치해야 한다.
-
 ## BUGS
 
-**varargs** 매크로와 달리 **stdarg** 매크로에서는 고정 인자 없는 함수를 작성하는 것이 불가능하다. 이 문제가 일을 만드는 건 주로 **varargs** 코드를 **stdarg** 코드로 변환할 때지만 `va_list` 인자를 받는 <tt>[[vfprintf(3)]]</tt> 같은 함수로 모든 인자를 전달하려 하는 가변 인자 함수에서도 어려움이 생긴다.
+과거의 **varargs** 매크로와 달리 **stdarg** 매크로에서는 고정 인자 없는 함수를 작성하는 것이 불가능하다. 이 문제가 일을 만드는 건 주로 **varargs** 코드를 **stdarg** 코드로 변환할 때지만 `va_list` 인자를 받는 <tt>[[vfprintf(3)]]</tt> 같은 함수로 모든 인자를 전달하려 하는 가변 인자 함수에서도 어려움이 생긴다.
 
 ## EXAMPLE
 
@@ -122,7 +95,7 @@ foo(va_alist)
 #include <stdarg.h>
 
 void
-foo(char *fmt, ...)
+foo(char *fmt, ...)   /* '...'은 C의 가변 함수 문법 */
 {
     va_list ap;
     int d;
@@ -152,4 +125,4 @@ foo(char *fmt, ...)
 
 ----
 
-2017-09-15
+2019-05-09

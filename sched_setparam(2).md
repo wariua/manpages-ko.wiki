@@ -20,9 +20,9 @@ struct sched_param {
 
 ## DESCRIPTION
 
-`sched_setparam()`은 `pid`가 나타내는 프로세스의 스케줄링 정책에 연계된 스케줄링 매개변수를 설정한다. `pid`가 0이면 호출 프로세스의 매개변수를 설정한다. `param` 인자의 해석 방식은 `pid`가 나타내는 프로세스의 스케줄링 정책에 따라 달라진다. 리눅스에서 지원하는 스케줄링 정책들에 대한 설명은 <tt>[[sched(7)]]</tt>를 보라.
+`sched_setparam()`은 `pid`에 스레드 ID가 지정된 스레드의 스케줄링 정책에 연계된 스케줄링 매개변수를 설정한다. `pid`가 0이면 호출 스레드의 매개변수를 설정한다. `param` 인자의 해석 방식은 `pid`가 나타내는 스레드의 스케줄링 정책에 따라 달라진다. 리눅스에서 지원하는 스케줄링 정책들에 대한 설명은 <tt>[[sched(7)]]</tt>를 보라.
 
-`sched_getparam()`은 `pid`가 나타내는 프로세스의 스케줄링 매개변수를 가져온다. `pid`가 0이면 호출 프로세스의 매개변수를 가져온다.
+`sched_getparam()`은 `pid`가 나타내는 스레드의 스케줄링 매개변수를 가져온다. `pid`가 0이면 호출 스레드의 매개변수를 가져온다.
 
 `sched_setparam()`은 스레드의 스케줄링 정책에 대해 `param`의 유효성을 확인한다. `param->sched_priority` 값이 <tt>[[sched_get_priority_min(2)]]</tt>과 <tt>[[sched_get_priority_max(2)]]</tt>에 의한 범위 내에 있어야 한다.
 
@@ -42,23 +42,19 @@ struct sched_param {
 <dt><code>EINVAL</code></dt>
 <dd>(<code>sched_setparam()</code>) 현재 스케줄링 정책에 대해 <code>param</code> 인자가 말이 되지 않는다.</dd>
 <dt><code>EPERM</code></dt>
-<dd>(<code>sched_setparam()</code>) 호출 프로세스가 적절한 특권을 가지고 있지 않다. (리눅스: <code>CAP_SYS_NICE</code> 역능을 가지고 있지 않다.)</dd>
+<dd>(<code>sched_setparam()</code>) 호출자가 적절한 특권을 가지고 있지 않다. (리눅스: <code>CAP_SYS_NICE</code> 역능을 가지고 있지 않다.)</dd>
 <dt><code>ESRCH</code></dt>
-<dd>ID가 <code>pid</code>인 프로세스를 찾을 수 없다.</dd>
+<dd>ID가 <code>pid</code>인 스레드를 찾을 수 없다.</dd>
 </dl>
 
 ## CONFORMING TO
 
 POSIX.1-2001, POSIX.1-2008.
 
-## NOTES
-
-리눅스에서 스케줄링 매개변수는 사실 스레드별 속성이다. <tt>[[sched(7)]]</tt> 참고.
-
 ## SEE ALSO
 
-<tt>[[getpriority(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getaffinity(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setattr(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[sched(7)]]</tt>
+<tt>[[gettid(2)]]</tt>, <tt>[[getpriority(2)]]</tt>, <tt>[[nice(2)]]</tt>, <tt>[[sched_get_priority_max(2)]]</tt>, <tt>[[sched_get_priority_min(2)]]</tt>, <tt>[[sched_getaffinity(2)]]</tt>, <tt>[[sched_getscheduler(2)]]</tt>, <tt>[[sched_setaffinity(2)]]</tt>, <tt>[[sched_setattr(2)]]</tt>, <tt>[[sched_setscheduler(2)]]</tt>, <tt>[[setpriority(2)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[sched(7)]]</tt>
 
 ----
 
-2017-09-15
+2019-03-06

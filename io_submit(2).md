@@ -40,7 +40,7 @@ struct iocb {
 
 <dl>
 <dt><code>aio_data</code></dt>
-<dd>커널 내부용 필드이다. <code>io_submit()</code> 호출 후에 이 필드를 변경하지 말 것.</dd>
+<dd>I/O 완료 시 이 데이터가 <code>io_event</code> 구조체의 <code>data</code> 필드로 복사된다. (<tt>[[io_getevents(2)]]</tt> 참고.)</dd>
 
 <dt><code>aio_key</code></dt>
 <dd>커널 내부용 필드이다. <code>io_submit()</code> 호출 후에 이 필드를 변경하지 말 것.</dd>
@@ -102,7 +102,18 @@ enum {
 <dd>I/O 동작을 수행할 파일 오프셋이다.</dd>
 
 <dt><code>aio_flags</code></dt>
-<dd><code>iocb</code> 구조체와 함께 전달할 플래그이다. 유효한 유일한 값은 <code>IOCB_FLAG_RESFD</code>인데, 비동기 I/O 제어에서 완료 시에 <code>aio_resfd</code>에 있는 파일 디스크립터로 알림을 줘야 한다는 표시이다.</dd>
+<dd>
+
+<code>iocb</code> 구조체에 연계할 플래그들의 집합이다. 유효한 값은 다음과 같다.
+
+ <dl>
+ <dt><code>IOCB_FLAG_RESFD</code></dt>
+ <dd>비동기 I/O 제어 로직에서 완료 시 <code>aio_resfd</code>에 있는 파일 디스크립터로 알림을 줘야 한다.</dd>
+
+ <dt><code>IOCB_FLAG_IOPRIO</code> (리눅스 4.18부터)</dt>
+ <dd><code>aio_reqprio</code> 필드를 <code>linux/ioprio.h</code>에 정의된 <code>IOPRIO_VALUE</code>로 해석한다.</dd>
+ </dl>
+</dd>
 
 <dt><code>aio_resfd</code></dt>
 <dd>비동기 I/O 완료 시에 알림을 보낼 파일 디스크립터이다.</dd>
@@ -122,9 +133,11 @@ enum {
 <dt><code>EFAULT</code></dt>
 <dd>한 자료 구조가 유효하지 않은 데이터를 가리키고 있다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd><code>ctx_id</code>로 지정한 AIO 문맥이 유효하지 않다. <code>nr</code>이 0보다 작다. <code>*iocbpp[0]</code>에 있는 <code>iocb</code>가 제대로 초기화 되어 있지 않다. 지정한 동작이 <code>iocb</code>의 파일 디스크립터에 유효하지 않다.</dd>
+<dd><code>ctx_id</code>로 지정한 AIO 문맥이 유효하지 않다. <code>nr</code>이 0보다 작다. <code>*iocbpp[0]</code>에 있는 <code>iocb</code>가 제대로 초기화 되어 있지 않다. 지정한 동작이 <code>iocb</code>의 파일 디스크립터에 유효하지 않다. <code>aio_reqprio</code> 필드의 값이 유효하지 않다.</dd>
 <dt><code>ENOSYS</code></dt>
 <dd>이 아키텍처에 <code>io_submit()</code>이 구현돼 있지 않다.</dd>
+<dt><code>EPERM</code></dt>
+<dd><code>aio_reqprio</code> 필드가 클래스 <code>IOPRIO_CLASS_RT</code>로 설정돼 있지만 제출 동작을 하는 문맥에 <code>CAP_SYS_ADMIN</code> 역능이 없다.</dd>
 </dl>
 
 ## VERSIONS

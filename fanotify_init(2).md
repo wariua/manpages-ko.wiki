@@ -17,7 +17,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 `fanotify_init()`은 새 fanotify 그룹을 초기화 하고 그룹에 연계된 이벤트 큐에 대한 파일 디스크립터를 반환한다.
 
-그 파일 디스크립터를 <tt>[[fanotify_mark(2)]]</tt> 호출에 사용해서 fanotify 이벤트가 생성될 파일, 디렉터리, 마운트를 지정한다. 그리고 파일 디스크립터에 읽기를 해서 그 이벤트를 읽는다. 어떤 이벤트는 정보를 주기만 하며 파일에 접근이 이뤄졌음을 나타낸다. 다른 이벤트는 다른 응용이 파일이나 디렉터리에 접근할 수 있는지 결정하는 데 쓸 수 있다. 파일 디스크립터에 쓰기를 해서 그 파일 시스템 객체에 대한 접근을 인가한다.
+그 파일 디스크립터를 <tt>[[fanotify_mark(2)]]</tt> 호출에 사용해서 fanotify 이벤트가 발생할 파일, 디렉터리, 마운트, 파일 시스템을 지정한다. 그리고 파일 디스크립터에 읽기를 해서 그 이벤트를 읽는다. 어떤 이벤트는 정보를 주기만 하며 파일에 접근이 이뤄졌음을 나타낸다. 다른 이벤트는 다른 응용이 파일이나 디렉터리에 접근할 수 있는지 결정하는 데 쓸 수 있다. 파일 디스크립터에 쓰기를 해서 그 파일 시스템 객체에 대한 접근을 인가한다.
 
 여러 프로그램이 fanotify 인터페이스로 같은 파일을 동시에 감시할 수도 있다.
 
@@ -37,6 +37,9 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 <dt><code>FAN_CLASS_CONTENT</code></dt>
 <dd>이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트와 파일에 접근할 수 있냐는 허가 결정 이벤트를 수신하도록 한다. 파일에 최종 내용물이 이미 담겨 있을 때 접근해야 하는 청취자를 위한 것이다. 예를 들어 멀웨어 탐지 프로그램에서 이 알림 등급을 사용할 수 있을 것이다.</dd>
+
+<dt><code>FAN_REPORT_FID</code> (리눅스 5.1부터)</dt>
+<dd>이 값은 이벤트와 연관된 하위 파일 시스템 객체에 대한 추가 정보를 담은 이벤트를 수신하도록 한다. 또 다른 구조체가 객체에 대한 정보를 담고서 범용 이벤트 메타데이터 구조체와 함께 포함돼 있다. 그리고 이벤트와 연관된 객체를 나타내는 데 쓰는 파일 디스크립터는 파일 핸들로 교체된다. 이는 파일 디스크립터 대신 파일 핸들을 쓰면 객체를 더 쉽게 식별할 수 있는 응용들을 위한 것이다. 또한 <code>FAN_CREATE</code>, <code>FAN_ATTRIB</code>, <code>FAN_MOVE</code>, <code>FAN_DELETE</code> 등과 같은 디렉터리 항목 이벤트에 관심 있는 응용들에서도 이용할 수 있다. 참고로 마운트 지점을 감시할 때 디렉터리 변경 이벤트 사용을 지원하지 않는다. 또 <code>FAN_CLASS_CONTENT</code>나 <code>FAN_CLASS_PRE_CONTENT</code>를 이 플래그와 함께 쓰지 못하며 그렇게 하면 <code>EINVAL</code> 오류가 발생한다. 자세한 내용은 <tt>[[fanotify(7)]]</tt> 참고.</dd>
 
 <dt><code>FAN_CLASS_NOTIF</code></dt>
 <dd>기본값이다. 따로 지정하지 않아도 된다. 이 값은 파일에 접근이 이뤄졌음을 알리는 이벤트만 수신하도록 한다. 파일 접근 전의 허가 결정은 불가능하다.</dd>
@@ -58,6 +61,9 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 <dt><code>FAN_UNLIMITED_MARKS</code></dt>
 <dd>8192개 표시 제한을 없앤다. 이 플래그를 사용하려면 <code>CAP_SYS_ADMIN</code> 역능이 필요하다.</dd>
+
+<dt><code>FAN_REPORT_TID</code> (리눅스 4.20부터)</dt>
+<dd><code>read(2)</code>가 내놓는 <code>struct fanotify_event_metadata</code>(<tt>[[fanotify(7)]]</tt> 참고)의 <code>pid</code> 필드로 프로세스 ID(PID) 대신 스레드 ID(TID)를 알려 준다.</dd>
 </dl>
 
 `event_f_flags` 인자는 fanotify 이벤트에 대해 생성되는 열린 파일 기술 항목에 설정할 파일 상태 플래그를 지정한다. 이 플래그들에 대한 자세한 내용은 <tt>[[open(2)]]</tt>의 `flags` 값 설명을 보라. `event_f_flags`에는 접근 모드를 위한 비트 필드가 포함된다. 그 필드에 다음 값이 들어갈 수 있다.
@@ -93,7 +99,7 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 <dl>
 <dt><code>EINVAL</code></dt>
-<dd><code>flags</code>나 <code>event_f_flags</code>에 유효하지 않은 값을 줬다. <code>FAN_ALL_INIT_FLAGS</code>가 <code>flags</code>에 가능한 모든 비트들이다.</dd>
+<dd><code>flags</code>나 <code>event_f_flags</code>에 유효하지 않은 값을 줬다. <code>FAN_ALL_INIT_FLAGS</code>(리눅스 커널 버전 4.20부터 폐기 예정 상태)가 <code>flags</code>에 가능한 모든 비트들이다.</dd>
 <dt><code>EMFILE</code></dt>
 <dd>이 사용자의 알림 그룹 수가 128개를 초과한다.</dd>
 <dt><code>EMFILE</code></dt>
@@ -130,4 +136,4 @@ fanotify API에 대한 소개는 <tt>[[fanotify(7)]]</tt>를 보라.
 
 ----
 
-2017-09-15
+2019-08-02

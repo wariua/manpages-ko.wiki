@@ -91,6 +91,18 @@ int unshare(int flags);
 <dd><code>flags</code>에 유효하지 않은 비트를 지정했다.</dd>
 <dt><code>EINVAL</code></dt>
 <dd><code>flags</code>에 <code>CLONE_THREAD</code>나 <code>CLONE_SIGHAND</code>, <code>CLONE_VM</code>을 지정했으며 호출자가 다중 스레드이다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWIPC</code>를 지정했는데 커널이 <code>CONFIG_SYSVIPC</code> 및 <code>CONFIG_IPC_NS</code> 옵션으로 구성되지 않았다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWNET</code>를 지정했는데 커널이 <code>CONFIG_NET_NS</code> 옵션으로 구성되지 않았다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWPID</code>를 지정했는데 커널이 <code>CONFIG_PID_NS</code> 옵션으로 구성되지 않았다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWUSER</code>를 지정했는데 커널이 <code>CONFIG_USER_NS</code> 옵션으로 구성되지 않았다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWUTS</code>를 지정했는데 커널이 <code>CONFIG_UTS_NS</code> 옵션으로 구성되지 않았다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd><code>flags</code>에 <code>CLONE_NEWPID</code>를 지정했는데 프로세스가 앞서 <code>CLONE_NEWPID</code> 플래그로 <code>unshare()</code>를 호출했다.</dd>
 <dt><code>ENOMEM</code></dt>
 <dd>공유 해제해야 하는 호출자의 문맥 요소들을 복사할 충분한 메모리를 할당할 수 없다.</dd>
 <dt><code>ENOSPC</code> (리눅스 3.7부터)</dt>
@@ -211,4 +223,4 @@ main(int argc, char *argv[])
 
 ----
 
-2018-02-02
+2019-03-06

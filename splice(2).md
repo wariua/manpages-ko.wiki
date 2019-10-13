@@ -62,7 +62,7 @@ I/O에서 블록 하지 않는다. 파이프 이어 붙이기 동작을 논블�
 
 <dl>
 <dt><code>EAGAIN</code></dt>
-<dd><code>flags</code>에 <code>SPLICE_F_NONBLOCK</code>이 지정되었으며 동작이 블록 되려 한다.</dd>
+<dd><code>flags</code>에 <code>SPLICE_F_NONBLOCK</code>이 지정되었거나 파일 디스크립터들 중 하나에 논블로킹 표시(<code>O_NONBLOCK</code>)가 돼 있는데 동작이 블록 되려 한다.</dd>
 <dt><code>EBADF</code></dt>
 <dd>한쪽 내지 양쪽 파일 디스크립터가 유효하지 않거나 읽기-쓰기 모드가 올바르지 않다.</dd>
 <dt><code>EINVAL</code></dt>
@@ -116,4 +116,4 @@ I/O에서 블록 하지 않는다. 파이프 이어 붙이기 동작을 논블�
 
 ----
 
-2017-09-15
+2019-05-09

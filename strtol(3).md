@@ -149,8 +149,8 @@ main(int argc, char *argv[])
 
 ## SEE ALSO
 
-<tt>[[atof(3)]]</tt>, <tt>[[atoi(3)]]</tt>, <tt>[[atol(3)]]</tt>, <tt>[[strtod(3)]]</tt>, <tt>[[strtoul(3)]]</tt>
+<tt>[[atof(3)]]</tt>, <tt>[[atoi(3)]]</tt>, <tt>[[atol(3)]]</tt>, <tt>[[strtod(3)]]</tt>, <tt>[[strtoul(3)]]</tt>, <tt>[[strtoimax(3)]]</tt>
 
 ----
 
-2017-09-15
+2019-03-06

@@ -111,7 +111,7 @@ typedef struct {
 <dt><code>EINVAL</code></dt>
 <dd><code>ss</code>가 NULL이 아니며 <code>ss_flags</code> 필드가 유효하지 않은 플래그를 담고 있다.</dd>
 <dt><code>ENOMEM</code></dt>
-<dd>새 대체 시그널 스택에 지정한 크기 <code>ss.ss_size</code>가 <code>MINSTKSZ</code>보다 작다.</dd>
+<dd>새 대체 시그널 스택에 지정한 크기 <code>ss.ss_size</code>가 <code>MINSIGSTKSZ</code>보다 작다.</dd>
 <dt><code>EPERM</code></dt>
 <dd>사용 중인 동안 (즉 프로세스가 이미 현행 대체 시그널 스택 위에서 실행 중인 동안) 대체 시그널 스택 변경 시도가 이뤄졌다.</dd>
 </dl>

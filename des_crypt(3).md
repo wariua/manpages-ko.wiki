@@ -43,6 +43,10 @@ int DES_FAILED(int status);
 
 glibc 2.1 및 이후에 이 함수들이 있다.
 
+## VERSIONS
+
+더 이상 안전하지 않다고 보는 DES 블록 암호를 이용하기 때문에 `ecb_crypt()`, `cbc_crypt()`, `crypt_r()`, `des_setparity()`가 glibc 2.28에서 제거되었다. 응용들은 `libgcrypt` 같은 현대적인 암호 라이브러리로 전환하는 게 좋다.
+
 ## ATTRIBUTES
 
 이 절에서 사용하는 용어들에 대한 설명은 <tt>[[attributes(7)]]</tt>를 보라.
@@ -61,4 +65,4 @@ glibc 2.1 및 이후에 이 함수들이 있다.
 
 ----
 
-2015-03-02
+2019-03-06

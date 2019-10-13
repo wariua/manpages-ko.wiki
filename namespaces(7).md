@@ -39,9 +39,14 @@ namespaces - 리눅스 네임스페이스 개요
 <dd>
 <tt>[[unshare(2)]]</tt> 시스템 호출은 호출 프로세스를 새 네임스페이스로 옮긴다. 호출의 <code>flags</code> 인자가 아래 나열된 <code>CLONE_NEW*</code> 플래그를 하나 이상 지정하면 각 플래그에 대한 새 네임스페이스가 생성되고 호출 프로세스가 그 네임스페이스들에 속하게 된다. (이 시스템 호출은 네임스페이스와 므관한 기능들도 여럿 구현하고 있다.)
 </dd>
+
+<dt><code>ioctl(2)</code></dt>
+<dd>
+다양한 <code>ioctl(2)</code> 동작을 이용해 네임스페이스에 대한 정보를 알아낼 수 있다. 그 동작들을 <tt>[[ioctl_ns(2)]]</tt>에서 설명한다.
+</dd>
 </dl>
 
-<tt>[[clone(2)]]</tt>과 <tt>[[unshare(2)]]</tt>로 새 네임스페이스를 만들려면 대부분의 경우 `CAP_SYS_ADMIN` 역능이 필요하다. 사용자 네임스페이스가 예외인데, 리눅스 3.8부터는 사용자 네임스페이스를 만드는 데 특권이 필요 없다.
+<tt>[[clone(2)]]</tt>과 <tt>[[unshare(2)]]</tt>로 새 네임스페이스를 만들려면 대부분의 경우 `CAP_SYS_ADMIN` 역능이 필요하다. 새 네임스페이스 안에서 생성 프로세스가 이후 그 네임스페이스에서 생성되거나 그 네임스페이스에 참여할 다른 프로세스들에게 보이는 전역 자원들을 변경할 능력을 가지게 되기 때문이다. 사용자 네임스페이스가 예외인데, 리눅스 3.8부터는 사용자 네임스페이스를 만드는 데 특권이 필요 없다.
 
 ### `/proc/[pid]/ns/` 디렉터리
 
@@ -158,7 +163,7 @@ uts:[4026531838]
 
 ### IPC 네임스페이스 (`CLONE_NEWIPC`)
 
-IPC 네임스페이스는 특정 IPC 자원들, 즉 시스템 V IPC 객체(<tt>[[svipc(7)]]</tt> 참고)와 (리눅스 2.6.30부터) POSIX 메시지 큐(<tt>[[mq_overview(7)]]</tt> 참고)를 격리한다. 이 IPC 메커니즘들의 공통 특징은 파일 시스템 경로명 외의 메커니즘으로 IPC 객체를 식별할 수 있다는 점이다.
+IPC 네임스페이스는 특정 IPC 자원들, 즉 시스템 V IPC 객체(<tt>[[sysvipc(7)]]</tt> 참고)와 (리눅스 2.6.30부터) POSIX 메시지 큐(<tt>[[mq_overview(7)]]</tt> 참고)를 격리한다. 이 IPC 메커니즘들의 공통 특징은 파일 시스템 경로명 외의 메커니즘으로 IPC 객체를 식별할 수 있다는 점이다.
 
 각 IPC 네임스페이스마다 자체 시스템 V IPC 식별자 집합과 자체 POSIX 메시지 큐 파일 시스템이 있다. IPC 네임스페이스 내에서 생성된 객체는 그 네임스페이스에 속한 다른 모든 프로세스에게 보이지만 다른 IPC 네임스페이스의 프로세스들에게는 보이지 않는다.
 
@@ -194,7 +199,25 @@ IPC 네임스페이스 사용을 위해선 커널이 `CONFIG_IPC_NS` 옵션으�
 
 UTS 네임스페이스는 두 가지 시스템 식별자, 즉 호스트명과 NIS 도메인 이름을 격리할 수 있게 해 준다. <tt>[[sethostname(2)]]</tt>과 <tt>[[setdomainname(2)]]</tt>으로 그 식별자들을 설정하며 <tt>[[uname(2)]]</tt>, <tt>[[gethostname(2)]]</tt>, <tt>[[getdomainname(2)]]</tt>으로 얻어 올 수 있다.
 
+프로세스에서 `CLONE_NEWUTS` 플래그를 쓴 <tt>[[clone(2)]]</tt>이나 <tt>[[unshare(2)]]</tt>로 새 UTS 네임스페이스를 만들 때 새 UTS 네임스페이스의 호스트명과 도메인 이름은 호출자의 UTS 네임스페이스의 해당 값을 복사한다.
+
 UTS 네임스페이스 사용을 위해선 커널이 `CONFIG_UTS_NS` 옵션으로 구성돼 있어야 한다.
+
+### 네임스페이스의 수명
+
+다른 요인이 없을 때 네임스페이스는 그 안의 마지막 프로세스가 종료하거나 네임스페이스를 떠날 때 자동으로 해체된다. 하지만 참여 프로세스가 없는 경우에도 네임스페이스가 존재하도록 고정할 수 있는 다른 요인들이 몇 가지 있다. 다음이 거기에 포함된다.
+
+* 대응하는 `/proc/[pid]/ns/*` 파일에 대한 열린 파일 디스크립터나 바인드 마운트가 존재한다.
+
+* 계층적인 네임스페이스(즉 PID 또는 사용자 네임스페이스)인데 자식 네임스페이스가 있다.
+
+* 사용자 네임스페이스인데 사용자 아닌 네임스페이스를 하나 이상 소유하고 있다.
+
+* PID 네임스페이스인데 심볼릭 링크 `/proc/[pid]/ns/pid_for_children`을 통해 그 네임스페이스를 가리키고 있는 프로세스가 있다.
+
+* IPC 네임스페이스인데 대응하는 `mqueue` 파일 시스템 마운트(<tt>[[mq_overview(7)]]</tt> 참고)가 그 네임스페이스를 가리키고 있다.
+
+* PID 네임스페이스인데 대응하는 <tt>[[proc(5)]]</tt> 파일 시스템 마운트가 그 네임스페이스를 가리키고 있다.
 
 ## EXAMPLE
 
@@ -202,8 +225,8 @@ UTS 네임스페이스 사용을 위해선 커널이 `CONFIG_UTS_NS` 옵션으�
 
 ## SEE ALSO
 
-`nsenter(1)`, `readlink(1)`, `unshare(1)`, <tt>[[clone(2)]]</tt>, <tt>[[ioctl_ns(2)]]</tt>, <tt>[[setns(2)]]</tt>, <tt>[[unshare(2)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cgroup_namespaces(7)]]</tt>, <tt>[[cgroups(7)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[network_namespaces(7)]]</tt>, <tt>[[pid_namespaces(7)]]</tt>, <tt>[[user_namespaces(7)]]</tt>, `lsns(8)`, `switch_root(8)`
+`nsenter(1)`, `readlink(1)`, `unshare(1)`, <tt>[[clone(2)]]</tt>, <tt>[[ioctl_ns(2)]]</tt>, <tt>[[setns(2)]]</tt>, <tt>[[unshare(2)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[capabilities(7)]]</tt>, <tt>[[cgroup_namespaces(7)]]</tt>, <tt>[[cgroups(7)]]</tt>, <tt>[[credentials(7)]]</tt>, <tt>[[network_namespaces(7)]]</tt>, <tt>[[pid_namespaces(7)]]</tt>, <tt>[[user_namespaces(7)]]</tt>, `lsns(8)`, `pam_namespace(8)`, `switch_root(8)`
 
 ----
 
-2018-02-02
+2019-08-02

@@ -86,8 +86,8 @@ u_quad_t strtouq(const char *nptr, char **endptr, int base);
 
 ## SEE ALSO
 
-`a64l(3)`, <tt>[[atof(3)]]</tt>, <tt>[[atoi(3)]]</tt>, <tt>[[atol(3)]]</tt>, <tt>[[strtod(3)]]</tt>, <tt>[[strtol(3)]]</tt>
+`a64l(3)`, <tt>[[atof(3)]]</tt>, <tt>[[atoi(3)]]</tt>, <tt>[[atol(3)]]</tt>, <tt>[[strtod(3)]]</tt>, <tt>[[strtol(3)]]</tt>, <tt>[[strtoumax(3)]]</tt>
 
 ----
 
-2017-09-15
+2019-03-06

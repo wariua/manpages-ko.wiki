@@ -8,6 +8,10 @@ mprotect, pkey_mprotect - 메모리 영역에 보호 설정하기
 #include <sys/mman.h>
 
 int mprotect(void *addr, size_t len, int prot);
+
+#define _GNU_SOURCE             /* feature_test_macros(7) 참고 */
+#include <sys/mman.h>
+
 int pkey_mprotect(void *addr, size_t len, int prot, int pkey);
 ```
 
@@ -100,7 +104,7 @@ POSIX.1에서는 구현에서 `prot`에 지정된 것 이외의 접근을 허용
 
 응용에서 `mprotect()`와 `pkey_mprotect()`를 섞어서 사용할 때는 주의해야 한다. x86에서 `prot`를 `PROT_EXEC`로 설정해서 `mprotect()`를 쓰면 커널에서 암묵적으로 pkey를 할당해서 메모리에 설정할 수도 있다. 단 pkey가 앞서 0이었을 때만 그렇게 한다.
 
-하드웨어에서 보호 키를 지원하지 않는 시스템에서도 `pkey_mprotect()`를 쓸 수는 있지만 `pkey`를 0으로 설정해야 한다. 그렇게 호출할 때 `pkey_mprotect()`의 동작은 `mprotect()`와 동등하다.
+하드웨어에서 보호 키를 지원하지 않는 시스템에서도 `pkey_mprotect()`를 쓸 수는 있지만 `pkey`를 -1로 설정해야 한다. 그렇게 호출할 때 `pkey_mprotect()`의 동작은 `mprotect()`와 동등하다.
 
 ## EXAMPLE
 
@@ -188,4 +192,4 @@ main(int argc, char *argv[])
 
 ----
 
-2018-02-02
+2019-08-02

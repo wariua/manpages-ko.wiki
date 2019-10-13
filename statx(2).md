@@ -14,8 +14,6 @@ int statx(int dirfd, const char *pathname, int flags,
           unsigned int mask, struct statx *statxbuf);
 ```
 
-*주의*: `statx()`에 대한 glibc 래퍼가 없다. NOTES 참고.
-
 ## DESCRIPTION
 
 이 함수는 파일에 대한 정보를 `statxbuf`가 가리키는 버퍼에 저장해서 반환한다. 반환 버퍼의 구조는 다음과 같다.
@@ -260,15 +258,11 @@ struct statx_timestamp {
 
 ## VERSIONS
 
-리눅스 커널 4.11에서 `statx()`가 추가되었다.
+리눅스 커널 4.11에서 `statx()`가 추가되었다. glibc 2.28에서 라이브러리 지원이 추가되었다.
 
 ## CONFORMING TO
 
 `statx()`는 리눅스 전용이다.
-
-## NOTES
-
-glibc에서 `statx()` 시스템 호출에 대한 래퍼를 (아직) 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 써서 호출하면 된다.
 
 ## SEE ALSO
 
@@ -276,4 +270,4 @@ glibc에서 `statx()` 시스템 호출에 대한 래퍼를 (아직) 제공하지
 
 ----
 
-2017-09-15
+2019-03-06

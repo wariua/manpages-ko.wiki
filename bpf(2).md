@@ -524,7 +524,7 @@ main(int argc, char **argv)
     };
 
     prog_fd = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, prog,
-                            sizeof(prog), "GPL");
+                            sizeof(prog) / sizeof(prog[0]), "GPL");
 
     sock = open_raw_sock("lo");
 
@@ -619,20 +619,23 @@ eBPF 프로그램을 제약된 C로 작성해서 (`clang` 컴파일러를 이용
 
 현재 다음 아키텍처들에서 eBPF JIT 컴파일러가 사용 가능하다.
 
-* x86-64 (리눅스 3.18부터)
+* x86-64 (리눅스 3.18부터, cBPF는 리눅스 3.0부터)
+* ARM32 (리눅스 3.18부터, cBPF는 리눅스 3.4부터)
+* SPARC 32 (리눅스 3.18부터, cBPF는 리눅스 3.5부터)
 * ARM-64 (리눅스 3.18부터)
-* s390 (리눅스 4.1부터)
-* PowerPC 64 (리눅스 4.8부터)
+* s390 (리눅스 4.1부터, cBPF는 리눅스 3.7부터)
+* PowerPC 64 (리눅스 4.8부터, cBPF는 리눅스 3.1부터)
 * SPARC 64 (리눅스 4.12부터)
-* MIPS (리눅스 4.13부터)
-* ARM32 (리눅스 4.14부터)
+* x86-32 (리눅스 4.18부터)
+* MIPS 64 (리눅스 4.18부터, cBPF는 리눅스 3.16부터)
+* riscv (리눅스 5.1부터)
 
 ## SEE ALSO
 
-<tt>[[seccomp(2)]]</tt>, <tt>[[socket(7)]]</tt>, `tc(8)`, <tt>[[tc-bpf(8)]]</tt>
+<tt>[[seccomp(2)]]</tt>, <tt>[[bpf-helpers(7)]]</tt>, <tt>[[socket(7)]]</tt>, `tc(8)`, <tt>[[tc-bpf(8)]]</tt>
 
 커널 소스 파일 `Documentation/networking/filter.txt`에서 전통적 BPF와 확장 BPF 모두를 설명한다.
 
 ----
 
-2018-02-02
+2019-08-02

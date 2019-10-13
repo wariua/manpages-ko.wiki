@@ -5,9 +5,10 @@ pkey_alloc, pkey_free - 보호 키 할당하고 해제하기
 ## SYNOPSIS
 
 ```c
+#define _GNU_SOURCE             /* feature_test_macros(7) */
 #include <sys/mman.h>
 
-int pkey_alloc(unsigned long flags, unsigned long access_rights);
+int pkey_alloc(unsigned int flags, unsigned int access_rights);
 int pkey_free(int pkey);
 ```
 
@@ -73,4 +74,4 @@ int pkey_free(int pkey);
 
 ----
 
-2018-02-02
+2019-08-02

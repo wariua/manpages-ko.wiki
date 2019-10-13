@@ -129,13 +129,21 @@ inotify 감시는 아이노드를 기준으로 한다. 어떤 파일을 감시�
 <dd>기본적으로 디렉터리의 자식들에 대해 이벤트를 감시할 때는 그 디렉터리에서 자식들을 링크 제거(unlink)한 후에도 자식들에 대한 이벤트가 생성된다. 어떤 응용에서는 (가령 여러 응용들이 임시 파일을 만들고 그 이름을 즉시 링크 제거하는 <code>/tmp</code>를 감시할 때) 이로 인해 관심 없는 이벤트가 매우 많이 생겨날 수 있다. <code>IN_EXCL_UNLINK</code>를 지정해서 기본 동작을 바꾸면 감시 대상 디렉터리에서 자식이 링크 제거된 후에는 이벤트가 생성되지 않는다.</dd>
 
 <dt><code>IN_MASK_ADD</code></dt>
-<dd><code>pathname</code>에 대응하는 파일 시스템 객체에 대해 감시 인스턴스가 이미 존재하는 경우 (마스크를 교체하는 게 아니라) 감시 마스크에 <code>mask</code>의 이벤트들을 추가(OR)한다.</dd>
+<dd><code>pathname</code>에 대응하는 파일 시스템 객체에 대해 감시 인스턴스가 이미 존재하는 경우 (마스크를 교체하는 게 아니라) 감시 마스크에 <code>mask</code>의 이벤트들을 추가(OR)한다. <code>IN_MASK_CREATE</code>도 지정돼 있으면 <code>EINVAL</code> 오류가 발생한다.</dd>
 
 <dt><code>IN_ONESHOT</code></dt>
 <dd><code>pathname</code>에 대응하는 파일 시스템 객체에서 이벤트를 한 개만 감시한 다음 그 객체를 감시 목록에서 제거한다.</dd>
 
 <dt><code>IN_ONLYDIR</code> (리눅스 2.6.15부터)</dt>
-<dd><code>pathname</code>이 디렉터리인 경우에만 감시한다. 이 플래그를 이용하면 경쟁 문제가 없는 방식으로 감시 대상이 디렉터리임을 보장할 수 있다.</dd>
+<dd><code>pathname</code>이 디렉터리인 경우에만 감시한다. <code>pathname</code>이 디렉터리가 아니면 <code>ENOTDIR</code> 오류가 발생한다. 이 플래그를 이용하면 경쟁 문제가 없는 방식으로 감시 대상이 디렉터리임을 보장할 수 있다.</dd>
+
+<dt><code>IN_MASK_CREATE</code> (리눅스 4.18부터)</dt>
+<dd>
+
+<code>pathname</code>에 연관된 감시 항목이 없는 경우에만 감시한다. <code>pathname</code>을 이미 감시하고 있으면 <code>EEXIST</code> 오류가 발생한다.
+
+이 플래그를 이용하면 응용에서 새 감시 항목이 기존 항목을 변경하지 않게 할 수 있다. 그게 유용한 건 여러 경로가 같은 아이노드를 가리키고 있을 수도 있기 때문이다. 이 플래그 없이 <tt>[[inotify_add_watch(2)]]</tt>를 여러 번 호출하면 기존 감시 마스크를 망가뜨릴 수 있다.
+</dd>
 </dl>
 
 `read(2)`로 받는 `mask` 필드에 다음 비트들이 설정돼 있을 수 있다.
@@ -502,4 +510,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

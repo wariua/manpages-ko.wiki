@@ -10,7 +10,7 @@ int tkill(int tid, int sig);
 int tgkill(int tgid, int tid, int sig);
 ```
 
-*주의*: 이 시스템 호출들에 대한 glibc 래퍼가 없다. NOTES 참고.
+*주의*: `tkill()`에 대한 glibc 래퍼가 없다. NOTES 참고.
 
 ## DESCRIPTION
 
@@ -43,6 +43,8 @@ int tgkill(int tgid, int tid, int sig);
 
 리눅스 2.4.19 / 2.5.4부터 `tkill()`을 지원했다. 리눅스 2.5.75에서 `tgkill()`이 추가되었다.
 
+glibc 버전 2.30에서 `tgkill()`에 대한 라이브러리 지원이 추가되었다.
+
 ## CONFORMING TO
 
 `tkill()`과 `tgkill()`은 리눅스 전용이므로 이식성이 있어야 하는 프로그램에서는 사용하지 말아야 한다.
@@ -51,7 +53,7 @@ int tgkill(int tgid, int tid, int sig);
 
 스레드 그룹에 대한 설명은 <tt>[[clone(2)]]</tt>의 `CLONE_THREAD` 설명을 보라.
 
-glibc에서 이 시스템 호출들의 래퍼를 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 이용해 호출해야 한다.
+glibc에서 `tkill()`의 래퍼를 제공하지 않는다. <tt>[[syscall(2)]]</tt>을 이용해 호출해야 한다. glibc 2.30 전에선 `tgkill()`에도 래퍼 함수가 없었다.
 
 ## SEE ALSO
 
@@ -59,4 +61,4 @@ glibc에서 이 시스템 호출들의 래퍼를 제공하지 않는다. <tt>[[s
 
 ----
 
-2017-09-15
+2019-08-02

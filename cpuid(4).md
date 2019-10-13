@@ -32,10 +32,12 @@ $ modprobe cpuid
 
 ## SEE ALSO
 
+`cpuid(1)`
+
 Intel Corporation, Intel 64 and IA-32 Architectures Software Developer's Manual Volume 2A: Instruction Set Reference, A-M, 3-180 CPUID reference.
 
 Intel Corporation, Intel Processor Identification and the CPUID Instruction, Application note 485.
 
 ----
 
-2009-03-31
+2019-08-02

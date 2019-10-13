@@ -62,7 +62,11 @@ struct timezone {
 <dt><code>EFAULT</code></dt>
 <dd><code>tv</code>나 <code>tz</code> 중 하나가 접근 가능 주소 공간 밖을 가리킨다.</dd>
 <dt><code>EINVAL</code></dt>
-<dd>시간대가 (또는 다른 뭔가가) 유효하지 않다.</dd>
+<dd>(<code>settimeofday()</code>): <code>timezone</code>이 유효하지 않다.</dd>
+<dt><code>EINVAL</code></dt>
+<dd>(<code>settimeofday()</code>): <code>tv.tv_sec</code>이 음수거나 <code>tv.tv_usec</code>이 [0..999,999] 범위 밖이다.</dd>
+<dt><code>EINVAL</code> (리눅스 4.3부터)</dt>
+<dd>(<code>settimeofday()</code>): 시간을 <code>CLOCK_MONOTONIC</code> 클럭의 현재 값보다 작은 값으로 설정하려 했다. (<tt>[[clock_gettime(2)]]</tt> 참고.)</dd>
 <dt><code>EPERM</code></dt>
 <dd>호출 프로세스에게 <code>settimeofday()</code> 호출을 위한 충분한 특권이 없다. 리눅스에서는 <code>CAP_SYS_TIME</code> 역능이 필요하다.</dd>
 </dl>
@@ -111,4 +115,4 @@ DST_AUSTALT  /* 오스트레일리아 1986년 변경 방식 */
 
 ----
 
-2017-09-15
+2019-03-06

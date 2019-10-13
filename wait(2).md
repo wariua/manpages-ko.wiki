@@ -106,7 +106,7 @@ waitpid(-1, &wstatus, 0);
 <dt><code>WCOREDUMP(wstatus)</code></dt>
 <dd>
 
-자식이 코어 덤프를 만들었으면 참을 반환한다. 이 매크로는 <code>WIFSIGNALED</code>가 참을 반환했을 때만 써야 한다.
+자식이 코어 덤프를 만들었으면 참을 반환한다. (<tt>[[core(5)]]</tt> 참고.) 이 매크로는 <code>WIFSIGNALED</code>가 참을 반환했을 때만 써야 한다.
 
 이 매크로는 POSIX.1-2001에 명세되어 있지 않으며 어떤 유닉스 구현(가령 AIX, SunOS)에서는 사용 가능하지 않다. 그러니 <code>#ifdef WCOREDUMP ... #endif</code>로 감싸서 사용하라.
 </dd>

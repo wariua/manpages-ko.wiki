@@ -18,7 +18,14 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 <dl>
 <dt><code>reallocarray()</code>:</dt>
-<dd><code>_GNU_SOURCE</code></dd>
+<dd>
+ <dl>
+ <dt>glibc 2.29부터:</dt>
+ <dd><code>_DEFAULT_SOURCE</code></dd>
+ <dt>glibc 2.28 및 이전:</dt>
+ <dd><code>_GNU_SOURCE</code></dd>
+ </dl>
+</dd>
 </dl>
 
 ## DESCRIPTION
@@ -27,7 +34,11 @@ glibc 기능 확인 매크로 요건 (<tt>[[feature_test_macros(7)]]</tt> 참고
 
 `free()` 함수는 `ptr`이 가리키는 메모리 공간을 해제하는데 `ptr`은 이전의 `malloc()`, `calloc()`, `realloc()` 호출이 반환한 것이어야 한다. 그렇지 않으면, 또는 이미 `free(ptr)`을 호출했으면 규정되어 있지 않은 동작이 일어난다. `ptr`이 NULL이면 어떤 동작도 수행하지 않는다.
 
-`calloc()` 함수는 각 `size` 바이트인 원소 `nmemb` 개의 배열을 위한 배열을 할당하여 할당한 메모리에 대한 포인터를 반환한다. 그 메모리는 0으로 채워져 있다. `nmemb`나 `size`가 0이면 `calloc()`은 NULL을 반환하거나, 이후 `free()`에 무사히 전달할 수 있는 고유한 포인터 값을 반환한다.
+`calloc()` 함수는 각 `size` 바이트인 원소 `nmemb` 개의 배열을 위한 배열을 할당하여 할당한 메모리에 대한 포인터를 반환한다. 그 메모리는 0으로 채워져 있다. `nmemb`나 `size`가 0이면 `calloc()`은 NULL을 반환하거나, 이후 `free()`에 무사히 전달할 수 있는 고유한 포인터 값을 반환한다. `nmemb`와 `size`의 곱이 정수 오버플로우를 일으킬 경우 `calloc()`은 오류를 반환한다. 반면 다음 `malloc()` 호출은 정수 오버플로우를 탐지하지 않으며, 그래서 잘못된 크기의 블록이 할당되는 결과를 낳을 수 있다.
+
+```c
+malloc(nmemb * size);
+```
 
 `realloc()` 함수는 `ptr`이 가리키는 메모리 블록의 크기를 `size` 바이트로 바꾼다. 시작점부터 이전 크기와 새 크기 중 작은 값까지의 범위에서는 내용물이 바뀌지 않는다. 새 크기가 이전 크기보다 큰 경우 추가되는 메모리가 초기화 되지 *않는다*. `ptr`이 NULL이면 그 호출은 모든 `size` 값에 대해 `malloc(size)`와 동등하다. `size`가 0이고 `ptr`이 NULL이 아니면 그 호출은 `free(ptr)`과 동등하다. `ptr`이 NULL이 아니라면 그 값은 이전의 `malloc()`, `calloc()`, `realloc()` 호출이 반환한 것이어야 한다. 가리키는 영역이 옮겨지는 경우 `free(ptr)`를 한다.
 
@@ -74,7 +85,7 @@ realloc(ptr, nmemb * size);
 
 ## NOTES
 
-기본적으로 리눅스는 낙천적 메모리 할당 전략을 따른다. 이는 `malloc()`이 NULL 아닌 결과를 반환할 때 그 메모리가 정말 사용 가능하다는 보장이 없다는 뜻이다. 시스템에 메모리가 부족하다고 판명되는 경우 OOM 킬러에 의해 한 개 이상의 프로세스가 죽게 된다. 더 많은 정보는 <tt>[[proc(5)]]</tt>의 `/proc/sys/vm/overcommit_memory` 및 `/proc/sys/vm/oom_adj` 설명과 리눅스 커널 소스 파일의 `Documentation/vm/overcommit-accounting`을 보라.
+기본적으로 리눅스는 낙천적 메모리 할당 전략을 따른다. 이는 `malloc()`이 NULL 아닌 결과를 반환할 때 그 메모리가 정말 사용 가능하다는 보장이 없다는 뜻이다. 시스템에 메모리가 부족하다고 판명되는 경우 OOM 킬러에 의해 한 개 이상의 프로세스가 죽게 된다. 더 많은 정보는 <tt>[[proc(5)]]</tt>의 `/proc/sys/vm/overcommit_memory` 및 `/proc/sys/vm/oom_adj` 설명과 리눅스 커널 소스 파일의 `Documentation/vm/overcommit-accounting.rst`를 보라.
 
 보통은 `malloc()`이 힙에서 메모리를 할당하며 <tt>[[sbrk(2)]]</tt>를 이용해 필요한 만큼 힙의 크기를 조정한다. `MMAP_THRESHOLD`보다 큰 메모리 블록을 할당할 때 glibc의 `malloc()` 구현은 <tt>[[mmap(2)]]</tt>을 이용해 비공유 익명 매핑으로 메모리를 할당한다. `MMAP_THRESHOLD`는 기본적으로 128kB이고 <tt>[[mallopt(3)]]</tt>로 조정 가능하다. 리눅스 4.7 전에서는 <tt>[[mmap(2)]]</tt>으로 수행하는 할당이 `RLIMIT_DATA` 자원 제한의 영향을 받지 않았다. 리눅스 4.7부터는 <tt>[[mmap(2)]]</tt>으로 수행하는 할당에도 이 제한이 적용된다.
 
@@ -90,6 +101,8 @@ SUSv2에서는 `malloc()`, `calloc()`, `realloc()`이 실패 시에 `errno`를 `
 
 <tt>[[valgrind(1)]]</tt>, <tt>[[brk(2)]]</tt>, <tt>[[mmap(2)]]</tt>, <tt>[[alloca(3)]]</tt>, <tt>[[malloc_get_state(3)]]</tt>, <tt>[[malloc_info(3)]]</tt>, <tt>[[malloc_trim(3)]]</tt>, <tt>[[malloc_usable_size(3)]]</tt>, <tt>[[mallopt(3)]]</tt>, <tt>[[mcheck(3)]]</tt>, <tt>[[mtrace(3)]]</tt>, <tt>[[posix_memalign(3)]]</tt>
 
+GNU C 라이브러리 구현에 대한 자세한 내용은 <https://sourceware.org/glibc/wiki/MallocInternals> 참고.
+
 ----
 
-2017-09-15
+2019-03-06

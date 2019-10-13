@@ -83,7 +83,24 @@ struct sched_attr {
 
 <dt><code>sched_flags</code></dt>
 <dd>
-이 필드는 스케줄링 동작 방식을 제어하는 플래그들을 담는다. 현재 유일하게 정의되어 있는 플래그는 `SCHED_FLAG_RESET_ON_FORK`이다. 이 플래그를 포함시키면 <tt>[[fork(2)]]</tt>로 생성된 자식이 특권적 스케줄링 정책을 물려받지 않는다. 자세한 내용은 <tt>[[sched(7)]]</tt>를 보라.
+
+이 필드는 스케줄링 동작 방식을 제어하는 다음 플래그를 0개 이상 OR 해서 담는다.
+
+ <dl>
+ <dt><code>SCHED_FLAG_RESET_ON_FORK</code></dt>
+ <dd><tt>[[fork(2)]]</tt>로 생성된 자식이 특권적 스케줄링 정책을 물려받지 않는다. 자세한 내용은 <tt>[[sched(7)]]</tt> 참고.</dd>
+
+ <dt><code>SCHED_FLAG_RECLAIM</code> (리눅스 4.13부터)</dt>
+ <dd>이 플래그는 <code>SCHED_DEADLINE</code> 스레드가 다른 실시간 스레드에서 안 쓴 대역폭을 가져다 쓸 수 있도록 한다.</dd>
+
+ <dt><code>SCHED_FLAG_DL_OVERRUN</code> (리눅스 4.16부터)</dt>
+ <dd>
+ 
+ 이 플래그는 <code>SCHED_DEADLINE</code> 스레드가 실행 시간을 초과했을 때 응용에서 알림을 받을 수 있도록 한다. (예를 들면) 덜 세밀한 실행 시간 계산이나 부정확한 매개변수 할당 때문에 그렇게 초과하는 경우가 생길 수 있다. 알림은 <code>SIGXCPU</code> 시그널 형태이고 초과 때마다 생성된다.
+ 
+ 그 <code>SIGXCPU</code> 시그널은 스레드가 아니라 *프로세스*를 향한다. (<tt>[[signal(7)]]</tt> 참고.) 이는 버그라고 볼 수도 있다. <code>sched_setattr()</code>은 스레드별 속성을 설정하는 데 쓰이고 있다. 그런데 실행 시간이 초과한 스레드가 아닌 프로세스 내 스레드로 프로세스 지향 시그널이 전달되면 응용에서는 어느 스레드에서 초과가 일어났는지 알 방법이 없다.
+ </dd>
+ </dl>
 </dd>
 
 <dt><code>sched_nice</code></dt>
@@ -187,4 +204,4 @@ struct sched_attr {
 
 ----
 
-2017-09-15
+2019-03-06

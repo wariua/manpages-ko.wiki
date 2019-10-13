@@ -146,7 +146,7 @@ display_pthread_attr(pthread_attr_t *attr, char *prefix)
     s = pthread_attr.getguardsize(attr, &v);
     if (s != 0)
         handle_error_en(s, "pthread_attr_getguardsize");
-    printf("%sGuard size          = %d bytes\n", prefix, v);
+    printf("%sGuard size          = %zu bytes\n", prefix, v);
 
     s = pthread_attr_getstack(attr, &stkaddr, &v);
     if (s != 0)
@@ -239,4 +239,4 @@ main(int argc, char *argv[])
 
 ----
 
-2017-09-15
+2019-03-06

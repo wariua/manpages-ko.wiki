@@ -7,6 +7,8 @@ tsearch, tfind, tdelete, twalk, tdestroy - 이진 탐색 트리 관리하기
 ```c
 #include <search.h>
 
+typedef enum { preorder, postorder, endorder, leaf } VISIT;
+
 void *tsearch(const void *key, void **rootp,
                 int (*compar)(const void *, const void *));
 
@@ -16,12 +18,17 @@ void *tfind(const void *key, void *const *rootp,
 void *tdelete(const void *key, void **rootp,
                 int (*compar)(const void *, const void *));
 
-void twalk(const void *root, void (*action)(const void *nodep,
-                                            const VISIT which,
-                                            const int depth));
+void twalk(const void *root,
+                void (*action)(const void *nodep, VISIT which,
+                               int depth));
 
 #define _GNU_SOURCE         /* feature_test_macros(7) 참고 */
 #include <search.h>
+
+void twalk_r(const void *root,
+                void (*action)(const void *nodep, VISIT which,
+                               void *closure),
+                void *closure);
 
 void tdestroy(void *root, void (*free_node)(void *nodep));
 ```
@@ -40,6 +47,8 @@ void tdestroy(void *root, void (*free_node)(void *nodep));
 
 (`preorder`, `postorder`, `endorder`를 더 흔히 쓰는 말로 하면 `preorder`, `inorder`, `postorder`이다. 즉, 자식 방문 전, 첫 번째 후 두 번째 전, 자식 방문 후이다. `postorder`라는 이름을 써서 좀 헛갈릴 수 있다.)
 
+`twalk_r()`은 `twalk()`와 비슷하되 `depth` 인자 대신 `closure` 인자 포인터가 그대로 action 콜백 호출으로 전달된다. 그 포인터를 이용하면 전역 변수에 기대지 않고 스레드에 안전한 방식으로 콜백 함수와 정보를 주고 받을 수 있다.
+
 `tdestroy()`는 `root`가 가리키는 트리 전체를 없애며 `tsearch()` 함수에서 할당한 자원을 모두 해제한다. 각 트리 노드의 데이터에 대해 `free_node` 함수를 호출한다. 함수 인자로 그 데이터에 대한 포인터가 전달된다. 그런 작업이 필요하지 않은 경우에 `free_node`는 아무것도 하지 않는 함수를 가리켜야 한다.
 
 ## RETURN VALUE
@@ -50,6 +59,10 @@ void tdestroy(void *root, void (*free_node)(void *nodep));
 
 `tsearch()`, `tfind()`, `tdelete()`는 또한 진입 시 `rootp`가 NULL이면 NULL을 반환한다.
 
+## VERSIONS
+
+glibc 버전 2.30부터 `tralk_r()`이 사용 가능하다.
+
 ## ATTRIBUTES
 
 이 절에서 사용하는 용어들에 대한 설명은 <tt>[[attributes(7)]]</tt>를 보라.
@@ -58,11 +71,12 @@ void tdestroy(void *root, void (*free_node)(void *nodep));
 | --- | --- | --- |
 | `tsearch()`, `tfind()`,<br>`tdelete()` | 스레드 안전성 | MT-Safe race:rootp |
 | `twalk()` | 스레드 안전성 | MT-Safe race:root |
+| `twalk_r()` | 스레드 안전성 | MT-Safe race:root |
 | `tdestroy()` | 스레드 안전성 | MT-Safe |
 
 ## CONFORMING TO
 
-POSIX.1-2001, POSIX.1-2008, SVr4. `tdestroy()` 함수는 GNU 확장이다.
+POSIX.1-2001, POSIX.1-2008, SVr4. `tdestroy()` 및 `twalk_r()` 함수는 GNU 확장이다.
 
 ## NOTES
 
@@ -107,7 +121,7 @@ compare(const void *pa, const void *pb)
 }
 
 static void
-action(const void *nodep, const VISIT which, const int depth)
+action(const void *nodep, VISIT which, int depth)
 {
     int *datap;
 
@@ -155,4 +169,4 @@ main(void)
 
 ----
 
-2018-04-30
+2019-05-09

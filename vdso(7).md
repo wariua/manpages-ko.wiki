@@ -66,6 +66,7 @@ vDSO의 이름이 아키텍처마다 다르다. glibc의 `ldd(1)` 출력 같은 
 | mips       | `linux-vdso.so.1`   |
 | ppc/32     | `linux-vdso32.so.1` |
 | ppc/64     | `linux-vdso64.so.1` |
+| riscv      | `linux-vdso.so.1`   |
 | s390       | `linux-vdso32.so.1` |
 | s390x      | `linux-vdso64.so.1` |
 | sh         | `linux-gate.so.1`   |
@@ -107,7 +108,7 @@ vDSO의 이름이 아키텍처마다 다르다. glibc의 `ldd(1)` 출력 같은 
 | `__kernel_clock_gettime` | `LINUX_2.6.39` |
 | `__kernel_clock_getres`  | `LINUX_2.6.39` |
 
-### bfin (Blackfin) 함수
+### bfin (Blackfin) 함수 (리눅스 4.17에서 포트 제거)
 
 이 CPU에는 메모리 관리 유닛(MMU)이 없으므로 일반적 의미의 vDSO를 만들지 않는다. 대신 부팅 때 저수준 함수 몇 개를 메모리의 고정된 위치에 맵 한다. 그러면 사용자 공간 응용에서 그 영역을 바로 호출한다. 하위 호환성에 있어선 opcode를 훔쳐보는 것 이상의 방안이 없지만 임베디드 CPU이므로 문제가 안 된다. 심지어 실행하는 오브젝트 형식 중 일부는 ELF 기반도 아니다 (bFLT/FLAT).
 
@@ -145,7 +146,7 @@ vDSO의 이름이 아키텍처마다 다르다. glibc의 `ldd(1)` 출력 같은 
 
 ### parisc (hppa) 함수
 
-parisc 포트에는 유틸리티 함수들로 가득한 게이트웨이 페이지라는 이름의 코드 페이지가 있다. 일반적인 ELF 보조 벡터 방식을 사용하는 대신 SR2 레지스터를 통해 페이지의 주소를 프로세스에게 전달한다. 페이지의 권한은 그 주소를 실행만 해도 자동으로 사용자 공간이 아닌 커널 특권으로 실행하게 되어 있다. HP-UX의 동작 방식과 일치하게 하기 위해서이다.
+parisc 포트에는 유틸리티 함수들이 있는 게이트웨이 페이지라는 이름의 코드 페이지가 있다. 일반적인 ELF 보조 벡터 방식을 사용하는 대신 SR2 레지스터를 통해 페이지의 주소를 프로세스에게 전달한다. 페이지의 권한은 그 주소를 실행만 해도 자동으로 사용자 공간이 아닌 커널 특권으로 실행하게 되어 있다. HP-UX의 동작 방식과 일치하게 하기 위해서이다.
 
 그냥 코드가 있는 페이지일 뿐이므로 심볼 검색이나 버전 관리를 위한 ELF 정보가 전혀 없다. 브랜치 인스트럭션을 통해 적절한 오프셋으로 호출해 들어가기만 하면 된다. 예:
 
@@ -153,23 +154,11 @@ parisc 포트에는 유틸리티 함수들로 가득한 게이트웨이 페이�
 ble <offset>(%sr2, %r0)
 ```
 
-| 오프셋 | 함수                            |
-| ------ | ------------------------------- |
-| 00b0   | `lws_entry`                     |
-| 00e0   | `set_thread_pointer`            |
-| 0100   | `linux_gateway_entry` (syscall) |
-| 0268   | `syscall_nosys`                 |
-| 0274   | `tracesys`                      |
-| 0324   | `tracesys_next`                 |
-| 0368   | `tracesys_exit`                 |
-| 03a0   | `tracesys_sigexit`              |
-| 03b8   | `lws_start`                     |
-| 03dc   | `lws_exit_nosys`                |
-| 03e0   | `lws_exit`                      |
-| 03e4   | `lws_compare_and_swap64`        |
-| 03e8   | `lws_compare_and_swap`          |
-| 0404   | `cas_wouldblock`                |
-| 0410   | `cas_action`                    |
+| 오프셋 | 함수                                  |
+| ------ | ------------------------------------- |
+| 00b0   | `lws_entry` (CAS 연산들)              |
+| 00e0   | `set_thread_pointer` (glibc에서 사용) |
+| 0100   | `linux_gateway_entry` (syscall)       |
 
 ### ppc/32 함수
 
@@ -209,6 +198,19 @@ ble <offset>(%sr2, %r0)
 | `__kernel_sync_dicache_p5` | `LINUX_2.6.15` |
 
 `CLOCK_REALTIME_COARSE` 및 `CLOCK_MONOTONIC_COARSE` 클럭은 `__kernel_clock_getres` 및 `__kernel_clock_gettime` 인터페이스에서 지원하지 *않는다*. 커널이 실제 시스템 호출로 돌린다.
+
+### riscv 함수
+
+아래 표에 vDSO가 내보이는 심볼들이 나열되어 있다.
+
+| 심볼                     | 버전         |
+| ------------------------ | ------------ |
+| `__kernel_rt_sigreturn`  | `LINUX_4.15` |
+| `__kernel_gettimeofday`  | `LINUX_4.15` |
+| `__kernel_clock_gettime` | `LINUX_4.15` |
+| `__kernel_clock_getres`  | `LINUX_4.15` |
+| `__kernel_getcpu`        | `LINUX_4.15` |
+| `__kernel_flush_icache`  | `LINUX_4.15` |
 
 ### s390 함수
 
@@ -294,4 +296,4 @@ find arch/ -iname '*vdso*' -o -iname '*gate*'
 
 ----
 
-2018-04-30
+2019-08-02

@@ -46,7 +46,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_STRICT);
 
 필터에서 <tt>[[fork(2)]]</tt>나 <tt>[[clone(2)]]</tt>을 허용하는 경우 자식 프로세스들은 부모와 같은 시스템 호출 필터의 제약을 받게 된다. <tt>[[execve(2)]]</tt>가 허용되는 경우 <tt>[[execve(2)]]</tt> 호출을 거치면서 기존 필터가 보존된다.
 
-<code>SECCOMP_SET_MODE_FILTER</code> 동작을 사용하기 위해선 호출자가 자기 네임스페이스에서 <code>CAP_SYS_ADMIN</code> 역능을 가지고 있어야 한다. 아니면 스레드에 이미 <code>no_new_privs</code> 비트가 설정되어 있어야 하는데, 스레드 선조가 그 비트를 이미 설정하지 않았다면 스레드에서 다음 호출을 해야 한다.
+<code>SECCOMP_SET_MODE_FILTER</code> 동작을 사용하기 위해선 호출 스레드가 자기 네임스페이스에서 <code>CAP_SYS_ADMIN</code> 역능을 가지고 있어야 한다. 아니면 스레드에 이미 <code>no_new_privs</code> 비트가 설정되어 있어야 하는데, 스레드 선조가 그 비트를 이미 설정하지 않았다면 스레드에서 다음 호출을 해야 한다.
 
 ```c
 prctl(PR_SET_NO_NEW_PRIVS, 1);
@@ -78,6 +78,11 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
  <dt><code>SECCOMP_FILTER_FLAG_LOG</code> (리눅스 4.14부터)</code></dt>
  <dd>
 <code>SECCOMP_RET_ALLOW</code>를 제외한 모든 필터 반환 행위들을 기록해야 한다. 관리자가 <code>/proc/sys/kernel/seccomp/actions_logged</code> 파일을 통해 개별 행위의 로그 기록을 막아서 이 플래그를 무시하게 할 수도 있다.
+ </dd>
+
+ <dt><code>SECCOMP_GET_ACTION_AVAIL</code> (리눅스 4.17부터)</dt>
+ <dd>
+추측성 저장 우회(Speculative Store Bypass) 완화를 끈다.
  </dd>
  </dl>
 </dd>
@@ -502,7 +507,7 @@ main(int argc, char **argv)
 
 ## SEE ALSO
 
-<tt>[[strace(1)]]</tt>, <tt>[[bpf(2)]]</tt>, <tt>[[prctl(2)]]</tt>, <tt>[[ptrace(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[signal(7)]]</tt>, <tt>[[socket(7)]]</tt>
+`bpfc(1)`, <tt>[[strace(1)]]</tt>, <tt>[[bpf(2)]]</tt>, <tt>[[prctl(2)]]</tt>, <tt>[[ptrace(2)]]</tt>, <tt>[[sigaction(2)]]</tt>, <tt>[[proc(5)]]</tt>, <tt>[[signal(7)]]</tt>, <tt>[[socket(7)]]</tt>
 
 `libseccomp` 라이브러리에서 온 여러 페이지들: `scmp_sys_resolver(1)`, <tt>[[seccomp_init(3)]]</tt>, <tt>[[seccomp_load(3)]]</tt>, <tt>[[seccomp_rule_add(3)]]</tt>, <tt>[[seccomp_export_bpf(3)]]</tt>
 
@@ -512,4 +517,4 @@ McCanne, S. and Jacobson, V. (1992) <em>The BSD Packet Filter: A New Architectur
 
 ----
 
-2018-02-02
+2019-03-06

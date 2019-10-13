@@ -11,7 +11,7 @@ int strcasecmp(const char *s1, const char *s2);
     // 대소문자를 무시하고 문자열 s1과 s2를 비교한다.
 
 int strncasecmp(const char *s1, const char *s2, size_t n);
-    // 대소문자를 무시하고 문자열 s1과 s2의 처음 n 글자를 비교한다.
+    // 대소문자를 무시하고 문자열 s1과 s2의 처음 n 바이트를 비교한다.
 
 char *index(const char *s, int c);
     // 문자열 s에서 문자 c의 첫 등장 위치에 대한 포인터를 반환한다.
@@ -52,7 +52,7 @@ size_t strlen(const char *s);
     // 문자열 s의 길이를 반환한다.
 
 char *strncat(char *dest, const char *src, size_t n);
-    // 문자열 dest에 문자열 src를 최대 n 글자까지 덧붙이며, 포인터
+    // 문자열 dest에 문자열 src를 최대 n 바이트까지 덧붙이며, 포인터
     // dest를 반환한다.
 
 int strncmp(const char *s1, const char *s2, size_t n);
@@ -86,7 +86,7 @@ char *strtok(char *s, const char *delim);
     // 추출한다.
 
 size_t strxfrm(char *dest, const char *src, size_t n);
-    // src를 현재 로캘로 변형시켜서 처음 n 문자를 dest로 복사한다.
+    // src를 현재 로캘로 변형시켜서 처음 n 바이트를 dest로 복사한다.
 ```
 
 ## DESCRIPTION
@@ -99,4 +99,4 @@ size_t strxfrm(char *dest, const char *src, size_t n);
 
 ----
 
-2014-01-04
+2019-03-06
