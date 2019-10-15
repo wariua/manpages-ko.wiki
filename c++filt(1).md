@@ -4,15 +4,15 @@ c++filt - C++ 및 자바 심볼 디맹글 하기
 
 ## SYNOPSIS
 
-```
-c++filt [-_|--strip-underscore]
-        [-n|--no-strip-underscore]
-        [-p|--no-params]
-        [-t|--types]
-        [-i|--no-verbose]
-        [-s format|--format=format]
-        [--help]  [--version]  [symbol...]
-```
+<pre>
+c++filt [<strong>-_</strong>|<strong>--strip-underscore</strong>]
+        [<strong>-n</strong>|<strong>--no-strip-underscore</strong>]
+        [<strong>-p</strong>|<strong>--no-params</strong>]
+        [<strong>-t</strong>|<strong>--types</strong>]
+        [<strong>-i</strong>|<strong>--no-verbose</strong>]
+        [<strong>-s</strong> <em>format</em>|<strong>--format=</strong><em>format</em>]
+        [<strong>--help</strong>]  [<strong>--version</strong>]  [<em>symbol</em>...]
+</pre>
 
 ## DESCRIPTION
 

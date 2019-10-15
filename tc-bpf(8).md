@@ -5,20 +5,20 @@ BPF - 입력/출력 큐 규제를 위한 BPF 프로그램 분류자 및 행위
 ## SYNOPSIS
 
 eBPF 분류자(필터) 또는 행위:
-```
-tc filter ... bpf [ object-file OBJ_FILE ] [ section CLS_NAME ]
-  [ export UDS_FILE ] [ verbose ] [ skip_hw | skip_sw ] [ police POLICE_SPEC ]
-  [ action ACTION_SPEC ] [ classid CLASSID ]
-tc action ... bpf [ object-file OBJ_FILE ] [ section CLS_NAME ]
-  [ export UDS_FILE ] [ verbose ]
-```
+<pre>
+<strong>tc filter</strong> ... <strong>bpf</strong> [ <strong>object-file</strong> OBJ_FILE ] [ <strong>section</strong> CLS_NAME ]
+  [ <strong>export</strong> UDS_FILE ] [ <strong>verbose</strong> ] [ <strong>skip_hw</strong> | <strong>skip_sw</strong> ] [ <strong>police</strong> POLICE_SPEC ]
+  [ <strong>action</strong> ACTION_SPEC ] [ <strong>classid</strong> CLASSID ]
+<strong>tc action</strong> ... <strong>bpf</strong> [ <strong>object-file</strong> OBJ_FILE ] [ <strong>section</strong> CLS_NAME ]
+  [ <strong>export</strong> UDS_FILE ] [ <strong>verbose</strong> ]
+</pre>
 
 cBPF 분류자(필터) 또는 행위:
-```
-tc filter ... bpf [ bytecode-filter BPF_FILE | bytecode BPF_BYTECODE ]
-  [ policy POLICY_SPEC ] [ action ACTION_SPEC ] [ classid CLASSID ]
-tc action ... bpf [ bytecode-filter BPF_FILE | bytecode BPF_BYTECODE ]
-```
+<pre>
+<strong>tc filter</strong> ... <strong>bpf</strong> [ <strong>bytecode-file</strong> BPF_FILE | <strong>bytecode</strong> BPF_BYTECODE ]
+  [ <strong>police</strong> POLICE_SPEC ] [ <strong>action</strong> ACTION_SPEC ] [ <strong>classid</strong> CLASSID ]
+<strong>tc action</strong> ... <strong>bpf</strong> [ <strong>bytecode-file</strong> BPF_FILE | <strong>bytecode</strong> BPF_BYTECODE ]
+</pre>
 
 ## DESCRIPTION
 

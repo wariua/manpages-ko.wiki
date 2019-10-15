@@ -4,27 +4,27 @@ ip-netns - 프로세스 네트워크 네임스페이스 관리
 
 ## SYNOPSIS
 
-```
-ip [ OPTIONS ] netns { COMMAND | help }
+<pre>
+<strong>ip</strong> [ <em>OPTIONS</em> ] <strong>netns</strong> { <em>COMMAND</em> | <strong>help</strong> }
 
-ip netns [ list ]
+<strong>ip netns</strong> [ <strong>list</strong> ]
 
-ip netns add NETNSNAME
+<strong>ip netns add</strong> <em>NETNSNAME</em>
 
-ip [-all] netns del [ NETNSNAME ]
+<strong>ip</strong> [<strong>-all</strong>] <strong>netns del</strong> [ <em>NETNSNAME</em> ]
 
-ip netns set NETNSNAME NETNSID
+<strong>ip netns set</strong> <em>NETNSNAME NETNSID</em>
 
-ip netns identity [ PID ]
+<strong>ip netns identify</strong> [ <em>PID</em> ]
 
-ip netns pids NETNSNAME
+<strong>ip netns pids</strong> <em>NETNSNAME</em>
 
-ip [-all] netns exec [ NETNSNAME ] command...
+<strong>ip</strong> [<strong>-all</strong>] <strong>netns exec</strong> [ <em>NETNSNAME</em> ] <em>command</em>...
 
-ip netns monitor
+<strong>ip netns monitor</strong>
 
-ip netns list-id
-```
+<strong>ip netns list-id</strong>
+</pre>
 
 ## DESCRIPTION
 

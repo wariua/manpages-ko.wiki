@@ -4,11 +4,11 @@ gdb - GNU 디버거
 
 ## SYNOPSIS
 
-```
-gdb [-help] [-nh] [-nx] [-q] [-batch] [-cd=dir] [-f] [-b bps]
-    [-tty=dev] [-s symfile] [-e prog] [-se prog] [-c core] [-p procID]
-    [-x cmds] [-d dir] [prog|prog procID|prog core]
-```
+<pre>
+gdb [<strong>-help</strong>] [<strong>-nh</strong>] [<strong>-nx</strong>] [<strong>-q</strong>] [<strong>-batch</strong>] [<strong>-cd=</strong><em>dir</em>] [<strong>-f</strong>] [<strong>-b</strong> <em>bps</em>]
+    [<strong>-tty=</strong><em>dev</em>] [<strong>-s</strong> <em>symfile</em>] [<strong>-e</strong> <em>prog</em>] [<strong>-se</strong> <em>prog</em>] [<strong>-c</strong> <em>core</em>] [<strong>-p</strong> <em>procID</em>]
+    [<strong>-x</strong> <em>cmds</em>] [<strong>-d</strong> <em>dir</em>] [<em>prog</em>|<em>prog procID</em>|<em>prog core</em>]
+</pre>
 
 ## DESCRIPTION
 

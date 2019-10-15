@@ -4,18 +4,17 @@ addr2line - 주소를 파일 이름과 행 번호로 변환하기
 
 ## SYNOPSIS
 
-```
-addr2line [-a|--addresses]
-          [-b bfdname|--target=bfdname]
-          [-C|--demangle[=style]]
-          [-e filename|--exe=filename]
-          [-f|--functions] [-s|--basename]
-          [-i|--inlines]
-          [-p|--pretty-print]
-          [-j|--section=name]
-          [-H|--help] [-V|--version]
+<pre>
+addr2line [<strong>-a</strong>|<strong>--addresses</strong>]
+          [<strong>-b</strong> <em>bfdname</em>|<strong>--target=</strong><em>bfdname</em>]
+          [<strong>-C</strong>|<strong>--demangle</strong>[=<em>style</em>]]
+          [<strong>-e</strong> <em>filename</em>|<strong>--exe=</strong><em>filename</em>]
+          [<strong>-i</strong>|<strong>--inlines</strong>]
+          [<strong>-p</strong>|<strong>--pretty-print</strong>]
+          [<strong>-j</strong>|<strong>--section=</strong><em>name</em>]
+          [<strong>-H</strong>|<strong>--help</strong>] [<strong>-V</strong>|<strong>--version</strong>]
           [addr addr ...]
-```
+</pre>
 
 ## DESCRIPTION
 

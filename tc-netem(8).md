@@ -4,28 +4,28 @@ NetEm - 네트워크 에뮬레이터
 
 ## SYNOPSIS
 
-```
-tc qdisc ... dev DEVICE add netem OPTIONS
+<pre>
+<strong>tc qdisc</strong> ... <strong>dev</strong> <em>DEVICE</em> <strong>add netem</strong> <em>OPTIONS</em>
 
-OPTIONS := [ LIMIT ] [ DELAY ] [ LOSS ] [ CORRUPT ] [ DUPLICATION ] [ REORDERING ] [ RATE ]
+<em>OPTIONS</em> := [ <em>LIMIT</em> ]  [ <em>DELAY</em> ] [ <em>LOSS</em> ] [ <em>CORRUPT</em> ] [ <em>DUPLICATION</em> ] [ <em>REORDERING</em> ] [ <em>RATE</em> ]
 
-LIMIT := limit packets
+<em>LIMIT</em> := <strong>limit</strong> <em>packets</em>
 
-DELAY := delay TIME [ JITTER [ CORRELATION ]]
-       [ distribution { uniform | normal | pareto | paretonormal } ]
+<em>DELAY</em> := <strong>delay</strong> <em>TIME</em> [ <em>JITTER</em> [ <em>CORRELATION</em> ]]
+       [ <strong>distribution</strong> { <strong>uniform</strong> | <strong>normal</strong> | <strong>pareto</strong> | <strong>paretonormal</strong> } ]
 
-LOSS := loss { random PERCENT [ CORRELATION ] |
-               state p13 [ p31 [ p32 [ p23 [ p14]]]] |
-               gemodel p [ r [ 1-h [ 1-k ]]] } [ ecn ]
+<em>LOSS</em> := <strong>loss</strong> { <strong>random</strong> <em>PERCENT</em> [ <em>CORRELATION</em> ] |
+               <strong>state</strong> <em>p13</em> [ <em>p31</em> [ <em>p32</em> [ <em>p23</em> [ <em>p14</em> ]]]] |
+               <strong>gemodel</strong> <em>p</em> [ <em>r</em> [ <em>1-h</em> [ <em>1-k</em> ]]] } [ <strong>ecn</strong> ]
 
-CORRUPT := corrupt PERCENT [ CORRELATION ]
+<em>CORRUPT</em> := <strong>corrupt</strong> <em>PERCENT</em> [ <em>CORRELATION</em> ]
 
-DUPLICATION := duplicate PERCENT [ CORRELATION ]
+<em>DUPLICATION</em> := <strong>duplicate</strong> <em>PERCENT</em> [ <em>CORRELATION</em> ]
 
-REORDERING := reorder PERCENT [ CORRELATION ] [ gap DISTANCE ]
+<em>REORDERING</em> := <strong>reorder</strong> <em>PERCENT</em> [ <em>CORRELATION</em> ] [ <strong>gap</strong> <em>DISTANCE</em> ]
 
-RATE := rate RATE [ PACKETOVERHEAD [ CELLSIZE [ CELLOVERHEAD ]]]
-```
+<em>RATE</em> := <strong>rate</strong> <em>RATE</em> [ <em>PACKETOVERHEAD</em> [ <em>CELLSIZE</em> [ <em>CELLOVERHEAD</em> ]]]
+</pre>
 
 ## DESCRIPTION
 
