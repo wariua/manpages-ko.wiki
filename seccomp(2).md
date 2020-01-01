@@ -400,6 +400,7 @@ $ ./a.out 1 0xC000003E 99 /bin/whoami
 $ syscall_nr preadv
 295
 $ ./a.out 295 0xC000003E 99 /bin/whoami
+cecilia
 ```
 
 ### 프로그램 소스
