@@ -963,17 +963,17 @@ ICMPvX 코드 타입은 ICMP와 ICMPv6의 코드 타입에서 겹치는 값들�
 
 표 22: ct 식과 문에 쓰는 타입들
 
-| 이름                 | 키워드    | 크기    | 기반 타입 |
-| -------------------- | --------- | ------- | --------- |
-| conntrack state      | ct_state  | 4바이트 | bitmask   |
-| conntrack direction  | ct_dir    | 8비트   | integer   |
-| conntrack status     | ct_status | 4바이트 | bitmask   |
-| conntrack event bits | ct_event  | 4바이트 | bitmask   |
-| conntrack label      | ct_label  | 128비트 | bitmask   |
+| 이름                  | 키워드    | 크기    | 기반 타입 |
+| --------------------- | --------- | ------- | --------- |
+| conntrack 상태        | ct_state  | 4바이트 | bitmask   |
+| conntrack 방향        | ct_dir    | 8비트   | integer   |
+| conntrack 상황        | ct_status | 4바이트 | bitmask   |
+| conntrack 이벤트 비트 | ct_event  | 4바이트 | bitmask   |
+| conntrack 레이블      | ct_label  | 128비트 | bitmask   |
 
 위의 타입들 각각에 대해 편의를 위한 키워드들이 있다.
 
-표 23: conntrack state (ct_state)
+표 23: conntrack 상태 (ct_state)
 
 | 키워드      | 값 |
 | ----------- | -- |
@@ -983,14 +983,14 @@ ICMPvX 코드 타입은 ICMP와 ICMPv6의 코드 타입에서 겹치는 값들�
 | new         | 8  |
 | untracked   | 64 |
 
-표 24: conntrack direction (ct_dir)
+표 24: conntrack 방향 (ct_dir)
 
 | 키워드   | 값 |
 | -------- | -- |
 | original | 0  |
 | reply    | 1  |
 
-표 25: conntrack status (ct_status)
+표 25: conntrack 상황 (ct_status)
 
 | 키워드     | 값  |
 | ---------- | --- |
@@ -1002,7 +1002,7 @@ ICMPvX 코드 타입은 ICMP와 ICMPv6의 코드 타입에서 겹치는 값들�
 | dnat       | 32  |
 | dying      | 512 |
 
-표 26: conntrack event bits (ct_event)
+표 26: conntrack 이벤트 비트 (ct_event)
 
 | 키워드    | 값   |
 | --------- | ---- |
@@ -1018,61 +1018,732 @@ ICMPvX 코드 타입은 ICMP와 ICMPv6의 코드 타입에서 겹치는 값들�
 | secmark   | 512  |
 | label     | 1024 |
 
-conntrack label 타입(ct_label)에 가능한 키워드들은 런타임에 `/etc/connlabel.conf`에서 읽어 들인다.
+conntrack 레이블 타입(ct_label)에 가능한 키워드들은 런타임에 `/etc/connlabel.conf`에서 읽어 들인다.
 
 ## 기본 식
 
+가장 하위의 식이 기본 식이며 상수, 또는 패킷 페이로드나 메타 데이터, 상태 모듈에서 온 데이터 하나를 나타낸다.
+
 ### meta 식
+
+<pre>
+<strong>meta</strong> {<strong>length</strong> | <strong>nfproto</strong> | <strong>l4proto</strong> | <strong>protocol</strong> | <strong>priority</strong>}
+[<strong>meta</strong>] {<strong>mark</strong> | <strong>iif</strong> | <strong>iifname</strong> | <strong>iiftype</strong> | <strong>oif</strong> | <strong>oifname</strong> | <strong>oiftype</strong> | <strong>skuid</strong> | <strong>skgid</strong> | <strong>nftrace</strong> | <strong>rtclassid</strong> | <strong>ibrname</strong> | <strong>obrname</strong> | <strong>pkttype</strong> | <strong>cpu</strong> | <strong>iifgroup</strong> | <strong>oifgroup</strong> | <strong>cgroup</strong> | <strong>random</strong> | <strong>ipsec</strong> | <strong>iifkind</strong> | <strong>oifkind</strong> | <strong>time</strong> | <strong>hour</strong> | <strong>day</strong>}
+</pre>
+
+meta 식은 패킷과 연관된 메타 데이터를 나타내는 식이다.
+
+meta 식에는 지정 meta 식과 비지정 meta 식 두 종류가 있다. 지정 meta 식에선 메타 키 앞에 meta 키워드가 필요하고 비지정 meta 식은 메타 키를 바로 쓰거나 지정 meta 식으로 지정할 수 있다. meta l4proto는 IPv4나 IPv6 패킷에 포함된 특정 전송 프로토콜을 맞춰 보는 데 유용하다. IPv6 패킷에 IPv6 확장 헤더가 있으면 그 역시 건너뛰게 된다.
+
+meta iif, oif, iifname, oifname는 패킷이 도착한 인터페이스와 나갈 인터페이스를 맞춰 보는 데 쓴다.
+
+iif와 oif는 인터페이스 번호로 맞춰 보는 반면 iifname과 oifname은 인터페이스 이름으로 맞춰 본다. 이 둘은 같지 않다. 가령 다음 규칙을 생각해 보면,
+
+```
+filter input meta iif "foo"
+```
+
+인터페이스 "foo"가 존재하는 경우에만 이 규칙을 추가할 수 있다. 또한 그 규칙은 인터페이스 "foo"의 이름이 "bar"로 바뀐 경우에도 계속 일치하게 된다.
+
+그렇게 되는 이유는 내부적으로 인터페이스 번호를 쓰기 때문이다. tun/tap이나 다이얼업 인터페이스(예를 들어 ppp)처럼 동적으로 생성되는 인터페이스인 경우 iifname과 oifname을 쓰는 게 더 나을 수 있다.
+
+그런 경우에 이름을 쓰면 규칙을 추가하기 위해 인터페이스가 꼭 존재할 필요가 없고, 인터페이스 이름이 바뀌면 일치하지 않게 됐다가 인터페이스가 삭제되고 같은 이름의 새 인터페이스가 생기면 다시 일치하게 된다.
+
+표 27: meta 식 타입
+
+| 키워드    | 설명 | 타입 |
+| --------- | ---- | ---- |
+| length    | 바이트 단위 패킷 길이 | integer (32비트) |
+| nfproto   | 실제 훅 프로토콜 패밀리, inet 테이블에서만 유용 | integer (32비트) |
+| l4proto   | 제4계층 프로토콜, ipv6 확장 헤더 건너뜀 | integer (8비트) |
+| protocol  | EtherType 프로토콜 값 | ether_type |
+| priority  | TC 패킷 우선순위 | tc_handle |
+| mark      | 패킷 마크 | mark |
+| iif       | 입력 인터페이스 번호 | iface_index |
+| iifname   | 입력 인터페이스 이름 | ifname |
+| iiftype   | 입력 인터페이스 타입 | iface_type |
+| oif       | 출력 인터페이스 번호 | iface_index |
+| oifname   | 출력 인터페이스 이름 | ifname |
+| oiftype   | 출력 인터페이스 하드웨어 타입 | iface_type |
+| skuid     | 발신 소켓에 연계된 UID | uid |
+| skgid     | 발신 소켓에 연계된 GID | gid |
+| rtclassid | 라우팅 realm | realm |
+| ibrname   | 입력 브리지 인터페이스 이름 | ifname |
+| obrname   | 출력 브리지 인터페이스 이름 | ifname |
+| pkttype   | 패킷 타입 | pkt_type |
+| cpu       | 패킷 처리 중인 cpu 번호 | integer (32비트) |
+| iifgroup  | 입력 장치 그룹 | devgroup |
+| oifgroup  | 출력 장치 그룹 | devgroup |
+| cgroup    | 제어 그룹 ID | integer (32비트) |
+| random    | 유사 난수 | integer (32비트) |
+| ipsec     | 불리언 | boolean (1비트) |
+| iifkind   | 입력 인터페이스 종류 | |
+| oifkind   | 출력 인터페이스 종류 | |
+| time      | 패킷을 수신한 절대 시간 | integer (32비트) 또는 string |
+| day       | 주 중 요일 | integer (8비트) 또는 string |
+| hour      | 하루 중 시간 | string |
+
+표 28: meta 식 한정 타입
+
+| 타입          | 설명 |
+| ------------- | ---- |
+| iface_index   | 인터페이스 번호 (32비트 수). 숫자로 또는 기존 인터페이스의 이름으로 지정 가능. |
+| ifname        | 인터페이스 이름 (16바이트 문자열). 존재하지 않아도 됨. |
+| iface_type    | 인터페이스 타입 (16비트 수). |
+| uid           | 사용자 ID (32비트 수). 숫자로 또는 사용자 이름으로 지정 가능. |
+| gid           | 그룹 ID (32비트 수). 숫자로 또는 그룹 이름으로 지정 가능. |
+| realm         | 라우팅 realm (32비트 수). 숫자로 또는 /etc/iproute2/rt_realms에 정의된 심볼 이름으로 지정 가능. |
+| devgroup_type | 장치 그룹 (32비트 수). 숫자로 또는 /etc/iproute2/group에 정의된 심볼 이름으로 지정 가능. |
+| pkt_type      | 패킷 종류: `host` (로컬 호스트 향함), `broadcast` (모두에게), `multicast` (그룹에게), `other` (다른 호스트 향함). |
+| ifkind        | 인터페이스 종류 (16바이트 문자열). 존재하지 않아도 됨. |
+| time          | 정수 또는 ISO 형식 날짜. 예를 들어 "2019-06-06 17:00". 시간과 초는 선택적이며 원하는 생략 가능. 생략 시 자정을 상정함. 즉 "2019-06-06", "2019-06-06 00:00", "2019-06-06 00:00:00"은 동등함. 정수를 주는 경우 유닉스 타임스탬프라고 상정함. |
+| day           | 주 중 요일("Monday", "Tuesday", 등) 또는 0에서 6 사이 정수. 문자열 일치 여부에 대소문자를 구별하지 않으며 완전히 일치할 필요 없음. (가령 "Mon"이라고 하면 "Monday"에 일치함.) 정수를 주는 경우 0이 일요일이고 6이 토요일임. |
+| hour          | 24시간 형식으로 시간을 나타내는 문자열. 초를 선택적으로 지정할 수 있음. 예를 들어 17:00과 17:00:00이 동등함. |
+
+##### meta 식 사용하기
+
+```
+# 지정 meta 식
+filter output meta oif eth0
+
+# 비지정 meta 식
+filter output oif eth0
+
+# 패킷이 ipsec 처리 대상이었음
+raw prerouting meta ipsec exists accept
+```
 
 ### socket 식
 
+<pre>
+<strong>socket</strong> {<strong>transparent</strong> | <strong>mark</strong>}
+</pre>
+
+socket 식을 사용해 기존의 열린 TCP/UDP 소켓이나 패킷에 연계될 수 있는 소켓 속성을 탐색할 수 있다. 수립 상태이거나 0 아닌 주소에 (가능하면 로컬 아닌 주소에) 결속된 리스닝 소켓을 찾는다.
+
+표 29: 사용 가능한 소켓 속성
+
+| 이름        | 설명 | 타입 |
+| ----------- | ---- | ---- |
+| transparent | 찾은 소켓의 IP_TRANSPARENT 소켓 옵션 값. 0 또는 1일 수 있음. | boolean (1비트) |
+| mark        | 소켓 마크(SOL_SOCKET, SO_MARK) 값. | mark |
+
+##### 소켓 식 사용하기
+
+```
+# 투명 소켓에 대응하는 패킷에 표시
+table inet x {
+    chain y {
+        type filter hook prerouting priority -150; policy accept;
+        socket transparent 1 mark set 0x00000001 accept
+    }
+}
+
+# mark 값이 15인 소켓에 대응하는 패킷 추적
+table inet x {
+    chain y {
+        type filter hook prerouting priority -150; policy accept;
+        socket mark 0x0000000f nftrace set 1
+    }
+}
+
+# 패킷 mark를 소켓 mark로 설정
+table inet x {
+    chain y {
+        type filter hook prerouting priority -150; policy accept;
+        tcp dport 8080 mark set socket mark
+    }
+}
+```
+
 ### osf 식
+
+<pre>
+<strong>osf</strong> [<strong>ttl</strong> {<strong>loose</strong> | <strong>skip</strong>}] {<strong>name</strong> | <strong>version</strong>}
+</pre>
+
+osf 식은 수동적 운영 체제 감식을 한다. 이 식은 SYN 비트가 설정된 패킷에서 가져온 몇 가지 데이터(윈도 크기, MSS, 옵션 및 순서, DF 등)를 비교한다.
+
+표 30: 사용 가능한 osf 속성
+
+| 이름    | 설명 | 타입 |
+| ------- | ---- | ---- |
+| ttl     | 운영 체제를 판단하기 위해 패킷의 TTL 검사를 하기. | string |
+| version | 패킷에서 OS 버전 검사 하기. | |
+| name    | 맞춰 볼 OS 시그너처 이름. pf.os 파일에 전체 시그너처들이 있음. 식에서 탐지할 수 없었던 OS 시그너처엔 "unknown" 사용. | string |
+
+##### 사용 가능한 ttl 값
+
+TTL 속성을 주지 않으면 IP 헤더의 값과 핑거프린트 TTL 값이 같은지 비교한다. 일반적으로 LAN에서 잘 동작한다.
+
+* loose: IP 헤더의 TTL이 핑거프린트 값보다 작은지 검사한다. 전역 라우팅 가능 주소에 잘 동작한다.
+* skip: TTL을 아예 비교하지 않는다.
+
+##### osf 식 사용하기
+
+```
+# TTL 비교 없이 "Linux" OS 계열 시그너처에 일치하는 패킷 허용하기
+table inet x {
+    chain y {
+        type filter hook input priority 0; policy accept;
+        osf ttl skip name "Linux"
+    }
+}
+```
 
 ### fib 식
 
+<pre>
+<strong>fib</strong> {<strong>saddr</strong> | <strong>daddr</strong> | <strong>mark</strong> | <strong>iif</strong> | <strong>oif</strong>} [<strong>.</strong> ...] {<strong>oif</strong> | <strong>oifname</strong> | <strong>type</strong>}
+</pre>
+
+fib 식은 fib(forwarding information base)를 조회해서 특정 주소가 사용하게 될 출력 인터페이스 번호 같은 정보를 얻는다. 입력은 fib 검색 함수 입력으로 쓸 요소들의 튜플이다.
+
+표 31: fib 식 한정 타입
+
+| 키워드  | 설명 | 타입 |
+| ------- | ---- | ---- |
+| oif     | 출력 인터페이스 번호 | integer (32비트) |
+| oifname | 출력 인터페이스 이름 | string |
+| type    | 주소 타입 | fib_addrtype |
+
+모든 주소 타입들의 목록을 보려면 `nft describe fib_addrtype`.
+
+##### fib 식 사용하기
+
+```
+# 역경로 없는 패킷 버리기
+filter prerouting fib saddr . iif oif missing drop
+```
+
+이 예에서 `saddr . iif`는 출발 주소와 입력 인터페이스를 가지고 라우팅 정보를 검색한다. oif는 그 라우팅 정보에서 출력 인터페이스 번호를 뽑아낸다. 그 출발 주소/입력 인터페이스 조합에 대한 라우트를 찾지 못했으면 출력 인터페이스 번호가 0이다. 입력 키 중 일부로 입력 인터페이스를 지정한 경우 출력 인터페이스 번호는 언제나 입력 인터페이스 번호와 같거나 0이다. `saddr oif`만 준 경우에는 oif가 아무 인터페이스 번호 또는 0일 수 있다.
+
+```
+# 인터페이스에 설정 안 된 주소를 향한 패킷 버리기
+filter prerouting fib daddr . iif type != { local, broadcast, multicast } drop
+
+# 특정 '블랙홀' 테이블(0xdead, 적절한 ip rule 필요)에서 검색 수행하기
+filter prerouting meta mark set 0xdead fib daddr . mark type vmap { blackhole : drop, prohibit : jump prohibited, unreachable : drop }
+```
+
 ### 라우팅 식
+
+<pre>
+<strong>rt</strong> [<strong>ip</strong> | <strong>ip6</strong>] {<strong>classid</strong> | <strong>nexthop</strong> | <strong>mtu</strong> | <strong>ipsec</strong>}
+</pre>
+
+라우팅 식은 패킷에 연계된 라우팅 데이터를 가리킨다.
+
+표 32: 라우팅 식 타입
+
+| 키워드  | 설명 | 타입 |
+| ------- | ---- | ---- |
+| classid | 라우팅 realm | realm |
+| nexthop | 라우팅 nexthop | ipv4_addr/ipv6_addr |
+| mtu     | 라우트의 TCP 최대 세그먼트 크기 | integer (16비트) |
+| ipsec   | ipsec 터널 또는 트랜스포트를 통한 라우트 | boolean |
+
+표 33: 라우팅 식 한정 타입
+
+| 타입  | 설명 |
+| ----- | ---- |
+| realm | 라우팅 realm (32비트 수). 숫자로 또는 /etc/iproute2/rt_realms에 정의된 심볼 이름으로 지정 가능. |
+
+##### 라우팅 식 사용하기
+
+```
+# IP 패밀리와 무관한 rt 식
+filter output rt classid 10
+filter output rt ipsec missing
+
+# IP 패밀리에 의존적인 rt 식
+ip filter output rt nexthop 192.168.0.1
+ip6 filter output rt nexthop fd00::1
+inet filter output rt ip nexthop 192.168.0.1
+inet filter output rt ip6 nexthop fd00::1
+```
 
 ### ipsec 식
 
+<pre>
+<strong>ipsec</strong> {<strong>in</strong> | <strong>out</strong>} [ <strong>spnum</strong> <em>NUM</em> ] {<strong>reqid</strong> | <strong>spi</strong>}
+<strong>ipsec</strong> {<strong>in</strong> | <strong>out</strong>} [ <strong>spnum</strong> <em>NUM</em> ] {<strong>ip</strong> | <strong>ip6</strong>} {<strong>saddr</strong> | <strong>daddr</strong>}
+</pre>
+
+ipsec 식은 패킷에 연계된 ipsec 데이터를 가리킨다.
+
+식에서 입력 또는 출력 방향 정책을 검사해야 하는 경우 `in` 또는 `out` 키워드를 써서 방향을 지정해야 한다. `in` 키워드는 prerouting, input, forward 훅에서 쓸 수 있다. `out` 키워드는 forward, output, postrouting 훅에 해당한다. 선택적인 spnum 키워드를 써서 체인 내의 특정 상태에 맞춰 볼 수 있으며 기본은 0이다.
+
+표 34: ipsec 식 타입
+
+| 키워드 | 설명 | 타입 |
+| ------ | ---- | ---- |
+| reqid  | 요청 ID | integer (32비트) |
+| spi    | 보안 매개변수 색인 | integer (32비트) |
+| saddr  | 터널의 출발 주소 | ipv4_addr/ipv6_addr |
+| daddr  | 터널의 목적 주소 | ipv4_addr/ipv6_addr |
+
+### numgen 식
+
+<pre>
+<strong>numgen</strong> {<strong>inc</strong> | <strong>random</strong>} <strong>mod</strong> <em>NUM</em> [ <strong>offset</strong> <em>NUM</em> ]
+</pre>
+
+수 생성기를 만든다. `inc` 및 `random` 키워드가 동작 방식을 결정한다. `inc` 방식에서는 마지막 반환 값을 증가시킬 뿐이다. `random` 방식에선 새 난수를 반환한다. `mod` 키워드 뒤의 값은 반환되는 수가 도달할 수 없는 상한을 (모듈로 연산) 지정한다. 선택적인 `offset`를 통해 반환 값을 고정된 간격만큼 증가시킬 수 있다.
+
+`numgen`의 일반적인 용도는 부하 분산이다.
+
+##### numgen 식 사용하기
+
+```
+# 192.168.10.100과 192.168.20.200 중 하나로 라운드 로빈:
+add rule nat prerouting dnat to numgen inc mod 2 map \
+        { 0 : 192.168.10.100, 1 : 192.168.20.200 }
+
+# 구간을 이용해 불균일하게 확률 기반 분산:
+add rule nat prerouting dnat to numgen random mod 10 map \
+        { 0-2 : 192.168.10.100, 3-9 : 192.168.20.200 }
+```
+
 ## 페이로드 식
+
+페이로드 식은 패킷 페이코드에서 온 데이터를 가리킨다.
 
 ### 이더넷 헤더 식
 
+<pre>
+<strong>ether</strong> {<strong>daddr</strong> | <strong>saddr</strong> | <strong>type</strong>}
+</pre>
+
+표 35: 이더넷 헤더 식 타입
+
+| 키워드 | 설명 | 타입 |
+| ------ | ---- | ---- |
+| daddr  | 목적 MAC 주소 | ether_addr |
+| saddr  | 출발 MAC 주소 | ether_addr |
+| type   | EtherType     | ether_type |
+
 ### VLAN 헤더 식
+
+<pre>
+<strong>vlan</strong> {<strong>id</strong> | <strong>cfi</strong> | <strong>pcp</strong> | <strong>type</strong>}
+</pre>
+
+표 36: VLAN 헤더 식
+
+| 키워드 | 설명 | 타입 |
+| ------ | ---- | ---- |
+| id     | VLAN ID (VID) | integer (12비트) |
+| cfi    | Canonical Format Indicator | integer (1비트) |
+| pcp    | Priority Code Point | integer (3비트) |
+| type   | EtherType | ether_type |
 
 ### ARP 헤더 식
 
+<pre>
+<strong>arp</strong> {<strong>htype</strong> | <strong>ptype</strong> | <strong>hlen</strong> | <strong>plen</strong> | <strong>operation</strong> | <strong>saddr</strong> { <strong>ip</strong> | <strong>ether</strong> } | <strong>daddr</strong> { <strong>ip</strong> | <strong>ether</strong> }}
+</pre>
+
+표 37: ARP 헤더 식
+
+| 키워드      | 설명 | 타입 |
+| ----------- | ---- | ---- |
+| htype       | ARP 하드웨어 타입 | integer (16비트) |
+| ptype       | EtherType | ether_type |
+| hlen        | 하드웨어 주소 길이 | integer (8비트) |
+| plen        | 프로토콜 주소 길이 | integer (8비트) |
+| operation   | 동작 | arp_op |
+| saddr ether | 이더넷 송신자 주소 | ether_addr |
+| daddr ether | 이더넷 대상 주소 | ether_addr |
+| saddr ip    | IPv4 송신자 주소 | ipv4_addr |
+| daddr ip    | IPv4 대상 주소 | ipv4_addr |
+
 ### IPv4 헤더 식
+
+<pre>
+<strong>ip</strong> {<strong>version</strong> | <strong>hdrlength</strong> | <strong>dscp</strong> | <strong>ecn</strong> | <strong>length</strong> | <strong>id</strong> | <strong>frag-off</strong> | <strong>ttl</strong> | <strong>protocol</strong> | <strong>checksum</strong> | <strong>saddr</strong> | <strong>daddr</strong> }
+</pre>
+
+표 38: IPv4 헤더 식
+
+| 키워드    | 설명 | 타입 |
+| --------- | ---- | ---- |
+| version   | IP 헤더 버전 (4) | integer (4비트) |
+| hdrlength | 옵션 포함 IP 헤더 길이 | integer (4비트) FIXME 단위 |
+| dscp      | Differentiated Services Code Point | dscp |
+| ecn       | Explicit Congestion Notification | ecn |
+| length    | 패킷 총 길이 | integer (16비트) |
+| id        | IP ID | integer (16비트) |
+| frag-off  | 단편 오프셋 | integer (16비트) |
+| ttl       | Time to live | integer (8비트) |
+| protocol  | 상위 계층 프로토콜 | inet_proto |
+| checksum  | IP 헤더 체크섬 | integer (16비트) |
+| saddr     | 출발 주소 | ipv4_addr |
+| daddr     | 목적 주소 | ipv4_addr |
 
 ### ICMP 헤더 식
 
+<pre>
+<strong>icmp</strong> {<strong>type</strong> | <strong>code</strong> | <strong>checksum</strong> | <strong>id</strong> | <strong>sequence</strong> | <strong>gateway</strong> | <strong>mtu</strong>}
+</pre>
+
+표 39: ICMP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| type     | ICMP type 필드 | icmp_type |
+| code     | ICMP code 필드 | integer (8비트) |
+| checksum | ICMP checksum 필드 | integer (16비트) |
+| id       | echo request/response의 ID | integer (16비트) |
+| sequence | echo request/response의 일련 번호 | integer (16비트) |
+| gateway  | redirect의 게이트웨이 | integer (32비트) |
+| mtu      | 경로 MTU 탐색의 MTU | integer (16비트) |
+
 ### IGMP 헤더 식
+
+<pre>
+<strong>igmp</strong> {<strong>type</strong> | <strong>mrt</strong> | <strong>checksum</strong> | <strong>group</strong>}
+</pre>
+
+이 식은 IGMP 헤더 필드들을 가리킨다. `inet`, `bridge`, `netdev` 패밀리에서 쓸 때는 IPv4에 대한 암묵적 의존성이 생기게 된다. IPv6 상의 IGMP 같은 특이한 경우에 일치하게 하려면 규칙에 따로 `meta protocol ip6`를 추가해 줘야 한다.
+
+표 40: ICMP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| type     | IGMP type 필드 | igmp_type |
+| mrt      | IGMP maximum response time 필드 | integer (8비트) |
+| checksum | IGMP checksum 필드 | integer (16비트) |
+| group    | 그룹 주소 | integer (32비트) |
 
 ### IPv6 헤더 식
 
+<pre>
+<strong>ip6</strong> {<strong>version</strong> | <strong>dscp</strong> | <strong>ecn</strong> | <strong>flowlabel</strong> | <strong>length</strong> | <strong>nexthdr</strong> | <strong>hoplimit</strong> | <strong>saddr</strong> | <strong>daddr</strong>}
+</pre>
+
+이 식은 IPv6 헤더 필드들을 가리킨다. `ip6 nexthdr` 사용 시 조심해야 한다. 그 값은 다음 헤더를 가리킬 뿐이다. 즉 `ip6 nexthdr tcp`는 IPv6 패킷에 확장 헤더가 하나도 없는 경우에만 걸린다. 단편화 돼 있거나 가령 라우팅 확장 헤더를 담고 있는 패킷은 걸리지 않게 된다. 실제 전송 헤더를 확인하고 싶고 확장 헤더는 무시하고 싶다면 `meta l4proto`를 써 달라.
+
+표 41: IPv6 헤더 식
+
+| 키워드    | 설명 | 타입 |
+| --------- | ---- | ---- |
+| version   | IP 헤더 버전 (6) | integer (4비트) |
+| dscp      | Differentiated Services Code Point | dscp |
+| ecn       | Explicit Congestion Notification | ecn |
+| flowlabel | Flow label | integer (20비트) |
+| length    | 페이로드 길이 | integer (16비트) |
+| nexthdr   | nexthdr 프로토콜 | inet_proto |
+| hoplimit  | Hop limit | integer (8비트) |
+| saddr     | 출발 주소 | ipv6_addr |
+| daddr     | 목적 주소 | ipv6_addr |
+
+##### ip6 헤더 식 사용하기
+
+```
+# 첫 번째 확장 헤더가 단편을 나타내면 일치
+ip6 nexthdr ipv6-frag
+```
+
 ### ICMPv6 헤더 식
+
+<pre>
+<strong>icmpv6</strong> {<strong>type</strong> | <strong>code</strong> | <strong>checksum</strong> | <strong>parameter-problem</strong> | <strong>packet-too-big</strong> | <strong>id</strong> | <strong>sequence</strong> | <strong>max-delay</strong>}
+</pre>
+
+이 식은 ICMPv6 헤더 필드들을 가리킨다. `inet`, `bridge`, `netdev` 패밀리에서 쓸 때는 IPv6에 대한 암묵적 의존성이 생기게 된다. IPv4 상의 ICMPv6 같은 특이한 경우에 일치하게 하려면 규칙에 따로 `meta protocol ip`를 추가해 줘야 한다.
+
+표 42: ICMPv6 헤더 식
+
+| 키워드            | 설명 | 타입 |
+| ----------------- | ---- | ---- |
+| type              | ICMPv6 type 필드 | icmpv6_type |
+| code              | ICMPv6 code 필드 | integer (8비트) |
+| checksum          | ICMPv6 checksum 필드 | integer (16비트) |
+| parameter-problem | 문제 포인터 | integer (32비트) |
+| packet-too-big    | 초과한 MTU | integer (32비트) |
+| id                | echo request/response의 ID | integer (16비트) |
+| sequence          | echo request/response의 일련 번호 | integer (16비트) |
+| max-delay         | MLD 질의 응답 최대 지연 | integer (16비트) |
 
 ### TCP 헤더 식
 
+<pre>
+<strong>tcp</strong> {<strong>sport</strong> | <strong>dport</strong> | <strong>sequence</strong> | <strong>ackseq</strong> | <strong>doff</strong> | <strong>reserved</strong> | <strong>flags</strong> | <strong>window</strong> | <strong>checksum</strong> | <strong>urgptr</strong>}
+</pre>
+
+표 43: TCP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| sport    | 출발 포트 | inet_service |
+| dport    | 목적 포트 | inet_service |
+| sequence | 일련 번호 | integer (32비트) |
+| ackseq   | 확인 번호 | integer (32비트) |
+| doff     | 데이터 오프셋 | integer (4비트) FIXME 단위 |
+| reserved | 예비 영역 | integer (4비트) |
+| flags    | TCP 플래그 | tcp_flag |
+| window   | 윈도 | integer (16비트) |
+| checksum | 체크섬 | integer (16비트) |
+| urgptr   | 긴급 포인터 | integer (16비트) |
+
 ### UDP 헤더 식
+
+<pre>
+<strong>udp</strong> {<strong>sport</strong> | <strong>dport</strong> | <strong>length</strong> | <strong>checksum</strong>}
+</pre>
+
+표 44: UDP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| sport    | 출발 포트 | inet_service |
+| dport    | 목적 포트 | inet_service |
+| length   | 패킷 총 길이 | integer (16비트) |
+| checksum | 체크섬 | integer (16비트) |
 
 ### UDP-Lite 헤더 식
 
+<pre>
+<strong>udplite</strong> {<strong>sport</strong> | <strong>dport</strong> | <strong>checksum</strong>}
+</pre>
+
+표 45: UDP-Lite 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| sport    | 출발 포트 | inet_service |
+| dport    | 목적 포트 | inet_service |
+| checksum | 체크섬 | integer (16비트) |
+
 ### SCTP 헤더 식
+
+<pre>
+<strong>sctp</strong> {<strong>sport</strong> | <strong>dport</strong> | <strong>vtag</strong> | <strong>checksum</strong>}
+</pre>
+
+표 46: SCTP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| sport    | 출발 포트 | inet_service |
+| dport    | 목적 포트 | inet_service |
+| vtag     | 검증 태그 | integer (32비트) |
+| checksum | 체크섬 | integer (32비트) |
 
 ### DCCP 헤더 식
 
+<pre>
+<strong>dccp</strong> {<strong>sport</strong> | <strong>dport</strong>}
+</pre>
+
+표 47: DCCP 헤더 식
+
+| 키워드 | 설명 | 타입 |
+| ------ | ---- | ---- |
+| sport  | 출발 포트 | inet_service |
+| dport  | 목적 포트 | inet_service |
+
 ### 인증 헤더 식
+
+<pre>
+<strong>ah</strong> {<strong>nexthdr</strong> | <strong>hdrlength</strong> | <strong>reserved</strong> | <strong>spi</strong> | <strong>sequence</strong>}
+</pre>
+
+표 48: AH 헤더 식
+
+| 키워드    | 설명 | 타입 |
+| --------- | ---- | ---- |
+| nexthdr   | 다음 헤더 프로토콜 | inet_proto |
+| hdrlength | AH 헤더 길이 | integer (8비트) |
+| reserved  | 예비 영역 | integer (16비트) |
+| spi       | 보안 매개변수 색인 | integer (32비트) |
+| sequence  | 일련 번호 | integer (32비트) |
 
 ### 보안 페이로드 캡슐화 헤더 식
 
+<pre>
+<strong>esp</strong> {<strong>spi</strong> | <strong>sequence</strong>}
+</pre>
+
+표 49: ESP 헤더 식
+
+| 키워드   | 설명 | 타입 |
+| -------- | ---- | ---- |
+| spi      | 보안 매개변수 색인 | integer (32비트) |
+| sequence | 일련 번호 | integer (32비트) |
+
 ### IPCOMP 헤더 식
 
-### 무가공 페이로드 식
+<pre>
+<strong>comp</strong> {<strong>nexthdr</strong> | <strong>flags</strong> | <strong>cpi</strong>}
+</pre>
+
+표 50: IPComp 헤더 식
+
+| 키워드  | 설명 | 타입 |
+| ------- | ---- | ---- |
+| nexthdr | 다음 헤더 프로토콜 | inet_proto |
+| flags   | 플래그 | bitmask |
+| cpi     | 압축 매개변수 색인 | integer (16비트) |
+
+### 비가공 페이로드 식
+
+<pre>
+<strong>@</strong><em>base</em><strong>,</strong><em>offset</em><strong>,</strong><em>length</em>
+</pre>
+
+비가공 페이로드 식은 *offset* 번째 비트부터 *length* 개 비트를 읽어 온다. 0번째 비트는 제일 첫 비트를 가리킨다. C 프로그래밍 언어로는 최상위 비트, 즉 옥텟이라면 0x80에 해당한다. 아직 사람이 읽을 수 있는 템플릿 식이 없는 헤더에 맞춰 보는 데 유용하다. 참고로 nft에서 비가공 페이로드 식에 자동으로 의존 조건을 추가해 주지 않는다. 가령 프로토콜 번호 5인 전송 헤더의 프로토콜 필드에 맞춰 보고 싶다면 그 비가공 식 앞에 `meta l4proto 5`처럼 써서 다른 전송 헤더의 패킷들을 직접 제외해 줘야 한다.
+
+표 51: 지원하는 페이로드 프로토콜 base
+
+| base | 설명 |
+| ---- | ---- |
+| ll   | 링크 계층. 예를 들어 이더넷 헤더 |
+| nh   | 네트워크 헤더. 예를 들어 IPv4나 IPv6 |
+| th   | 전송 헤더. 예를 들어 TCP |
+
+##### UDP와 TCP 모두의 목적 포트 확인하기
+
+```
+inet filter input meta l4proto {tcp, udp} @th,16,16 { 53, 80 }
+```
+
+위를 다음처럼 쓸 수도 있다.
+
+```
+inet filter input meta l4proto {tcp,udp} th dport { 53, 80 }
+```
+
+더 편리하긴 하지만 비가공 식 표기와 마찬가지로 어떤 의존 조건도 만들거나 확인하지 않는다. 포트 개념이 있는 헤더 종류들로만 검사를 한정하는 건 사용자의 책임이다. 그렇게 해 주지 않으면 가령 ESP 패킷의 SPI 필드를 포트로 잘못 해석해서 식과 무관한 패킷이 잘못 걸리게 된다.
+
+##### ARP 패킷 목적 프로토콜 주소가 지정 주소와 일치하면 대상 하드웨어 주소 다시 쓰기
+
+```
+input meta iifname enp2s0 arp ptype 0x0800 arp htype 1 arp hlen 6 arp plen 4 @nh,192,32 0xc0a88f10 @nh,144,48 set 0x112233445566 accept
+```
 
 ### 확장 헤더 식
 
+확장 헤더 식은 IPv6 확장 헤더, TCP 옵션, IPv4 옵션 같은 가변 크기 프로토콜 헤더의 데이터를 가리킨다.
+
+nftables에서는 현재 IPv6 확장 헤더, TCP 옵션, IPv4 옵션 검사(찾기)를 지원한다.
+
+<pre>
+<strong>hbh</strong> {<strong>nexthdr</strong> | <strong>hdrlength</strong>}
+<strong>frag</strong> {<strong>nexthdr</strong> | <strong>frag-off</strong> | <strong>more-fragments</strong> | <strong>id</strong>}
+<strong>rt</strong> {<strong>nexthdr</strong> | <strong>hdrlength</strong> | <strong>type</strong> | <strong>seg-left</strong>}
+<strong>dst</strong> {<strong>nexthdr</strong> | <strong>hdrlength</strong>}
+<strong>mh</strong> {<strong>nexthdr</strong> | <strong>hdrlength</strong> | <strong>checksum</strong> | <strong>type</strong>}
+<strong>srh</strong> {<strong>flags</strong> | <strong>tag</strong> | <strong>sid</strong> | <strong>seg-left</strong>}
+<strong>tcp option</strong> {<strong>eol</strong> | <strong>noop</strong> | <strong>maxseg</strong> | <strong>window</strong> | <strong>sack-permitted</strong> | <strong>sack</strong> | <strong>sack0</strong> | <strong>sack1</strong> | <strong>sack2</strong> | <strong>sack3</strong> | <strong>timestamp</strong>} <em>tcp_option_field</em>
+<strong>ip option</strong> {<strong>lsrr</strong> | <strong>ra</strong> | <strong>rr</strong> | <strong>ssrr</strong>} <em>ip_option_field</em>
+</pre>
+
+다음 문법은 식 오른편이 헤더 존재 여부만 확인하는 불리언 타입인 관계 식에서만 유효하다.
+
+<pre>
+<strong>exthdr</strong> {<strong>hbh</strong> | <strong>frag</strong> | <strong>rt</strong> | <strong>dst</strong> | <strong>mh</strong>}
+<strong>tcp option</strong> {<strong>eol</strong> | <strong>noop</strong> | <strong>maxseg</strong> | <strong>window</strong> | <strong>sack-permitted</strong> | <strong>sack</strong> | <strong>sack0</strong> | <strong>sack1</strong> | <strong>sack2</strong> | <strong>sack3</strong> | <strong>timestamp</strong>}
+<strong>ip option</strong> {<strong>lsrr</strong> | <strong>ra</strong> | <strong>rr</strong> | <strong>ssrr</strong>}
+</pre>
+
+표 52: IPv6 확장 헤더
+
+| 키워드 | 설명 |
+| ------ | ---- |
+| hbh    | Hop by Hop |
+| rt     | Routing Header |
+| frag   | Fragmentation Header |
+| dst    | dst 옵션 |
+| mh     | Mobility Header |
+| srh    | Segment Routing Header |
+
+표 53: TCP 옵션
+
+| 키워드         | 설명 | TCP 옵션 필드 |
+| -------------- | ---- | ------------- |
+| eol            | 옵션 목록 끝 | kind |
+| noop           | 1 바이트 TCP no-op 옵션 | kind |
+| maxseg         | TCP 세그먼트 최대 크기 | kind, length, size |
+| window         | TCP 윈도 스케일링 | kind, length, count |
+| sack-permitted | TCP SACK 허용 | kind, length |
+| sack           | TCP 선택적 확인 (0번 블록 별칭) | kind, length, left, right |
+| sack0          | TCP 선택적 확인 (0번 블록) | kind, length, left, right |
+| sack1          | TCP 선택적 확인 (1번 블록) | kind, length, left, right |
+| sack2          | TCP 선택적 확인 (2번 블록) | kind, length, left, right |
+| sack3          | TCP 선택적 확인 (3번 블록) | kind, length, left, right |
+| timestamp      | TCP 타임스탬프 | kind, elngth, tsval, tsecr |
+
+표 54: IP 옵션
+
+| 키워드 | 설명 | IP 옵션 필드 |
+| ------ | ---- | ------------ |
+| lsrr   | Loose Source Route | type, length, ptr, addr |
+| ra     | Router Alert | type, length, value |
+| rr     | Record Route | type, length, ptr, addr |
+| ssrr   | Strict Source Route | type, length, ptr, addr |
+
+##### TCP 옵션 찾기
+
+```
+filter input tcp option sack-permitted kind 1 counter
+```
+
+##### IPv6 exthdr 확인하기
+
+```
+ip6 filter input frag more-fragments 1 counter
+```
+
+##### IP 옵션 찾기
+
+```
+filter input ip option lsrr exists counter
+```
+
 ### conntrack 식
+
+conntrack 식은 패킷과 연계된 연결 추적 항목의 메타 데이터를 가리킨다.
+
+세 가지 conntrack 식이 있다. 어떤 conntrack 식에선 conntrack 키 앞에 흐름 방향이 필요하지만 다른 식은 방향과 무관할 수 있기 때문에 바로 쓸 수도 있다. `packets`, `bytes`, `avgpkt` 키워드는 방향과 함께 쓸 수도 있고 없이 쓸 수도 있다. 방향을 생략하면 original 방향과 reply 방향의 합을 내놓는다. `zone`도 마찬가진데, 방향을 주면 그 존 ID가 해당 방향에 결속돼 있는 경우에만 존이 일치한다.
+
+<pre>
+<strong>ct</strong> {<strong>state</strong> | <strong>direction</strong> | <strong>status</strong> | <strong>mark</strong> | <strong>expiration</strong> | <strong>helper</strong> | <strong>label</strong>}
+<strong>ct</strong> [<strong>original</strong> | <strong>reply</strong>] {<strong>l3proto</strong> | <strong>protocol</strong> | <strong>bytes</strong> | <strong>packets</strong> | <strong>avgpkt</strong> | <strong>zone</strong>}
+<strong>ct</strong> {<strong>original</strong> | <strong>reply</strong>} {<strong>proto-src</strong> | <strong>proto-dst</strong>}
+<strong>ct</strong> {<strong>original</strong> | <strong>reply</strong>} {<strong>ip</strong> | <strong>ip6</strong>} {<strong>saddr</strong> | <strong>daddr</strong>}
+</pre>
+
+표 55: conntrack 식
+
+| 키워드     | 설명 | 타입 |
+| ---------- | ---- | ---- |
+| state      | 연결의 상태 | ct_state |
+| direction  | 연결 기준 패킷 방향 | ct_dir |
+| status     | 연결의 상황 | ct_status |
+| mark       | 연결 마크 | mark |
+| expiration | 연결 만료 시간 | time |
+| helper     | 연결에 연계된 헬퍼 | string |
+| label      | 연결 추적 레이블 비트 또는 nftables include 경로의 connlabel.conf에 정의된 심볼 이름 | ct_label |
+| l3proto    | 연결의 제3계층 프로토콜 | nf_proto |
+| saddr      | 해당 방향의 연결의 출발 주소 | ipv4_addr/ipv6_addr |
+| daddr      | 해당 방향의 연결의 목적 주소 | ipv4_addr/ipv6_addr |
+| protocol   | 해당 방향의 연결의 제4계층 프로토콜 | inet_proto |
+| proto-src  | 해당 방향의 제4계층 프로토콜 출발 주소 | integer (16비트) |
+| proto-dst  | 해당 방향의 제4계층 프로토콜 목적 주소 | integer (16비트) |
+| packets    | 해당 방향 또는 original과 reply 모두에서 지나간 패킷 수 | integer (64비트) |
+| bytes      | 지나간 바이트 수. `packets` 키워드 설명 참고 | integer (64비트) |
+| avgpkt     | 패킷당 평균 바이트. `packets` 키워드 설명 참고 | integer (64비트) |
+| zone       | conntrack 존 | integer (16비트) |
+
+위에 나열된 conntrack 한정 타입들에 대한 설명을 위의 conntrack 타입 절에서 볼 수 있다.
+
+##### 서버로 동시에 향하는 연결 수 제한하기
+
+```
+filter input tcp dport 22 meter test { ip saddr ct count over 2 } reject
+```
 
 ## 문
 
